@@ -64,6 +64,24 @@ export function drawPauseIcon(g: Phaser.GameObjects.Graphics): void {
   g.fillRoundedRect(3, -13, 8, 26, 2);
 }
 
+/** Small video-camera glyph on the left of a button: Poki wants rewarded-ad buttons to carry a video icon. */
+export function addVideoIcon(scene: Phaser.Scene, btn: Phaser.GameObjects.Container, btnWidth: number): void {
+  const g = scene.add.graphics();
+  const x = -btnWidth / 2 + 26;
+  g.fillStyle(0xffffff, 1);
+  g.fillRoundedRect(x - 12, -8, 17, 16, 3);
+  g.fillTriangle(x + 7, -3, x + 14, -8, x + 14, 8);
+  g.fillTriangle(x + 7, 3, x + 14, 8, x + 7, -3);
+  btn.add(g);
+}
+
+/** 2x2 grid: back to the level select. */
+export function drawMenuIcon(g: Phaser.GameObjects.Graphics): void {
+  g.clear();
+  g.fillStyle(0xffffff, 1);
+  for (const [x, y] of [[-12, -12], [2, -12], [-12, 2], [2, 2]]) g.fillRoundedRect(x, y, 10, 10, 2);
+}
+
 export function drawSoundIcon(g: Phaser.GameObjects.Graphics, muted: boolean): void {
   g.clear();
   g.fillStyle(0xffffff, 1);

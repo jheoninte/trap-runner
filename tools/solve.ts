@@ -3,16 +3,18 @@ import { LEVELS } from '../src/levels';
 import { Level, World, TILE, PW, PH, Input } from '../src/sim';
 
 const K = 5; // frames per macro action
-type Act = { l: boolean; r: boolean; mode: 'n' | 'p' | 'h' | 't' };
+// n = nothing, p = tap (short hop), h = keep holding, t = tiny tap, f = press and hold (full-height jump)
+type Act = { l: boolean; r: boolean; mode: 'n' | 'p' | 'h' | 't' | 'f' };
 const ACTS: Act[] = [];
 for (const [l, r] of [[false, false], [true, false], [false, true]] as const)
-  for (const mode of ['n', 'p', 'h', 't'] as const) ACTS.push({ l, r, mode });
+  for (const mode of ['n', 'p', 'h', 't', 'f'] as const) ACTS.push({ l, r, mode });
 
 function applyAct(w: World, a: Act, heldBefore: boolean): boolean {
   let held = heldBefore;
   for (let f = 0; f < K; f++) {
     let down = false;
-    if (a.mode === 'p' && f === 0) { down = true; held = true; }
+    if (a.mode === 'f') { if (f === 0) down = true; held = true; }
+    else if (a.mode === 'p' && f === 0) { down = true; held = true; }
     else if (a.mode === 'h') { held = true; }
     else if (a.mode === 't') { if (f === 0) { down = true; held = true; } else if (f >= 2) held = false; }
     else held = false;
@@ -52,6 +54,10 @@ class Heap {
 function key(w: World, wp: number, held: boolean): string {
   let s = `${Math.round(w.x / 6)},${Math.round(w.y / 6)},${Math.round(w.vx / 80)},${Math.round(w.vy / 160)},${w.onGround ? 1 : 0}${w.gdir > 0 ? 'u' : 'd'}${w.rev ? 'r' : ''}${held ? 'h' : ''},${wp},${w.cool > 0 ? 1 : 0}`;
   if (w.lv.movers.length || w.lv.disapCells.length) s += '|' + ((w.t % 192) >> 3);
+  s += `|${w.runStage}.${w.runStage ? Math.min(w.runT, 24) >> 3 : 0}`;
+  if (w.lv.qCells.length || w.lv.kdoors.length || w.lv.runDest.length) s += `|q${w.tripped < 0 ? -1 : Math.min(w.tripped, 200) >> 3}`;
+  if (w.lv.trapCells.length) s += '|T' + w.lv.trapCells.map((i) => (w.trapT[i] < 0 ? 0 : w.trapT[i] >= w.lv.trapDelay[i] ? 2 : 1)).join('');
+  if (w.lv.zspikes.length) s += '|Z' + Array.from(w.zt, (v) => (v < 0 ? -1 : Math.min(v, 400) >> 3)).join(',');
   s += '|' + Array.from(w.hspike, (v) => (v >= 0 ? 1 : 0)).join('') + Array.from(w.fstate).join('');
   let cr = '';
   for (const i of w.lv.crumbleCells) cr += w.crumble[i] < 0 ? '0' : w.crumble[i] >= 9999 ? '2' : '1';

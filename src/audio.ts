@@ -1,13 +1,26 @@
-// Fully synthesised audio (zero asset bytes). Starts only after a user gesture.
+// Sound effects are synthesised (zero asset bytes). Music: short mp3 loops in public/audio/ are lazy-loaded after the first gesture;
+// until a loop is ready (or if loading fails) a tiny synthesised arpeggio plays instead. Starts only after a user gesture.
 import { save, persist } from './save';
 
 type Wave = OscillatorType;
+export type TrackName = 'menu';
+const TRACK_FILE: Record<TrackName, string> = { menu: 'bgm_menu.mp3' };
+/** Sampled music is only used on the menu; gameplay uses the tiny synthesised loop. */
+const TRACK_GAIN_MENU = 0.3;
+const TRACK_LOWPASS_HZ = 1800;
+const FADE = 0.9;
 
 class AudioEngine {
   private ctx: AudioContext | null = null;
   private master!: GainNode;
   private sfxBus!: GainNode;
   private musicBus!: GainNode;
+  private trackBus!: GainNode;
+  private buffers = new Map<string, AudioBuffer>();
+  private loading = new Set<string>();
+  private wanted: TrackName | null = null;
+  private current: { name: TrackName; src: AudioBufferSourceNode; gain: GainNode } | null = null;
+  private synthActive = true;
   private noise!: AudioBuffer;
   private timer: number | null = null;
   private nextTime = 0;
@@ -26,6 +39,15 @@ class AudioEngine {
       this.musicBus = this.ctx.createGain();
       this.sfxBus.gain.value = 0.55;
       this.musicBus.gain.value = 0.22;
+      // sampled music sits behind the game: darkened (low-pass) and quiet so the simple gameplay stays in front
+      this.trackBus = this.ctx.createGain();
+      this.trackBus.gain.value = TRACK_GAIN_MENU;
+      const dark = this.ctx.createBiquadFilter();
+      dark.type = 'lowpass';
+      dark.frequency.value = TRACK_LOWPASS_HZ;
+      dark.Q.value = 0.5;
+      this.trackBus.connect(dark);
+      dark.connect(this.master);
       this.sfxBus.connect(this.master);
       this.musicBus.connect(this.master);
       this.master.connect(this.ctx.destination);
@@ -35,6 +57,7 @@ class AudioEngine {
       for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
       this.applyMute();
       this.startMusic();
+      if (this.wanted) void this.startTrack(this.wanted);
     }
     if (this.ctx.state === 'suspended' && !this.suspended) void this.ctx.resume();
   }
@@ -116,7 +139,69 @@ class AudioEngine {
     }
   }
 
-  // ---- music: Am - F - C - G arpeggio loop
+  // ---- music: sampled loops
+  /** Ask for a loop to play (safe before the first gesture; it starts as soon as audio is unlocked). */
+  playTrack(name: TrackName): void {
+    this.wanted = name;
+    if (this.ctx) void this.startTrack(name);
+  }
+
+  /** Gameplay music: fade the sampled loop out and bring the synthesised arpeggio back. */
+  playSynth(): void {
+    this.wanted = null;
+    if (!this.ctx) return;
+    const old = this.current;
+    if (old) {
+      const now = this.ctx.currentTime;
+      old.gain.gain.cancelScheduledValues(now);
+      old.gain.gain.setValueAtTime(old.gain.gain.value, now);
+      old.gain.gain.linearRampToValueAtTime(0, now + FADE);
+      old.src.stop(now + FADE + 0.05);
+      this.current = null;
+    }
+    if (!this.synthActive) { this.synthActive = true; this.nextTime = this.ctx.currentTime + 0.1; }
+  }
+
+  private async startTrack(name: TrackName): Promise<void> {
+    if (!this.ctx) return;
+    if (this.current?.name === name) return;
+    let buf = this.buffers.get(name);
+    if (!buf) {
+      if (this.loading.has(name)) return;
+      this.loading.add(name);
+      try {
+        const res = await fetch(`${import.meta.env.BASE_URL}audio/${TRACK_FILE[name]}`);
+        if (!res.ok) throw new Error(String(res.status));
+        buf = await this.ctx.decodeAudioData(await res.arrayBuffer());
+        this.buffers.set(name, buf);
+      } catch {
+        this.loading.delete(name);
+        return; // keep the synthesised music
+      }
+      this.loading.delete(name);
+    }
+    if (!this.ctx || this.wanted !== name || this.current?.name === name) return; // the player moved on meanwhile
+    const now = this.ctx.currentTime;
+    const old = this.current;
+    if (old) {
+      old.gain.gain.cancelScheduledValues(now);
+      old.gain.gain.setValueAtTime(old.gain.gain.value, now);
+      old.gain.gain.linearRampToValueAtTime(0, now + FADE);
+      old.src.stop(now + FADE + 0.05);
+    }
+    const src = this.ctx.createBufferSource();
+    src.buffer = buf;
+    src.loop = true;
+    const gain = this.ctx.createGain();
+    gain.gain.setValueAtTime(0, now);
+    gain.gain.linearRampToValueAtTime(1, now + FADE);
+    src.connect(gain); gain.connect(this.trackBus);
+    src.start(now);
+    this.current = { name, src, gain };
+    this.synthActive = false; // a real track is playing: silence the placeholder arpeggio
+  }
+
+  // ---- fallback music: Am - F - C - G arpeggio loop
   private startMusic(): void {
     if (!this.ctx || this.timer !== null) return;
     this.nextTime = this.ctx.currentTime + 0.1;
@@ -124,7 +209,7 @@ class AudioEngine {
   }
 
   private schedule(): void {
-    if (!this.ctx || this.suspended) return;
+    if (!this.ctx || this.suspended || !this.synthActive) return;
     const spb = 60 / 112 / 2; // eighth note
     while (this.nextTime < this.ctx.currentTime + 0.25) {
       const bar = Math.floor(this.step / 8) % 4;

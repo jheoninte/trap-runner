@@ -1,4 +1,4 @@
-import type { Lang } from './levels';
+import type { Lang } from './langs';
 
 export interface SaveData {
   unlocked: number;                 // highest unlocked level index (0-based)

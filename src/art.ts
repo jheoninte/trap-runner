@@ -39,7 +39,7 @@ function glowStroke(c: CanvasRenderingContext2D, color: number, width: number, b
   c.shadowBlur = 0;
 }
 
-function tileTex(scene: Phaser.Scene, key: string, edge: number, fill: number, opts: { cracks?: boolean; dashed?: boolean; alpha?: number } = {}): void {
+function tileTex(scene: Phaser.Scene, key: string, edge: number, fill: number, opts: { cracks?: boolean; dashed?: boolean; alpha?: number; glitch?: boolean; warn?: boolean; seam?: boolean } = {}): void {
   canvasTex(scene, key, TILE, TILE, (c) => {
     c.globalAlpha = opts.alpha ?? 1;
     const g = c.createLinearGradient(0, 0, 0, TILE);
@@ -60,6 +60,27 @@ function tileTex(scene: Phaser.Scene, key: string, edge: number, fill: number, o
     for (const [x, y] of [[6, 6], [TILE - 6, 6], [6, TILE - 6], [TILE - 6, TILE - 6]]) {
       c.beginPath(); c.arc(x, y, 1.4, 0, Math.PI * 2); c.fill();
     }
+    if (opts.glitch) {
+      // fair tell: a faint scanline + a tiny offset notch in the border, like a badly rendered tile
+      c.fillStyle = hex(0xffffff, 0.07);
+      for (let y = 10; y < TILE - 6; y += 6) c.fillRect(6, y, TILE - 12, 1);
+      c.strokeStyle = hex(0x0b0e2e, 0.9);
+      c.lineWidth = 2;
+      c.beginPath(); c.moveTo(2, 14); c.lineTo(6, 14); c.moveTo(TILE - 6, 27); c.lineTo(TILE - 2, 27); c.stroke();
+    }
+    if (opts.warn) {
+      // fair tell: orange hazard ticks along the underside
+      c.fillStyle = hex(COL.orange, 0.85);
+      for (let x = 7; x < TILE - 8; x += 9) {
+        c.beginPath(); c.moveTo(x, TILE - 3); c.lineTo(x + 4, TILE - 3); c.lineTo(x + 2, TILE - 9); c.closePath(); c.fill();
+      }
+    }
+    if (opts.seam) {
+      // trapdoor tell: a hairline seam, easy to miss the first time and obvious afterwards
+      c.strokeStyle = hex(0x0b0e2e, 0.55);
+      c.lineWidth = 1.5;
+      c.beginPath(); c.moveTo(9, 20); c.lineTo(TILE - 9, 20); c.stroke();
+    }
     if (opts.cracks) {
       c.strokeStyle = hex(0xffffff, 0.55);
       c.lineWidth = 1.4;
@@ -68,6 +89,23 @@ function tileTex(scene: Phaser.Scene, key: string, edge: number, fill: number, o
       c.moveTo(17, 15); c.lineTo(8, 19);
       c.stroke();
     }
+  });
+}
+
+/** Creates (once) a full-screen backdrop texture for a chapter palette. */
+export function ensureBackdrop(scene: Phaser.Scene, key: string, p: { top: string; mid: string; bottom: string; glowA: string; glowB: string }): void {
+  if (scene.textures.exists(key)) return;
+  canvasTex(scene, key, W, H, (c) => {
+    const g = c.createLinearGradient(0, 0, 0, H);
+    g.addColorStop(0, p.top); g.addColorStop(0.6, p.mid); g.addColorStop(1, p.bottom);
+    c.fillStyle = g; c.fillRect(0, 0, W, H);
+    const glow = (x: number, y: number, r: number, col: string) => {
+      const rg = c.createRadialGradient(x, y, 10, x, y, r);
+      rg.addColorStop(0, col); rg.addColorStop(1, col.replace(/[\d.]+\)$/, '0)'));
+      c.fillStyle = rg; c.fillRect(0, 0, W, H);
+    };
+    glow(W * 0.2, H * 0.25, 520, p.glowA);
+    glow(W * 0.85, H * 0.8, 560, p.glowB);
   });
 }
 
@@ -108,7 +146,20 @@ export function makeTextures(scene: Phaser.Scene): void {
   tileTex(scene, 'tile_crumble', COL.orange, 0x2a1d3d, { cracks: true });
   tileTex(scene, 'tile_hidden', COL.purple, 0x2b1a55);
   tileTex(scene, 'tile_disap', COL.mint, 0x0f3a50, { dashed: true, alpha: 0.9 });
-  tileTex(scene, 'tile_faller', COL.cyan, COL.panel);
+  tileTex(scene, 'tile_faller', COL.cyan, COL.panel, { warn: true });
+  tileTex(scene, 'tile_ghost', COL.cyan, COL.panel, { glitch: true });
+  tileTex(scene, 'tile_trap', COL.cyan, COL.panel, { seam: true });
+  canvasTex(scene, 'tomb', TILE, TILE, (c) => {
+    rr(c, 2, 2, TILE - 4, TILE - 4, 7);
+    c.fillStyle = '#1b2046'; c.fill();
+    glowStroke(c, 0x8f99d6, 2, 6);
+    c.strokeStyle = 'rgba(214,222,255,0.9)'; c.lineWidth = 3; c.lineCap = 'round';
+    c.beginPath();
+    c.moveTo(11, 13); c.lineTo(17, 19); c.moveTo(17, 13); c.lineTo(11, 19);
+    c.moveTo(23, 13); c.lineTo(29, 19); c.moveTo(29, 13); c.lineTo(23, 19);
+    c.moveTo(14, 27); c.lineTo(26, 27);
+    c.stroke();
+  });
 
   // --- hazards
   for (const [key, flip] of [['spike', false], ['spike_flip', true]] as const) {
@@ -164,6 +215,20 @@ export function makeTextures(scene: Phaser.Scene): void {
     rr(c, 12, 10, 16, 30, 7);
     c.fillStyle = hex(COL.green, 0.28); c.fill();
     c.fillStyle = hex(COL.green); c.beginPath(); c.arc(27, 24, 1.8, 0, Math.PI * 2); c.fill();
+  });
+
+  // fake exit: nearly the same door, but the green is a touch sickly and the knob sits on the wrong side
+  canvasTex(scene, 'door_fake', TILE, TILE, (c) => {
+    rr(c, 6, 3, 28, 37, 12);
+    const g = c.createLinearGradient(0, 0, 0, 40);
+    g.addColorStop(0, '#2d4a14'); g.addColorStop(1, '#16240a');
+    c.fillStyle = g; c.fill();
+    glowStroke(c, 0xb6ff3a, 2.5, 10);
+    rr(c, 12, 10, 16, 30, 7);
+    c.fillStyle = hex(0xb6ff3a, 0.22); c.fill();
+    c.fillStyle = hex(0xb6ff3a); c.beginPath(); c.arc(13, 24, 1.8, 0, Math.PI * 2); c.fill();
+    c.strokeStyle = hex(0x0b0e2e, 0.9); c.lineWidth = 2;
+    c.beginPath(); c.moveTo(6, 16); c.lineTo(11, 16); c.moveTo(29, 30); c.lineTo(34, 30); c.stroke();
   });
 
   // --- portals

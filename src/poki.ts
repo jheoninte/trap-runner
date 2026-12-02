@@ -7,6 +7,8 @@ class Poki {
   private inBreak = false;
 
   get adActive(): boolean { return this.inBreak; }
+  /** Poki decides how often ads actually run; we only ever ask at natural stops, and never while one is already showing. */
+  get canBreak(): boolean { return !this.inBreak; }
 
   async init(): Promise<void> {
     const sdk = window.PokiSDK;
@@ -36,7 +38,7 @@ class Poki {
 
   async commercialBreak(onStart: () => void, onEnd: () => void): Promise<void> {
     const sdk = window.PokiSDK;
-    if (!sdk || this.inBreak) return;
+    if (!sdk || !this.canBreak) return;
     this.gameplayStop();
     this.inBreak = true;
     try {

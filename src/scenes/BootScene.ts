@@ -4,6 +4,8 @@ import { poki } from '../poki';
 import { W, H } from '../sim';
 import { text } from '../ui';
 import { t } from '../i18n';
+import { save } from '../save';
+import { LEVELS } from '../levels';
 
 export class BootScene extends Phaser.Scene {
   constructor() { super('Boot'); }
@@ -25,7 +27,8 @@ export class BootScene extends Phaser.Scene {
     const minWait = new Promise<void>((res) => this.time.delayedCall(550, () => res()));
     void Promise.all([poki.init(), minWait]).then(() => {
       poki.loadingFinished();
-      this.scene.start('Menu');
+      // instant play: no title screen, drop straight into the first level the player hasn't cleared
+      this.scene.start('Game', { index: Math.min(save.unlocked, LEVELS.length - 1) });
     });
   }
 }

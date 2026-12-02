@@ -1,53 +1,105 @@
-import type { Lang } from './levels';
+import { LANGS, langFromTag, type Lang } from './langs';
 import { save, persist } from './save';
 
+type Row = Record<Lang, string>;
+
+// Order inside each row: en, fr, it, de, es, tr, pt, ru, zh, ja, ko
+const row = (en: string, fr: string, it: string, de: string, es: string, tr: string, pt: string, ru: string, zh: string, ja: string, ko: string): Row =>
+  ({ en, fr, it, de, es, tr, pt, ru, zh, ja, ko });
+
 const D = {
-  title: { en: 'NEON TRICKSTER', ko: '네온 트릭스터', ja: 'ネオン・トリックスター' },
-  tagline: { en: 'Nothing here plays fair.', ko: '여기엔 공정한 건 없다.', ja: 'ここに公平なものはない。' },
-  level: { en: 'Level', ko: '레벨', ja: 'レベル' },
-  locked: { en: 'Locked', ko: '잠김', ja: 'ロック' },
-  deaths: { en: 'Deaths', ko: '죽은 횟수', ja: 'ミス' },
-  best: { en: 'Best', ko: '최고', ja: 'ベスト' },
-  more: { en: 'More levels coming soon!', ko: '더 많은 레벨이 곧 찾아옵니다!', ja: 'さらなるレベルが近日登場！' },
-  startHint: { en: 'Press any key or tap to start', ko: '아무 키나 누르거나 터치해서 시작', ja: 'キーを押すかタップで開始' },
-  resumeHint: { en: 'Press any key or tap to continue', ko: '아무 키나 누르거나 터치해서 계속', ja: 'キーを押すかタップで続行' },
-  controls: { en: 'Arrows / WASD to move  -  Up / W / Space to jump  -  Esc to pause', ko: '방향키 / WASD 이동  -  위 / W / 스페이스 점프  -  Esc 일시정지', ja: '矢印 / WASD で移動  -  上 / W / スペースでジャンプ  -  Esc で一時停止' },
-  paused: { en: 'PAUSED', ko: '일시정지', ja: '一時停止' },
-  resume: { en: 'Resume', ko: '계속하기', ja: '再開' },
-  restart: { en: 'Restart level', ko: '다시 시작', ja: 'やり直す' },
-  menu: { en: 'Menu', ko: '메뉴', ja: 'メニュー' },
-  next: { en: 'Next level', ko: '다음 레벨', ja: '次のレベル' },
-  replay: { en: 'Replay', ko: '다시 하기', ja: 'もう一度' },
-  complete: { en: 'LEVEL CLEAR!', ko: '레벨 클리어!', ja: 'ステージクリア！' },
-  time: { en: 'Time', ko: '시간', ja: 'タイム' },
-  retry: { en: 'Retry', ko: '다시 도전', ja: 'リトライ' },
-  skipAd: { en: 'Skip level (watch ad)', ko: '레벨 건너뛰기 (광고 시청)', ja: 'スキップ（広告視聴）' },
-  tough: { en: 'Tough one, huh?', ko: '꽤 어렵죠?', ja: '手強いでしょ？' },
-  rotate: { en: 'Rotate your device', ko: '화면을 가로로 돌려주세요', ja: '画面を横向きにしてください' },
-  sound: { en: 'Sound', ko: '사운드', ja: 'サウンド' },
-  on: { en: 'ON', ko: '켜짐', ja: 'ON' },
-  off: { en: 'OFF', ko: '꺼짐', ja: 'OFF' },
+  title: row('NEON TRICKSTER', 'NEON TRICKSTER', 'NEON TRICKSTER', 'NEON TRICKSTER', 'NEON TRICKSTER', 'NEON TRICKSTER', 'NEON TRICKSTER', 'НЕОН ТРИКСТЕР', '霓虹捣蛋鬼', 'ネオン・トリックスター', '네온 트릭스터'),
+  tagline: row('Nothing here plays fair.', "Rien ici n'est équitable.", 'Qui niente è giusto.', 'Hier spielt nichts fair.', 'Aquí nada es justo.', 'Burada hiçbir şey adil değil.', 'Nada aqui é justo.', 'Здесь всё нечестно.', '这里没有公平可言。', 'ここに公平なものはない。', '여기엔 공정한 건 없다.'),
+  level: row('Level', 'Niveau', 'Livello', 'Level', 'Nivel', 'Seviye', 'Fase', 'Уровень', '关卡', 'レベル', '레벨'),
+  locked: row('Locked', 'Verrouillé', 'Bloccato', 'Gesperrt', 'Bloqueado', 'Kilitli', 'Bloqueada', 'Закрыто', '未解锁', 'ロック', '잠김'),
+  deaths: row('Deaths', 'Morts', 'Morti', 'Tode', 'Muertes', 'Ölüm', 'Mortes', 'Смерти', '死亡', 'ミス', '죽은 횟수'),
+  best: row('Best', 'Meilleur', 'Migliore', 'Beste', 'Mejor', 'En iyi', 'Melhor', 'Рекорд', '最佳', 'ベスト', '최고'),
+  more: row('More levels coming soon!', "D'autres niveaux arrivent bientôt !", 'Altri livelli in arrivo!', 'Weitere Level folgen bald!', '¡Pronto habrá más niveles!', 'Daha fazla seviye yakında!', 'Mais fases em breve!', 'Скоро новые уровни!', '更多关卡即将推出！', 'さらなるレベルが近日登場！', '더 많은 레벨이 곧 찾아옵니다!'),
+  startHint: row('Press any key or tap to start', "Appuie sur une touche ou touche l'écran", 'Premi un tasto o tocca per iniziare', 'Taste drücken oder tippen zum Starten', 'Pulsa una tecla o toca para empezar', 'Başlamak için bir tuşa bas veya dokun', 'Pressione uma tecla ou toque para começar', 'Нажми любую клавишу или коснись экрана', '按任意键或点击屏幕开始', 'キーを押すかタップで開始', '아무 키나 누르거나 터치해서 시작'),
+  resumeHint: row('Press any key or tap to continue', "Appuie sur une touche ou touche l'écran pour continuer", 'Premi un tasto o tocca per continuare', 'Taste drücken oder tippen zum Fortsetzen', 'Pulsa una tecla o toca para continuar', 'Devam etmek için bir tuşa bas veya dokun', 'Pressione uma tecla ou toque para continuar', 'Нажми любую клавишу или коснись, чтобы продолжить', '按任意键或点击屏幕继续', 'キーを押すかタップで続行', '아무 키나 누르거나 터치해서 계속'),
+  controls: row(
+    'Arrows / WASD to move  -  Up / W / Space to jump  -  R to restart  -  Esc to pause',
+    'Flèches / WASD : bouger  -  Haut / W / Espace : sauter  -  R : recommencer  -  Échap : pause',
+    'Frecce / WASD per muoversi  -  Su / W / Spazio per saltare  -  R per ricominciare  -  Esc per la pausa',
+    'Pfeile / WASD: bewegen  -  Hoch / W / Leertaste: springen  -  R: neu starten  -  Esc: Pause',
+    'Flechas / WASD para moverte  -  Arriba / W / Espacio para saltar  -  R para reiniciar  -  Esc para pausar',
+    'Oklar / WASD hareket  -  Yukarı / W / Boşluk zıpla  -  R yeniden başlat  -  Esc duraklat',
+    'Setas / WASD para mover  -  Cima / W / Espaço para pular  -  R para reiniciar  -  Esc para pausar',
+    'Стрелки / WASD — движение  -  Вверх / W / Пробел — прыжок  -  R — рестарт  -  Esc — пауза',
+    '方向键 / WASD 移动  -  上 / W / 空格 跳跃  -  R 重来  -  Esc 暂停',
+    '矢印 / WASD で移動  -  上 / W / スペースでジャンプ  -  R でリスタート  -  Esc で一時停止',
+    '방향키 / WASD 이동  -  위 / W / 스페이스 점프  -  R 재시작  -  Esc 일시정지',
+  ),
+  paused: row('PAUSED', 'PAUSE', 'PAUSA', 'PAUSE', 'PAUSA', 'DURAKLATILDI', 'PAUSADO', 'ПАУЗА', '已暂停', '一時停止', '일시정지'),
+  resume: row('Resume', 'Reprendre', 'Riprendi', 'Weiter', 'Continuar', 'Devam', 'Continuar', 'Продолжить', '继续', '再開', '계속하기'),
+  restart: row('Restart level', 'Recommencer', 'Ricomincia', 'Neustart', 'Reiniciar', 'Yeniden başlat', 'Reiniciar', 'Заново', '重新开始', 'やり直す', '다시 시작'),
+  menu: row('Menu', 'Menu', 'Menu', 'Menü', 'Menú', 'Menü', 'Menu', 'Меню', '菜单', 'メニュー', '메뉴'),
+  next: row('Next level', 'Niveau suivant', 'Livello successivo', 'Nächstes Level', 'Siguiente nivel', 'Sonraki seviye', 'Próxima fase', 'Следующий уровень', '下一关', '次のレベル', '다음 레벨'),
+  replay: row('Replay', 'Rejouer', 'Rigioca', 'Nochmal', 'Repetir', 'Tekrar oyna', 'Jogar de novo', 'Ещё раз', '再玩一次', 'もう一度', '다시 하기'),
+  complete: row('LEVEL CLEAR!', 'NIVEAU TERMINÉ !', 'LIVELLO COMPLETATO!', 'LEVEL GESCHAFFT!', '¡NIVEL SUPERADO!', 'SEVİYE TAMAM!', 'FASE CONCLUÍDA!', 'УРОВЕНЬ ПРОЙДЕН!', '通关！', 'ステージクリア！', '레벨 클리어!'),
+  time: row('Time', 'Temps', 'Tempo', 'Zeit', 'Tiempo', 'Süre', 'Tempo', 'Время', '用时', 'タイム', '시간'),
+  retry: row('Retry', 'Réessayer', 'Riprova', 'Nochmal versuchen', 'Reintentar', 'Tekrar dene', 'Tentar de novo', 'Повторить', '重试', 'リトライ', '다시 도전'),
+  skipAd: row('Skip level (watch ad)', 'Passer le niveau (pub)', 'Salta livello (annuncio)', 'Level überspringen (Werbung)', 'Saltar nivel (ver anuncio)', 'Seviyeyi atla (reklam)', 'Pular fase (ver anúncio)', 'Пропустить уровень (реклама)', '跳过关卡（观看广告）', 'スキップ（広告視聴）', '레벨 건너뛰기 (광고 시청)'),
+  peekAd: row('Reveal traps (watch ad)', 'Révéler les pièges (pub)', 'Mostra trappole (annuncio)', 'Fallen anzeigen (Werbung)', 'Mostrar trampas (anuncio)', 'Tuzakları göster (reklam)', 'Revelar armadilhas (anúncio)', 'Показать ловушки (реклама)', '显示陷阱（观看广告）', '罠を表示（広告視聴）', '함정 미리보기 (광고 시청)'),
+  clipSave: row('Save clip', 'Enregistrer le clip', 'Salva clip', 'Clip speichern', 'Guardar clip', 'Klibi kaydet', 'Salvar clipe', 'Сохранить клип', '保存片段', 'クリップを保存', '클립 저장 / 공유'),
+  clipDone: row('Clip saved!', 'Clip enregistré !', 'Clip salvata!', 'Clip gespeichert!', '¡Clip guardado!', 'Klip kaydedildi!', 'Clipe salvo!', 'Клип сохранён!', '已保存！', '保存しました！', '클립 저장 완료!'),
+  clipFail: row('Could not save the clip', "Impossible d'enregistrer le clip", 'Impossibile salvare la clip', 'Clip konnte nicht gespeichert werden', 'No se pudo guardar el clip', 'Klip kaydedilemedi', 'Não foi possível salvar o clipe', 'Не удалось сохранить клип', '无法保存片段', '保存できませんでした', '클립을 저장하지 못했어요'),
+  shareText: row(
+    'I died {n} times on "{lv}" in Neon Trickster. Can you beat it?',
+    'Je suis mort {n} fois sur « {lv} » dans Neon Trickster. Tu peux le battre ?',
+    'Sono morto {n} volte su "{lv}" in Neon Trickster. Ce la fai tu?',
+    'Ich bin {n} Mal bei "{lv}" in Neon Trickster gestorben. Schaffst du es?',
+    'Morí {n} veces en "{lv}" de Neon Trickster. ¿Puedes superarlo?',
+    'Neon Trickster "{lv}" bölümünde {n} kez öldüm. Sen geçebilir misin?',
+    'Morri {n} vezes em "{lv}" no Neon Trickster. Você consegue passar?',
+    'Я умер {n} раз на уровне «{lv}» в Neon Trickster. Сможешь пройти?',
+    '我在《霓虹捣蛋鬼》的"{lv}"里死了{n}次。你能通关吗？',
+    'ネオン・トリックスター「{lv}」で{n}回死んだ。君はクリアできる？',
+    '네온 트릭스터 "{lv}"에서 {n}번 죽었다. 너는 깰 수 있어?',
+  ),
+  tauntSpike: row('Ouch.', 'Aïe.', 'Ahia.', 'Autsch.', 'Ay.', 'Ah!', 'Ai.', 'Ай!', '好痛！', 'いたっ！', '아야!'),
+  tauntSaw: row('Sliced.', 'Tranché.', 'Affettato.', 'Zersägt.', 'Rebanado.', 'Dilimlendin.', 'Fatiado.', 'Распилило!', '被锯成两半！', 'スパッ！', '썰렸다!'),
+  tauntCrush: row('Look up next time.', 'Regarde en haut la prochaine fois.', 'La prossima volta guarda in alto.', 'Schau nächstes Mal nach oben.', 'La próxima vez mira arriba.', 'Bir dahaki sefere yukarı bak.', 'Da próxima vez, olhe para cima.', 'В следующий раз смотри вверх.', '下次记得抬头。', '上を見なきゃ！', '위를 봤어야지!'),
+  tauntVoid: row('Into the void.', 'Dans le vide.', 'Nel vuoto.', 'Ab in die Leere.', 'Al vacío.', 'Boşluğa.', 'No vazio.', 'В пустоту.', '坠入虚空。', '奈落の底へ…', '허공으로...'),
+  tauntFake: row('That door was a lie!', 'Cette porte était un mensonge !', 'Quella porta era una bugia!', 'Diese Tür war gelogen!', '¡Esa puerta era mentira!', 'O kapı yalandı!', 'Aquela porta era mentira!', 'Эта дверь — обман!', '那扇门是骗人的！', 'その扉は偽物だ！', '그 문은 가짜였어!'),
+  chapter1: row('Betrayal of the Floor', 'La trahison du sol', 'Il tradimento del pavimento', 'Der Verrat des Bodens', 'La traición del suelo', 'Zeminin İhaneti', 'A Traição do Chão', 'Предательство пола', '地板的背叛', '床の裏切り', '바닥의 배신'),
+  chapter2: row('Spikes & Ceilings', 'Pics et plafonds', 'Spine e soffitti', 'Stacheln & Decken', 'Pinchos y techos', 'Dikenler ve Tavanlar', 'Espinhos e Tetos', 'Шипы и потолки', '尖刺与天花板', 'トゲと天井', '가시와 천장'),
+  chapter3: row('Exit Rebellion', 'La révolte des sorties', "La rivolta delle uscite", 'Rebellion der Ausgänge', 'La rebelión de las salidas', 'Çıkışların İsyanı', 'A Rebelião das Saídas', 'Бунт выходов', '出口的反叛', '出口の反乱', '출구의 반란'),
+  chapter4: row('Dissonance & Finale', 'Dissonance et finale', 'Dissonanza e finale', 'Dissonanz & Finale', 'Disonancia y final', 'Çelişki ve Final', 'Dissonância e Final', 'Диссонанс и финал', '认知失调与终章', '認知不協和とフィナーレ', '인지 부조화 & 피날레'),
+  tombLeft: row('You left a tombstone.', 'Tu laisses une pierre tombale.', 'Hai lasciato una lapide.', 'Du hinterlässt einen Grabstein.', 'Dejas una lápida.', 'Bir mezar taşı bıraktın.', 'Você deixou uma lápide.', 'Ты оставил надгробие.', '你留下了一块墓碑。', '墓石を残した。', '묘비가 남았다.'),
+  tombs: row('Tombstones', 'Pierres tombales', 'Lapidi', 'Grabsteine', 'Lápidas', 'Mezar taşı', 'Lápides', 'Надгробия', '墓碑', '墓石', '묘비'),
+  shareTextTomb: row(
+    'I died {n} times on "{lv}" in Neon Trickster and left {k} tombstones. Can you beat it?',
+    "Je suis mort {n} fois sur « {lv} » dans Neon Trickster et j'ai laissé {k} pierres tombales. Tu peux le battre ?",
+    'Sono morto {n} volte su "{lv}" in Neon Trickster lasciando {k} lapidi. Ce la fai tu?',
+    'Ich bin {n} Mal bei "{lv}" in Neon Trickster gestorben und habe {k} Grabsteine hinterlassen. Schaffst du es?',
+    'Morí {n} veces en "{lv}" de Neon Trickster y dejé {k} lápidas. ¿Puedes superarlo?',
+    'Neon Trickster "{lv}" bölümünde {n} kez öldüm ve {k} mezar taşı bıraktım. Sen geçebilir misin?',
+    'Morri {n} vezes em "{lv}" no Neon Trickster e deixei {k} lápides. Você consegue passar?',
+    'Я умер {n} раз на уровне «{lv}» в Neon Trickster и оставил {k} надгробий. Сможешь пройти?',
+    '我在《霓虹捣蛋鬼》的"{lv}"里死了{n}次，留下了{k}块墓碑。你能通关吗？',
+    'ネオン・トリックスター「{lv}」で{n}回死んで、墓石を{k}個残した。君はクリアできる？',
+    '네온 트릭스터 "{lv}"에서 {n}번 죽고 묘비를 {k}개 남겼다. 너는 깰 수 있어?',
+  ),
+  theEnd: row('THE END?', 'FIN ?', 'FINE?', 'ENDE?', '¿FIN?', 'SON MU?', 'FIM?', 'КОНЕЦ?', '结束了？', 'THE END？', 'THE END?'),
+  tough: row('Tough one, huh?', 'Pas facile, hein ?', 'Dura, eh?', 'Ganz schön knifflig, was?', 'Difícil, ¿eh?', 'Zor bir bölüm, değil mi?', 'Difícil, né?', 'Непросто, да?', '有点难吧？', '手強いでしょ？', '꽤 어렵죠?'),
+  rotate: row('Rotate your device', 'Tourne ton appareil', 'Ruota il dispositivo', 'Gerät drehen', 'Gira tu dispositivo', 'Cihazını döndür', 'Gire o dispositivo', 'Поверни устройство', '请横屏使用设备', '画面を横向きにしてください', '화면을 가로로 돌려주세요'),
+  sound: row('Sound', 'Son', 'Audio', 'Ton', 'Sonido', 'Ses', 'Som', 'Звук', '声音', 'サウンド', '사운드'),
+  on: row('ON', 'ON', 'ON', 'AN', 'ON', 'AÇIK', 'ON', 'ВКЛ', '开', 'ON', '켜짐'),
+  off: row('OFF', 'OFF', 'OFF', 'AUS', 'OFF', 'KAPALI', 'OFF', 'ВЫКЛ', '关', 'OFF', '꺼짐'),
 } as const;
 
 export type Key = keyof typeof D;
 
-function detect(): Lang {
-  const n = (navigator.language || 'en').toLowerCase();
-  if (n.startsWith('ko')) return 'ko';
-  if (n.startsWith('ja')) return 'ja';
-  return 'en';
-}
-
-export let lang: Lang = save.lang ?? detect();
+export let lang: Lang = save.lang && (LANGS as readonly string[]).includes(save.lang) ? save.lang : langFromTag(navigator.language);
 
 export function t(k: Key): string { return D[k][lang]; }
 
 export function cycleLang(): Lang {
-  const order: Lang[] = ['en', 'ko', 'ja'];
-  lang = order[(order.indexOf(lang) + 1) % order.length];
+  lang = LANGS[(LANGS.indexOf(lang) + 1) % LANGS.length];
   save.lang = lang;
   persist();
   return lang;
 }
 
-export const FONT = "'Trebuchet MS','Segoe UI','Noto Sans KR','Malgun Gothic','Hiragino Sans','Yu Gothic',sans-serif";
+export const FONT = "'Trebuchet MS','Segoe UI','Noto Sans KR','Malgun Gothic','Noto Sans SC','Microsoft YaHei','PingFang SC','Hiragino Sans','Yu Gothic',sans-serif";

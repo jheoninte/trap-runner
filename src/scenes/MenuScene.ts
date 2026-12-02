@@ -1,7 +1,9 @@
 import Phaser from 'phaser';
 import { LEVELS } from '../levels';
 import { W, H } from '../sim';
-import { t, lang, cycleLang, FONT } from '../i18n';
+import { t, lang, cycleLang, FONT, type Key } from '../i18n';
+import { CHAPTERS, chapterOf } from '../chapters';
+import { LANG_LABEL } from '../langs';
 import { save } from '../save';
 import { audio } from '../audio';
 import { poki } from '../poki';
@@ -36,12 +38,20 @@ export class MenuScene extends Phaser.Scene {
     const eyeR = this.add.image(mascot.x + 7, mascot.y + 6, 'eye').setScale(1.5);
     this.tweens.add({ targets: [eyeL, eyeR], y: 102, duration: 420, yoyo: true, repeat: -1, ease: 'Sine.easeOut' });
 
-    const cw = 290, gap = 40;
-    const startX = W / 2 - ((LEVELS.length - 1) * (cw + gap)) / 2;
-    LEVELS.forEach((lv, i) => this.card(startX + i * (cw + gap), 400, cw, 250, i, lv.name[lang]));
+    // one row of five levels per chapter; a chapter label sits above each row
+    const gap = 20, perRow = 5, cw = 196, ch = 84;
+    const rows = Math.ceil(LEVELS.length / perRow);
+    const rowX0 = W / 2 - ((perRow - 1) * (cw + gap)) / 2;
+    for (let r = 0; r < rows; r++) {
+      const accent = CHAPTERS[Math.min(r, CHAPTERS.length - 1)].accent;
+      const key = `chapter${Math.min(r, CHAPTERS.length - 1) + 1}` as Key;
+      text(this, rowX0 - cw / 2, 236 + r * 112, `${r + 1}  ·  ${t(key)}`, 20, '#' + accent.toString(16).padStart(6, '0'), undefined, true).setOrigin(0, 0.5);
+    }
+    LEVELS.forEach((lv, i) => {
+      this.card(rowX0 + (i % perRow) * (cw + gap), 296 + Math.floor(i / perRow) * 112, cw, ch, i, lv.name[lang]);
+    });
 
-    text(this, W / 2, 592, t('more'), 22, '#9fb4ff', undefined, false);
-    text(this, W / 2, 672, t('controls'), 18, '#8aa0e8', undefined, false);
+    text(this, W / 2, 696, t('controls'), 18, '#8aa0e8', undefined, false);
 
     const refreshSound = (g: Phaser.GameObjects.Graphics) => drawSoundIcon(g, audio.muted);
     const snd = iconButton(this, W - 50, 50, refreshSound, () => { audio.setMuted(!audio.muted); this.scene.restart(); });
@@ -49,11 +59,16 @@ export class MenuScene extends Phaser.Scene {
     this.langButton();
 
     this.highlight();
+    audio.playTrack('menu');
     const kb = this.input.keyboard!;
     kb.on('keydown-LEFT', () => this.move(-1));
     kb.on('keydown-A', () => this.move(-1));
     kb.on('keydown-RIGHT', () => this.move(1));
     kb.on('keydown-D', () => this.move(1));
+    kb.on('keydown-UP', () => this.move(-5));
+    kb.on('keydown-W', () => this.move(-5));
+    kb.on('keydown-DOWN', () => this.move(5));
+    kb.on('keydown-S', () => this.move(5));
     kb.on('keydown-ENTER', () => void this.start(this.sel));
     kb.on('keydown-SPACE', () => void this.start(this.sel));
     this.input.once('pointerdown', () => audio.unlock());
@@ -63,7 +78,7 @@ export class MenuScene extends Phaser.Scene {
   }
 
   private langButton(): void {
-    const b = button(this, W - 150, 50, 76, 50, lang.toUpperCase(), () => {
+    const b = button(this, W - 170, 50, 104, 50, LANG_LABEL[lang], () => {
       cycleLang();
       this.scene.restart();
     }, COL.magenta, 22);
@@ -86,16 +101,19 @@ export class MenuScene extends Phaser.Scene {
     const locked = i > save.unlocked;
     const c = this.add.container(x, y);
     const g = this.add.graphics();
-    const col = locked ? 0x59608f : [COL.cyan, COL.magenta, COL.yellow][i % 3];
+    const col = locked ? 0x59608f : CHAPTERS[chapterOf(i)].accent;
     g.fillStyle(0x10153f, 0.92).fillRoundedRect(-w / 2, -h / 2, w, h, 20);
     g.lineStyle(3, col, locked ? 0.5 : 0.95).strokeRoundedRect(-w / 2, -h / 2, w, h, 20);
     c.add(g);
-    c.add(text(this, 0, -64, String(i + 1), 84, locked ? '#59608f' : '#ffffff', locked ? undefined : '#' + col.toString(16).padStart(6, '0')));
-    c.add(text(this, 0, 12, locked ? t('locked') : name, 26, locked ? '#59608f' : '#ffffff'));
+    c.add(text(this, -w / 2 + 34, 0, String(i + 1), 40, locked ? '#59608f' : '#ffffff', locked ? undefined : '#' + col.toString(16).padStart(6, '0')));
+    const label = text(this, 20, -8, locked ? t('locked') : name, 18, locked ? '#59608f' : '#ffffff');
+    const maxW = w - 86;
+    if (label.width > maxW) label.setScale(maxW / label.width); // long names (de/ru/fr) shrink to fit the card
+    c.add(label);
     if (!locked) {
       const best = save.bestDeaths[i];
-      const line = best !== undefined ? `${t('best')}: ${best} ${t('deaths')}` : '';
-      c.add(this.add.text(0, 62, line, { fontFamily: FONT, fontSize: '19px', color: '#9fb4ff' }).setOrigin(0.5));
+      const line = best !== undefined ? `${best} ${t('deaths')}` : '';
+      c.add(this.add.text(20, 22, line, { fontFamily: FONT, fontSize: '14px', color: '#9fb4ff' }).setOrigin(0.5));
     }
     c.setSize(w, h);
     if (!locked) {

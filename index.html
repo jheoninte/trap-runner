@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>Neon Trickster</title>
+  <style>
+    html, body { margin: 0; padding: 0; width: 100%; height: 100%; background: #0b0e2e; overflow: hidden; overscroll-behavior: none; }
+    body { touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
+    #game { position: fixed; inset: 0; width: 100%; height: 100%; }
+    #game canvas { display: block; }
+    #rotate {
+      display: none; position: fixed; inset: 0; z-index: 10; background: #0b0e2e; color: #fff;
+      align-items: center; justify-content: center; flex-direction: column; gap: 18px; text-align: center;
+      font: bold 22px 'Trebuchet MS','Segoe UI','Noto Sans KR','Hiragino Sans',sans-serif;
+    }
+    #rotate .ph { width: 54px; height: 90px; border: 4px solid #36e6ff; border-radius: 10px; animation: rot 1.8s ease-in-out infinite; }
+    @keyframes rot { 0%, 15% { transform: rotate(0deg); } 60%, 100% { transform: rotate(90deg); } }
+    @media (orientation: portrait) and (max-width: 900px) { #rotate { display: flex; } }
+  </style>
+  <script src="https://game-cdn.poki.com/scripts/v2/poki-sdk.js"></script>
+</head>
+<body>
+  <div id="game"></div>
+  <div id="rotate"><div class="ph"></div><div id="rotate-msg">Rotate your device</div></div>
+  <script>
+    (function () {
+      var n = (navigator.language || 'en').toLowerCase();
+      var m = n.indexOf('ko') === 0 ? '화면을 가로로 돌려주세요' : n.indexOf('ja') === 0 ? '画面を横向きにしてください' : 'Rotate your device';
+      document.getElementById('rotate-msg').textContent = m;
+      document.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+    })();
+  </script>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

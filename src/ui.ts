@@ -1,0 +1,81 @@
+import Phaser from 'phaser';
+import { FONT } from './i18n';
+import { audio } from './audio';
+
+export function text(
+  scene: Phaser.Scene, x: number, y: number, str: string, size: number,
+  color = '#ffffff', glow?: string, bold = true,
+): Phaser.GameObjects.Text {
+  const t = scene.add.text(x, y, str, {
+    fontFamily: FONT, fontSize: `${size}px`, color, fontStyle: bold ? 'bold' : 'normal', align: 'center',
+  }).setOrigin(0.5);
+  if (glow) t.setShadow(0, 0, glow, 14, true, true);
+  return t;
+}
+
+export interface Btn extends Phaser.GameObjects.Container { setLabel(s: string): void }
+
+export function button(
+  scene: Phaser.Scene, x: number, y: number, w: number, h: number, label: string,
+  onClick: () => void, color = 0x36e6ff, size = 26,
+): Btn {
+  const c = scene.add.container(x, y) as Btn;
+  const g = scene.add.graphics();
+  const draw = (hover: boolean) => {
+    g.clear();
+    g.fillStyle(color, hover ? 0.38 : 0.2);
+    g.fillRoundedRect(-w / 2, -h / 2, w, h, 14);
+    g.lineStyle(3, color, hover ? 1 : 0.85);
+    g.strokeRoundedRect(-w / 2, -h / 2, w, h, 14);
+  };
+  draw(false);
+  const t = text(scene, 0, 0, label, size, '#ffffff', '#' + color.toString(16).padStart(6, '0'));
+  c.add([g, t]);
+  c.setSize(w, h);
+  c.setInteractive({ useHandCursor: true });
+  c.on('pointerover', () => { draw(true); c.setScale(1.04); });
+  c.on('pointerout', () => { draw(false); c.setScale(1); });
+  c.on('pointerdown', () => { audio.unlock(); audio.sfx('click'); onClick(); });
+  c.setLabel = (s: string) => t.setText(s);
+  return c;
+}
+
+/** Small square icon button (pause / sound). draw() paints the icon on the given graphics. */
+export function iconButton(
+  scene: Phaser.Scene, x: number, y: number, draw: (g: Phaser.GameObjects.Graphics) => void, onClick: () => void,
+): Phaser.GameObjects.Container {
+  const c = scene.add.container(x, y);
+  const bg = scene.add.image(0, 0, 'btn_small');
+  const g = scene.add.graphics();
+  draw(g);
+  c.add([bg, g]);
+  c.setSize(64, 64);
+  c.setInteractive({ useHandCursor: true });
+  c.on('pointerover', () => c.setScale(1.08));
+  c.on('pointerout', () => c.setScale(1));
+  c.on('pointerdown', () => { audio.unlock(); audio.sfx('click'); onClick(); });
+  return c;
+}
+
+export function drawPauseIcon(g: Phaser.GameObjects.Graphics): void {
+  g.clear();
+  g.fillStyle(0xffffff, 1);
+  g.fillRoundedRect(-11, -13, 8, 26, 2);
+  g.fillRoundedRect(3, -13, 8, 26, 2);
+}
+
+export function drawSoundIcon(g: Phaser.GameObjects.Graphics, muted: boolean): void {
+  g.clear();
+  g.fillStyle(0xffffff, 1);
+  g.fillRect(-14, -6, 8, 12);
+  g.fillTriangle(-6, -6, 6, -15, 6, 15);
+  g.fillTriangle(-6, 6, 6, 15, -6, -6);
+  g.lineStyle(3, 0xffffff, 1);
+  if (!muted) {
+    g.beginPath(); g.arc(6, 0, 9, -0.9, 0.9); g.strokePath();
+    g.beginPath(); g.arc(6, 0, 15, -0.9, 0.9); g.strokePath();
+  } else {
+    g.lineStyle(4, 0xff4d5e, 1);
+    g.lineBetween(-15, -15, 15, 15);
+  }
+}

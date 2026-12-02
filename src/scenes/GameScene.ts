@@ -7,6 +7,7 @@ import { COL, ensureBackdrop } from '../art';
 import { CHAPTERS, chapterOf } from '../chapters';
 import { audio } from '../audio';
 import { clip } from '../clip';
+import { haptics } from '../haptics';
 import { poki } from '../poki';
 import { save, persist } from '../save';
 import { t, lang, FONT } from '../i18n';
@@ -307,15 +308,23 @@ export class GameScene extends Phaser.Scene {
     });
 
     if (this.sys.game.device.input.touch) {
-      const mk = (key: string, x: number, y: number, flag: 'left' | 'right' | 'jump') => {
-        const b = this.add.image(x, y, key).setDepth(32).setAlpha(0.75).setInteractive();
-        b.on('pointerdown', () => { this.touch[flag] = true; b.setScale(0.92); });
-        const up = () => { this.touch[flag] = false; b.setScale(1); };
-        b.on('pointerup', up); b.on('pointerout', up); b.on('pointerupoutside', up);
+      // Big invisible thumb zones (easy to hit, nothing drawn over the play area) + small glyphs sitting
+      // in the floor strip at the bottom, which is solid decoration anyway.
+      const mk = (x0: number, y0: number, w: number, h: number, key: string, gx: number, gscale: number, flag: 'left' | 'right' | 'jump') => {
+        const glyph = this.add.image(gx, 680, key).setDepth(32).setAlpha(0.5).setScale(gscale);
+        const zone = this.add.zone(x0, y0, w, h).setOrigin(0, 0).setDepth(32).setInteractive();
+        const press = () => {
+          if (!this.touch[flag]) { this.touch[flag] = true; if (flag === 'jump') haptics.tap(); }
+          glyph.setAlpha(0.95).setScale(gscale * 0.9);
+        };
+        const release = () => { this.touch[flag] = false; glyph.setAlpha(0.5).setScale(gscale); };
+        zone.on('pointerdown', press);
+        zone.on('pointerover', (p: Phaser.Input.Pointer) => { if (p.isDown) press(); });   // sliding a thumb between zones keeps working
+        zone.on('pointerup', release); zone.on('pointerout', release); zone.on('pointerupoutside', release);
       };
-      mk('btn_left', 120, 600, 'left');
-      mk('btn_right', 280, 600, 'right');
-      mk('btn_jump', W - 120, 600, 'jump');
+      mk(0, 300, 230, 420, 'btn_left', 110, 0.62, 'left');
+      mk(230, 300, 230, 420, 'btn_right', 340, 0.62, 'right');
+      mk(780, 240, 500, 480, 'btn_jump', W - 110, 0.7, 'jump');
     }
   }
 
@@ -418,7 +427,7 @@ export class GameScene extends Phaser.Scene {
           audio.sfx('crumble');
           this.burst(cellX(d), cellY(d), COL.orange, 14, 160);
           break;
-        case EV.POP: audio.sfx('pop'); this.cameras.main.shake(90, 0.004); break;
+        case EV.POP: haptics.warn(); audio.sfx('pop'); this.cameras.main.shake(90, 0.004); break;
         case EV.REVEAL: audio.sfx('reveal'); this.burst(cellX(d), cellY(d), COL.purple, 12, 120); break;
         case EV.TELEPORT:
           audio.sfx('teleport');
@@ -435,15 +444,17 @@ export class GameScene extends Phaser.Scene {
           this.cameras.main.flash(120, 255, 160, 70);
           break;
         case EV.RUN:
-          audio.sfx('pop'); this.cameras.main.shake(120, 0.006);
+          haptics.bump(); audio.sfx('pop'); this.cameras.main.shake(120, 0.006);
           this.burst(this.lv.exit.x + TILE / 2, this.lv.exit.y + TILE / 2, COL.green, 18, 220);
           break;
-        case EV.TRAP: audio.sfx('crumble'); break;
-        case EV.ZFIRE: audio.sfx('pop'); break;
+        case EV.TRAP: haptics.warn(); audio.sfx('crumble'); break;
+        case EV.ZFIRE: haptics.warn(); audio.sfx('pop'); break;
         case EV.TRIP: {
+          haptics.bump();
           // the fake finish: announce it, then the floor goes
           if (this.lv.kdoors.length) {
             audio.sfx('win');
+    haptics.win();
             const msg = text(this, W / 2, 230, t('theEnd'), 64, '#ffffff', '#ffd23f').setDepth(35).setScale(0.6);
             this.tweens.add({ targets: msg, scale: 1, duration: 240, ease: 'Back.easeOut' });
             this.tweens.add({ targets: msg, alpha: 0, delay: 1100, duration: 400, onComplete: () => msg.destroy() });
@@ -668,6 +679,7 @@ export class GameScene extends Phaser.Scene {
     this.deaths++;
     this.deathText.setText(`${t('deaths')}: ${this.deaths}`);
     audio.sfx('die');
+    haptics.death();
     const w = this.world;
     this.cameras.main.shake(220, 0.012);
     this.cameras.main.flash(120, 255, 70, 90);
@@ -720,6 +732,7 @@ export class GameScene extends Phaser.Scene {
     const img = this.add.image(c * TILE + TILE / 2, r * TILE + TILE / 2 - 24, 'tomb').setDepth(6).setAlpha(0);
     this.tweens.add({ targets: img, y: r * TILE + TILE / 2, alpha: 1, duration: 260, ease: 'Bounce.easeOut' });
     this.tombSprites.set(i, img);
+    haptics.thud();
     this.burst(c * TILE + TILE / 2, r * TILE + TILE / 2, 0xaab4ff, 10, 140);
     this.tombsMade++;
     if (this.tombOrder.length > this.meta.tombs) {

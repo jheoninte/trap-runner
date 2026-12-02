@@ -259,8 +259,8 @@ export function makeTextures(scene: Phaser.Scene): void {
   for (const dir of ['left', 'right', 'jump'] as const) {
     canvasTex(scene, `btn_${dir}`, 120, 120, (c) => {
       c.beginPath(); c.arc(60, 60, 54, 0, Math.PI * 2);
-      c.fillStyle = 'rgba(255,255,255,0.10)'; c.fill();
-      c.strokeStyle = 'rgba(255,255,255,0.55)'; c.lineWidth = 3; c.stroke();
+      c.fillStyle = 'rgba(255,255,255,0.14)'; c.fill();
+      c.strokeStyle = 'rgba(255,255,255,0.6)'; c.lineWidth = 4; c.stroke();
       c.strokeStyle = '#fff'; c.lineWidth = 8; c.lineCap = 'round'; c.lineJoin = 'round';
       c.beginPath();
       if (dir === 'left') { c.moveTo(68, 36); c.lineTo(44, 60); c.lineTo(68, 84); }

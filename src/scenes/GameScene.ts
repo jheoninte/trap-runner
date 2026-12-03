@@ -94,11 +94,14 @@ export class GameScene extends Phaser.Scene {
   private reducedMotion = false;
   private ceremony?: Phaser.GameObjects.Container;
   private controlGuide?: Phaser.GameObjects.Container;
+  private entering = false;
+  private enterTransition = false;
 
   constructor() { super('Game'); }
 
-  init(data: { index: number }): void {
+  init(data: { index: number; transition?: boolean }): void {
     this.idx = data.index ?? 0;
+    this.enterTransition = !!data.transition;
   }
 
   create(): void {
@@ -106,6 +109,7 @@ export class GameScene extends Phaser.Scene {
     this.scale.setGameSize(W, VIEW_HEIGHT);
     this.cameras.main.setViewport(0, 0, W, VIEW_HEIGHT);
     this.alive = true;
+    this.entering = false;
     this.reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     this.ceremony = undefined;
     this.controlGuide = undefined;
@@ -139,6 +143,13 @@ export class GameScene extends Phaser.Scene {
     this.buildHud();
     this.buildInput();
     this.showControlGuide();
+    this.configureWorldCamera();
+    if (this.enterTransition) {
+      this.entering = true;
+      const veil = this.add.rectangle(W / 2, VIEW_HEIGHT / 2, W, VIEW_HEIGHT, 0x0b0e2e).setDepth(100).setName('stage-transition');
+      this.tweens.add({ targets: veil, alpha: 0, duration: this.reducedMotion ? 100 : 380, ease: 'Sine.easeOut',
+        onComplete: () => { veil.destroy(); this.entering = false; } });
+    }
 
     this.add.image(W / 2, H / 2, 'vignette').setDepth(20);
     this.setHint(t('startHint'), true);
@@ -173,6 +184,33 @@ export class GameScene extends Phaser.Scene {
     });
     // Browser-only layout review; purchases and native entitlements remain unavailable on web.
     if (import.meta.env.DEV && new URLSearchParams(location.search).has('reviewShop')) this.showShop();
+  }
+
+  /** Magnify the whole world together so visible surfaces still match collision geometry. */
+  private configureWorldCamera(): void {
+    const worldCamera = this.cameras.main;
+    const uiCamera = this.cameras.add(0, 0, W, VIEW_HEIGHT).setName('hud-camera');
+    worldCamera.setViewport(0, 0, W, H).setBounds(0, 0, W, H);
+    const cssWidth = this.game.canvas.getBoundingClientRect().width;
+    worldCamera.setZoom(!THUMB_MODE && cssWidth < 1100 ? 1.22 : 1);
+    worldCamera.startFollow(this.player, true, this.reducedMotion ? 1 : 0.12, this.reducedMotion ? 1 : 0.12);
+    // Also classify transient particles and panels created after scene setup.
+    const filter = () => {
+      for (const child of this.children.list) {
+        const ui = (child as Phaser.GameObjects.Image).depth >= 29;
+        child.cameraFilter = ui ? worldCamera.id : uiCamera.id;
+      }
+    };
+    filter(); this.events.on(Phaser.Scenes.Events.PRE_RENDER, filter);
+    this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => this.events.off(Phaser.Scenes.Events.PRE_RENDER, filter));
+  }
+
+  private transitionToStage(index: number): void {
+    this.state = 'break'; this.resetTouch(); this.jumpQueued = false;
+    const veil = this.add.rectangle(W / 2, VIEW_HEIGHT / 2, W, VIEW_HEIGHT, 0x0b0e2e)
+      .setDepth(100).setAlpha(0).setName('stage-transition');
+    this.tweens.add({ targets: veil, alpha: 1, duration: this.reducedMotion ? 100 : 260, ease: 'Sine.easeIn',
+      onComplete: () => { if (this.alive) this.scene.restart({ index, transition: true }); } });
   }
 
   // ------------------------------------------------------------------ building
@@ -349,20 +387,20 @@ export class GameScene extends Phaser.Scene {
 
     text(this, W - 24, H - 22, t('title'), 18, '#e4d9f6', '#171b35', false).setOrigin(1, 0.5).setDepth(31); // watermark for shared clips
 
-    this.peekBtn = button(this, W / 2, 112, 340, 46, t('peekAd'), () => {
+    this.peekBtn = button(this, W / 2, 204, 480, 104, t('peekAd'), () => {
       if (this.state !== 'ready') return;
       void this.peekWithAd(false);
-    }, COL.yellow, 22).setDepth(30);
-    addVideoIcon(this, this.peekBtn, 340);
+    }, COL.yellow, 32).setDepth(30);
+    addVideoIcon(this, this.peekBtn, 480);
 
-    this.skipBtn = button(this, W / 2, 168, 340, 46, t('skipAd'), () => {
+    this.skipBtn = button(this, W / 2, 324, 480, 104, t('skipAd'), () => {
       if (this.state !== 'ready') return;
       void this.skipWithAd();
-    }, COL.magenta, 20).setDepth(30);
-    addVideoIcon(this, this.skipBtn, 340);
+    }, COL.magenta, 32).setDepth(30);
+    addVideoIcon(this, this.skipBtn, 480);
 
     // close button: hides both ad offers for the rest of this level
-    this.offerClose = button(this, W / 2 + 214, 112, 48, 46, 'X', () => {
+    this.offerClose = button(this, W / 2 + 310, 204, 104, 104, 'X', () => {
       this.offersDismissed = true;
     }, COL.red, 22).setDepth(30);
 
@@ -375,7 +413,7 @@ export class GameScene extends Phaser.Scene {
     snd.setDepth(30).setName('hud-sound');
     const layout = () => {
       const css = Math.max(0.1, this.game.canvas.getBoundingClientRect().width / W);
-      const size = Math.max(64, 48 / css), gap = Math.max(12, 8 / css), margin = Math.max(14, 12 / css);
+      const size = Math.max(76, 52 / css), gap = Math.max(12, 8 / css), margin = Math.max(14, 12 / css);
       [pause, snd, menu].forEach((b, i) => b.setPosition(W - margin - size / 2 - i * (size + gap), margin + size / 2).setScale(size / 64));
       const maxTitleWidth = Math.max(120, W - 3 * size - 2 * gap - 3 * margin - 30);
       title.setScale(Math.min(1, maxTitleWidth / Math.max(1, title.width)));
@@ -402,7 +440,7 @@ export class GameScene extends Phaser.Scene {
     kb.on('keydown-R', () => this.quickRestart());
     kb.on('keydown-ESC', () => this.togglePause());
     kb.on('keydown-P', () => this.togglePause());
-    kb.on('keydown', () => { audio.unlock(); if (this.state === 'ready') this.beginPlay(); });
+    kb.on('keydown', () => { audio.unlock(); if (this.state === 'ready' && !this.entering) this.beginPlay(); });
 
     this.input.addPointer(2);
     this.input.on('pointerdown', (_pointer: Phaser.Input.Pointer, over: Phaser.GameObjects.GameObject[]) => {
@@ -410,7 +448,7 @@ export class GameScene extends Phaser.Scene {
       // UI actions (including returning from an ad error) must not start a run.
       if (over.length) return;
       // while the ad offers are on screen, taps on empty space must not start the run (and hide them)
-      if (this.state === 'ready' && !this.offersShown()) this.beginPlay();
+      if (this.state === 'ready' && !this.entering && !this.offersShown()) this.beginPlay();
     });
 
     {
@@ -418,23 +456,32 @@ export class GameScene extends Phaser.Scene {
       deck.fillStyle(0x081328).fillRect(0, H, W, TOUCH_HEIGHT);
       deck.lineStyle(2, 0x62e6ff, 0.55).lineBetween(0, H, W, H);
       const mk = (x0: number, y0: number, w: number, h: number, gx: number, gscale: number, flag: 'left' | 'right' | 'jump') => {
-        deck.fillStyle(0x1b304c).fillRoundedRect(x0 + 12, H + 14, w - 24, TOUCH_HEIGHT - 28, 18);
-        deck.lineStyle(2, 0x47748a, 0.7).strokeRoundedRect(x0 + 12, H + 14, w - 24, TOUCH_HEIGHT - 28, 18);
+        const pad = this.add.graphics().setDepth(31).setName(`touch-pad-${flag}`);
+        pad.fillStyle(0x1b304c).fillRoundedRect(x0 + 12, H + 14, w - 24, TOUCH_HEIGHT - 28, 18);
+        pad.lineStyle(2, 0x47748a, 0.7).strokeRoundedRect(x0 + 12, H + 14, w - 24, TOUCH_HEIGHT - 28, 18);
         const glyph = this.add.graphics().setPosition(gx, H + TOUCH_HEIGHT / 2).setDepth(32).setAlpha(0.7).setScale(gscale).setName(`touch-glyph-${flag}`);
         glyph.fillStyle(0xb9f7ff);
         if (flag === 'jump') glyph.fillTriangle(-24, 4, 0, -22, 24, 4).fillRect(-9, 4, 18, 22);
         else if (flag === 'left') glyph.fillTriangle(-20, 0, 12, -22, 12, 22);
         else glyph.fillTriangle(20, 0, -12, -22, -12, 22);
         const zone = this.add.zone(x0, y0, w, h).setOrigin(0, 0).setDepth(32).setName(`touch-${flag}`).setInteractive();
+        const paintPad = (pressed: boolean) => {
+          pad.clear().fillStyle(pressed ? 0x247d87 : 0x1b304c).fillRoundedRect(x0 + 12, H + 14, w - 24, TOUCH_HEIGHT - 28, 18);
+          pad.lineStyle(pressed ? 4 : 2, pressed ? 0x8bffe1 : 0x47748a, 1).strokeRoundedRect(x0 + 12, H + 14, w - 24, TOUCH_HEIGHT - 28, 18);
+        };
+        pad.setData('paint', paintPad);
         const held = this.touchPointers[flag];
         const press = (pointer: Phaser.Input.Pointer) => {
           if (this.state !== 'ready' && this.state !== 'play') return;
+          if (this.entering) return;
           this.dismissControlGuide();
           held.add(pointer.id); this.touch[flag] = true;
+          paintPad(true);
           glyph.setAlpha(0.95).setScale(gscale * 0.9);
         };
         const release = (pointer: Phaser.Input.Pointer) => {
           held.delete(pointer.id); this.touch[flag] = held.size > 0;
+          paintPad(held.size > 0);
           if (!held.size) glyph.setAlpha(0.7).setScale(gscale);
         };
         zone.on('pointerdown', press);
@@ -451,6 +498,7 @@ export class GameScene extends Phaser.Scene {
     this.touch = { left: false, right: false, jump: false };
     for (const flag of ['left', 'right', 'jump'] as const) {
       this.touchPointers[flag].clear();
+      this.children.getByName(`touch-pad-${flag}`)?.getData('paint')?.(false);
       (this.children.getByName(`touch-glyph-${flag}`) as Phaser.GameObjects.Graphics | null)?.setAlpha(0.7).setScale(flag === 'jump' ? 1 : 0.9);
     }
   }
@@ -524,7 +572,7 @@ export class GameScene extends Phaser.Scene {
   update(_time: number, delta: number): void {
     this.grid.tilePositionX += delta * 0.012;
     this.grid.tilePositionY += delta * 0.006;
-    const { inp, any } = this.readInput();
+    const { inp, any } = this.entering ? { inp: { left: false, right: false, jumpDown: false, jumpHeld: false }, any: false } : this.readInput();
 
     if (this.state === 'ready' && any) this.beginPlay();
     this.controlGuide?.setVisible(this.state === 'ready');
@@ -1175,7 +1223,7 @@ export class GameScene extends Phaser.Scene {
       analytics.event('level_skip', { level_id: this.idx + 1 });
       save.unlocked = Math.max(save.unlocked, Math.min(this.idx + 1, LEVELS.length - 1));
       persist();
-      if (this.idx + 1 < LEVELS.length) this.scene.restart({ index: this.idx + 1 });
+      if (this.idx + 1 < LEVELS.length) this.transitionToStage(this.idx + 1);
       else this.scene.start('Menu');
     } else {
       this.showAdFailure(() => void this.skipWithAd(fromPanel), () => {
@@ -1190,7 +1238,7 @@ export class GameScene extends Phaser.Scene {
     this.state = 'break';
     await platform.commercialBreak(() => this.adStart(), () => this.adEnd(), 'level_clear');
     if (!this.alive) return;
-    this.scene.restart({ index: i });
+    this.transitionToStage(i);
   }
 
   private async replay(): Promise<void> {

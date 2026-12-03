@@ -33,10 +33,12 @@ export class MenuScene extends Phaser.Scene {
     this.floaters();
 
     const uiUnit = Math.max(1, this.scale.gameSize.width / this.game.canvas.getBoundingClientRect().width);
-    const titleY = Math.max(112, 64 * uiUnit + 34);
-    const heading = text(this, W / 2, titleY, t('title'), 60, '#fff4d0', '#191e36');
-    if (heading.width > 880) heading.setScale(880 / heading.width);
-    text(this, W / 2, titleY + 50, t('tagline'), 24, '#e2c2ef', undefined, false);
+    const titleY = 100;
+    const titleWidth = Math.max(280, Math.min(800, W - 368 * uiUnit - 32));
+    const heading = text(this, W / 2, titleY, t('title'), 52, '#fff4d0', '#191e36');
+    if (heading.width > titleWidth) heading.setScale(titleWidth / heading.width);
+    const tagline = text(this, W / 2, titleY + 44, t('tagline'), 22, '#e2c2ef', undefined, false);
+    if (tagline.width > titleWidth) tagline.setScale(titleWidth / tagline.width);
 
     // little mascot bouncing next to the title
     const mascotY = titleY + 22;
@@ -49,16 +51,17 @@ export class MenuScene extends Phaser.Scene {
     this.tweens.add({ targets: smile, y: mascotY + 0.5, duration: 420, yoyo: true, repeat: -1, ease: 'Sine.easeOut' });
 
     // one row of five levels per chapter; a chapter label sits above each row
-    const gap = 20, perRow = 5, cw = 196, ch = 84;
+    const gap = 20, perRow = 5, cw = 196, ch = 88;
+    const chapterY = 184, cardY = 252, rowPitch = 136;
     const rows = Math.ceil(LEVELS.length / perRow);
     const rowX0 = W / 2 - ((perRow - 1) * (cw + gap)) / 2;
     for (let r = 0; r < rows; r++) {
       const accent = CHAPTERS[Math.min(r, CHAPTERS.length - 1)].accent;
       const key = `chapter${Math.min(r, CHAPTERS.length - 1) + 1}` as Key;
-      text(this, rowX0 - cw / 2, 236 + r * 112, `${r + 1}  ·  ${t(key)}`, 20, '#' + accent.toString(16).padStart(6, '0'), undefined, true).setOrigin(0, 0.5);
+      text(this, rowX0 - cw / 2, chapterY + r * rowPitch, `${r + 1}  ·  ${t(key)}`, 20, '#' + accent.toString(16).padStart(6, '0'), undefined, true).setPadding(0, 4).setOrigin(0, 0.5).setName(`chapter-label-${r + 1}`);
     }
     LEVELS.forEach((lv, i) => {
-      this.card(rowX0 + (i % perRow) * (cw + gap), 296 + Math.floor(i / perRow) * 112, cw, ch, i, lv.name[lang]);
+      this.card(rowX0 + (i % perRow) * (cw + gap), cardY + Math.floor(i / perRow) * rowPitch, cw, ch, i, lv.name[lang]);
     });
 
     const settings = iconButton(this, W - 50, 50, drawSettingsIcon, () => showSettings(this));
@@ -124,14 +127,23 @@ export class MenuScene extends Phaser.Scene {
       const lock = this.add.graphics().setPosition(20, 0).setName('stage-lock');
       drawLockIcon(lock); c.add(lock);
     } else {
-      const label = text(this, 20, -8, name, 18, '#ffffff');
-      const maxW = w - 86;
-      if (label.width > maxW) label.setScale(maxW / label.width);
-      c.add(label);
       const best = save.bestDeaths[i];
-      const line = best !== undefined ? `${best} ${t('deaths')}` : '';
-      c.add(this.add.text(20, 22, line, { fontFamily: FONT, fontSize: '14px', color: '#9fb4ff' }).setOrigin(0.5));
+      const centerX = 30, maxW = w - 84;
+      const label = text(this, centerX, best === undefined ? 0 : -16, name, 24, '#ffffff').setPadding(2, 6);
+      const fit = (value: Phaser.GameObjects.Text, copy: string) => {
+        const chars = Array.from(copy);
+        value.setText(copy);
+        while (value.width > maxW && chars.length) { chars.pop(); value.setText(chars.join('') + '...'); }
+      };
+      fit(label, name); label.setName('stage-name'); c.add(label);
+      if (best !== undefined) {
+        const detail = text(this, centerX, 24, `${best} ${t('deaths')}`, 16, '#b5c9ff').setPadding(0, 3);
+        detail.setName('stage-record'); fit(detail, `${best} ${t('deaths')}`); c.add(detail);
+      }
     }
+    const selection = this.add.graphics().setName('stage-selection');
+    selection.lineStyle(3, col, 1).strokeRect(-w / 2 + 2, -h / 2 + 2, w - 4, h - 4);
+    c.add(selection);
     c.setSize(w, h);
     if (!locked) {
       c.setInteractive({ useHandCursor: true });
@@ -148,7 +160,7 @@ export class MenuScene extends Phaser.Scene {
 
   private highlight(): void {
     this.cards.forEach((c, i) => {
-      this.tweens.add({ targets: c, scale: i === this.sel ? 1.07 : 1, duration: 120 });
+      (c.getByName('stage-selection') as Phaser.GameObjects.Graphics).setVisible(i === this.sel);
     });
   }
 

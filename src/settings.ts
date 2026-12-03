@@ -1,4 +1,5 @@
 import Phaser from 'phaser';
+import { Browser } from '@capacitor/browser';
 import { LANGS, LANG_NAME, type Lang } from './langs';
 import { lang, setLang, t } from './i18n';
 import { fontStack } from './typography';
@@ -33,7 +34,8 @@ function modal(scene: Phaser.Scene, title: string, build: (body: HTMLElement, cl
   scene.input.enabled = false;
   if (scene.input.keyboard) { scene.input.keyboard.resetKeys(); scene.input.keyboard.enabled = false; }
   const dialog = document.createElement('dialog');
-  dialog.className = 'game-dialog'; dialog.setAttribute('aria-labelledby', 'dialog-heading');
+  dialog.className = 'game-dialog';
+  if (options.closeButton === false) dialog.classList.add('centered-heading'); dialog.setAttribute('aria-labelledby', 'dialog-heading');
   const heading = document.createElement('h2'); heading.id = 'dialog-heading'; heading.textContent = title;
   const header = document.createElement('header'); header.append(heading);
   const close = () => {
@@ -102,8 +104,23 @@ export function showSettings(scene: Phaser.Scene, changed: () => void = () => {}
       b.dataset.setting = setting; paint(); group.append(label, b); options.append(group);
     }
     body.append(options);
-    const footer = document.createElement('footer'); footer.append(icon('check', t('close'), close)); body.append(footer);
-  });
+    body.closest('dialog')?.classList.add('settings-dialog');
+    const links = document.createElement('nav'); links.className = 'settings-links';
+    for (const [key, url] of [
+      ['terms', 'https://www.comino.app/girl-service'],
+      ['privacyPolicy', 'https://www.comino.app/girl-privacy'],
+      ['support', 'https://www.comino.app/contactus'],
+    ] as const) {
+      const link = document.createElement('button'); link.type = 'button'; link.textContent = t(key);
+      link.dataset.action = key;
+      link.onclick = () => { audio.unlock(); audio.sfx('click'); void Browser.open({ url }).catch(() => { link.textContent = t('storeUnavailable'); }); };
+      links.append(link);
+    }
+    body.append(links);
+    const footer = document.createElement('footer'); footer.className = 'language-footer';
+    const confirm = icon('check', t('apply'), close); confirm.classList.add('confirm');
+    confirm.dataset.action = 'confirm-settings'; footer.append(confirm); body.append(footer);
+  }, { closeButton: false });
 }
 
 /** Product details first; only the explicit priced action opens the StoreKit sheet. */

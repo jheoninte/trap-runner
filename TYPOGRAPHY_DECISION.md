@@ -14,6 +14,7 @@ Phaser sizes remain in logical canvas units; HTML dialogs use CSS text and
 
 Only weight 600 is bundled. WOFF2 subsets include shipped TS/JSON copy, Latin
 and Cyrillic, language names and punctuation. Total font payload is about 433 KB.
+The settings Terms of use labels were added in all 12 locales on 2026-12-03 and the subsets regenerated.
 New text requires `python tools/prepare-fonts.py` with fonttools and brotli
 installed; recheck glyph coverage afterwards. Runtime loading is bounded, so a
 failed font request falls back to system sans-serif and does not block home.

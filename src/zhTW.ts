@@ -19,7 +19,7 @@ export const zhTW = {
   shopPrivacy: '商店與隱私', removeAds: '移除強制廣告', restorePurchases: '回復購買項目', adsRemoved: '已移除強制廣告',
   optionalAdsRemain: '保留自選獎勵廣告。', privacySettings: '隱私設定', analyticsOption: '遊戲分析',
   analyticsDescription: '選填：向 Google Analytics 分享遊戲事件。', adsPrivacy: '廣告隱私選項', privacyPolicy: '隱私權政策',
-  support: '客戶支援', back: '返回', storeBusy: '請稍候…', purchaseCancelled: '已取消購買。',
+  terms: '使用條款', support: '客戶支援', back: '返回', storeBusy: '請稍候…', purchaseCancelled: '已取消購買。',
   purchasePending: '等待購買核准。', noPurchase: '此帳號沒有購買紀錄。', storeUnavailable: '目前無法使用，請稍後再試。',
   settings: '設定', language: '語言', vibration: '震動', apply: '套用', close: '關閉', loading: '載入中',
 } as const;

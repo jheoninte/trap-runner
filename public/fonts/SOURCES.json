@@ -1,0 +1,37 @@
+{
+  "repository": "https://github.com/google/fonts",
+  "revision": "659809eda7ec80537c26fcc286990c183a71dab0",
+  "weight": 600,
+  "fonts": [
+    {
+      "file": "space-grotesk.woff2",
+      "source": "https://raw.githubusercontent.com/google/fonts/659809eda7ec80537c26fcc286990c183a71dab0/ofl/spacegrotesk/SpaceGrotesk%5Bwght%5D.ttf",
+      "license": "space-grotesk-OFL.txt",
+      "sha256": "eeeb9b79c35a5fcb4c6560b95f2e080a65f14ab6077a30e47bf4a60c48c8c0c2"
+    },
+    {
+      "file": "noto-sans-kr.woff2",
+      "source": "https://raw.githubusercontent.com/google/fonts/659809eda7ec80537c26fcc286990c183a71dab0/ofl/notosanskr/NotoSansKR%5Bwght%5D.ttf",
+      "license": "noto-sans-kr-OFL.txt",
+      "sha256": "c51988e2d31e4a14bd231ec2fef42ed61bb857d2001680467c7ae9f98f1369f3"
+    },
+    {
+      "file": "noto-sans-jp.woff2",
+      "source": "https://raw.githubusercontent.com/google/fonts/659809eda7ec80537c26fcc286990c183a71dab0/ofl/notosansjp/NotoSansJP%5Bwght%5D.ttf",
+      "license": "noto-sans-jp-OFL.txt",
+      "sha256": "2afee6ef2cb5ae3a7bf6ba7e0b948e5faef3f0ea1938d79940f8010337fe9dd4"
+    },
+    {
+      "file": "noto-sans-sc.woff2",
+      "source": "https://raw.githubusercontent.com/google/fonts/659809eda7ec80537c26fcc286990c183a71dab0/ofl/notosanssc/NotoSansSC%5Bwght%5D.ttf",
+      "license": "noto-sans-sc-OFL.txt",
+      "sha256": "2771c0b887d0add2b22ca1aa29c3179359abf78183665107f1084d9dc5db2b41"
+    },
+    {
+      "file": "noto-sans-tc.woff2",
+      "source": "https://raw.githubusercontent.com/google/fonts/659809eda7ec80537c26fcc286990c183a71dab0/ofl/notosanstc/NotoSansTC%5Bwght%5D.ttf",
+      "license": "noto-sans-tc-OFL.txt",
+      "sha256": "17b3a709dcb9db75927cfc50d07e14ee940d467a8bb24ae1088cbfcb8f77976e"
+    }
+  ]
+}

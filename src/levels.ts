@@ -7,6 +7,7 @@
 //   a b / 1 2 portal pairs  . empty.   zones: { type: 'g' gravity flip | 'c' reversed controls, c0 r0 c1 r1 }
 import type { LevelDef } from './sim';
 import { LANGS, type Lang } from './langs';
+import { traditionalLevels } from './zhTW';
 
 import l01 from './levels/level01.json';
 import l02 from './levels/level02.json';
@@ -60,6 +61,7 @@ const RAW: RawLevel[] = [
 function texts(id: number, field: 'name' | 'hint', src: Record<string, string>): Record<Lang, string> {
   const out = {} as Record<Lang, string>;
   for (const l of LANGS) out[l] = src[l] ?? src.en ?? (field === 'name' ? `Level ${id}` : ''); // never show an undefined string
+  out['zh-TW'] = field === 'name' ? traditionalLevels[id - 1] : (src['zh-TW'] ?? '');
   return out;
 }
 

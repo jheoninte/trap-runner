@@ -7,6 +7,8 @@ export interface SaveData {
   bestDeaths: Record<number, number>;
   bestTime: Record<number, number>;
   muted: boolean;
+  hapticsEnabled?: boolean;
+  controlsIntroduced?: boolean;
   lang?: Lang;
   analyticsConsent?: boolean;
 }

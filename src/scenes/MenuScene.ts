@@ -1,14 +1,17 @@
 import Phaser from 'phaser';
 import { LEVELS } from '../levels';
 import { W, H } from '../sim';
-import { t, lang, cycleLang, FONT, type Key } from '../i18n';
+import { t, lang, FONT, type Key } from '../i18n';
 import { CHAPTERS, chapterOf } from '../chapters';
 import { LANG_LABEL } from '../langs';
 import { save } from '../save';
 import { audio } from '../audio';
 import { platform } from '../platform';
-import { text, button, iconButton, drawSoundIcon } from '../ui';
+import { text, button, iconButton, drawSettingsIcon, removeAdsButton, drawLockIcon } from '../ui';
+import { showLanguages, showSettings, showRemoveAds } from '../settings';
 import { COL } from '../art';
+import { fullBleed } from '../fullBleed';
+import { purchases } from '../mobile/purchases';
 
 export class MenuScene extends Phaser.Scene {
   private sel = 0;
@@ -23,22 +26,27 @@ export class MenuScene extends Phaser.Scene {
     this.sel = Math.min(save.unlocked, LEVELS.length - 1);
     platform.gameplayStop();
 
-    this.add.image(W / 2, H / 2, 'bg');
+    const cover = fullBleed(this);
+    cover(this.add.image(W / 2, H / 2, 'bg'));
     const grid = this.add.tileSprite(W / 2, H / 2, W, H, 'grid').setAlpha(0.8);
     this.tweens.add({ targets: grid, tilePositionX: 160, tilePositionY: 80, duration: 8000, repeat: -1 });
     this.floaters();
 
-    text(this, W / 2, 112, t('title'), 72, '#fff4d0', '#191e36');
-    text(this, W / 2, 178, t('tagline'), 24, '#e2c2ef', undefined, false);
+    const uiUnit = Math.max(1, this.scale.gameSize.width / this.game.canvas.getBoundingClientRect().width);
+    const titleY = Math.max(112, 64 * uiUnit + 34);
+    const heading = text(this, W / 2, titleY, t('title'), 60, '#fff4d0', '#191e36');
+    if (heading.width > 880) heading.setScale(880 / heading.width);
+    text(this, W / 2, titleY + 50, t('tagline'), 24, '#e2c2ef', undefined, false);
 
     // little mascot bouncing next to the title
-    const mascot = this.add.image(W / 2 - 440, 120, 'player').setScale(1.5);
-    this.tweens.add({ targets: mascot, y: 96, duration: 420, yoyo: true, repeat: -1, ease: 'Sine.easeOut' });
+    const mascotY = titleY + 22;
+    const mascot = this.add.image(W / 2 - 440, mascotY, 'player').setScale(1.5);
+    this.tweens.add({ targets: mascot, y: mascotY - 16, duration: 420, yoyo: true, repeat: -1, ease: 'Sine.easeOut' });
     const eyeL = this.add.image(mascot.x - 9, mascot.y + 4.5, 'eye').setScale(1.5);
     const eyeR = this.add.image(mascot.x + 9, mascot.y + 4.5, 'eye').setScale(1.5);
-    this.tweens.add({ targets: [eyeL, eyeR], y: 100.5, duration: 420, yoyo: true, repeat: -1, ease: 'Sine.easeOut' });
+    this.tweens.add({ targets: [eyeL, eyeR], y: mascotY - 11.5, duration: 420, yoyo: true, repeat: -1, ease: 'Sine.easeOut' });
     const smile = this.add.image(mascot.x, mascot.y + 16.5, 'mouth').setScale(1.5);
-    this.tweens.add({ targets: smile, y: 112.5, duration: 420, yoyo: true, repeat: -1, ease: 'Sine.easeOut' });
+    this.tweens.add({ targets: smile, y: mascotY + 0.5, duration: 420, yoyo: true, repeat: -1, ease: 'Sine.easeOut' });
 
     // one row of five levels per chapter; a chapter label sits above each row
     const gap = 20, perRow = 5, cw = 196, ch = 84;
@@ -53,22 +61,20 @@ export class MenuScene extends Phaser.Scene {
       this.card(rowX0 + (i % perRow) * (cw + gap), 296 + Math.floor(i / perRow) * 112, cw, ch, i, lv.name[lang]);
     });
 
-    this.add.rectangle(W / 2, 696, 1120, 32, 0x1b203e, 0.94);
-    text(this, W / 2, 696, t('controls'), 18, '#e4d9f6', undefined, false);
-
-    const refreshSound = (g: Phaser.GameObjects.Graphics) => drawSoundIcon(g, audio.muted);
-    const snd = iconButton(this, W - 50, 50, refreshSound, () => { audio.setMuted(!audio.muted); this.scene.restart(); });
-    snd.setDepth(5);
-    this.langButton();
-    iconButton(this, 50, 50, g => {
-      g.lineStyle(4, 0xffffff).lineBetween(13, 0, -12, 0);
-      g.lineBetween(-12, 0, -2, -10).lineBetween(-12, 0, -2, 10);
-    }, () => { if (!this.starting) this.scene.start('Title'); }).setDepth(5);
+    const settings = iconButton(this, W - 50, 50, drawSettingsIcon, () => showSettings(this));
+    settings.setName('home-settings').setDepth(5);
+    settings.setPosition(W - 36 * uiUnit, 36 * uiUnit).setScale(0.75 * uiUnit);
+    this.langButton(uiUnit);
+    const shop = removeAdsButton(this, 46 * uiUnit, 46 * uiUnit, 72 * uiUnit,
+      () => showRemoveAds(this, refreshShop));
+    shop.setName('home-remove-ads').setDepth(5);
+    const refreshShop = () => { if (shop.active) shop.setAlpha(purchases.owned ? 0.55 : 1); };
+    void purchases.init().then(() => { if (this.scene.isActive()) refreshShop(); });
 
     this.highlight();
     audio.playTrack('menu');
     const kb = this.input.keyboard!;
-    kb.on('keydown-ESC', () => { if (!this.starting) this.scene.start('Title'); });
+    kb.on('keydown-ESC', () => { if (!this.starting) showSettings(this); });
     kb.on('keydown-LEFT', () => this.move(-1));
     kb.on('keydown-A', () => this.move(-1));
     kb.on('keydown-RIGHT', () => this.move(1));
@@ -82,15 +88,14 @@ export class MenuScene extends Phaser.Scene {
     this.input.once('pointerdown', () => audio.unlock());
     kb.once('keydown', () => audio.unlock());
 
-    this.add.image(W / 2, H / 2, 'vignette').setDepth(20);
+    cover(this.add.image(W / 2, H / 2, 'vignette').setDepth(20));
   }
 
-  private langButton(): void {
-    const b = button(this, W - 170, 50, 104, 50, LANG_LABEL[lang], () => {
-      cycleLang();
-      this.scene.restart();
-    }, COL.magenta, 22);
-    b.setDepth(5);
+  private langButton(unit: number): void {
+    const b = button(this, W - 128 * unit, 36 * unit, 112 * unit, 48 * unit, LANG_LABEL[lang], () => {
+      showLanguages(this, () => this.scene.restart());
+    }, COL.magenta, 18 * unit);
+    b.setName('home-language').setDepth(5);
   }
 
   private floaters(): void {
@@ -107,19 +112,22 @@ export class MenuScene extends Phaser.Scene {
 
   private card(x: number, y: number, w: number, h: number, i: number, name: string): void {
     const locked = i > save.unlocked;
-    const c = this.add.container(x, y);
+    const c = this.add.container(x, y).setName(`level-card-${i + 1}`).setData('locked', locked);
     const g = this.add.graphics();
-    const col = locked ? 0x59608f : CHAPTERS[chapterOf(i)].accent;
-    g.fillStyle(0x1b203e, 0.96).fillRect(-w / 2, -h / 2, w, h);
-    g.fillStyle(col, locked ? 0.35 : 1).fillRect(-w / 2, -h / 2, w, 3);
-    g.fillStyle(col, locked ? 0.06 : 0.14).fillRect(-w / 2, -h / 2 + 3, 60, h - 3);
+    const col = locked ? 0x9d7fa5 : CHAPTERS[chapterOf(i)].accent;
+    g.fillStyle(locked ? 0x302238 : 0x172b43, 0.98).fillRect(-w / 2, -h / 2, w, h);
+    g.fillStyle(col, locked ? 0.65 : 1).fillRect(-w / 2, -h / 2, w, 3);
+    g.fillStyle(col, locked ? 0.12 : 0.14).fillRect(-w / 2, -h / 2 + 3, 60, h - 3);
     c.add(g);
-    c.add(text(this, -w / 2 + 34, 0, String(i + 1), 40, locked ? '#9690b0' : '#ffffff', locked ? undefined : '#' + col.toString(16).padStart(6, '0')));
-    const label = text(this, 20, -8, locked ? t('locked') : name, 18, locked ? '#9690b0' : '#ffffff');
-    const maxW = w - 86;
-    if (label.width > maxW) label.setScale(maxW / label.width); // long names (de/ru/fr) shrink to fit the card
-    c.add(label);
-    if (!locked) {
+    c.add(text(this, -w / 2 + 34, 0, String(i + 1), 40, locked ? '#c7adce' : '#ffffff', locked ? undefined : '#' + col.toString(16).padStart(6, '0')));
+    if (locked) {
+      const lock = this.add.graphics().setPosition(20, 0).setName('stage-lock');
+      drawLockIcon(lock); c.add(lock);
+    } else {
+      const label = text(this, 20, -8, name, 18, '#ffffff');
+      const maxW = w - 86;
+      if (label.width > maxW) label.setScale(maxW / label.width);
+      c.add(label);
       const best = save.bestDeaths[i];
       const line = best !== undefined ? `${best} ${t('deaths')}` : '';
       c.add(this.add.text(20, 22, line, { fontFamily: FONT, fontSize: '14px', color: '#9fb4ff' }).setOrigin(0.5));

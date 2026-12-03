@@ -1,32 +1,37 @@
-// Phone vibration. Uses the Vibration API: works on Android (Chrome / Firefox), is silently ignored where
-// unsupported (iOS Safari has no web vibration) and on desktop. Always wrapped so it can never throw.
 import { Capacitor } from '@capacitor/core';
 import { Haptics, ImpactStyle, NotificationType } from '@capacitor/haptics';
+import { save, persist } from './save';
 
-function vib(pattern: number | number[]): void {
-  if (Capacitor.isNativePlatform()) {
-    const promise = Array.isArray(pattern)
-      ? Haptics.notification({ type: NotificationType.Success })
-      : Haptics.impact({ style: pattern >= 80 ? ImpactStyle.Heavy : pattern >= 30 ? ImpactStyle.Medium : ImpactStyle.Light });
-    void promise.catch(() => {});
-    return;
-  }
+let lastAt = -Infinity;
+let lastPriority = -1;
+function pulse(pattern: number | number[], style: ImpactStyle, priority: number, success = false): void {
+  if (save.hapticsEnabled === false || document.hidden) return;
+  const now = performance.now();
+  // Prevent trap clusters from flooding the motor; death/clear override smaller cues.
+  if (now - lastAt < 90 && priority <= lastPriority) return;
+  lastAt = now; lastPriority = priority;
   try {
-    if (typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') navigator.vibrate(pattern);
-  } catch { /* some embeds block it */ }
+    if (Capacitor.isNativePlatform()) {
+      void (success ? Haptics.notification({ type: NotificationType.Success }) : Haptics.impact({ style })).catch(() => {});
+    } else if (typeof navigator.vibrate === 'function') navigator.vibrate(pattern);
+  } catch { /* Unsupported or blocked devices keep the same game rules. */ }
 }
 
 export const haptics = {
-  /** a jump / button press */
-  tap(): void { vib(12); },
-  /** pop-up spikes, trapdoors, flying-spike warning */
-  warn(): void { vib(20); },
-  /** the door bolts, the floor is tripped */
-  bump(): void { vib([30, 20, 40]); },
-  /** death */
-  death(): void { vib(90); },
-  /** a tombstone drops */
-  thud(): void { vib(35); },
-  /** level clear */
-  win(): void { vib([40, 40, 40, 40, 120]); },
+  get enabled(): boolean { return save.hapticsEnabled !== false; },
+  setEnabled(enabled: boolean): void {
+    save.hapticsEnabled = enabled;
+    persist();
+    if (!enabled) { try { navigator.vibrate?.(0); } catch { /* unsupported */ } }
+    else { lastAt = -Infinity; this.tap(); }
+  },
+  tap(): void { pulse(10, ImpactStyle.Light, 0); },
+  land(strength: number): void {
+    if (strength > 0.3) pulse(strength > 0.7 ? 28 : 15, strength > 0.7 ? ImpactStyle.Medium : ImpactStyle.Light, 1);
+  },
+  warn(): void { pulse(15, ImpactStyle.Light, 1); },
+  bump(): void { pulse([22, 25, 18], ImpactStyle.Medium, 2); },
+  death(): void { pulse(65, ImpactStyle.Heavy, 4); },
+  thud(): void { pulse(26, ImpactStyle.Medium, 2); },
+  win(): void { pulse([25, 45, 50], ImpactStyle.Medium, 5, true); },
 };

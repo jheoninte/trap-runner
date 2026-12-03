@@ -42,9 +42,9 @@ function glowStroke(c: CanvasRenderingContext2D, color: number, width: number, b
 }
 
 /** Chapter atmosphere is baked once; collision art uses the shared digital palette. */
-export function ensureBackdrop(scene: Phaser.Scene, key: string, p: { top: string; mid: string; bottom: string; glowA: string; glowB: string }): void {
-  if (scene.textures.exists(key)) return;
-  canvasTex(scene, key, W, H, c => drawCircuitBackdrop(c, p, scene.textures.exists('concept-crystal') ? scene.textures.get('concept-crystal').getSourceImage() as HTMLImageElement : undefined));
+export function ensureBackdrop(scene: Phaser.Scene, key: string, p: { top: string; mid: string; bottom: string; glowA: string; glowB: string }, seed?: number): void {
+  if (seed === undefined && scene.textures.exists(key)) return;
+  canvasTex(scene, key, W, H, c => drawCircuitBackdrop(c, p, scene.textures.exists('concept-crystal') ? scene.textures.get('concept-crystal').getSourceImage() as HTMLImageElement : undefined, seed));
 }
 
 export function makeTextures(scene: Phaser.Scene): void {

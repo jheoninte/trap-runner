@@ -1,13 +1,26 @@
 import { LANGS, langFromTag, type Lang } from './langs';
 import { save, persist } from './save';
+import { zhTW } from './zhTW';
+import { fontStack } from './typography';
 
 type Row = Record<Lang, string>;
 
 // Order inside each row: en, fr, it, de, es, tr, pt, ru, zh, ja, ko
 const row = (en: string, fr: string, it: string, de: string, es: string, tr: string, pt: string, ru: string, zh: string, ja: string, ko: string): Row =>
-  ({ en, fr, it, de, es, tr, pt, ru, zh, ja, ko });
+  ({ en, fr, it, de, es, tr, pt, ru, zh, 'zh-TW': zh, ja, ko });
 
 const D = {
+  adLoading: row('Loading ad…', 'Chargement de la pub…', 'Caricamento annuncio…', 'Werbung wird geladen…', 'Cargando anuncio…', 'Reklam yükleniyor…', 'Carregando anúncio…', 'Загрузка рекламы…', '正在加载广告…', '広告を読み込み中…', '광고를 불러오는 중…'),
+  adIncomplete: row('Ad not completed', 'Pub non terminée', 'Annuncio non completato', 'Werbung nicht abgeschlossen', 'Anuncio no completado', 'Reklam tamamlanmadı', 'Anúncio não concluído', 'Реклама не завершена', '广告未完成', '広告が完了しませんでした', '광고를 완료하지 못했어요'),
+  adRetryHint: row('No reward was applied. You can try again or return to the game.', 'Aucune récompense accordée. Réessaie ou retourne au jeu.', 'Nessuna ricompensa applicata. Riprova o torna al gioco.', 'Keine Belohnung erhalten. Erneut versuchen oder zum Spiel zurückkehren.', 'No se aplicó ninguna recompensa. Reintenta o vuelve al juego.', 'Ödül uygulanmadı. Tekrar dene veya oyuna dön.', 'Nenhuma recompensa aplicada. Tente de novo ou volte ao jogo.', 'Награда не выдана. Повторите попытку или вернитесь в игру.', '未发放奖励。可以重试或返回游戏。', '報酬は適用されていません。再試行するかゲームに戻れます。', '보상은 적용되지 않았어요. 다시 시도하거나 게임으로 돌아갈 수 있습니다.'),
+  adAppOnly: row('Ads are available in the iOS app.', 'Les pubs sont disponibles dans l’app iOS.', 'Gli annunci sono disponibili nell’app iOS.', 'Werbung ist in der iOS-App verfügbar.', 'Los anuncios están disponibles en la app de iOS.', 'Reklamlar iOS uygulamasında kullanılabilir.', 'Anúncios disponíveis no app iOS.', 'Реклама доступна в приложении iOS.', '广告可在 iOS 应用中观看。', '広告はiOSアプリで利用できます。', '광고는 iOS 앱에서 이용할 수 있습니다.'),
+  removeAdsDescription: row('One purchase removes forced ads permanently.', 'Un achat supprime définitivement les publicités imposées.', 'Un acquisto rimuove per sempre gli annunci obbligatori.', 'Ein Kauf entfernt erzwungene Werbung dauerhaft.', 'Una compra elimina para siempre los anuncios obligatorios.', 'Tek satın alımla zorunlu reklamları kalıcı olarak kaldırın.', 'Uma compra remove os anúncios obrigatórios para sempre.', 'Одна покупка навсегда отключает обязательную рекламу.', '一次购买，永久移除强制广告。', '一度の購入で強制広告を永久に削除します。', '한 번 구매하면 강제 광고가 영구적으로 제거됩니다.'),
+  settings: row('Settings', 'Réglages', 'Impostazioni', 'Einstellungen', 'Ajustes', 'Ayarlar', 'Configurações', 'Настройки', '设置', '設定', '설정'),
+  language: row('Language', 'Langue', 'Lingua', 'Sprache', 'Idioma', 'Dil', 'Idioma', 'Язык', '语言', '言語', '언어'),
+  vibration: row('Vibration', 'Vibration', 'Vibrazione', 'Vibration', 'Vibración', 'Titreşim', 'Vibração', 'Вибрация', '振动', '振動', '진동'),
+  apply: row('Apply', 'Appliquer', 'Applica', 'Anwenden', 'Aplicar', 'Uygula', 'Aplicar', 'Применить', '应用', '適用', '적용'),
+  close: row('Close', 'Fermer', 'Chiudi', 'Schließen', 'Cerrar', 'Kapat', 'Fechar', 'Закрыть', '关闭', '閉じる', '닫기'),
+  loading: row('Loading', 'Chargement', 'Caricamento', 'Laden', 'Cargando', 'Yükleniyor', 'Carregando', 'Загрузка', '加载中', 'ロード中', '불러오는 중'),
   play: row('PLAY', 'JOUER', 'GIOCA', 'SPIELEN', 'JUGAR', 'OYNA', 'JOGAR', 'ИГРАТЬ', '开始游戏', 'ゲーム開始', '게임 시작'),
   levelSelect: row('Level select', 'Choix du niveau', 'Scegli livello', 'Levelauswahl', 'Elegir nivel', 'Bölüm seç', 'Selecionar fase', 'Выбор уровня', '选择关卡', 'ステージ選択', '레벨 선택'),
   title: row('NEON TRICKSTER', 'NEON TRICKSTER', 'NEON TRICKSTER', 'NEON TRICKSTER', 'NEON TRICKSTER', 'NEON TRICKSTER', 'NEON TRICKSTER', 'НЕОН ТРИКСТЕР', '霓虹捣蛋鬼', 'ネオン・トリックスター', '네온 트릭스터'),
@@ -114,15 +127,29 @@ export let lang: Lang = save.lang && (LANGS as readonly string[]).includes(save.
 
 export function hydrateLanguage(): void {
   if (save.lang && (LANGS as readonly string[]).includes(save.lang)) lang = save.lang;
+  syncTypography();
 }
 
-export function t(k: Key): string { return D[k][lang]; }
+export function t(k: Key): string { return lang === 'zh-TW' ? zhTW[k] : D[k][lang]; }
+
+function syncTypography(): void {
+  FONT = fontStack(lang);
+  document.documentElement.lang = lang === 'zh' ? 'zh-Hans' : lang === 'zh-TW' ? 'zh-Hant' : lang;
+  document.documentElement.style.setProperty('--font-ui', FONT);
+  const rotate = document.getElementById('rotate-msg');
+  if (rotate) rotate.textContent = t('rotate');
+}
+
+export function setLang(next: Lang): void {
+  lang = next;
+  save.lang = lang;
+  syncTypography();
+  persist();
+}
 
 export function cycleLang(): Lang {
-  lang = LANGS[(LANGS.indexOf(lang) + 1) % LANGS.length];
-  save.lang = lang;
-  persist();
+  setLang(LANGS[(LANGS.indexOf(lang) + 1) % LANGS.length]);
   return lang;
 }
 
-export const FONT = "'Trebuchet MS','Segoe UI','Noto Sans KR','Malgun Gothic','Noto Sans SC','Microsoft YaHei','PingFang SC','Hiragino Sans','Yu Gothic',sans-serif";
+export let FONT = fontStack(lang);

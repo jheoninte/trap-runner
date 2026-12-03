@@ -1,5 +1,39 @@
 # Mac에서 이어 시작하기
 
+## Windows 작업 반영 · 2026-12-03
+
+이번 커밋에는 자동 타이틀 로딩/카피라이트, 12개 언어 선택(번체 추가), 내장 폰트와
+라이선스, 진동 설정, 그래픽 광고 제거 배지/구매 팝업, 잠긴 스테이지의 자물쇠와 색상,
+확대된 상단 터치 버튼 및 하단 조작 데크가 포함된다. 배경 변주와 사망/클리어 연출도
+포함한다. Poki를 제거했으며 iOS 광고는 AdMob만 사용한다. 보상 광고 실패 시에는
+보상을 적용하지 않고 재시도/복귀 안내를 표시한다. 웹에는 실제 광고와 결제가 없다.
+
+기존 Mac 체크아웃에서 로컬 변경을 먼저 보존하고 아래 순서로 새 iOS 웹 리소스를 반영한다.
+
+```sh
+git switch ios-casual
+git pull --ff-only origin ios-casual
+npm ci
+npm run test:mobile
+npm run build
+npx cap copy ios
+npm run ios:prepare
+bundle exec pod install --project-directory=ios/App
+npm run mac:check
+npm run ios:open
+```
+
+기존 Mac의 Firebase plist와 서명 설정을 유지한다. 새 Mac이라면 아래 첫 실행 절차를
+따른다. 폰트 파일은 저장소에 포함되어 있어 정상 빌드에 Python이 필요하지 않다.
+폰트 문구 범위를 바꿀 때만 `TYPOGRAPHY_DECISION.md`와 `tools/prepare-fonts.py`를 따른다.
+
+Windows에서 프로덕션 빌드, 광고 정책 테스트 6개, 다국어/구매 팝업과 터치 UI의
+브라우저 회귀 검사를 통과했다. 광고·구매 응답은 브라우저 검사에서 대역을 사용했다.
+실제 iPhone에서는 AdMob 로딩/실패/중도 종료/완료, 구매·복원, 햅틱 강도,
+노치/홈 인디케이터와 48px 상단 버튼, 첫 조작 안내의 저장을 우선 확인한다.
+이번 Windows 작업에서는 iOS 재빌드나 TestFlight 업로드를 하지 않았다.
+다음 빌드는 기존 2보다 높은 번호를 쓰고 `AGENTS.md`의 기존 내부 테스터 배포 기준을 따른다.
+
 GitHub의 `ios-casual` 브랜치에서 현재 게임·iOS 프로젝트·서비스 연동 코드·제공된 아이콘을 받는다.
 
 ```sh
@@ -35,7 +69,7 @@ npm run ios:open
 
 ## 실기기 확인 순서
 
-- 일시정지 → 상점 및 개인정보에서 StoreKit 현지 가격 표시.
+- 홈/일시정지의 ADS 배지 → 구매 팝업에서 StoreKit 현지 가격 표시. 개인정보 설정은 일시정지 메뉴에서 연다.
 - Sandbox 구매 성공, 취소, Ask to Buy 보류, 구매 복원, 재설치·재실행·오프라인·환불에 따른 권한 확인.
 - 광고 제거 전/후 강제 광고 차단. 선택형 보상 광고는 구매 후에도 유지.
 - 기본 Google 테스트 광고로 미리보기/스킵 완료, 중도 종료, 오프라인, 백그라운드 복귀 확인. 광고가 닫히기 전 게임이 재개되면 안 된다.

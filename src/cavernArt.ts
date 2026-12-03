@@ -22,16 +22,20 @@ function crystal(c: Ctx, x: number, y: number, size: number, tilt = 0): void {
 }
 
 /** Reference-led cavern, baked at half resolution: distant ruins never imply collision. */
-export function drawCavernBackdrop(c: Ctx, p: Palette, mineral?: CanvasImageSource): void {
+export function drawCavernBackdrop(c: Ctx, p: Palette, mineral?: CanvasImageSource, seed = 1): void {
+  // Local art RNG never consumes simulation randomness. One baked texture per visit.
+  let state = seed >>> 0;
+  const random = () => { state = (Math.imul(state, 1664525) + 1013904223) >>> 0; return state / 4294967296; };
+  const between = (min: number, max: number) => min + random() * (max - min);
   c.save(); c.scale(2,2);
   const w=W/2, h=H/2;
   const g=c.createLinearGradient(0,0,0,h);
   g.addColorStop(0,p.top); g.addColorStop(.55,p.mid); g.addColorStop(1,p.bottom);
   c.fillStyle=g; c.fillRect(0,0,w,h);
-  halo(c,w*.48,h*.96,270,'#2e51c366');
+  halo(c,w*between(.3,.7),h*.96,270,'#2e51c366');
   // Recessed rectangular reliefs and broken circuitry, hidden in the blue stone.
   for(let i=0;i<9;i++) {
-    const x=(i*139)%690-40, y=(i*73)%300-40;
+    const x=between(-40,620), y=between(-40,260);
     c.strokeStyle='#3449a4'; c.lineWidth=1; c.globalAlpha=.14;
     c.strokeRect(x,y,64+i%3*17,91); c.strokeRect(x+4,y+4,56+i%3*17,83);
     for(let j=0;j<8;j++){c.fillStyle='#6574df';c.fillRect(x+j*10,y+99,3,3);}
@@ -41,11 +45,28 @@ export function drawCavernBackdrop(c: Ctx, p: Palette, mineral?: CanvasImageSour
   for(let layer=0;layer<3;layer++) {
     const base=205+layer*37;
     for(let i=0;i<7;i++) {
-      const x=i*113-55+layer*31, y=base+(i*41+layer*17)%71, width=47+(i*19)%42;
+      const x=i*113-55+layer*31+between(-25,25), y=base+between(0,71), width=between(35,95);
       poly(c,[[x,y+4],[x+4,y],[x+width-8,y],[x+width-8,y+3],[x+width,y+3],[x+width-4,y+9],[x+width*.7,y+11],[x+width*.65,y+27],[x+width*.6,y+27],[x+width*.6,y+56+(i%3)*9],[x+width*.47,y+33],[x+width*.29,y+69],[x+width*.25,y+43],[x+width*.17,y+43],[x+width*.17,y+13],[x,y+9]],['#1a2d70','#152355','#101a43'][layer]);
       c.fillStyle=['#243c86','#22306b','#253069'][layer]; c.fillRect(x+3,y-2,width-8,2);
     }
   }
+  // Recessed arches, broken columns and mineral spires are deliberately dim and
+  // lack the cyan walkable edge used by collision art.
+  c.save(); c.globalAlpha = .3;
+  for (let i = 0; i < 5; i++) {
+    const x = between(25, 590), y = between(180, 280), height = between(35, 90);
+    if (random() < .5) {
+      c.strokeStyle = '#34487b'; c.lineWidth = 7;
+      c.beginPath(); c.moveTo(x, y + height); c.lineTo(x, y + 16);
+      c.quadraticCurveTo(x + 19, y - 17, x + 38, y + 16); c.lineTo(x + 38, y + height * .7); c.stroke();
+      c.fillStyle = '#101a3c'; c.fillRect(x - 8, y + height - 7, 20, 7);
+    } else {
+      const width = between(12, 26);
+      poly(c, [[x-8,y+height],[x,y+height-9],[x+3,y],[x+width,y+8],[x+width-3,y+height],[x+width+7,y+height+5]], '#3a477b');
+      c.fillStyle = '#172143'; c.fillRect(x+7,y+15,3,height-18);
+    }
+  }
+  c.restore();
   // Irregular ceiling and side framing leave the playable center spacious.
   for(let side=0;side<2;side++) {
     c.save(); if(side){c.translate(w,0);c.scale(-1,1);}
@@ -59,7 +80,7 @@ export function drawCavernBackdrop(c: Ctx, p: Palette, mineral?: CanvasImageSour
   }
   // Mineral clusters hang from the roof and anchor the lower framing rocks.
   if (mineral) {
-    for (const [x,y,size,angle] of [[157,10,48,3.12],[483,16,38,3.4],[19,340,42,-.3],[621,350,43,.2]]) {
+    for (const [x,y,size,angle] of [[between(100,200),10,between(30,55),3.12],[between(440,550),16,between(28,46),3.4],[19,340,between(26,44),-.3],[621,350,between(26,44),.2]]) {
       halo(c,x,y,55,'#0088ff33'); c.save();c.translate(x,y);c.rotate(angle);
       c.globalAlpha=.82;c.drawImage(mineral,-size/2,-size,size,size*.94);c.restore();
     }
@@ -69,7 +90,7 @@ export function drawCavernBackdrop(c: Ctx, p: Palette, mineral?: CanvasImageSour
     }
   }
   // Sparse peripheral conduits; magenta terminals are square, unlike pointed hazards.
-  for(const [x,y,dir] of [[74,38,1],[579,61,-1],[25,190,1],[607,224,-1]]) {
+  for(const [x,y,dir] of [[between(45,85),between(30,60),1],[between(555,595),between(35,70),-1],[25,between(170,220),1],[607,between(195,240),-1]]) {
     c.strokeStyle='#72449b';c.lineWidth=1;c.beginPath();c.moveTo(x,y);c.lineTo(x,y+29);c.lineTo(x+dir*13,y+42);c.lineTo(x+dir*13,y+68);c.stroke();
     halo(c,x+dir*13,y+68,13,'#ec58ff35');c.fillStyle='#c277dc';c.fillRect(x+dir*13-2,y+66,4,4);
   }

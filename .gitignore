@@ -19,3 +19,4 @@ native-config/GoogleService-Info.plist
 *.xcarchive/
 artifacts/ios-release/
 /artifacts/title-review/
+/artifacts/polish-review/

@@ -1,4 +1,5 @@
 import Phaser from 'phaser';
+import './styles.css';
 import { BootScene } from './scenes/BootScene';
 import { TitleScene } from './scenes/TitleScene';
 import { MenuScene } from './scenes/MenuScene';
@@ -30,4 +31,4 @@ const game = new Phaser.Game({
   scene: [BootScene, TitleScene, MenuScene, GameScene],
 });
 
-if (THUMB) (window as unknown as { __game: Phaser.Game }).__game = game;
+if (THUMB || import.meta.env.DEV) (window as unknown as { __game: Phaser.Game }).__game = game;

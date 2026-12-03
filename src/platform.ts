@@ -1,5 +1,4 @@
 import { App } from '@capacitor/app';
-import { poki } from './poki';
 import { isIOS } from './mobile/config';
 import { nativeAds } from './mobile/ads';
 import { purchases } from './mobile/purchases';
@@ -10,7 +9,7 @@ import type { RewardPlacement } from './mobile/config';
 export const platform = {
   native: isIOS,
   appActive: true,
-  get adActive(): boolean { return isIOS ? nativeAds.active || purchases.busy : poki.adActive; },
+  get adActive(): boolean { return nativeAds.active || purchases.busy; },
   async init(): Promise<void> {
     await hydrateSave();
     if (isIOS) {
@@ -24,32 +23,18 @@ export const platform = {
           if (isActive) void purchases.refresh();
         });
       } catch { /* Browser visibility handling remains available if the native listener fails. */ }
-    } else {
-      await loadPoki();
-      await poki.init();
     }
   },
-  loadingFinished(): void { if (!isIOS) poki.loadingFinished(); },
-  gameplayStart(): void { if (!isIOS) poki.gameplayStart(); },
-  gameplayStop(): void { if (!isIOS) poki.gameplayStop(); },
+  loadingFinished(): void { /* Native startup is managed by Capacitor. */ },
+  gameplayStart(): void { /* Retained lifecycle boundary for the game scenes. */ },
+  gameplayStop(): void { /* Retained lifecycle boundary for the game scenes. */ },
   levelCleared(): void { if (isIOS) nativeAds.levelCleared(); },
   async commercialBreak(onStart: () => void, onEnd: () => void, placement = 'other'): Promise<void> {
     if (isIOS) {
       if (placement === 'level_clear') await nativeAds.interstitial(onStart, onEnd);
-    } else await poki.commercialBreak(onStart, onEnd);
+    }
   },
   async rewardedBreak(onStart: () => void, onEnd: () => void, placement: RewardPlacement): Promise<boolean> {
-    return isIOS ? nativeAds.rewarded(placement, onStart, onEnd) : poki.rewardedBreak(onStart, onEnd);
+    return isIOS ? nativeAds.rewarded(placement, onStart, onEnd) : false;
   },
 };
-
-function loadPoki(): Promise<void> {
-  if (window.PokiSDK) return Promise.resolve();
-  return new Promise(resolve => {
-    const script = document.createElement('script');
-    const timer = window.setTimeout(resolve, 5000);
-    script.src = 'https://game-cdn.poki.com/scripts/v2/poki-sdk.js';
-    script.onload = script.onerror = () => { clearTimeout(timer); resolve(); };
-    document.head.append(script);
-  });
-}

@@ -1,5 +1,65 @@
 # Visual Design: Neon Trickster — Crystal Cavern
 
+## Locked stages and first-play clarity · 2026-12-03
+
+Locked cards use a muted plum face and pale mauve padlock; unlocked cards use a
+blue face and chapter accents. Keep the stage number in both states. Locked cards
+omit the translated “Locked” label and level name, and remain non-interactive.
+Unlocking restores the level name, records and playable styling.
+
+Gameplay's menu, sound and pause controls keep 48 CSS-pixel hit areas with at
+least 8px between them, including after resize. On a fresh first level, only the
+three control-deck rims pulse softly; the first movement/jump dismisses the guide
+and saves that acknowledgement. Reduced motion uses static rims.
+
+Rewarded-ad requests show a loading panel. Incomplete ads show recovery actions
+without applying rewards. Native players can retry or return to their previous
+screen; browser previews explain that ads require the iOS app. UI button taps
+do not also become gameplay-start taps.
+
+## Shop and touch deck · 2026-12-03
+
+The remove-ads entry is a silver/cyan rimmed magenta badge with a warm diagonal
+strike and outlined ADS lettering. The purchase dialog repeats that badge with
+crystal shards, a magenta title ribbon, an ice-blue information ticket and an
+emerald purchase action. Artwork is original SVG; product copy and the live price
+remain separate text. A compact two-column composition keeps purchase restoration
+visible on short landscape screens. The reference's coin rewards and banner-ad
+claims are not part of this product.
+
+A 132px dark-blue control deck below the unchanged map keeps fingers off the
+ground. Cyan vector arrows sit in broad recessed panels. Clip icons and their
+translated labels form one centered group with a 16px gap. The language apply
+control is a wide centered check button.
+
+## Full-bleed home and varied scenery · 2026-12-03
+
+Title and home expand their camera and scenery to the entire viewport. The 1280×720
+UI composition stays inside the device safe rectangle; background art uses cover
+scaling. Gameplay retains its complete fitted collision field. `fullBleed.ts` owns
+the resize listeners and restores gameplay sizing when the scene shuts down.
+The green remove-forced-ads action occupies the home header, opposite language and
+settings. It opens readable product details, a StoreKit price and explicit purchase
+action, restore, and transaction status. Optional rewarded ads are explained.
+
+Every gameplay scene visit bakes a new local-RNG cavern composition: shelves,
+recessed arches, broken columns, conduits and peripheral mineral clusters vary.
+Retrying an attempt keeps the composition. One replaceable texture bounds memory;
+blue, dim silhouettes never acquire the cyan collision-surface edge.
+
+## Loading, controls and typography · 2026-12-03
+
+This section supersedes the older title-button and cycling-language directions below.
+The title cover has no buttons: localized logo, robot, a cyan loading bar and the exact
+copyright line lead automatically to home once startup is ready. Home omits keyboard
+instructions and exposes language / settings controls. Language selection lists all
+12 native names, previews a green selection with a check, and applies only through the
+check icon. Settings use icon-only sound and vibration toggles with visible off slashes.
+The next-level action has a solid emerald face and dark text; secondary actions retain
+dark faces. Clip save/share carries the same video-camera glyph as other video actions.
+Space Grotesk and locale-specific Noto Sans provide geometric Latin, Korean, Japanese,
+Simplified and Traditional Chinese. Font provenance is in `TYPOGRAPHY_DECISION.md`.
+
 현재 플레이 방향 · 2026-12-03. 이 절이 아래의 이전 디지털 회로/궤도 시설 방향을 대체한다. 실제 플레이와 레벨 선택의 환경·재질을 크리스털 동굴 이미지에 맞춘다. 타이틀은 다음 절의 최신 소재 구성을 따른다.
 
 ## Localized title screen · 2026-12-03

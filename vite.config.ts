@@ -5,7 +5,7 @@ export default defineConfig({
   build: {
     target: 'es2020',
     minify: 'terser',
-    terserOptions: { compress: { drop_console: true, drop_debugger: true } },
+    terserOptions: { maxWorkers: 1, compress: { drop_console: true, drop_debugger: true } },
     chunkSizeWarningLimit: 2500,
     assetsInlineLimit: 0,
   },

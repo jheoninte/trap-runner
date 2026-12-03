@@ -1,5 +1,42 @@
 # Feel tuning
 
+## Clear / failure ceremony pass · 2026-12-03
+
+This supersedes the older death/clear presentation descriptions below. Clear gets
+an emerald screen frame, confirmation title, 24 radial ribbons and the existing
+bounded light/burst effects, followed by the result after 950ms. Failure gets a
+short frame/title plus 12 breaking fragments; collision is pink and falling is
+violet. Cause-specific taunts and the existing ~0.55s automatic retry remain.
+The failure shake is capped at 180ms / 0.006. No gameplay camera zoom or new physics
+is introduced. Reduced motion skips the added fragments, shake and camera flash.
+Only one disposable ceremony container exists; it is destroyed before retry or
+result, and Phaser destroys it on scene shutdown. Existing particle budgets hold.
+
+Validation: `tools/review-polish.mjs` captures title/home, IAP, map variants, death,
+clear and result at 1882×870, 844×390 and 667×375. Safe-inset tokens simulate notch
+geometry in desktop Chromium; this is not an iPhone hardware test. Store calls use
+browser-only test doubles for availability, price and transaction status paths.
+Actual StoreKit sheet, entitlement persistence and device frame time require iOS.
+
+Result: production build/typecheck, 6 mobile policy tests, the 20-level solver,
+existing title/language/settings integration and the new polish browser gate pass.
+Captured home, product, clear/failure and result frames were inspected at the above
+sizes (self-audit); no browser errors were reported. The new gate additionally
+checks scene sizing restoration, effect disposal and reduced-motion behavior.
+
+## Haptic vocabulary · 2026-12-03
+
+- Jump: accepted simulation event only, light 10ms web cue; no extra touch-down pulse.
+- Landing: only impact strength >0.3, light; >0.7 medium. Ordinary floor contact stays quiet.
+- Trap reveal/fire: short light warning; moving door/trip/tomb impact: medium.
+- Death: heavy impact. Real level clear: native success notification / short web double pulse.
+- Fake finish retains its trap bump and no longer plays the real-clear haptic.
+- Events within 90ms merge by priority; death/clear may override small cues.
+- Settings in home/pause use an icon-only persistent toggle. Off suppresses all cues,
+  and hidden documents stay quiet. Unsupported web devices silently keep gameplay usable.
+- Physics, levels, collision and buffered input are unchanged. Browser motor-call checks
+  verify disable/persistence; actual iPhone intensity and comfort need device verification.
+
 ## Baseline and register
 
 표현은 playful/기계식. 기존 점프 버퍼, 코요테 타임, 60Hz 시뮬레이션은 유지한다.

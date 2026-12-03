@@ -1,6 +1,7 @@
 # Neon Trickster — iOS 서비스 등록과 구현 상태
 
 작업일: 2026-12-03. 콘솔 저장, 소스 구현, 실기기 검증을 구분한다.
+후속 Mac 작업에서 Firebase 설정 확보, CocoaPods 설치, Xcode 서명 빌드 및 TestFlight 업로드를 완료했다. 아래의 이전 미완료 항목은 [최신 인계 기록](WINDOWS_HANDOFF.md)의 결과를 우선한다.
 Mac 시작 방법은 `MAC_START.md`를 먼저 참고한다. 이전 `IOS_HANDOFF.md`의 미구현 체크리스트는 이 문서로 갱신한다.
 
 ## 저장 확인한 콘솔 설정

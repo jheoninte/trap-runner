@@ -13,4 +13,9 @@ ios/App/App.xcworkspace/xcuserdata/
 **/xcuserdata/
 **/DerivedData/
 native-config/GoogleService-Info.plist
+*.p8
+*.p12
+*.mobileprovision
+*.xcarchive/
+artifacts/ios-release/
 /artifacts/title-review/

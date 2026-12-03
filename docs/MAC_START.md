@@ -29,7 +29,9 @@ npm run ios:open
 
 `ios/App/App.xcworkspace`를 연다. `.xcodeproj`만 열면 Pods가 연결되지 않는다. Xcode에서 해당 팀의 기존 계정으로 로그인하고, 실제 기기를 선택해 서명·실행한다. 인증서/개인키는 ZIP에 포함하지 않았다.
 
-현재 CocoaPods 프로젝트는 설치한 플러그인의 SDK 버전에 고정되어 있다. Google은 2026-12-02 이후 새 Google Mobile Ads SDK를 CocoaPods에 게시하지 않으므로, 이후 SDK 업그레이드는 SPM 전환을 검토한다. 이번 네이티브 의존성 설치 성공은 Mac에서 확인해야 한다.
+현재 CocoaPods 프로젝트는 설치한 플러그인의 SDK 버전에 고정되어 있다. Google은 2026-12-02 이후 새 Google Mobile Ads SDK를 CocoaPods에 게시하지 않으므로, 이후 SDK 업그레이드는 SPM 전환을 검토한다. 2026-12-03 Mac에서 Pod 설치와 네이티브 아카이브 성공을 확인했다. 재현에 필요한 `Podfile.lock`, `Gemfile.lock`, workspace 파일을 저장소에 포함한다.
+
+최신 빌드·테스터 상태와 Windows 재개 절차는 [WINDOWS_HANDOFF.md](WINDOWS_HANDOFF.md)를 확인한다. 다음 업로드는 기존 빌드 2와 중복되지 않도록 빌드 번호 3 이상을 사용한다. `Internal` 그룹에는 사용자가 지정한 기존 내부 테스터 한 명만 유지하며, Xcode 빌드 자동 배포가 켜져 있다.
 
 ## 실기기 확인 순서
 

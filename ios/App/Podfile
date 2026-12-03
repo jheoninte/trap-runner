@@ -22,6 +22,8 @@ end
 
 target 'App' do
   capacitor_pods
+  # Local dependency required by CapacitorCommunityAdmob.
+  pod 'WebViewNativeUIEngine', :path => '../../node_modules/@webview-native-ui/engine'
   # Add your Pods here
   pod 'CapacitorFirebaseAnalytics/AnalyticsWithoutAdIdSupport', :path => '../../node_modules/@capacitor-firebase/analytics'
 end

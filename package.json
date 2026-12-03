@@ -25,6 +25,7 @@
     "@capacitor/ios": "^8.6.3",
     "@capacitor/preferences": "^8.0.1",
     "@neon-trickster/purchases": "file:native/neon-purchases",
+    "@webview-native-ui/engine": "^1.2.0",
     "firebase": "^12.19.0",
     "phaser": "^3.90.0"
   },

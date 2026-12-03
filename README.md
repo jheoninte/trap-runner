@@ -1,7 +1,7 @@
 # Trap Runner (Neon Trickster)
 
-2026-12-03 iOS 준비: [Mac 실행 안내](docs/MAC_START.md), [서비스 등록·구현 상태](docs/IOS_SERVICE_SETUP.md).
-Capacitor iOS 프로젝트와 광고·결제·분석 어댑터를 추가했다. Firebase plist 확보 및 Xcode 실기기 검증은 별도 단계다.
+2026-12-03 iOS 인계: [Windows 개발 재개 및 배포 기록](docs/WINDOWS_HANDOFF.md), [Mac 실행 안내](docs/MAC_START.md), [서비스 등록·구현 상태](docs/IOS_SERVICE_SETUP.md).
+Mac에서 Firebase 설정 확보, 네이티브 의존성 설치, 서명 아카이브와 TestFlight 업로드를 완료했다. 실기기 광고·결제·복원 검증은 별도 단계다.
 
 Level Devil 스타일 트릭 플랫포머. Phaser 3 + TypeScript + Vite, 가로 전용, Poki 출시 목표.
 

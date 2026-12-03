@@ -36,10 +36,13 @@ project.parseSync();
 const appGroup = project.findPBXGroupKey({ path: 'App' });
 let group = project.findPBXGroupKey({ name: 'Resources' });
 if (!group) {
-  const resources = project.addPbxGroup([], 'Resources');
+  const resources = project.addPbxGroup([], 'Resources', '.');
   group = resources.uuid;
   project.addToPbxGroup({ fileRef: group, basename: 'Resources' }, appGroup);
 }
+// Older generated projects serialized a missing group path as the literal
+// "undefined", causing Xcode to look in App/undefined for these resources.
+project.pbxGroupByName('Resources').path = '"."';
 const targetUUID = project.getFirstTarget().uuid;
 for (const name of ['PrivacyInfo.xcprivacy', ...(firebaseReady ? ['GoogleService-Info.plist'] : [])]) {
   if (!project.hasFile(name)) project.addResourceFile(name, { target: targetUUID }, group);

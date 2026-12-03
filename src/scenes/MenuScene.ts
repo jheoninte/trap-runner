@@ -6,7 +6,7 @@ import { CHAPTERS, chapterOf } from '../chapters';
 import { LANG_LABEL } from '../langs';
 import { save } from '../save';
 import { audio } from '../audio';
-import { poki } from '../poki';
+import { platform } from '../platform';
 import { text, button, iconButton, drawSoundIcon } from '../ui';
 import { COL } from '../art';
 
@@ -21,22 +21,24 @@ export class MenuScene extends Phaser.Scene {
     this.starting = false;
     this.cards = [];
     this.sel = Math.min(save.unlocked, LEVELS.length - 1);
-    poki.gameplayStop();
+    platform.gameplayStop();
 
     this.add.image(W / 2, H / 2, 'bg');
     const grid = this.add.tileSprite(W / 2, H / 2, W, H, 'grid').setAlpha(0.8);
     this.tweens.add({ targets: grid, tilePositionX: 160, tilePositionY: 80, duration: 8000, repeat: -1 });
     this.floaters();
 
-    text(this, W / 2, 112, t('title'), 78, '#ffffff', '#36e6ff');
-    text(this, W / 2, 178, t('tagline'), 26, '#ff9ad1', '#ff3da6', false);
+    text(this, W / 2, 112, t('title'), 72, '#fff4d0', '#191e36');
+    text(this, W / 2, 178, t('tagline'), 24, '#e2c2ef', undefined, false);
 
     // little mascot bouncing next to the title
     const mascot = this.add.image(W / 2 - 440, 120, 'player').setScale(1.5);
     this.tweens.add({ targets: mascot, y: 96, duration: 420, yoyo: true, repeat: -1, ease: 'Sine.easeOut' });
-    const eyeL = this.add.image(mascot.x - 7, mascot.y + 6, 'eye').setScale(1.5);
-    const eyeR = this.add.image(mascot.x + 7, mascot.y + 6, 'eye').setScale(1.5);
-    this.tweens.add({ targets: [eyeL, eyeR], y: 102, duration: 420, yoyo: true, repeat: -1, ease: 'Sine.easeOut' });
+    const eyeL = this.add.image(mascot.x - 9, mascot.y + 4.5, 'eye').setScale(1.5);
+    const eyeR = this.add.image(mascot.x + 9, mascot.y + 4.5, 'eye').setScale(1.5);
+    this.tweens.add({ targets: [eyeL, eyeR], y: 100.5, duration: 420, yoyo: true, repeat: -1, ease: 'Sine.easeOut' });
+    const smile = this.add.image(mascot.x, mascot.y + 16.5, 'mouth').setScale(1.5);
+    this.tweens.add({ targets: smile, y: 112.5, duration: 420, yoyo: true, repeat: -1, ease: 'Sine.easeOut' });
 
     // one row of five levels per chapter; a chapter label sits above each row
     const gap = 20, perRow = 5, cw = 196, ch = 84;
@@ -51,16 +53,22 @@ export class MenuScene extends Phaser.Scene {
       this.card(rowX0 + (i % perRow) * (cw + gap), 296 + Math.floor(i / perRow) * 112, cw, ch, i, lv.name[lang]);
     });
 
-    text(this, W / 2, 696, t('controls'), 18, '#8aa0e8', undefined, false);
+    this.add.rectangle(W / 2, 696, 1120, 32, 0x1b203e, 0.94);
+    text(this, W / 2, 696, t('controls'), 18, '#e4d9f6', undefined, false);
 
     const refreshSound = (g: Phaser.GameObjects.Graphics) => drawSoundIcon(g, audio.muted);
     const snd = iconButton(this, W - 50, 50, refreshSound, () => { audio.setMuted(!audio.muted); this.scene.restart(); });
     snd.setDepth(5);
     this.langButton();
+    iconButton(this, 50, 50, g => {
+      g.lineStyle(4, 0xffffff).lineBetween(13, 0, -12, 0);
+      g.lineBetween(-12, 0, -2, -10).lineBetween(-12, 0, -2, 10);
+    }, () => { if (!this.starting) this.scene.start('Title'); }).setDepth(5);
 
     this.highlight();
     audio.playTrack('menu');
     const kb = this.input.keyboard!;
+    kb.on('keydown-ESC', () => { if (!this.starting) this.scene.start('Title'); });
     kb.on('keydown-LEFT', () => this.move(-1));
     kb.on('keydown-A', () => this.move(-1));
     kb.on('keydown-RIGHT', () => this.move(1));
@@ -89,9 +97,9 @@ export class MenuScene extends Phaser.Scene {
     for (let i = 0; i < 14; i++) {
       const x = Phaser.Math.Between(0, W), y = Phaser.Math.Between(0, H);
       const col = [COL.cyan, COL.magenta, COL.yellow, COL.purple][i % 4];
-      const s = this.add.image(x, y, i % 2 ? 'spark' : 'square').setTint(col).setAlpha(0.35).setScale(Phaser.Math.FloatBetween(0.8, 2.4));
+      const s = this.add.image(x, y, 'square').setTint(col).setAlpha(0.2).setScale(0.5);
       this.tweens.add({
-        targets: s, y: y - Phaser.Math.Between(80, 200), x: x + Phaser.Math.Between(-60, 60), angle: 180,
+        targets: s, x: x + 80,
         alpha: 0.05, duration: Phaser.Math.Between(4000, 8000), yoyo: true, repeat: -1, ease: 'Sine.easeInOut',
       });
     }
@@ -102,11 +110,12 @@ export class MenuScene extends Phaser.Scene {
     const c = this.add.container(x, y);
     const g = this.add.graphics();
     const col = locked ? 0x59608f : CHAPTERS[chapterOf(i)].accent;
-    g.fillStyle(0x10153f, 0.92).fillRoundedRect(-w / 2, -h / 2, w, h, 20);
-    g.lineStyle(3, col, locked ? 0.5 : 0.95).strokeRoundedRect(-w / 2, -h / 2, w, h, 20);
+    g.fillStyle(0x1b203e, 0.96).fillRect(-w / 2, -h / 2, w, h);
+    g.fillStyle(col, locked ? 0.35 : 1).fillRect(-w / 2, -h / 2, w, 3);
+    g.fillStyle(col, locked ? 0.06 : 0.14).fillRect(-w / 2, -h / 2 + 3, 60, h - 3);
     c.add(g);
-    c.add(text(this, -w / 2 + 34, 0, String(i + 1), 40, locked ? '#59608f' : '#ffffff', locked ? undefined : '#' + col.toString(16).padStart(6, '0')));
-    const label = text(this, 20, -8, locked ? t('locked') : name, 18, locked ? '#59608f' : '#ffffff');
+    c.add(text(this, -w / 2 + 34, 0, String(i + 1), 40, locked ? '#9690b0' : '#ffffff', locked ? undefined : '#' + col.toString(16).padStart(6, '0')));
+    const label = text(this, 20, -8, locked ? t('locked') : name, 18, locked ? '#9690b0' : '#ffffff');
     const maxW = w - 86;
     if (label.width > maxW) label.setScale(maxW / label.width); // long names (de/ru/fr) shrink to fit the card
     c.add(label);
@@ -140,7 +149,7 @@ export class MenuScene extends Phaser.Scene {
     this.starting = true;
     audio.unlock();
     audio.sfx('click');
-    await poki.commercialBreak(() => audio.setSuspended(true), () => audio.setSuspended(false));
+    await platform.commercialBreak(() => audio.setSuspended(true), () => audio.setSuspended(false));
     this.scene.start('Game', { index: i });
   }
 }

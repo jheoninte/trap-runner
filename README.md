@@ -1,5 +1,8 @@
 # Trap Runner (Neon Trickster)
 
+2026-12-03 iOS 준비: [Mac 실행 안내](docs/MAC_START.md), [서비스 등록·구현 상태](docs/IOS_SERVICE_SETUP.md).
+Capacitor iOS 프로젝트와 광고·결제·분석 어댑터를 추가했다. Firebase plist 확보 및 Xcode 실기기 검증은 별도 단계다.
+
 Level Devil 스타일 트릭 플랫포머. Phaser 3 + TypeScript + Vite, 가로 전용, Poki 출시 목표.
 
 ## 명령어
@@ -15,8 +18,9 @@ Level Devil 스타일 트릭 플랫포머. Phaser 3 + TypeScript + Vite, 가로 
 - `src/levels.ts` – 레벨 JSON 로더(범례 주석 포함)
 - `src/langs.ts`, `src/i18n.ts` – 11개 언어(en, fr, it, de, es, tr, pt-BR, ru, zh-CN, ja, ko)
 - `src/clip.ts` – 시도 단위 클립 녹화/공유(숏폼)
-- `src/scenes/` – Boot / Menu / Game
-- `src/art.ts` – 런타임 생성 벡터 네온 텍스처, `src/audio.ts` – WebAudio 합성 사운드
+- `src/scenes/` – Boot / Title(아트 타이틀·시작/계속) / Menu(레벨 선택) / Game
+- `public/art/title-key-art.png` – 사용자가 제공한 타이틀 아트. 시작 화면에 국소 발광·입자·조작 UI를 합성한다.
+- `src/art.ts`, `src/digitalArt.ts`, `src/cavernArt.ts` – 남청색 크리스털 동굴, 청록 금속 발판, 분홍 함정, 은색 로봇과 녹색 출구. 첨부 컨셉에서 추출한 소재는 `public/art/cavern/`, 시각 규칙은 `VISUAL_DESIGN.md`. `src/audio.ts` – WebAudio 합성 사운드
 - `src/poki.ts` – Poki SDK 래퍼(광고 차단 시 안전하게 no-op)
 - `tools/solve.ts` – 레벨 검증 솔버
 

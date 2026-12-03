@@ -9,15 +9,12 @@ export interface Palette {
   accent: number;
 }
 
+// A consistent subterranean palette; chapter hues change only the distant atmosphere.
 export const CHAPTERS: Palette[] = [
-  // 1  Betrayal of the Floor: sand / charcoal / red
-  { top: '#17110d', mid: '#2a1c15', bottom: '#40201b', glowA: 'rgba(244,235,208,0.10)', glowB: 'rgba(230,57,70,0.20)', accent: 0xe63946 },
-  // 2  Spikes & Ceilings: mint / navy / coral
-  { top: '#08142a', mid: '#10264a', bottom: '#1d3557', glowA: 'rgba(224,242,241,0.12)', glowB: 'rgba(255,89,94,0.18)', accent: 0xff595e },
-  // 3  Exit Rebellion: lavender / purple / yellow
-  { top: '#16062c', mid: '#2a0b50', bottom: '#3b0764', glowA: 'rgba(243,232,255,0.12)', glowB: 'rgba(250,204,21,0.16)', accent: 0xfacc15 },
-  // 4  Dissonance & Finale: sunset orange / black / white
-  { top: '#080808', mid: '#1a1109', bottom: '#2b1707', glowA: 'rgba(255,237,213,0.10)', glowB: 'rgba(255,140,50,0.22)', accent: 0xff9a3c },
+  { top: '#040923', mid: '#0c1748', bottom: '#253d89', glowA: 'rgba(40,139,255,0.12)', glowB: 'rgba(108,55,197,0.10)', accent: 0x62e6ff },
+  { top: '#040d25', mid: '#0b2046', bottom: '#20547a', glowA: 'rgba(30,183,221,0.12)', glowB: 'rgba(58,80,185,0.10)', accent: 0x7de8ed },
+  { top: '#090724', mid: '#191344', bottom: '#39317f', glowA: 'rgba(120,65,224,0.12)', glowB: 'rgba(45,99,210,0.10)', accent: 0xc6a0ff },
+  { top: '#070922', mid: '#121a46', bottom: '#303874', glowA: 'rgba(95,85,219,0.12)', glowB: 'rgba(207,130,63,0.08)', accent: 0xffca7b },
 ];
 
 export function chapterOf(levelIndex: number): number {

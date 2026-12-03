@@ -9,7 +9,7 @@ export function text(
   const t = scene.add.text(x, y, str, {
     fontFamily: FONT, fontSize: `${size}px`, color, fontStyle: bold ? 'bold' : 'normal', align: 'center',
   }).setOrigin(0.5);
-  if (glow) t.setShadow(0, 0, glow, 14, true, true);
+  if (glow) t.setShadow(2, 2, '#171b35', 0, true, true);
   return t;
 }
 
@@ -23,20 +23,24 @@ export function button(
   const g = scene.add.graphics();
   const draw = (hover: boolean) => {
     g.clear();
-    g.fillStyle(color, hover ? 0.38 : 0.2);
-    g.fillRoundedRect(-w / 2, -h / 2, w, h, 14);
-    g.lineStyle(3, color, hover ? 1 : 0.85);
-    g.strokeRoundedRect(-w / 2, -h / 2, w, h, 14);
+    g.fillStyle(0x11172e, 1).fillRect(-w / 2 + 4, -h / 2 + 4, w - 8, h);
+    g.fillStyle(hover ? 0x34334f : 0x232940, 1);
+    g.fillRect(-w / 2 + 4, -h / 2, w - 8, h);
+    g.fillRect(-w / 2, -h / 2 + 4, w, h - 8);
+    g.fillStyle(color, hover ? 1 : 0.75).fillRect(-w / 2 + 4, -h / 2, w - 8, 2);
+    g.fillStyle(color, 1).fillRect(-w / 2 + 10, -h / 2 + 10, 3, h - 20);
   };
   draw(false);
-  const t = text(scene, 0, 0, label, size, '#ffffff', '#' + color.toString(16).padStart(6, '0'));
+  const t = text(scene, 0, 0, label, size, '#f3f8ff');
+  const fitLabel = () => t.setScale(Math.min(1, (w - 54) / Math.max(1, t.width)));
+  fitLabel();
   c.add([g, t]);
   c.setSize(w, h);
   c.setInteractive({ useHandCursor: true });
   c.on('pointerover', () => { draw(true); c.setScale(1.04); });
   c.on('pointerout', () => { draw(false); c.setScale(1); });
   c.on('pointerdown', () => { audio.unlock(); audio.sfx('click'); onClick(); });
-  c.setLabel = (s: string) => t.setText(s);
+  c.setLabel = (s: string) => { t.setText(s); fitLabel(); };
   return c;
 }
 

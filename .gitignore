@@ -3,3 +3,13 @@ dist/
 *.zip
 .DS_Store
 *.log
+.npm-cache/
+.env.local
+ios/App/Pods/
+ios/App/App/public/
+ios/App/App/capacitor.config.json
+ios/App/App/GoogleService-Info.plist
+ios/App/App.xcworkspace/xcuserdata/
+**/xcuserdata/
+**/DerivedData/
+native-config/GoogleService-Info.plist

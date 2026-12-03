@@ -8,6 +8,8 @@ const row = (en: string, fr: string, it: string, de: string, es: string, tr: str
   ({ en, fr, it, de, es, tr, pt, ru, zh, ja, ko });
 
 const D = {
+  play: row('PLAY', 'JOUER', 'GIOCA', 'SPIELEN', 'JUGAR', 'OYNA', 'JOGAR', 'ИГРАТЬ', '开始游戏', 'ゲーム開始', '게임 시작'),
+  levelSelect: row('Level select', 'Choix du niveau', 'Scegli livello', 'Levelauswahl', 'Elegir nivel', 'Bölüm seç', 'Selecionar fase', 'Выбор уровня', '选择关卡', 'ステージ選択', '레벨 선택'),
   title: row('NEON TRICKSTER', 'NEON TRICKSTER', 'NEON TRICKSTER', 'NEON TRICKSTER', 'NEON TRICKSTER', 'NEON TRICKSTER', 'NEON TRICKSTER', 'НЕОН ТРИКСТЕР', '霓虹捣蛋鬼', 'ネオン・トリックスター', '네온 트릭스터'),
   tagline: row('Nothing here plays fair.', "Rien ici n'est équitable.", 'Qui niente è giusto.', 'Hier spielt nichts fair.', 'Aquí nada es justo.', 'Burada hiçbir şey adil değil.', 'Nada aqui é justo.', 'Здесь всё нечестно.', '这里没有公平可言。', 'ここに公平なものはない。', '여기엔 공정한 건 없다.'),
   level: row('Level', 'Niveau', 'Livello', 'Level', 'Nivel', 'Seviye', 'Fase', 'Уровень', '关卡', 'レベル', '레벨'),
@@ -87,11 +89,32 @@ const D = {
   sound: row('Sound', 'Son', 'Audio', 'Ton', 'Sonido', 'Ses', 'Som', 'Звук', '声音', 'サウンド', '사운드'),
   on: row('ON', 'ON', 'ON', 'AN', 'ON', 'AÇIK', 'ON', 'ВКЛ', '开', 'ON', '켜짐'),
   off: row('OFF', 'OFF', 'OFF', 'AUS', 'OFF', 'KAPALI', 'OFF', 'ВЫКЛ', '关', 'OFF', '꺼짐'),
+  shopPrivacy: row("Store & privacy", "Boutique et confidentialité", "Negozio e privacy", "Shop & Datenschutz", "Tienda y privacidad", "Mağaza ve gizlilik", "Loja e privacidade", "Магазин и приватность", "商店与隐私", "ストアとプライバシー", "상점 및 개인정보"),
+  removeAds: row("Remove forced ads", "Retirer les pubs forcées", "Rimuovi annunci forzati", "Zwangswerbung entfernen", "Quitar anuncios forzados", "Zorunlu reklamları kaldır", "Remover anúncios forçados", "Убрать обязательную рекламу", "移除强制广告", "強制広告を削除", "강제 광고 제거"),
+  restorePurchases: row("Restore purchases", "Restaurer les achats", "Ripristina acquisti", "Käufe wiederherstellen", "Restaurar compras", "Satın alımları geri yükle", "Restaurar compras", "Восстановить покупки", "恢复购买", "購入を復元", "구매 복원"),
+  adsRemoved: row("Forced ads removed", "Pubs forcées retirées", "Annunci forzati rimossi", "Zwangswerbung entfernt", "Anuncios forzados quitados", "Zorunlu reklamlar kaldırıldı", "Anúncios forçados removidos", "Обязательная реклама убрана", "已移除强制广告", "強制広告を削除しました", "강제 광고 제거 완료"),
+  optionalAdsRemain: row("Optional rewarded ads remain.", "Les pubs récompensées restent.", "Restano gli annunci a premio.", "Optionale Belohnungswerbung bleibt.", "Se mantienen los anuncios con premio.", "İsteğe bağlı ödüllü reklamlar kalır.", "Anúncios opcionais com prêmio ficam.", "Реклама за награду остаётся.", "保留自选奖励广告。", "任意のリワード広告は残ります。", "선택형 보상 광고는 유지됩니다."),
+  privacySettings: row("Privacy settings", "Confidentialité", "Impostazioni privacy", "Datenschutz", "Privacidad", "Gizlilik ayarları", "Privacidade", "Приватность", "隐私设置", "プライバシー設定", "개인정보 설정"),
+  analyticsOption: row("Gameplay analytics", "Statistiques de jeu", "Statistiche di gioco", "Spielstatistik", "Estadísticas de juego", "Oyun analizi", "Estatísticas de jogo", "Аналитика игры", "游戏分析", "ゲーム分析", "게임 이용 분석"),
+  analyticsDescription: row("Optional: share gameplay events with Google Analytics.", "Facultatif : événements de jeu à Google Analytics.", "Facoltativo: eventi di gioco a Google Analytics.", "Optional: Spielereignisse an Google Analytics.", "Opcional: eventos de juego a Google Analytics.", "İsteğe bağlı: Google Analytics ile oyun verisi.", "Opcional: eventos para o Google Analytics.", "Необязательно: события в Google Analytics.", "可选：向Google Analytics分享游戏事件。", "任意：プレイ情報をGoogle Analyticsに送信。", "선택: 플레이 기록을 Google Analytics에 전송합니다."),
+  adsPrivacy: row("Ad privacy options", "Confidentialité des pubs", "Privacy degli annunci", "Werbedatenschutz", "Privacidad de anuncios", "Reklam gizliliği", "Privacidade dos anúncios", "Приватность рекламы", "广告隐私选项", "広告のプライバシー設定", "광고 개인정보 설정"),
+  privacyPolicy: row("Privacy policy", "Politique de confidentialité", "Informativa privacy", "Datenschutzerklärung", "Política de privacidad", "Gizlilik politikası", "Política de privacidade", "Политика конфиденциальности", "隐私政策", "プライバシーポリシー", "개인정보처리방침"),
+  support: row("Support", "Assistance", "Assistenza", "Hilfe", "Soporte", "Destek", "Suporte", "Поддержка", "客户支持", "サポート", "고객지원"),
+  back: row("Back", "Retour", "Indietro", "Zurück", "Volver", "Geri", "Voltar", "Назад", "返回", "戻る", "돌아가기"),
+  storeBusy: row("Please wait…", "Veuillez patienter…", "Attendi…", "Bitte warten…", "Espera…", "Lütfen bekleyin…", "Aguarde…", "Подождите…", "请稍候…", "お待ちください…", "잠시 기다려 주세요…"),
+  purchaseCancelled: row("Purchase cancelled.", "Achat annulé.", "Acquisto annullato.", "Kauf abgebrochen.", "Compra cancelada.", "Satın alma iptal edildi.", "Compra cancelada.", "Покупка отменена.", "已取消购买。", "購入をキャンセルしました。", "구매를 취소했습니다."),
+  purchasePending: row("Awaiting purchase approval.", "En attente de validation.", "In attesa di approvazione.", "Kauf wartet auf Genehmigung.", "Compra pendiente de aprobación.", "Satın alma onayı bekleniyor.", "Aguardando aprovação.", "Ожидание подтверждения.", "等待购买批准。", "購入の承認待ちです。", "구매 승인을 기다리고 있습니다."),
+  noPurchase: row("No purchase found for this account.", "Aucun achat pour ce compte.", "Nessun acquisto per questo account.", "Kein Kauf für dieses Konto gefunden.", "No hay compras en esta cuenta.", "Bu hesapta satın alma bulunamadı.", "Nenhuma compra nesta conta.", "Покупки этого аккаунта не найдены.", "此账户没有购买记录。", "このアカウントの購入はありません。", "이 계정의 구매 내역이 없습니다."),
+  storeUnavailable: row("Unavailable now. Please try again later.", "Indisponible. Réessayez plus tard.", "Non disponibile. Riprova più tardi.", "Nicht verfügbar. Später versuchen.", "No disponible. Inténtalo más tarde.", "Kullanılamıyor. Sonra tekrar deneyin.", "Indisponível. Tente mais tarde.", "Недоступно. Попробуйте позже.", "暂不可用，请稍后重试。", "利用できません。後でもう一度。", "지금은 이용할 수 없습니다. 나중에 다시 시도해 주세요."),
 } as const;
 
 export type Key = keyof typeof D;
 
 export let lang: Lang = save.lang && (LANGS as readonly string[]).includes(save.lang) ? save.lang : langFromTag(navigator.language);
+
+export function hydrateLanguage(): void {
+  if (save.lang && (LANGS as readonly string[]).includes(save.lang)) lang = save.lang;
+}
 
 export function t(k: Key): string { return D[k][lang]; }
 

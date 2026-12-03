@@ -1,4 +1,6 @@
 import type { Lang } from './langs';
+import { Capacitor } from '@capacitor/core';
+import { Preferences } from '@capacitor/preferences';
 
 export interface SaveData {
   unlocked: number;                 // highest unlocked level index (0-based)
@@ -6,6 +8,7 @@ export interface SaveData {
   bestTime: Record<number, number>;
   muted: boolean;
   lang?: Lang;
+  analyticsConsent?: boolean;
 }
 
 const KEY = 'neon-trickster.v1';
@@ -21,6 +24,21 @@ function load(): SaveData {
 
 export const save: SaveData = load();
 
+let pending = Promise.resolve();
+export async function hydrateSave(): Promise<void> {
+  if (!Capacitor.isNativePlatform()) return;
+  try {
+    const { value } = await Preferences.get({ key: KEY });
+    if (value) Object.assign(save, JSON.parse(value));
+    else await Preferences.set({ key: KEY, value: JSON.stringify(save) });
+  } catch { /* Retain the local save when native storage is unavailable. */ }
+}
+
 export function persist(): void {
-  try { localStorage.setItem(KEY, JSON.stringify(save)); } catch { /* ignore */ }
+  const value = JSON.stringify(save);
+  try { localStorage.setItem(KEY, value); } catch { /* ignore */ }
+  if (Capacitor.isNativePlatform()) {
+    pending = pending.catch(() => {}).then(() => Preferences.set({ key: KEY, value }));
+    void pending.catch(() => {});
+  }
 }

@@ -1,8 +1,16 @@
 import Phaser from 'phaser';
 import { BootScene } from './scenes/BootScene';
+import { TitleScene } from './scenes/TitleScene';
 import { MenuScene } from './scenes/MenuScene';
 import { GameScene } from './scenes/GameScene';
 import { W, H } from './sim';
+import { audio } from './audio';
+import { platform } from './platform';
+
+window.addEventListener('neon:app-state', (event: Event) => {
+  const { isActive } = (event as CustomEvent<{ isActive: boolean }>).detail;
+  audio.setSuspended(!isActive || platform.adActive);
+});
 
 // `?thumb=1` renders store thumbnails frame by frame (see submission/): keep the WebGL buffer readable and expose the game.
 const THUMB = new URLSearchParams(window.location.search).has('thumb');
@@ -14,12 +22,12 @@ const game = new Phaser.Game({
   height: H,
   backgroundColor: '#0b0e2e',
   scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH },
-  render: { antialias: true, powerPreference: 'high-performance', pixelArt: false, preserveDrawingBuffer: THUMB },
+  render: { antialias: false, powerPreference: 'high-performance', pixelArt: true, preserveDrawingBuffer: THUMB },
   input: { activePointers: 3, touch: { capture: true }, keyboard: { capture: [37, 38, 39, 40, 32] } },
   fps: { target: 60 },
   audio: { noAudio: true },
   banner: false,
-  scene: [BootScene, MenuScene, GameScene],
+  scene: [BootScene, TitleScene, MenuScene, GameScene],
 });
 
 if (THUMB) (window as unknown as { __game: Phaser.Game }).__game = game;

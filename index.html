@@ -9,7 +9,7 @@
   <style>
     html, body { margin: 0; padding: 0; width: 100%; height: 100%; background: #0b0e2e; overflow: hidden; overscroll-behavior: none; }
     body { touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
-    #game { position: fixed; inset: 0; width: 100%; height: 100%; }
+    #game { position: fixed; inset: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px); }
     #game canvas { display: block; }
     #rotate {
       display: none; position: fixed; inset: 0; z-index: 10; background: #0b0e2e; color: #fff;
@@ -20,8 +20,8 @@
     @keyframes rot { 0%, 15% { transform: rotate(0deg); } 60%, 100% { transform: rotate(90deg); } }
     @media (orientation: portrait) and (max-width: 900px) { #rotate { display: flex; } }
   </style>
-  <script src="https://game-cdn.poki.com/scripts/v2/poki-sdk.js"></script>
-  <link rel="icon" href="data:,">
+  <link rel="icon" type="image/png" href="./icons/app-icon.png">
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
 </head>
 <body>
   <div id="game"></div>

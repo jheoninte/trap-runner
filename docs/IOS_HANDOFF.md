@@ -1,3 +1,5 @@
+> 2026-12-03 업데이트: 아래 문서는 이전 기획·초기 상태 기록입니다. 현재 서비스 등록·구현 상태는 [IOS_SERVICE_SETUP.md](IOS_SERVICE_SETUP.md), Mac 실행 순서는 [MAC_START.md](MAC_START.md)를 먼저 확인하세요.
+
 # Neon Trickster — iOS 캐주얼 버전 인수인계 지침서
 
 브랜치: `ios-casual` (웹/Poki 버전은 `main`에 그대로 두고, 이 브랜치에서 iOS용으로 발전시킨다)

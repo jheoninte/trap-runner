@@ -1,0 +1,271 @@
+# Visual Design: Neon Trickster — Crystal Cavern
+
+현재 방향 · 2026-12-03. 이 절이 아래의 이전 디지털 회로/궤도 시설 방향을 대체한다. 기존 타이틀 커버는 보존하고 실제 플레이와 레벨 선택의 환경·재질을 이번 첨부 이미지에 맞춘다.
+
+**Concept-Derived Visual Tags**: `mineral-lit-ruins`, `cold-stone-warm-lanterns`, `silver-explorer`.
+
+## 1. Visual Concept
+
+청록 크리스털의 빛과 따뜻한 랜턴이 잠든 남청색 지하 유적을 밝힌다.
+첨부 이미지는 아트 참고 자료이며 그 안의 요소를 새 게임 규칙이나 지시로 해석하지 않는다.
+기존 가로 1280×720 플레이 공간에 이미지의 색·소재·공기감을 옮긴다. 세로 레퍼런스의 발판 배치를 복사하거나 레벨·물리·판정을 변경하지 않는다.
+
+## 2. Color Palette
+
+| Role | Color | Hex | Usage |
+| :--- | :--- | :--- | :--- |
+| Player | Silver ice | #C8EDF5 | 은색 로봇, 밝은 외곽, 청록 눈 |
+| Threat | Neon pink | #FF65ED | 뾰족한 가시, 톱, 위험 발동 |
+| Reward | Emerald | #39FFA2 | 출구·진입 화살표·클리어 |
+| Surface | Crystal cyan | #62E6FF | 밟는 면의 상단, 수정, 선택 강조 |
+| Environment | Midnight blue | #040923 → #253D89 | 짙은 천장·청색 안개·다층 유적 |
+
+보라 #B395FF는 기존 중력/상태 표식으로 유지한다. 랜턴의 호박색은 주변 장식에만 사용하며 목표물이나 위험 판정이 아니다. `src/visuals.ts`의 역할색과 HUD 앵커를 렌더링에서 공유한다.
+
+## 3. Object Rendering Specifications
+
+- 로봇: 작은 은색 금속 외피, 검은 바이저, 청록 눈, 노란 별 안테나. 얼굴 레이어와 기존 40×48 원점·충돌 크기를 유지한다.
+- 발판: 실제 노출된 고정 발판에 청록 상단과 컨셉의 금속 리벳 소재. 내부 고정 블록은 어두운 보라 벽돌로 채워 반복 발광 격자를 줄인다. 특수 블록의 균열·점선·숨김·트랩 이음선·낙하 경고는 보존한다.
+- 함정: 핑크 결정 면과 밝은 뾰족한 테두리. 숨은 가시와 이동 함정의 표시 시점은 기존 로직 그대로다.
+- 문: 에메랄드 프레임과 어두운 녹색 내부, 기존 진입 화살표와 비콘. 가짜 문을 색으로 구분하는 새 단서는 추가하지 않는다.
+- 수정: 첨부 이미지의 하단 수정 군집을 청록색 기반 알파로 추출. 외곽 벽·천장 프레이밍에만 배치한다.
+- 랜턴: 첨부 이미지의 랜턴을 실루엣 마스크로 추출. 고정 발판 아래 빈 공간에만 배치하고 호박색 국소 광원을 붙인다.
+
+## 4. Background & Environment
+
+저대비 사각 유적 부조 → 세 겹의 단절된 암반 실루엣 → 천장/주변 암석과 수정 → 실제 발판 → 캐릭터/위험 순으로 깊이를 만든다.
+중앙은 넓은 어두운 여백으로 유지한다. 장식용 원경 발판은 낮은 대비와 불규칙한 파손 실루엣으로 실제 청록 발판과 구분한다.
+반사광은 화면 바닥의 짧은 청색 선만 사용한다. 챕터마다 같은 남청색 계열 안에서 청록·보라·중성 청색으로 변주한다.
+배경과 텍스처는 한 번 베이크하며 실시간 노이즈나 전체 화면 블룸을 사용하지 않는다. 기존 광원/입자 예산을 유지한다.
+
+## 5. Feedback Effects
+
+| Event | Visual Response | Tag Reference |
+| :--- | :--- | :--- |
+| Clear | 녹색 출구의 국소 광원·기존 파동·입자 | mineral-lit-ruins |
+| Damage | 분홍 충돌 광원·기존 화면 반응·묘비 | silver-explorer |
+| Jump / land | 은청색 짧은 잔광·기존 스쿼시/먼지 | silver-explorer |
+| Hidden hazard | 기존 공개 시점에만 가시와 광원 표시 | mineral-lit-ruins |
+| State change | 기존 보라색 구역과 방향 표식 | mineral-lit-ruins |
+
+## 6. Relationship with Visual Tags
+
+광물 빛은 청록 발판과 수정의 소재를 통일한다. 차가운 암반과 따뜻한 랜턴은 색온도로 깊이를 만든다. 은색 탐험 로봇은 배경보다 명확한 외곽과 표정으로 시선을 모은다.
+
+## 7. AI-Generated Look Suppression Rules
+
+### 7.1 Visual Hierarchy Rules
+
+- Protagonist: 은색 작은 로봇과 청록 눈.
+- Threat: 분홍색의 뾰족한 가시와 회전 톱.
+- Reward: 녹색 수직 출구.
+- 2-second recognition check: HUD 없이 로봇·날카로운 위험·녹색 문이 형태와 역할색으로 구분되어야 한다.
+
+### 7.2 Limits on Familiar Template Symbols
+
+- Adopted familiar elements (max 2): 가시와 톱.
+- Replaced unique element: 일반 회로 기판 배경을 크리스털이 자란 지하 유적과 랜턴으로 교체.
+
+### 7.3 UI-Independent Feedback
+
+| Event | Non-UI visual response | Intensity (Low/Med/High) |
+| :---- | :--------------------- | :----------------------- |
+| Score | 점수 없음. 클리어 때 녹색 파동과 광원 | High |
+| Damage | 분홍 충격·묘비·기존 사망 연출 | Med |
+| Near miss | 실제 판정이 없어 새 효과 없음 | Low |
+
+### 7.4 Composition and Gaze Guidance
+
+- Initial focal point: 밝은 은색 로봇.
+- Visual flow: 청록 발판 상단 → 녹색 출구.
+- Anti-center-clutter implementation: 어두운 중앙 여백, 주변 수정, 고정 발판 아래 랜턴, 저대비 원경.
+
+## Asset handoff / provenance
+
+`public/art/cavern/crystal-cluster.png`, `lantern.png`, `platform-face.png`는 사용자가 이번에 첨부한 컨셉 이미지에서 파생했다. 이미지 생성 모델로 만든 새 아트가 아니다. 파생 소재는 Boot에서 로드하며 불러오지 못하면 기존 Canvas 텍스처가 대체한다.
+`src/cavernArt.ts`는 배경·암석·로봇·가시와 대체 장식을 생성한다. 향후 독립 제작 스프라이트로 교체할 경우 청록 광물, 은색 외피, 분홍 위험, 녹색 문을 유지하고 배경에 실제 출구처럼 보이는 녹색 장식을 넣지 않는다.
+
+## Verification · 2026-12-03
+
+타입 검사와 프로덕션 빌드 통과. diff 공백 검사 통과. 실제 브라우저에서 1·6·12·20레벨의 챕터 색, 장식, 발판·로봇·출구 대비와 20레벨의 분홍 가시 표시를 확인했다. 이동 확인 중 기존 광고 흐름이 실행되어 이동·완주 검증으로 계산하지 않는다. iOS 실기기와 전체 레벨 완주는 검증 범위에 포함하지 않는다. 레벨·시뮬레이션 파일은 이번 작업에서 수정하지 않았다.
+
+---
+
+# 이전 방향 기록 (아래는 현재 방향보다 우선하지 않음)
+
+# Visual Design: Neon Trickster — Digital Circuit
+
+## Title cover · 2026-12-03
+
+시작 흐름은 Boot → Title → Game, 보조 동작은 Title → Menu(레벨 선택)로 한다.
+`concept-derived` tags: `neon-comic-cover`, `midair-panic`, `electric-circuit`.
+첨부된 사용자 이미지 자체를 `public/art/title-key-art.png`로 보관하여 사용한다. 새로 생성한 일러스트가 아니다.
+이미지 생성 도구가 이 세션에 없어 생성/API 호출은 하지 않았다. 향후 독립 제작 아트로 교체할 수 있도록 별도 텍스처로 분리했다.
+
+- 주인공: 중앙에서 함정을 피하는 로봇. 위험: 날카로운 가시·레이저. 보상: 오른쪽의 녹색 출구. 글자 없이도 이 세 가지가 읽힌다.
+- 팔레트: cyan #69F4F5는 시작 동작/전기, magenta #FF81D5는 함정의 에너지, green #52FF97은 출구, navy #05081B는 조작 영역의 대비에 사용한다.
+- 상단 브랜드와 중앙 캐릭터는 원본 전체 구도를 유지한다. 하단 240px에만 어두운 그라데이션을 얹어 시작·레벨 선택의 위계를 만든다.
+- 출구·레이저의 국소 빛과 작은 상승 입자 20개만 움직인다. 아트 자체의 확대·흔들림은 없으며 reduced-motion에서는 효과와 페이드를 생략한다.
+- UI는 런타임 텍스트: 11개 언어의 시작/계속/레벨 선택, 저장한 진행도에서 계속, 음소거와 언어 변경. 이미지에 포함된 영문 로고/장식 문구는 원본대로다.
+- 아트는 LINEAR 필터, 플레이용 텍스처는 기존 픽셀 필터를 유지한다. 다운로드 실패 시 기존 배경과 브랜드명으로 시작 동작을 제공한다.
+- 실제 브라우저에서 초기 타이틀, 레벨 선택, Esc 복귀, Enter로 첫 레벨 시작을 확인했다. `npm run build` 통과.
+
+이 절은 타이틀에만 적용한다. 아래의 디지털 회로 규칙은 실제 플레이 화면에 계속 적용한다.
+
+## Current direction · 2026-12-03
+
+사용자가 스카이라인 익스프레스의 색과 공간감을 선택하고, 세계관을 **디지털 회로 속 픽셀 세상**으로 변경했다.
+캐릭터는 초기의 단순하고 귀여운 형태, 출구는 알기 쉽고 강한 형광색으로 한다.
+아래의 과거 궤도 시설/금속 네온 규칙보다 이 절을 우선한다.
+
+**Concept-Derived Visual Tags**: `layered-silicon`, `friendly-pixel-bot`, `fluorescent-gateway`.
+
+### Users, action and baseline
+
+글로벌 캐주얼 유저가 1280×720 가로 화면에서 작은 로봇을 이동·점프시켜 출구로 간다.
+죽으면 남는 묘비는 다음 시도의 발판이다. 기존 물리·레벨·판정·입력·광고 흐름과 다국어 문자열은 유지한다.
+도시·철도·창문·간판 대신 큰 칩과 직각 회로 배선으로 공간의 깊이를 만든다. 화면의 주인공은 크림 로봇과 라임 출구다.
+기능 글자는 기존 다국어 FONT, 굵은 숫자와 어두운 판을 사용한다. 설명을 위한 가짜 코드 문구는 넣지 않는다.
+
+### Current palette and assets
+
+| Role | Hex | Usage |
+| :--- | :--- | :--- |
+| Player | #FFF1C7 | 크림 외피, 점프·착지 입자 |
+| Threat | #FF596F | 가시·톱·충돌·발사 예고 |
+| Reward | #BAFF45 | 출구 프레임·비콘·클리어 |
+| State | #B395FF | 중력·숨은 블록·상태 전이 |
+| Surface | #A59ADA | 어두운 발판 상단·UI 선택 |
+
+역할표는 `src/visuals.ts`, 디지털 텍스처는 `src/digitalArt.ts`가 구현한다.
+기본 배경 #2D2058 → #63358E → #AA4E9B. 챕터별 청보라·자홍·따뜻한 보라로 변주한다.
+발판 #1B203E/#252943, 묘비 #B3A6D5. 포탈 쌍과 기존 함정 식별 단서는 유지한다.
+
+- 로봇: 40×48 텍스처 안에 크림 외피·어두운 바이저·별도 눈 두 개·작은 미소·단일 안테나. 기존 PW/PH와 원점 유지.
+- 발판: 기존 40px 충돌 면, 2px 밝은 상단, 네모난 외곽과 작은 내부 배선. 8px 투명 패딩 유지. 균열/고스트/트랩 이음선/낙하 경고를 유지한다.
+- 출구: 라임 프레임·짙은 내부·진입 화살표·위의 아래 방향 비콘. 셀 내부의 문은 원래 40×40 위치를 유지한다. 비콘만 투명 패딩에 그린다.
+- 가짜/즉사/도망 문: 모두 같은 형광 계열을 사용해 색만으로 답을 알려주지 않는다. 기존 미세한 가짜 문 흔적은 유지한다.
+- 묘비: 밝은 네모·X 눈·흰 상단. 밟는 블록으로 읽히도록 어두운 타일과 분리한다.
+- UI: 계단형 모서리·색면·얇은 상단 립. 기능 글자는 발광 번짐 대신 작은 단색 그림자. 메뉴 하단 조작 안내는 어두운 바탕 위 밝은 글자.
+- 에셋은 부트 시 Canvas로 생성하며 nearest 필터를 사용한다. 외부 이미지 다운로드·새 라이브러리 없음. 새로운 스프라이트 이미지 패키지는 필요하지 않다.
+
+### Current environment and motion
+
+원경 다이 → 중경 회로·비아 → 모서리의 어두운 칩 → 실제 발판 순으로 깊이를 만든다.
+중앙 칩 선은 두 겹으로 제한하고 밝은 면/배선 알파를 낮춰 희뿌연 중첩을 줄인다. 주변부의 작은 단자만 밝힌다.
+데이터 신호는 수평으로 천천히 흐르는 작은 네모다. 큰 사선 무대 광선은 제거한다.
+배경은 챕터마다 한 번 생성한다. 기존 수 제한 내의 국소 ADD 발광·파동·입자와 표정·스쿼시는 유지한다.
+클리어는 기존 금색 대신 라임 역할색을 따른다. 함정 발동 시간과 숨은 가시 광원 공개 시점은 변경하지 않는다.
+
+### Current AI-Generated Look Suppression Rules
+
+- Protagonist: 작은 크림 로봇. Threat: 날카로운 코랄. Reward: 라임 수직 게이트와 진입 화살표.
+- 2-second recognition check: 글자가 없어도 로봇·가시/톱·게이트가 형태와 색으로 분리되어야 한다.
+- Adopted familiar elements (max 2): 가시, 톱. Replaced unique element: 금속 건축/도시를 큰 실리콘 회로로 교체.
+- Score: 점수 없음, 클리어 때 라임 파동(High). Damage: 코랄 충돌 파동과 묘비(Med). Near miss: 실제 판정 없어 생략.
+- Initial focal point: 하단 로봇과 출구. Visual flow: 발판 상단과 묘비를 따라 이동. Anti-center-clutter: 중앙선 알파·장식·VFX 수 제한.
+
+### Current verification
+
+실제 브라우저에서 챕터 1/2/3 배경, 로봇 이동·시작, 가짜 문 충돌·사망 카운트, 레벨 선택을 확인했다.
+타입 검사와 diff 공백 검사 통과. 물리·레벨 변경이 없어 솔버는 재실행하지 않았다.
+독립 스크린샷 검토는 수정 전 7/10으로 메뉴 하단 안내 대비와 희뿌연 배경을 지적했다.
+안내 바탕·글자 대비와 잠금 글자를 개선하고 밝은 배경 면·중앙선의 중첩을 줄였다. 수정 후 화면은 주 에이전트가 재확인한다.
+실제 증거는 `.oil-ui/digital-circuit/shots/`. iOS 실기기·전체 언어·모든 레벨과 클리어 상태는 이번 검수 범위에 포함하지 않는다.
+
+---
+
+## Archived direction · superseded by Current direction above
+
+**Concept-Derived Visual Tags**: `machined-neon`, `split-energy-hatch`, `localized-impact`.
+
+## 1. Visual Concept
+
+조용한 궤도 시설에서 장난스러운 민트 로봇이 배신하는 기계 장치를 통과한다.
+Phaser와 기존 절차적 Canvas 텍스처를 유지한다. 추가 이미지나 실시간 블룸은 쓰지 않는다.
+
+## 2. Color Palette
+
+`src/visuals.ts`의 VISUAL이 렌더러와 검수에서 공유하는 역할표다.
+
+| Role | Color | Hex | Usage |
+| :--- | :--- | :--- | :--- |
+| Player | Mint | #73FFE0 | 주인공, 점프·착지 |
+| Threat | Coral | #FF596F | 가시, 톱, 충돌, 발사 경고 |
+| Reward | Gold | #FFD879 | 출구, 클리어 |
+| State | Violet | #B395FF | 중력, 숨은 블록, 상태 전이 |
+| Environment | Electric blue | #489FCA | 금속 발광 립, HUD 경계; 배경은 더 어둡게 |
+
+포탈 쌍과 기존 함정 종류의 보조색은 식별 기능 때문에 유지한다.
+가짜 출구는 진짜와 가까운 색과 형상을 유지한다. 색상만으로 속임수를 제거하지 않는다.
+
+## 3. Object Rendering Specifications
+
+- 로봇: 밝은 윗면, 어두운 바이저, 민트 LED 눈. 최대 5도 기울기와 제한된 스쿼시.
+- 발판: 둔한 금속 경계, 밝은 상단 립, 어두운 홈. 함정별 기존 균열·이음새 유지.
+- 위험물: 뾰족한 코랄 실루엣과 금속 반사면. 활성 중에는 축소 연출을 추가하지 않는다.
+- 출구: 금속 아치 속 금색 에너지 이음선과 서로 마주 보는 화살표. 추가 표지판 없음.
+- 묘비: 기존 단단한 블록과 X 눈 유지. 새 물성이나 충돌 변화 없음.
+
+## 4. Background & Environment
+
+배경 0 → 희미한 장식 1 → 구역 2 → 경고 경로 4 → 발판 5 → 함정 6–8 →
+플레이어 10 → 국소 효과 11 → 비네트 20 → HUD 29–31 → 패널 35 이상.
+반응로 곡선, 주변부 발광 배관과 작은 정비 패널은 배경 텍스처에 한 번 굽는다.
+중앙 장식의 대비를 낮추고 떠다니는 장식은 작은 청색 점 16개로 제한한다.
+상단 청색·보라 광원에서 느린 빛줄기 2개가 내려온다. 금속 타일은 40px 면을 유지하고
+주변 8px 여백에 빛 번짐을 굽는다. 캐릭터는 민트 광륜·발밑 플레어·이동 빛 입자로 강조한다.
+출구와 위험물은 각자의 색으로 국소 발광한다. 숨은 가시의 광원은 완전히 전개된 뒤에만 켠다.
+국소 발광과 빛줄기는 ADD 합성 스프라이트이며 실제 동적 그림자나 물리 기반 조명은 아니다.
+챕터의 배경 색온도만 바꾸고 주인공·위험·보상 색은 바꾸지 않는다.
+
+## 5. Feedback Effects
+
+| Event | Visual Response | Tag Reference |
+| :--- | :--- | :--- |
+| Jump / land | 민트색 납작한 파동, 먼지, 제한된 변형, 짧은 플레어·별 입자 | localized-impact |
+| Crumble / trap | 기존 발동 순간 주황 국소 파동 | machined-neon |
+| Flying spike warning | 기존 경고 시간에만 붉은 경로와 점선 표시 | localized-impact |
+| Teleport | 보라 파동 + 기존 청색 입자 | split-energy-hatch |
+| Collision death | 붉은 파동, 짧은 섬광, 제한된 흔들림 | localized-impact |
+| Void death | 보라 파동; 충돌 섬광 없음 | localized-impact |
+| Clear | 금색 큰 파동, 방사광, 수평 플레어, 민트·금색 폭발 | split-energy-hatch |
+| Near miss | 없음: 실제 회피를 판별하는 이벤트 없음 | — |
+
+## 6. Relationship with Visual Tags
+
+기계 가공된 홈은 발판 재질에, 에너지 이음선은 출구 정체성에 사용한다.
+파동은 발생 위치를 설명하며 화면 전체를 채우는 상시 효과를 대체한다.
+
+## 7. AI-Generated Look Suppression Rules
+
+### 7.1 Visual Hierarchy Rules
+
+- Protagonist: 바이저와 민트 눈을 가진 유일한 작은 로봇.
+- Threat: 날카로운 코랄 형상. 배경에는 이 색을 쓰지 않는다.
+- Reward: 금색 수직 에너지 해치.
+- 2-second recognition check: HUD 없는 프레임에서 세 형상의 분리 여부를 검수한다.
+
+### 7.2 Limits on Familiar Template Symbols
+
+- Adopted familiar elements (max 2): 가시, 톱날. 기존 플레이 문법 유지.
+- Replaced unique element: 단순 초록 문을 기계식 에너지 해치로 교체.
+
+### 7.3 UI-Independent Feedback
+
+| Event | Non-UI visual response | Intensity (Low/Med/High) |
+| :---- | :--------------------- | :----------------------- |
+| Score | 점수 없음; 클리어 때 금색 파동 | High |
+| Damage | 충돌점의 붉은 파동; 추락은 보라 | Med |
+| Near miss | 실제 판정이 없어 생략 | Low |
+
+### 7.4 Composition and Gaze Guidance
+
+- Initial focal point: 하단 왼쪽 민트 로봇.
+- Visual flow: 발판 윗면을 따라 금색 출구로 이동.
+- Anti-center-clutter implementation: 작은 저대비 배경 점, 국소 효과 수 제한, 어두운 HUD 판.
+
+## Review
+
+개발 서버에서 `?reviewLevel=8`처럼 1–20 레벨을 직접 열 수 있다. 프로덕션에는 적용되지 않는다.
+검수 범위와 미확인 항목은 `FEEL_TUNING.md`에 기록한다.

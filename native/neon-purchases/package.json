@@ -1,0 +1,9 @@
+{
+  "name": "@neon-trickster/purchases",
+  "version": "1.0.0",
+  "description": "Neon Trickster StoreKit 2 non-consumable purchases",
+  "private": true,
+  "license": "UNLICENSED",
+  "capacitor": { "ios": { "src": "ios" } },
+  "peerDependencies": { "@capacitor/core": ">=8.0.0" }
+}

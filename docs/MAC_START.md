@@ -1,0 +1,51 @@
+# Mac에서 이어 시작하기
+
+GitHub의 `ios-casual` 브랜치에서 현재 게임·iOS 프로젝트·서비스 연동 코드·제공된 아이콘을 받는다.
+
+```sh
+git clone --branch ios-casual https://github.com/jheoninte/trap-runner.git
+cd trap-runner
+```
+
+이미 Mac에 이 저장소가 있다면 작업 내용을 보존한 뒤 `git switch ios-casual`과 `git pull --ff-only origin ios-casual`로 갱신한다. 소스 ZIP도 별도 인계본으로 사용할 수 있다.
+
+필요 환경: Node.js 22 이상, Xcode와 iOS SDK, Ruby/Bundler 및 CocoaPods. Apple Developer 팀은 INTEREST LLC. (`79978S7426`).
+
+## 첫 실행
+
+1. Firebase 콘솔에서 **Neon Trickster iOS**의 `GoogleService-Info.plist`를 내려받아 프로젝트의 `native-config/`에 넣는다. 상세 주소와 기대 ID는 그 폴더 README에 있다.
+2. 프로젝트 루트에서:
+
+```sh
+npm ci
+npm run build
+npx cap copy ios
+npm run ios:prepare
+bundle install
+bundle exec pod install --project-directory=ios/App --repo-update
+npm run mac:check
+npm run ios:open
+```
+
+`ios/App/App.xcworkspace`를 연다. `.xcodeproj`만 열면 Pods가 연결되지 않는다. Xcode에서 해당 팀의 기존 계정으로 로그인하고, 실제 기기를 선택해 서명·실행한다. 인증서/개인키는 ZIP에 포함하지 않았다.
+
+현재 CocoaPods 프로젝트는 설치한 플러그인의 SDK 버전에 고정되어 있다. Google은 2026-12-02 이후 새 Google Mobile Ads SDK를 CocoaPods에 게시하지 않으므로, 이후 SDK 업그레이드는 SPM 전환을 검토한다. 이번 네이티브 의존성 설치 성공은 Mac에서 확인해야 한다.
+
+## 실기기 확인 순서
+
+- 일시정지 → 상점 및 개인정보에서 StoreKit 현지 가격 표시.
+- Sandbox 구매 성공, 취소, Ask to Buy 보류, 구매 복원, 재설치·재실행·오프라인·환불에 따른 권한 확인.
+- 광고 제거 전/후 강제 광고 차단. 선택형 보상 광고는 구매 후에도 유지.
+- 기본 Google 테스트 광고로 미리보기/스킵 완료, 중도 종료, 오프라인, 백그라운드 복귀 확인. 광고가 닫히기 전 게임이 재개되면 안 된다.
+- UMP 유럽 메시지와 거부 선택, 앱 내 개인정보 설정에서 선택 재설정 확인. 미국 주 규제 메시지와 최종 SDK 데이터 공개도 검토.
+- 분석 수집은 기본 꺼짐. 설정에서 동의 후 Xcode 실행 인수 `-FIRDebugEnabled`로 GA4 DebugView에서 이벤트 확인. 동의를 끄면 추가 전송이 중단돼야 한다.
+- 개인정보 링크·고객지원 링크, 소리·진동·저장·클립 공유를 iPhone에서 점검.
+- Xcode Archive → Validate → TestFlight 업로드. 이후 실제 기기 스크린샷과 IAP 심사 스크린샷을 첨부하고 App Privacy/연령 등급/심사 연락처를 확정한다.
+
+## 빌드 기본값
+
+개발과 TestFlight에서는 테스트 광고가 기본이다. 운영 광고는 충분한 실기기 검수 후 `VITE_ADMOB_LIVE=true npm run build`로 명시적으로 켜고 웹 파일을 다시 복사한다. AdMob 지급 계정 경고는 계정 소유자가 해결해야 한다.
+
+추가 소스 변경 후 `npm run ios:sync`로 빌드·복사·플러그인 갱신·설정 파일 반영을 수행할 수 있다. CocoaPods가 PATH에 없다면 위의 Bundler 명령을 별도로 실행한다.
+
+서비스 식별자와 콘솔 저장 상태는 `IOS_SERVICE_SETUP.md`가 기준이다.

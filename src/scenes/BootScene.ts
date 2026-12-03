@@ -8,6 +8,7 @@ import { audio } from '../audio';
 import { save } from '../save';
 import { LEVELS } from '../levels';
 import { VISUAL } from '../visuals';
+import { TITLE_ART } from '../titleArt';
 
 export class BootScene extends Phaser.Scene {
   constructor() { super('Boot'); }
@@ -16,7 +17,9 @@ export class BootScene extends Phaser.Scene {
     this.load.image('concept-crystal', `${import.meta.env.BASE_URL}art/cavern/crystal-cluster.png`);
     this.load.image('concept-metal', `${import.meta.env.BASE_URL}art/cavern/platform-face.png`);
     this.load.image('concept-lantern', `${import.meta.env.BASE_URL}art/cavern/lantern.png`);
-    this.load.image('title-key-art', `${import.meta.env.BASE_URL}art/title-key-art.png`);
+    for (const [key, file] of Object.entries(TITLE_ART)) {
+      this.load.image(key, `${import.meta.env.BASE_URL}art/title/${file}`);
+    }
   }
 
   create(): void {

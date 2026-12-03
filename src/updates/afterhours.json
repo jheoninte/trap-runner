@@ -1,0 +1,2257 @@
+{
+  "id": "afterhours",
+  "contentVersion": 1,
+  "status": "preview",
+  "levels": [
+    {
+      "id": 101,
+      "name": {
+        "en": "Courage to Return +",
+        "ko": "되돌아갈 용기 +",
+        "ja": "遠い帰り道 1 +",
+        "zh": "漫长归途 1 +",
+        "zh-TW": "漫長歸途 1 +",
+        "id": "Jalan Pulang Panjang 1 +",
+        "ms": "Jalan Pulang Jauh 1 +",
+        "cs": "Dlouhá cesta domů 1 +",
+        "de": "Der lange Heimweg 1 +",
+        "es": "El largo regreso 1 +",
+        "fr": "Le long retour 1 +",
+        "it": "Il lungo ritorno 1 +",
+        "pl": "Długa droga do domu 1 +",
+        "pt": "O longo retorno 1 +",
+        "vi": "Đường về xa 1 +",
+        "tr": "Uzun Dönüş 1 +",
+        "ru": "Долгий путь домой 1 +",
+        "th": "ทางกลับอันยาวไกล 1 +",
+        "hi": "घर की लंबी राह 1 +"
+      },
+      "rows": [
+        "################################",
+        "#..............................#",
+        "#..............................#",
+        "#..............................#",
+        "#..............................#",
+        "#.....E........................#",
+        "#...####....K..................#",
+        "#..........###.................#",
+        "#.................####.........#",
+        "#.......................K......#",
+        "#.....................#####....#",
+        "#..............................#",
+        "#..............####............#",
+        "#.K............................#",
+        "#FFF#...###....................#",
+        "#..P...........................#",
+        "######.........................#",
+        "#..............................#"
+      ],
+      "zones": [],
+      "route": [
+        [
+          9,
+          13
+        ],
+        [
+          2,
+          13
+        ],
+        [
+          9,
+          13
+        ],
+        [
+          17,
+          11
+        ],
+        [
+          24,
+          9
+        ],
+        [
+          20,
+          7
+        ],
+        [
+          12,
+          6
+        ],
+        [
+          6,
+          5
+        ]
+      ],
+      "tombs": 2,
+      "schemaVersion": 1,
+      "noTombCells": [
+        [
+          5,
+          15
+        ],
+        [
+          4,
+          15
+        ],
+        [
+          8,
+          13
+        ],
+        [
+          9,
+          13
+        ],
+        [
+          10,
+          13
+        ],
+        [
+          9,
+          13
+        ],
+        [
+          15,
+          11
+        ],
+        [
+          16,
+          11
+        ],
+        [
+          18,
+          11
+        ],
+        [
+          17,
+          11
+        ],
+        [
+          22,
+          9
+        ],
+        [
+          23,
+          9
+        ],
+        [
+          22,
+          9
+        ],
+        [
+          23,
+          9
+        ],
+        [
+          21,
+          7
+        ],
+        [
+          20,
+          7
+        ],
+        [
+          18,
+          7
+        ],
+        [
+          19,
+          7
+        ],
+        [
+          13,
+          6
+        ],
+        [
+          12,
+          6
+        ],
+        [
+          11,
+          6
+        ],
+        [
+          12,
+          6
+        ],
+        [
+          7,
+          5
+        ],
+        [
+          6,
+          5
+        ]
+      ],
+      "design": {
+        "structure": "switchback",
+        "chapter": 21,
+        "lesson": "introduce",
+        "spatialProfile": "split-level",
+        "decision": "Visit the side balcony, then return to the main route with the key before the floor changes.",
+        "signature": {
+          "route": "switchback-side-balcony",
+          "primaryMechanic": "keys",
+          "secondaryMechanics": [
+            "triggered-crumble"
+          ],
+          "trick": "A side balcony must be visited before returning to the original route",
+          "decision": "Visit the side balcony, then return to the main route with the key before the floor changes. Turn back across the upper route instead of running off the right edge. Plan the return before picking up the key",
+          "retryChange": "Turn back toward the side balcony before following the original route; Depart via the upper return path; Turn back across the upper route instead of running off the right edge."
+        }
+      },
+      "bindings": [
+        {
+          "id": "key-0",
+          "type": "key",
+          "cell": [
+            12,
+            6
+          ]
+        },
+        {
+          "id": "key-1",
+          "type": "key",
+          "cell": [
+            24,
+            9
+          ]
+        },
+        {
+          "id": "key-2",
+          "type": "key",
+          "cell": [
+            2,
+            13
+          ]
+        },
+        {
+          "id": "reaction-floor",
+          "type": "crumble",
+          "cells": [
+            [
+              1,
+              14
+            ],
+            [
+              2,
+              14
+            ],
+            [
+              3,
+              14
+            ]
+          ],
+          "activation": "trigger"
+        }
+      ],
+      "lasers": [],
+      "triggers": [
+        {
+          "id": "key-reaction",
+          "condition": {
+            "event": "collectKey",
+            "key": "key-2"
+          },
+          "priority": 0,
+          "maxFires": 1,
+          "cooldownTicks": 0,
+          "actions": [
+            {
+              "cmd": "startCrumble",
+              "target": "reaction-floor",
+              "delayTicks": 24
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 102,
+      "name": {
+        "en": "Balcony Promise +",
+        "ko": "발코니의 약속 +",
+        "ja": "遠い帰り道 2 +",
+        "zh": "漫长归途 2 +",
+        "zh-TW": "漫長歸途 2 +",
+        "id": "Jalan Pulang Panjang 2 +",
+        "ms": "Jalan Pulang Jauh 2 +",
+        "cs": "Dlouhá cesta domů 2 +",
+        "de": "Der lange Heimweg 2 +",
+        "es": "El largo regreso 2 +",
+        "fr": "Le long retour 2 +",
+        "it": "Il lungo ritorno 2 +",
+        "pl": "Długa droga do domu 2 +",
+        "pt": "O longo retorno 2 +",
+        "vi": "Đường về xa 2 +",
+        "tr": "Uzun Dönüş 2 +",
+        "ru": "Долгий путь домой 2 +",
+        "th": "ทางกลับอันยาวไกล 2 +",
+        "hi": "घर की लंबी राह 2 +"
+      },
+      "rows": [
+        "################################",
+        "#..............................#",
+        "#..............................#",
+        "#..............................#",
+        "#..............................#",
+        "#..............................#",
+        "#.............K................#",
+        "#.....E.....####...............#",
+        "#...#####...........####.......#",
+        "#.........................K....#",
+        "#.......................####...#",
+        "#...................^..........#",
+        "#...............#####..........#",
+        "#.K............................#",
+        "#FFF#...####...................#",
+        "#..P...........................#",
+        "######.........................#",
+        "#..............................#"
+      ],
+      "zones": [],
+      "route": [
+        [
+          9,
+          13
+        ],
+        [
+          2,
+          13
+        ],
+        [
+          9,
+          13
+        ],
+        [
+          18,
+          11
+        ],
+        [
+          26,
+          9
+        ],
+        [
+          22,
+          7
+        ],
+        [
+          14,
+          6
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "tombs": 2,
+      "schemaVersion": 1,
+      "noTombCells": [
+        [
+          5,
+          15
+        ],
+        [
+          4,
+          15
+        ],
+        [
+          8,
+          13
+        ],
+        [
+          9,
+          13
+        ],
+        [
+          11,
+          13
+        ],
+        [
+          10,
+          13
+        ],
+        [
+          16,
+          11
+        ],
+        [
+          17,
+          11
+        ],
+        [
+          20,
+          11
+        ],
+        [
+          19,
+          11
+        ],
+        [
+          24,
+          9
+        ],
+        [
+          25,
+          9
+        ],
+        [
+          24,
+          9
+        ],
+        [
+          25,
+          9
+        ],
+        [
+          23,
+          7
+        ],
+        [
+          22,
+          7
+        ],
+        [
+          20,
+          7
+        ],
+        [
+          21,
+          7
+        ],
+        [
+          15,
+          6
+        ],
+        [
+          14,
+          6
+        ],
+        [
+          12,
+          6
+        ],
+        [
+          13,
+          6
+        ]
+      ],
+      "design": {
+        "structure": "return-balcony",
+        "chapter": 21,
+        "lesson": "develop",
+        "spatialProfile": "split-level",
+        "decision": "Visit the side balcony, then return to the main route with the key before the floor changes.",
+        "signature": {
+          "route": "return-balcony-side-balcony",
+          "primaryMechanic": "keys",
+          "secondaryMechanics": [
+            "triggered-crumble"
+          ],
+          "trick": "A side balcony must be visited before returning to the original route",
+          "decision": "Visit the side balcony, then return to the main route with the key before the floor changes. Retrieve the upper branch before returning toward the entrance. Plan the return before picking up the key",
+          "retryChange": "Turn back toward the side balcony before following the original route; Depart via the upper return path; Retrieve the upper branch before returning toward the entrance."
+        }
+      },
+      "bindings": [
+        {
+          "id": "key-0",
+          "type": "key",
+          "cell": [
+            14,
+            6
+          ]
+        },
+        {
+          "id": "key-1",
+          "type": "key",
+          "cell": [
+            26,
+            9
+          ]
+        },
+        {
+          "id": "key-2",
+          "type": "key",
+          "cell": [
+            2,
+            13
+          ]
+        },
+        {
+          "id": "reaction-floor",
+          "type": "crumble",
+          "cells": [
+            [
+              1,
+              14
+            ],
+            [
+              2,
+              14
+            ],
+            [
+              3,
+              14
+            ]
+          ],
+          "activation": "trigger"
+        }
+      ],
+      "lasers": [],
+      "triggers": [
+        {
+          "id": "key-reaction",
+          "condition": {
+            "event": "collectKey",
+            "key": "key-2"
+          },
+          "priority": 0,
+          "maxFires": 1,
+          "cooldownTicks": 0,
+          "actions": [
+            {
+              "cmd": "startCrumble",
+              "target": "reaction-floor",
+              "delayTicks": 24
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 103,
+      "name": {
+        "en": "Horseshoe Secret +",
+        "ko": "말굽의 비밀 +",
+        "ja": "遠い帰り道 3 +",
+        "zh": "漫长归途 3 +",
+        "zh-TW": "漫長歸途 3 +",
+        "id": "Jalan Pulang Panjang 3 +",
+        "ms": "Jalan Pulang Jauh 3 +",
+        "cs": "Dlouhá cesta domů 3 +",
+        "de": "Der lange Heimweg 3 +",
+        "es": "El largo regreso 3 +",
+        "fr": "Le long retour 3 +",
+        "it": "Il lungo ritorno 3 +",
+        "pl": "Długa droga do domu 3 +",
+        "pt": "O longo retorno 3 +",
+        "vi": "Đường về xa 3 +",
+        "tr": "Uzun Dönüş 3 +",
+        "ru": "Долгий путь домой 3 +",
+        "th": "ทางกลับอันยาวไกล 3 +",
+        "hi": "घर की लंबी राह 3 +"
+      },
+      "rows": [
+        "################################",
+        "#..............................#",
+        "#..............................#",
+        "#..............................#",
+        "#..............................#",
+        "#..............................#",
+        "#..P...........................#",
+        "######.........................#",
+        "#............E.................#",
+        "#.K.........###................#",
+        "#####...###..........K.........#",
+        "#..................####........#",
+        "#................K^............#",
+        "#.....###......#FFF............#",
+        "#..............................#",
+        "#......................BB####..#",
+        "#..............................#",
+        "#..............................#"
+      ],
+      "zones": [],
+      "route": [
+        [
+          9,
+          9
+        ],
+        [
+          2,
+          9
+        ],
+        [
+          9,
+          9
+        ],
+        [
+          17,
+          12
+        ],
+        [
+          25,
+          14
+        ],
+        [
+          21,
+          10
+        ],
+        [
+          13,
+          8
+        ]
+      ],
+      "tombs": 2,
+      "schemaVersion": 1,
+      "noTombCells": [
+        [
+          5,
+          6
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          10,
+          9
+        ],
+        [
+          9,
+          9
+        ],
+        [
+          18,
+          12
+        ],
+        [
+          17,
+          12
+        ],
+        [
+          23,
+          14
+        ],
+        [
+          24,
+          14
+        ],
+        [
+          22,
+          10
+        ],
+        [
+          21,
+          10
+        ],
+        [
+          19,
+          10
+        ],
+        [
+          20,
+          10
+        ],
+        [
+          14,
+          8
+        ],
+        [
+          13,
+          8
+        ]
+      ],
+      "design": {
+        "structure": "horseshoe",
+        "chapter": 21,
+        "lesson": "twist",
+        "spatialProfile": "split-level",
+        "decision": "Visit the side balcony, then return to the main route with the key before the floor changes.",
+        "signature": {
+          "route": "horseshoe-side-balcony",
+          "primaryMechanic": "keys",
+          "secondaryMechanics": [
+            "triggered-crumble"
+          ],
+          "trick": "A side balcony must be visited before returning to the original route",
+          "decision": "Visit the side balcony, then return to the main route with the key before the floor changes. Climb out on the inside of the horseshoe. Plan the return before picking up the key",
+          "retryChange": "Turn back toward the side balcony before following the original route; Depart via the upper return path; Climb out on the inside of the horseshoe."
+        }
+      },
+      "bindings": [
+        {
+          "id": "key-0",
+          "type": "key",
+          "cell": [
+            2,
+            9
+          ]
+        },
+        {
+          "id": "key-1",
+          "type": "key",
+          "cell": [
+            21,
+            10
+          ]
+        },
+        {
+          "id": "key-2",
+          "type": "key",
+          "cell": [
+            17,
+            12
+          ]
+        },
+        {
+          "id": "reaction-floor",
+          "type": "crumble",
+          "cells": [
+            [
+              16,
+              13
+            ],
+            [
+              17,
+              13
+            ],
+            [
+              18,
+              13
+            ]
+          ],
+          "activation": "trigger"
+        }
+      ],
+      "lasers": [],
+      "triggers": [
+        {
+          "id": "key-reaction",
+          "condition": {
+            "event": "collectKey",
+            "key": "key-2"
+          },
+          "priority": 0,
+          "maxFires": 1,
+          "cooldownTicks": 0,
+          "actions": [
+            {
+              "cmd": "startCrumble",
+              "target": "reaction-floor",
+              "delayTicks": 24
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 104,
+      "name": {
+        "en": "Three Summit Keys +",
+        "ko": "세 봉우리의 열쇠 +",
+        "ja": "遠い帰り道 4 +",
+        "zh": "漫长归途 4 +",
+        "zh-TW": "漫長歸途 4 +",
+        "id": "Jalan Pulang Panjang 4 +",
+        "ms": "Jalan Pulang Jauh 4 +",
+        "cs": "Dlouhá cesta domů 4 +",
+        "de": "Der lange Heimweg 4 +",
+        "es": "El largo regreso 4 +",
+        "fr": "Le long retour 4 +",
+        "it": "Il lungo ritorno 4 +",
+        "pl": "Długa droga do domu 4 +",
+        "pt": "O longo retorno 4 +",
+        "vi": "Đường về xa 4 +",
+        "tr": "Uzun Dönüş 4 +",
+        "ru": "Долгий путь домой 4 +",
+        "th": "ทางกลับอันยาวไกล 4 +",
+        "hi": "घर की लंबी राह 4 +"
+      },
+      "rows": [
+        "################################",
+        "#..............................#",
+        "#..............................#",
+        "#..............................#",
+        "#..............................#",
+        "#..............................#",
+        "#..............................#",
+        "#..............................#",
+        "#..............................#",
+        "#..............K.S..........E..#",
+        "#............#####........######",
+        "#..............................#",
+        "#.K..................K.........#",
+        "#####..###..........FFF........#",
+        "#..............................#",
+        "#..P...........................#",
+        "########.......................#",
+        "#..............................#"
+      ],
+      "zones": [],
+      "route": [
+        [
+          8,
+          12
+        ],
+        [
+          2,
+          12
+        ],
+        [
+          8,
+          12
+        ],
+        [
+          15,
+          9
+        ],
+        [
+          21,
+          12
+        ],
+        [
+          28,
+          9
+        ]
+      ],
+      "tombs": 2,
+      "schemaVersion": 1,
+      "noTombCells": [
+        [
+          5,
+          15
+        ],
+        [
+          4,
+          15
+        ],
+        [
+          7,
+          12
+        ],
+        [
+          8,
+          12
+        ],
+        [
+          9,
+          12
+        ],
+        [
+          8,
+          12
+        ],
+        [
+          13,
+          9
+        ],
+        [
+          14,
+          9
+        ],
+        [
+          17,
+          9
+        ],
+        [
+          16,
+          9
+        ],
+        [
+          22,
+          12
+        ],
+        [
+          21,
+          12
+        ],
+        [
+          26,
+          9
+        ],
+        [
+          27,
+          9
+        ]
+      ],
+      "design": {
+        "structure": "crown",
+        "chapter": 21,
+        "lesson": "combine",
+        "spatialProfile": "split-level",
+        "decision": "Visit the side balcony, then return to the main route with the key before the floor changes.",
+        "signature": {
+          "route": "crown-side-balcony",
+          "primaryMechanic": "keys",
+          "secondaryMechanics": [
+            "triggered-crumble"
+          ],
+          "trick": "A side balcony must be visited before returning to the original route",
+          "decision": "Visit the side balcony, then return to the main route with the key before the floor changes. Three summits demand a different landing angle. Plan the return before picking up the key",
+          "retryChange": "Turn back toward the side balcony before following the original route; Depart via the upper return path; Three summits demand a different landing angle."
+        }
+      },
+      "bindings": [
+        {
+          "id": "key-0",
+          "type": "key",
+          "cell": [
+            15,
+            9
+          ]
+        },
+        {
+          "id": "key-1",
+          "type": "key",
+          "cell": [
+            2,
+            12
+          ]
+        },
+        {
+          "id": "key-2",
+          "type": "key",
+          "cell": [
+            21,
+            12
+          ]
+        },
+        {
+          "id": "reaction-floor",
+          "type": "crumble",
+          "cells": [
+            [
+              20,
+              13
+            ],
+            [
+              21,
+              13
+            ],
+            [
+              22,
+              13
+            ]
+          ],
+          "activation": "trigger"
+        }
+      ],
+      "lasers": [],
+      "triggers": [
+        {
+          "id": "key-reaction",
+          "condition": {
+            "event": "collectKey",
+            "key": "key-2"
+          },
+          "priority": 0,
+          "maxFires": 1,
+          "cooldownTicks": 0,
+          "actions": [
+            {
+              "cmd": "startCrumble",
+              "target": "reaction-floor",
+              "delayTicks": 24
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 105,
+      "name": {
+        "en": "Long Way Home +",
+        "ko": "긴 귀갓길 +",
+        "ja": "遠い帰り道 5 +",
+        "zh": "漫长归途 5 +",
+        "zh-TW": "漫長歸途 5 +",
+        "id": "Jalan Pulang Panjang 5 +",
+        "ms": "Jalan Pulang Jauh 5 +",
+        "cs": "Dlouhá cesta domů 5 +",
+        "de": "Der lange Heimweg 5 +",
+        "es": "El largo regreso 5 +",
+        "fr": "Le long retour 5 +",
+        "it": "Il lungo ritorno 5 +",
+        "pl": "Długa droga do domu 5 +",
+        "pt": "O longo retorno 5 +",
+        "vi": "Đường về xa 5 +",
+        "tr": "Uzun Dönüş 5 +",
+        "ru": "Долгий путь домой 5 +",
+        "th": "ทางกลับอันยาวไกล 5 +",
+        "hi": "घर की लंबी राह 5 +"
+      },
+      "rows": [
+        "################################",
+        "#..............................#",
+        "#..............................#",
+        "#.....E........................#",
+        "#...#####......................#",
+        "#.............K................#",
+        "#...........####...............#",
+        "#..............................#",
+        "#...................####.......#",
+        "#..........................K...#",
+        "#........................####..#",
+        "#....................S.........#",
+        "#................#####.........#",
+        "#.K............................#",
+        "#FFF#...####...................#",
+        "#..P...........................#",
+        "######.........................#",
+        "#..............................#"
+      ],
+      "zones": [],
+      "route": [
+        [
+          9,
+          13
+        ],
+        [
+          2,
+          13
+        ],
+        [
+          9,
+          13
+        ],
+        [
+          19,
+          11
+        ],
+        [
+          27,
+          9
+        ],
+        [
+          22,
+          7
+        ],
+        [
+          14,
+          5
+        ],
+        [
+          6,
+          3
+        ]
+      ],
+      "tombs": 2,
+      "schemaVersion": 1,
+      "noTombCells": [
+        [
+          5,
+          15
+        ],
+        [
+          4,
+          15
+        ],
+        [
+          8,
+          13
+        ],
+        [
+          9,
+          13
+        ],
+        [
+          11,
+          13
+        ],
+        [
+          10,
+          13
+        ],
+        [
+          17,
+          11
+        ],
+        [
+          18,
+          11
+        ],
+        [
+          21,
+          11
+        ],
+        [
+          20,
+          11
+        ],
+        [
+          25,
+          9
+        ],
+        [
+          26,
+          9
+        ],
+        [
+          25,
+          9
+        ],
+        [
+          26,
+          9
+        ],
+        [
+          23,
+          7
+        ],
+        [
+          22,
+          7
+        ],
+        [
+          20,
+          7
+        ],
+        [
+          21,
+          7
+        ],
+        [
+          15,
+          5
+        ],
+        [
+          14,
+          5
+        ],
+        [
+          12,
+          5
+        ],
+        [
+          13,
+          5
+        ],
+        [
+          8,
+          3
+        ],
+        [
+          7,
+          3
+        ]
+      ],
+      "design": {
+        "structure": "double-back",
+        "chapter": 21,
+        "lesson": "master",
+        "spatialProfile": "split-level",
+        "decision": "Visit the side balcony, then return to the main route with the key before the floor changes.",
+        "signature": {
+          "route": "double-back-side-balcony",
+          "primaryMechanic": "keys",
+          "secondaryMechanics": [
+            "triggered-crumble"
+          ],
+          "trick": "A side balcony must be visited before returning to the original route",
+          "decision": "Visit the side balcony, then return to the main route with the key before the floor changes. Reverse direction while keeping height over the lower path. Plan the return before picking up the key",
+          "retryChange": "Turn back toward the side balcony before following the original route; Depart via the upper return path; Reverse direction while keeping height over the lower path."
+        }
+      },
+      "bindings": [
+        {
+          "id": "key-0",
+          "type": "key",
+          "cell": [
+            14,
+            5
+          ]
+        },
+        {
+          "id": "key-1",
+          "type": "key",
+          "cell": [
+            27,
+            9
+          ]
+        },
+        {
+          "id": "key-2",
+          "type": "key",
+          "cell": [
+            2,
+            13
+          ]
+        },
+        {
+          "id": "reaction-floor",
+          "type": "crumble",
+          "cells": [
+            [
+              1,
+              14
+            ],
+            [
+              2,
+              14
+            ],
+            [
+              3,
+              14
+            ]
+          ],
+          "activation": "trigger"
+        }
+      ],
+      "lasers": [],
+      "triggers": [
+        {
+          "id": "key-reaction",
+          "condition": {
+            "event": "collectKey",
+            "key": "key-2"
+          },
+          "priority": 0,
+          "maxFires": 1,
+          "cooldownTicks": 0,
+          "actions": [
+            {
+              "cmd": "startCrumble",
+              "target": "reaction-floor",
+              "delayTicks": 24
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 106,
+      "name": {
+        "en": "Keep Moving +",
+        "ko": "멈추면 무너져 +",
+        "ja": "崩れる足跡 1 +",
+        "zh": "崩塌足迹 1 +",
+        "zh-TW": "崩塌足跡 1 +",
+        "id": "Langkah Runtuh 1 +",
+        "ms": "Jejak Runtuh 1 +",
+        "cs": "Křehké kroky 1 +",
+        "de": "Brüchige Schritte 1 +",
+        "es": "Pasos que caen 1 +",
+        "fr": "Pas fragiles 1 +",
+        "it": "Passi fragili 1 +",
+        "pl": "Kruche kroki 1 +",
+        "pt": "Passos frágeis 1 +",
+        "vi": "Bước chân sụp đổ 1 +",
+        "tr": "Çöken Adımlar 1 +",
+        "ru": "Хрупкие шаги 1 +",
+        "th": "รอยเท้าถล่ม 1 +",
+        "hi": "ढहते कदम 1 +"
+      },
+      "rows": [
+        "################################",
+        "#..............................#",
+        "#..............................#",
+        "#..............................#",
+        "#..............................#",
+        "#..............................#",
+        "#..............................#",
+        "#...........................E..#",
+        "#.........................######",
+        "#..............................#",
+        "#...................#FF........#",
+        "#...............K..............#",
+        "#.............#FFF.............#",
+        "#.K............................#",
+        "#FFF#...#FF....................#",
+        "#..P...........................#",
+        "######.........................#",
+        "#..............................#"
+      ],
+      "zones": [],
+      "route": [
+        [
+          9,
+          13
+        ],
+        [
+          2,
+          13
+        ],
+        [
+          9,
+          13
+        ],
+        [
+          16,
+          11
+        ],
+        [
+          21,
+          9
+        ],
+        [
+          28,
+          7
+        ]
+      ],
+      "tombs": 2,
+      "schemaVersion": 1,
+      "noTombCells": [
+        [
+          5,
+          15
+        ],
+        [
+          4,
+          15
+        ],
+        [
+          8,
+          13
+        ],
+        [
+          9,
+          13
+        ],
+        [
+          10,
+          13
+        ],
+        [
+          9,
+          13
+        ],
+        [
+          14,
+          11
+        ],
+        [
+          15,
+          11
+        ],
+        [
+          17,
+          11
+        ],
+        [
+          16,
+          11
+        ],
+        [
+          20,
+          9
+        ],
+        [
+          21,
+          9
+        ],
+        [
+          22,
+          9
+        ],
+        [
+          21,
+          9
+        ],
+        [
+          26,
+          7
+        ],
+        [
+          27,
+          7
+        ]
+      ],
+      "design": {
+        "structure": "staircase",
+        "chapter": 22,
+        "lesson": "introduce",
+        "spatialProfile": "offset-ledges",
+        "decision": "Visit the side balcony, then return to the main route with the key before the floor changes.",
+        "signature": {
+          "route": "staircase-side-balcony",
+          "primaryMechanic": "keys",
+          "secondaryMechanics": [
+            "triggered-crumble"
+          ],
+          "trick": "A side balcony must be visited before returning to the original route",
+          "decision": "Visit the side balcony, then return to the main route with the key before the floor changes. Launch late from each ledge to gain height. Continue toward a permanent corner",
+          "retryChange": "Turn back toward the side balcony before following the original route; Leave the temporary platform earlier; Launch late from each ledge to gain height."
+        }
+      },
+      "bindings": [
+        {
+          "id": "key-0",
+          "type": "key",
+          "cell": [
+            16,
+            11
+          ]
+        },
+        {
+          "id": "key-1",
+          "type": "key",
+          "cell": [
+            2,
+            13
+          ]
+        },
+        {
+          "id": "reaction-floor",
+          "type": "crumble",
+          "cells": [
+            [
+              1,
+              14
+            ],
+            [
+              2,
+              14
+            ],
+            [
+              3,
+              14
+            ]
+          ],
+          "activation": "trigger"
+        }
+      ],
+      "lasers": [],
+      "triggers": [
+        {
+          "id": "key-reaction",
+          "condition": {
+            "event": "collectKey",
+            "key": "key-1"
+          },
+          "priority": 0,
+          "maxFires": 1,
+          "cooldownTicks": 0,
+          "actions": [
+            {
+              "cmd": "startCrumble",
+              "target": "reaction-floor",
+              "delayTicks": 24
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 107,
+      "name": {
+        "en": "Crumbling Summits +",
+        "ko": "무너지는 봉우리 +",
+        "ja": "崩れる足跡 2 +",
+        "zh": "崩塌足迹 2 +",
+        "zh-TW": "崩塌足跡 2 +",
+        "id": "Langkah Runtuh 2 +",
+        "ms": "Jejak Runtuh 2 +",
+        "cs": "Křehké kroky 2 +",
+        "de": "Brüchige Schritte 2 +",
+        "es": "Pasos que caen 2 +",
+        "fr": "Pas fragiles 2 +",
+        "it": "Passi fragili 2 +",
+        "pl": "Kruche kroki 2 +",
+        "pt": "Passos frágeis 2 +",
+        "vi": "Bước chân sụp đổ 2 +",
+        "tr": "Çöken Adımlar 2 +",
+        "ru": "Хрупкие шаги 2 +",
+        "th": "รอยเท้าถล่ม 2 +",
+        "hi": "ढहते कदम 2 +"
+      },
+      "rows": [
+        "################################",
+        "#..............................#",
+        "#..............................#",
+        "#..............................#",
+        "#..............................#",
+        "#..............................#",
+        "#..............................#",
+        "#..............................#",
+        "#..............................#",
+        "#..............................#",
+        "#..............................#",
+        "#..............K^..............#",
+        "#............#FFF..........E...#",
+        "#.K.....................######.#",
+        "#FFF#..#FF.....................#",
+        "#..P..............#FF..........#",
+        "######.........................#",
+        "#..............................#"
+      ],
+      "zones": [],
+      "route": [
+        [
+          8,
+          13
+        ],
+        [
+          2,
+          13
+        ],
+        [
+          8,
+          13
+        ],
+        [
+          15,
+          11
+        ],
+        [
+          19,
+          14
+        ],
+        [
+          27,
+          12
+        ]
+      ],
+      "tombs": 2,
+      "schemaVersion": 1,
+      "noTombCells": [
+        [
+          5,
+          15
+        ],
+        [
+          4,
+          15
+        ],
+        [
+          7,
+          13
+        ],
+        [
+          8,
+          13
+        ],
+        [
+          9,
+          13
+        ],
+        [
+          8,
+          13
+        ],
+        [
+          13,
+          11
+        ],
+        [
+          14,
+          11
+        ],
+        [
+          16,
+          11
+        ],
+        [
+          15,
+          11
+        ],
+        [
+          20,
+          14
+        ],
+        [
+          19,
+          14
+        ],
+        [
+          24,
+          12
+        ],
+        [
+          25,
+          12
+        ]
+      ],
+      "design": {
+        "structure": "twin-peaks",
+        "chapter": 22,
+        "lesson": "develop",
+        "spatialProfile": "offset-ledges",
+        "decision": "Visit the side balcony, then return to the main route with the key before the floor changes.",
+        "signature": {
+          "route": "twin-peaks-side-balcony",
+          "primaryMechanic": "keys",
+          "secondaryMechanics": [
+            "triggered-crumble"
+          ],
+          "trick": "A side balcony must be visited before returning to the original route",
+          "decision": "Visit the side balcony, then return to the main route with the key before the floor changes. Land in the basin with enough room for a second ascent. Continue toward a permanent corner",
+          "retryChange": "Turn back toward the side balcony before following the original route; Leave the temporary platform earlier; Land in the basin with enough room for a second ascent."
+        }
+      },
+      "bindings": [
+        {
+          "id": "key-0",
+          "type": "key",
+          "cell": [
+            15,
+            11
+          ]
+        },
+        {
+          "id": "key-1",
+          "type": "key",
+          "cell": [
+            2,
+            13
+          ]
+        },
+        {
+          "id": "reaction-floor",
+          "type": "crumble",
+          "cells": [
+            [
+              1,
+              14
+            ],
+            [
+              2,
+              14
+            ],
+            [
+              3,
+              14
+            ]
+          ],
+          "activation": "trigger"
+        }
+      ],
+      "lasers": [],
+      "triggers": [
+        {
+          "id": "key-reaction",
+          "condition": {
+            "event": "collectKey",
+            "key": "key-1"
+          },
+          "priority": 0,
+          "maxFires": 1,
+          "cooldownTicks": 0,
+          "actions": [
+            {
+              "cmd": "startCrumble",
+              "target": "reaction-floor",
+              "delayTicks": 24
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 108,
+      "name": {
+        "en": "The Next Step +",
+        "ko": "다음 발을 먼저 +",
+        "ja": "崩れる足跡 3 +",
+        "zh": "崩塌足迹 3 +",
+        "zh-TW": "崩塌足跡 3 +",
+        "id": "Langkah Runtuh 3 +",
+        "ms": "Jejak Runtuh 3 +",
+        "cs": "Křehké kroky 3 +",
+        "de": "Brüchige Schritte 3 +",
+        "es": "Pasos que caen 3 +",
+        "fr": "Pas fragiles 3 +",
+        "it": "Passi fragili 3 +",
+        "pl": "Kruche kroki 3 +",
+        "pt": "Passos frágeis 3 +",
+        "vi": "Bước chân sụp đổ 3 +",
+        "tr": "Çöken Adımlar 3 +",
+        "ru": "Хрупкие шаги 3 +",
+        "th": "รอยเท้าถล่ม 3 +",
+        "hi": "ढहते कदम 3 +"
+      },
+      "rows": [
+        "################################",
+        "#..............................#",
+        "#..............................#",
+        "#..............................#",
+        "#..............................#",
+        "#..............................#",
+        "#..............................#",
+        "#..............................#",
+        "#..............................#",
+        "#..............................#",
+        "#..............................#",
+        "#..............................#",
+        "#..............................#",
+        "#.K............................#",
+        "#####..#FF.........#FF.........#",
+        "#..P...........K^...........E..#",
+        "######.......#FFF.........######",
+        "#..............................#"
+      ],
+      "zones": [],
+      "route": [
+        [
+          8,
+          13
+        ],
+        [
+          2,
+          13
+        ],
+        [
+          8,
+          13
+        ],
+        [
+          15,
+          15
+        ],
+        [
+          20,
+          13
+        ],
+        [
+          28,
+          15
+        ]
+      ],
+      "tombs": 2,
+      "schemaVersion": 1,
+      "noTombCells": [
+        [
+          5,
+          15
+        ],
+        [
+          4,
+          15
+        ],
+        [
+          7,
+          13
+        ],
+        [
+          8,
+          13
+        ],
+        [
+          9,
+          13
+        ],
+        [
+          8,
+          13
+        ],
+        [
+          16,
+          15
+        ],
+        [
+          15,
+          15
+        ],
+        [
+          19,
+          13
+        ],
+        [
+          20,
+          13
+        ],
+        [
+          21,
+          13
+        ],
+        [
+          20,
+          13
+        ]
+      ],
+      "design": {
+        "structure": "sawtooth",
+        "chapter": 22,
+        "lesson": "twist",
+        "spatialProfile": "offset-ledges",
+        "decision": "Visit the side balcony, then return to the main route with the key before the floor changes.",
+        "signature": {
+          "route": "sawtooth-side-balcony",
+          "primaryMechanic": "keys",
+          "secondaryMechanics": [
+            "triggered-crumble"
+          ],
+          "trick": "A side balcony must be visited before returning to the original route",
+          "decision": "Visit the side balcony, then return to the main route with the key before the floor changes. Alternate long high jumps and short landings. Continue toward a permanent corner",
+          "retryChange": "Turn back toward the side balcony before following the original route; Leave the temporary platform earlier; Alternate long high jumps and short landings."
+        }
+      },
+      "bindings": [
+        {
+          "id": "key-0",
+          "type": "key",
+          "cell": [
+            2,
+            13
+          ]
+        },
+        {
+          "id": "key-1",
+          "type": "key",
+          "cell": [
+            15,
+            15
+          ]
+        },
+        {
+          "id": "reaction-floor",
+          "type": "crumble",
+          "cells": [
+            [
+              14,
+              16
+            ],
+            [
+              15,
+              16
+            ],
+            [
+              16,
+              16
+            ]
+          ],
+          "activation": "trigger"
+        }
+      ],
+      "lasers": [],
+      "triggers": [
+        {
+          "id": "key-reaction",
+          "condition": {
+            "event": "collectKey",
+            "key": "key-1"
+          },
+          "priority": 0,
+          "maxFires": 1,
+          "cooldownTicks": 0,
+          "actions": [
+            {
+              "cmd": "startCrumble",
+              "target": "reaction-floor",
+              "delayTicks": 24
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 109,
+      "name": {
+        "en": "Brief Refuge +",
+        "ko": "잠깐의 안식 +",
+        "ja": "崩れる足跡 4 +",
+        "zh": "崩塌足迹 4 +",
+        "zh-TW": "崩塌足跡 4 +",
+        "id": "Langkah Runtuh 4 +",
+        "ms": "Jejak Runtuh 4 +",
+        "cs": "Křehké kroky 4 +",
+        "de": "Brüchige Schritte 4 +",
+        "es": "Pasos que caen 4 +",
+        "fr": "Pas fragiles 4 +",
+        "it": "Passi fragili 4 +",
+        "pl": "Kruche kroki 4 +",
+        "pt": "Passos frágeis 4 +",
+        "vi": "Bước chân sụp đổ 4 +",
+        "tr": "Çöken Adımlar 4 +",
+        "ru": "Хрупкие шаги 4 +",
+        "th": "รอยเท้าถล่ม 4 +",
+        "hi": "ढहते कदम 4 +"
+      },
+      "rows": [
+        "################################",
+        "#..............................#",
+        "#..............................#",
+        "#..............................#",
+        "#..............................#",
+        "#..............................#",
+        "#..............................#",
+        "#..............................#",
+        "#..............................#",
+        "#..........................E...#",
+        "#........................#####.#",
+        "#.....................S........#",
+        "#................#FFFFF........#",
+        "#.K........K...................#",
+        "#####....#FFFF.................#",
+        "#...P..........................#",
+        "#######........................#",
+        "#..............................#"
+      ],
+      "zones": [],
+      "route": [
+        [
+          10,
+          13
+        ],
+        [
+          2,
+          13
+        ],
+        [
+          10,
+          13
+        ],
+        [
+          20,
+          11
+        ],
+        [
+          27,
+          9
+        ]
+      ],
+      "tombs": 2,
+      "schemaVersion": 1,
+      "noTombCells": [
+        [
+          6,
+          15
+        ],
+        [
+          5,
+          15
+        ],
+        [
+          9,
+          13
+        ],
+        [
+          10,
+          13
+        ],
+        [
+          13,
+          13
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          17,
+          11
+        ],
+        [
+          18,
+          11
+        ],
+        [
+          22,
+          11
+        ],
+        [
+          21,
+          11
+        ],
+        [
+          25,
+          9
+        ],
+        [
+          26,
+          9
+        ]
+      ],
+      "design": {
+        "structure": "terraces",
+        "chapter": 22,
+        "lesson": "combine",
+        "spatialProfile": "offset-ledges",
+        "decision": "Visit the side balcony, then return to the main route with the key before the floor changes.",
+        "signature": {
+          "route": "terraces-side-balcony",
+          "primaryMechanic": "keys",
+          "secondaryMechanics": [
+            "triggered-crumble"
+          ],
+          "trick": "A side balcony must be visited before returning to the original route",
+          "decision": "Visit the side balcony, then return to the main route with the key before the floor changes. Use the flat terraces to stop and read the next obstacle. Continue toward a permanent corner",
+          "retryChange": "Turn back toward the side balcony before following the original route; Leave the temporary platform earlier; Use the flat terraces to stop and read the next obstacle."
+        }
+      },
+      "bindings": [
+        {
+          "id": "key-0",
+          "type": "key",
+          "cell": [
+            2,
+            13
+          ]
+        },
+        {
+          "id": "key-1",
+          "type": "key",
+          "cell": [
+            11,
+            13
+          ]
+        },
+        {
+          "id": "reaction-floor",
+          "type": "crumble",
+          "cells": [
+            [
+              10,
+              14
+            ],
+            [
+              11,
+              14
+            ],
+            [
+              12,
+              14
+            ]
+          ],
+          "activation": "trigger"
+        }
+      ],
+      "lasers": [],
+      "triggers": [
+        {
+          "id": "key-reaction",
+          "condition": {
+            "event": "collectKey",
+            "key": "key-1"
+          },
+          "priority": 0,
+          "maxFires": 1,
+          "cooldownTicks": 0,
+          "actions": [
+            {
+              "cmd": "startCrumble",
+              "target": "reaction-floor",
+              "delayTicks": 24
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 110,
+      "name": {
+        "en": "Erase Your Steps +",
+        "ko": "발자국을 지워 +",
+        "ja": "崩れる足跡 5 +",
+        "zh": "崩塌足迹 5 +",
+        "zh-TW": "崩塌足跡 5 +",
+        "id": "Langkah Runtuh 5 +",
+        "ms": "Jejak Runtuh 5 +",
+        "cs": "Křehké kroky 5 +",
+        "de": "Brüchige Schritte 5 +",
+        "es": "Pasos que caen 5 +",
+        "fr": "Pas fragiles 5 +",
+        "it": "Passi fragili 5 +",
+        "pl": "Kruche kroki 5 +",
+        "pt": "Passos frágeis 5 +",
+        "vi": "Bước chân sụp đổ 5 +",
+        "tr": "Çöken Adımlar 5 +",
+        "ru": "Хрупкие шаги 5 +",
+        "th": "รอยเท้าถล่ม 5 +",
+        "hi": "ढहते कदम 5 +"
+      },
+      "rows": [
+        "################################",
+        "#..............................#",
+        "#..............................#",
+        "#..............................#",
+        "#..............................#",
+        "#..............................#",
+        "#..............................#",
+        "#..............................#",
+        "#..............................#",
+        "#.....E........................#",
+        "#...####...#FF....#FFF.........#",
+        "#.......................K......#",
+        "#.....................#FFFF....#",
+        "#.................S............#",
+        "#.K............#FFF............#",
+        "#FFF#P..#FF....................#",
+        "######.........................#",
+        "#..............................#"
+      ],
+      "zones": [],
+      "route": [
+        [
+          9,
+          14
+        ],
+        [
+          2,
+          14
+        ],
+        [
+          9,
+          14
+        ],
+        [
+          17,
+          13
+        ],
+        [
+          24,
+          11
+        ],
+        [
+          20,
+          9
+        ],
+        [
+          12,
+          9
+        ],
+        [
+          6,
+          9
+        ]
+      ],
+      "tombs": 2,
+      "schemaVersion": 1,
+      "noTombCells": [
+        [
+          5,
+          15
+        ],
+        [
+          4,
+          15
+        ],
+        [
+          8,
+          14
+        ],
+        [
+          9,
+          14
+        ],
+        [
+          10,
+          14
+        ],
+        [
+          9,
+          14
+        ],
+        [
+          15,
+          13
+        ],
+        [
+          16,
+          13
+        ],
+        [
+          18,
+          13
+        ],
+        [
+          17,
+          13
+        ],
+        [
+          22,
+          11
+        ],
+        [
+          23,
+          11
+        ],
+        [
+          22,
+          11
+        ],
+        [
+          23,
+          11
+        ],
+        [
+          21,
+          9
+        ],
+        [
+          20,
+          9
+        ],
+        [
+          18,
+          9
+        ],
+        [
+          19,
+          9
+        ],
+        [
+          11,
+          9
+        ],
+        [
+          12,
+          9
+        ]
+      ],
+      "design": {
+        "structure": "long-zigzag",
+        "chapter": 22,
+        "lesson": "master",
+        "spatialProfile": "offset-ledges",
+        "decision": "Visit the side balcony, then return to the main route with the key before the floor changes.",
+        "signature": {
+          "route": "long-zigzag-side-balcony",
+          "primaryMechanic": "keys",
+          "secondaryMechanics": [
+            "triggered-crumble"
+          ],
+          "trick": "A side balcony must be visited before returning to the original route",
+          "decision": "Visit the side balcony, then return to the main route with the key before the floor changes. A full-width lower run becomes a return journey. Continue toward a permanent corner",
+          "retryChange": "Turn back toward the side balcony before following the original route; Leave the temporary platform earlier; A full-width lower run becomes a return journey."
+        }
+      },
+      "bindings": [
+        {
+          "id": "key-0",
+          "type": "key",
+          "cell": [
+            24,
+            11
+          ]
+        },
+        {
+          "id": "key-1",
+          "type": "key",
+          "cell": [
+            2,
+            14
+          ]
+        },
+        {
+          "id": "reaction-floor",
+          "type": "crumble",
+          "cells": [
+            [
+              1,
+              15
+            ],
+            [
+              2,
+              15
+            ],
+            [
+              3,
+              15
+            ]
+          ],
+          "activation": "trigger"
+        }
+      ],
+      "lasers": [],
+      "triggers": [
+        {
+          "id": "key-reaction",
+          "condition": {
+            "event": "collectKey",
+            "key": "key-1"
+          },
+          "priority": 0,
+          "maxFires": 1,
+          "cooldownTicks": 0,
+          "actions": [
+            {
+              "cmd": "startCrumble",
+              "target": "reaction-floor",
+              "delayTicks": 24
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

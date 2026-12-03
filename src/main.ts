@@ -23,7 +23,8 @@ const game = new Phaser.Game({
   height: H,
   backgroundColor: '#0b0e2e',
   scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH },
-  render: { antialias: false, powerPreference: 'high-performance', pixelArt: true, preserveDrawingBuffer: THUMB },
+  // Text needs linear sampling. Pixel textures opt into NEAREST in their art factories.
+  render: { antialias: true, antialiasGL: false, roundPixels: true, powerPreference: 'high-performance', pixelArt: false, preserveDrawingBuffer: THUMB },
   input: { activePointers: 3, touch: { capture: true }, keyboard: { capture: [37, 38, 39, 40, 32] } },
   fps: { target: 60 },
   audio: { noAudio: true },

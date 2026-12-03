@@ -1,0 +1,147 @@
+{
+  "id": 66,
+  "name": {
+    "en": "Leap over Light",
+    "ko": "빛을 넘는 도약",
+    "ja": "ネオン飛行 1",
+    "zh": "霓虹飞行 1",
+    "zh-TW": "霓虹飛行 1",
+    "id": "Terbang Neon 1",
+    "ms": "Penerbangan Neon 1",
+    "cs": "Neonový let 1",
+    "de": "Neonflug 1",
+    "es": "Vuelo neón 1",
+    "fr": "Vol néon 1",
+    "it": "Volo al neon 1",
+    "pl": "Neonowy lot 1",
+    "pt": "Voo neon 1",
+    "vi": "Chuyến bay neon 1",
+    "tr": "Neon Uçuş 1",
+    "ru": "Неоновый полёт 1",
+    "th": "บินนีออน 1",
+    "hi": "नियॉन उड़ान 1"
+  },
+  "rows": [
+    "################################",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..........................E...#",
+    "#........................####..#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#.......L.K....................#",
+    "#.......####.....###BB.........#",
+    "#..............................#",
+    "#..............................#",
+    "#.....###......................#",
+    "#..P...........................#",
+    "####BB.........................#",
+    "#..............................#"
+  ],
+  "zones": [],
+  "route": [
+    [
+      10,
+      10
+    ],
+    [
+      19,
+      10
+    ],
+    [
+      27,
+      5
+    ]
+  ],
+  "tombs": 2,
+  "schemaVersion": 1,
+  "noTombCells": [
+    [
+      5,
+      15
+    ],
+    [
+      4,
+      15
+    ],
+    [
+      8,
+      10
+    ],
+    [
+      9,
+      10
+    ],
+    [
+      11,
+      10
+    ],
+    [
+      10,
+      10
+    ],
+    [
+      21,
+      10
+    ],
+    [
+      20,
+      10
+    ],
+    [
+      25,
+      5
+    ],
+    [
+      26,
+      5
+    ]
+  ],
+  "design": {
+    "structure": "spring-viaduct",
+    "chapter": 14,
+    "lesson": "introduce",
+    "spatialProfile": "split-level",
+    "decision": "Steer an automatic spring arc onto the next landing.",
+    "signature": {
+      "route": "spring-viaduct",
+      "primaryMechanic": "spring",
+      "secondaryMechanics": [
+        "laser"
+      ],
+      "trick": "A safe launch also needs a safe arrival phase",
+      "decision": "Steer an automatic spring arc onto the next landing. Read the landing before using the spring",
+      "retryChange": "Choose a later launch moment; Steer an automatic spring arc onto the next landing."
+    }
+  },
+  "bindings": [
+    {
+      "id": "key-0",
+      "type": "key",
+      "cell": [
+        10,
+        10
+      ]
+    }
+  ],
+  "lasers": [
+    {
+      "id": "beam-0",
+      "cells": [
+        [
+          8,
+          10
+        ]
+      ],
+      "periodTicks": 180,
+      "safeTicks": 110,
+      "warningTicks": 30,
+      "phaseOffsetTicks": 0,
+      "initiallyEnabled": true
+    }
+  ],
+  "triggers": []
+}

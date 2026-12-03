@@ -1,0 +1,179 @@
+{
+  "id": 57,
+  "name": {
+    "en": "Gap Rhythm",
+    "ko": "빈틈의 박자",
+    "ja": "時計仕掛け 2",
+    "zh": "时钟机关 2",
+    "zh-TW": "時鐘機關 2",
+    "id": "Mesin Jam 2",
+    "ms": "Jentera Jam 2",
+    "cs": "Hodinový stroj 2",
+    "de": "Uhrwerk 2",
+    "es": "Mecanismo 2",
+    "fr": "Mécanique 2",
+    "it": "Ingranaggi 2",
+    "pl": "Mechanizm zegara 2",
+    "pt": "Engrenagens 2",
+    "vi": "Bộ máy đồng hồ 2",
+    "tr": "Saat Mekanizması 2",
+    "ru": "Часовой механизм 2",
+    "th": "กลไกนาฬิกา 2",
+    "hi": "घड़ी का तंत्र 2"
+  },
+  "rows": [
+    "################################",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..P......L......KL....KL....E.#",
+    "######..#FF....#DDD...#FF...####",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#"
+  ],
+  "zones": [],
+  "route": [
+    [
+      9,
+      13
+    ],
+    [
+      17,
+      13
+    ],
+    [
+      23,
+      13
+    ],
+    [
+      29,
+      13
+    ]
+  ],
+  "tombs": 2,
+  "schemaVersion": 1,
+  "noTombCells": [
+    [
+      5,
+      13
+    ],
+    [
+      4,
+      13
+    ],
+    [
+      10,
+      13
+    ],
+    [
+      9,
+      13
+    ],
+    [
+      18,
+      13
+    ],
+    [
+      17,
+      13
+    ],
+    [
+      24,
+      13
+    ],
+    [
+      23,
+      13
+    ]
+  ],
+  "design": {
+    "structure": "stepping-stones",
+    "chapter": 12,
+    "lesson": "develop",
+    "spatialProfile": "return-spur",
+    "decision": "Choose takeoff points rather than holding jump.",
+    "signature": {
+      "route": "stepping-stones",
+      "primaryMechanic": "blinking-floor",
+      "secondaryMechanics": [
+        "laser"
+      ],
+      "trick": "Two independent timers govern the crossing",
+      "decision": "Choose takeoff points rather than holding jump. Match takeoff to both the beam and the landing",
+      "retryChange": "Wait before entering the timed crossing; Choose takeoff points rather than holding jump."
+    }
+  },
+  "bindings": [
+    {
+      "id": "key-0",
+      "type": "key",
+      "cell": [
+        17,
+        13
+      ]
+    },
+    {
+      "id": "key-1",
+      "type": "key",
+      "cell": [
+        23,
+        13
+      ]
+    }
+  ],
+  "lasers": [
+    {
+      "id": "beam-0",
+      "cells": [
+        [
+          10,
+          13
+        ]
+      ],
+      "periodTicks": 180,
+      "safeTicks": 110,
+      "warningTicks": 30,
+      "phaseOffsetTicks": 0,
+      "initiallyEnabled": true
+    },
+    {
+      "id": "beam-1",
+      "cells": [
+        [
+          18,
+          13
+        ]
+      ],
+      "periodTicks": 180,
+      "safeTicks": 110,
+      "warningTicks": 30,
+      "phaseOffsetTicks": 90,
+      "initiallyEnabled": true
+    },
+    {
+      "id": "beam-2",
+      "cells": [
+        [
+          24,
+          13
+        ]
+      ],
+      "periodTicks": 180,
+      "safeTicks": 110,
+      "warningTicks": 30,
+      "phaseOffsetTicks": 0,
+      "initiallyEnabled": true
+    }
+  ],
+  "triggers": []
+}

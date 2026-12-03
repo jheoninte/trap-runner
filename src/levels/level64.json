@@ -1,0 +1,197 @@
+{
+  "id": 64,
+  "name": {
+    "en": "Three Summit Keys",
+    "ko": "세 봉우리의 열쇠",
+    "ja": "遠い帰り道 4",
+    "zh": "漫长归途 4",
+    "zh-TW": "漫長歸途 4",
+    "id": "Jalan Pulang Panjang 4",
+    "ms": "Jalan Pulang Jauh 4",
+    "cs": "Dlouhá cesta domů 4",
+    "de": "Der lange Heimweg 4",
+    "es": "El largo regreso 4",
+    "fr": "Le long retour 4",
+    "it": "Il lungo ritorno 4",
+    "pl": "Długa droga do domu 4",
+    "pt": "O longo retorno 4",
+    "vi": "Đường về xa 4",
+    "tr": "Uzun Dönüş 4",
+    "ru": "Долгий путь домой 4",
+    "th": "ทางกลับอันยาวไกล 4",
+    "hi": "घर की लंबी राह 4"
+  },
+  "rows": [
+    "################################",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............K.S..........E..#",
+    "#............#####........######",
+    "#..............................#",
+    "#....................K.........#",
+    "#......###..........FFF........#",
+    "#..............................#",
+    "#..P...........................#",
+    "########.......................#",
+    "#..............................#"
+  ],
+  "zones": [],
+  "route": [
+    [
+      8,
+      12
+    ],
+    [
+      15,
+      9
+    ],
+    [
+      21,
+      12
+    ],
+    [
+      28,
+      9
+    ]
+  ],
+  "tombs": 2,
+  "schemaVersion": 1,
+  "noTombCells": [
+    [
+      5,
+      15
+    ],
+    [
+      4,
+      15
+    ],
+    [
+      7,
+      12
+    ],
+    [
+      8,
+      12
+    ],
+    [
+      9,
+      12
+    ],
+    [
+      8,
+      12
+    ],
+    [
+      13,
+      9
+    ],
+    [
+      14,
+      9
+    ],
+    [
+      17,
+      9
+    ],
+    [
+      16,
+      9
+    ],
+    [
+      22,
+      12
+    ],
+    [
+      21,
+      12
+    ],
+    [
+      26,
+      9
+    ],
+    [
+      27,
+      9
+    ]
+  ],
+  "design": {
+    "structure": "crown",
+    "chapter": 13,
+    "lesson": "combine",
+    "spatialProfile": "split-level",
+    "decision": "Three summits demand a different landing angle.",
+    "signature": {
+      "route": "crown",
+      "primaryMechanic": "keys",
+      "secondaryMechanics": [
+        "triggered-crumble"
+      ],
+      "trick": "Collecting a key changes its platform after a warning",
+      "decision": "Three summits demand a different landing angle. Plan the return before picking up the key",
+      "retryChange": "Depart via the upper return path; Three summits demand a different landing angle."
+    }
+  },
+  "bindings": [
+    {
+      "id": "key-0",
+      "type": "key",
+      "cell": [
+        15,
+        9
+      ]
+    },
+    {
+      "id": "key-1",
+      "type": "key",
+      "cell": [
+        21,
+        12
+      ]
+    },
+    {
+      "id": "reaction-floor",
+      "type": "crumble",
+      "cells": [
+        [
+          20,
+          13
+        ],
+        [
+          21,
+          13
+        ],
+        [
+          22,
+          13
+        ]
+      ],
+      "activation": "trigger"
+    }
+  ],
+  "lasers": [],
+  "triggers": [
+    {
+      "id": "key-reaction",
+      "condition": {
+        "event": "collectKey",
+        "key": "key-1"
+      },
+      "priority": 0,
+      "maxFires": 1,
+      "cooldownTicks": 0,
+      "actions": [
+        {
+          "cmd": "startCrumble",
+          "target": "reaction-floor",
+          "delayTicks": 24
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,160 @@
+{
+  "id": 37,
+  "name": {
+    "en": "Rooftop Portal",
+    "ko": "옥상의 문",
+    "ja": "ポータル交差点 2",
+    "zh": "传送交叉口 2",
+    "zh-TW": "傳送交叉口 2",
+    "id": "Simpang Portal 2",
+    "ms": "Simpang Portal 2",
+    "cs": "Křižovatka portálů 2",
+    "de": "Portalkreuzung 2",
+    "es": "Cruce de portales 2",
+    "fr": "Carrefour des portails 2",
+    "it": "Incrocio di portali 2",
+    "pl": "Skrzyżowanie portali 2",
+    "pt": "Encruzilhada de portais 2",
+    "vi": "Giao lộ dịch chuyển 2",
+    "tr": "Portal Kavşağı 2",
+    "ru": "Перекрёсток порталов 2",
+    "th": "ทางแยกประตูมิติ 2",
+    "hi": "पोर्टल चौराहा 2"
+  },
+  "rows": [
+    "################################",
+    "#...............#..............#",
+    "#...............#..............#",
+    "#...............#..............#",
+    "#...............#..............#",
+    "#...............#..............#",
+    "#...............#..............#",
+    "#...............#..............#",
+    "#...............#..............#",
+    "#...............#..............#",
+    "#...........Ka^.#.....E........#",
+    "#..........####.#...####.####..#",
+    "#...............#..............#",
+    "#......###......#..............#",
+    "#..P............#........#####.#",
+    "######..........#....b.........#",
+    "#...............#..####........#",
+    "#....###........#..............#"
+  ],
+  "zones": [],
+  "route": [
+    [
+      8,
+      12
+    ],
+    [
+      12,
+      10
+    ],
+    [
+      21,
+      15
+    ],
+    [
+      27,
+      13
+    ],
+    [
+      22,
+      10
+    ]
+  ],
+  "tombs": 2,
+  "schemaVersion": 1,
+  "noTombCells": [
+    [
+      5,
+      14
+    ],
+    [
+      4,
+      14
+    ],
+    [
+      7,
+      12
+    ],
+    [
+      8,
+      12
+    ],
+    [
+      9,
+      12
+    ],
+    [
+      8,
+      12
+    ],
+    [
+      11,
+      10
+    ],
+    [
+      12,
+      10
+    ],
+    [
+      14,
+      10
+    ],
+    [
+      13,
+      10
+    ],
+    [
+      22,
+      15
+    ],
+    [
+      21,
+      15
+    ],
+    [
+      25,
+      13
+    ],
+    [
+      26,
+      13
+    ],
+    [
+      25,
+      13
+    ],
+    [
+      26,
+      13
+    ],
+    [
+      23,
+      10
+    ],
+    [
+      22,
+      10
+    ]
+  ],
+  "design": {
+    "structure": "portal-rooftop",
+    "chapter": 8,
+    "lesson": "develop",
+    "spatialProfile": "offset-ledges",
+    "decision": "Drop through a portal then climb the far tower.",
+    "signature": {
+      "route": "portal-rooftop",
+      "primaryMechanic": "portal",
+      "secondaryMechanics": [
+        "walls"
+      ],
+      "trick": "An arrival keeps horizontal momentum",
+      "decision": "Drop through a portal then climb the far tower. Control entry speed to prepare the next landing",
+      "retryChange": "Slow before entering the portal; Drop through a portal then climb the far tower."
+    }
+  }
+}

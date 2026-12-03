@@ -1,9 +1,19 @@
-@font-face { font-family: 'Space Grotesk'; src: url('/fonts/space-grotesk.woff2') format('woff2'); font-weight: 600; font-display: swap; }
-@font-face { font-family: 'Neon KR'; src: url('/fonts/noto-sans-kr.woff2') format('woff2'); font-weight: 600; font-display: swap; }
-@font-face { font-family: 'Neon JP'; src: url('/fonts/noto-sans-jp.woff2') format('woff2'); font-weight: 600; font-display: swap; }
-@font-face { font-family: 'Neon SC'; src: url('/fonts/noto-sans-sc.woff2') format('woff2'); font-weight: 600; font-display: swap; }
-@font-face { font-family: 'Neon TC'; src: url('/fonts/noto-sans-tc.woff2') format('woff2'); font-weight: 600; font-display: swap; }
-:root { --font-ui: 'Space Grotesk', 'Neon KR', 'Neon JP', 'Neon SC', 'Neon TC', sans-serif; --ui-accent: #62efff; --ui-success: #39ffa2; }
+@font-face { font-family: 'Neon UI'; src: url('/fonts/nunito.woff2') format('woff2'); font-weight: 600; font-display: swap; }
+@font-face { font-family: 'Neon Thai'; src: url('/fonts/thai.woff2') format('woff2'); font-weight: 600; font-display: swap; }
+@font-face { font-family: 'Neon Thai'; src: url('/fonts/thai-bold.woff2') format('woff2'); font-weight: 800; font-display: swap; }
+@font-face { font-family: 'Neon Deva'; src: url('/fonts/deva.woff2') format('woff2'); font-weight: 600; font-display: swap; }
+@font-face { font-family: 'Neon Deva'; src: url('/fonts/deva-bold.woff2') format('woff2'); font-weight: 800; font-display: swap; }
+@font-face { font-family: 'Neon UI'; src: url('/fonts/nunito-bold.woff2') format('woff2'); font-weight: 800; font-display: swap; }
+@font-face { font-family: 'Neon Round KR'; src: url('/fonts/round-kr.woff2') format('woff2'); font-weight: 600; font-display: swap; }
+@font-face { font-family: 'Neon Round KR'; src: url('/fonts/round-kr-bold.woff2') format('woff2'); font-weight: 800; font-display: swap; }
+@font-face { font-family: 'Neon Round JP'; src: url('/fonts/round-jp.woff2') format('woff2'); font-weight: 600; font-display: swap; }
+@font-face { font-family: 'Neon Round JP'; src: url('/fonts/round-jp-bold.woff2') format('woff2'); font-weight: 800; font-display: swap; }
+@font-face { font-family: 'Neon Round SC'; src: url('/fonts/round-sc.woff2') format('woff2'); font-weight: 600; font-display: swap; }
+@font-face { font-family: 'Neon Round SC'; src: url('/fonts/round-sc-bold.woff2') format('woff2'); font-weight: 800; font-display: swap; }
+@font-face { font-family: 'Neon Round TC'; src: url('/fonts/round-tc.woff2') format('woff2'); font-weight: 600; font-display: swap; }
+@font-face { font-family: 'Neon Round TC'; src: url('/fonts/round-tc-bold.woff2') format('woff2'); font-weight: 800; font-display: swap; }
+@font-face { font-family: 'Neon Display'; src: url('/fonts/lilita.woff2') format('woff2'); font-weight: 800; font-display: swap; }
+:root { --font-ui: 'Neon UI', 'Neon Round SC', 'Neon Round KR', 'Neon Round JP', 'Neon Round TC', sans-serif; --font-display: 'Neon Display', var(--font-ui); --ui-accent: #62efff; --ui-success: #39ffa2; }
 #game.full-bleed { inset: 0; }
 .product-details p { line-height: 1.6; margin: 12px 0; }
 .product-status { color: #baffdf; min-height: 26px; }
@@ -88,3 +98,21 @@
 .settings-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
 .settings-links button { min-height: 44px; padding: 8px 14px; border: 1px solid #46617e; border-radius: 9px; background: #182842; font-size: 14px; line-height: 1.4; }
 @media (max-height: 450px) { .settings-dialog .setting-options { padding: 4px; } .settings-dialog .setting-option p { margin-bottom: 8px; } .settings-dialog .settings-links { margin-top: 8px; } }
+
+/* Dense scripts keep their counters open; display treatment belongs to large headings. */
+.game-dialog { font-synthesis: none; line-height: 1.45; font-variant-numeric: tabular-nums; }
+.game-dialog h2 { font-family: var(--font-display); font-weight: 800; line-height: 1.25; padding-block: 3px; text-wrap: balance; }
+.game-dialog p { overflow-wrap: anywhere; }
+.game-dialog .product-actions button[data-action='buy-remove-ads'] { font-family: var(--font-display); font-weight: 800; }
+.language-choice { line-height: 1.35; }
+.product-actions button[data-action='retry-product'] { color: #f3f8ff; font-weight: 800; }
+:lang(ko) .product-ticket p { word-break: keep-all; overflow-wrap: anywhere; }
+.settings-language { width: 100%; min-height: 48px; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 8px 14px; margin-top: 8px; border: 1px solid #547089; border-radius: 10px; background: #1b2c46; text-align: left; }
+.settings-language span { font-size: 14px; }
+.settings-language strong { font-weight: 800; color: #baffdf; }
+.language-dialog[open] { display: flex; flex-direction: column; overflow: hidden; }
+.language-dialog .dialog-body { display: flex; flex-direction: column; min-height: 0; }
+.language-dialog .language-description { flex-shrink: 0; font-size: 14px; line-height: 1.45; color: #c7d9ee; margin: 0 0 12px; }
+.language-dialog .language-grid { min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 4px; grid-auto-rows: minmax(48px, auto); }
+.language-dialog footer { flex-shrink: 0; }
+@media (max-height: 450px) { .settings-language { min-height: 44px; margin-top: 4px; } .settings-dialog .settings-links { margin-top: 6px; } .settings-dialog footer { margin-top: 6px; } }

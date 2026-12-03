@@ -1,0 +1,195 @@
+{
+  "id": 50,
+  "name": {
+    "en": "Luminous Crown",
+    "ko": "빛나는 왕관",
+    "ja": "レーザーのリズム 5",
+    "zh": "激光节奏 5",
+    "zh-TW": "雷射節奏 5",
+    "id": "Irama Laser 5",
+    "ms": "Irama Laser 5",
+    "cs": "Laserový rytmus 5",
+    "de": "Lasertakt 5",
+    "es": "Ritmo láser 5",
+    "fr": "Rythme laser 5",
+    "it": "Ritmo laser 5",
+    "pl": "Laserowy rytm 5",
+    "pt": "Ritmo laser 5",
+    "vi": "Nhịp laser 5",
+    "tr": "Lazer Ritmi 5",
+    "ru": "Лазерный ритм 5",
+    "th": "จังหวะเลเซอร์ 5",
+    "hi": "लेज़र की लय 5"
+  },
+  "rows": [
+    "################################",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#............L.K.^..........E..#",
+    "#............#####........######",
+    "#..............................#",
+    "#......L............L..........#",
+    "#......####.........####.......#",
+    "#..............................#",
+    "#..P...........................#",
+    "######.........................#",
+    "#..............................#"
+  ],
+  "zones": [],
+  "route": [
+    [
+      9,
+      12
+    ],
+    [
+      15,
+      9
+    ],
+    [
+      22,
+      12
+    ],
+    [
+      28,
+      9
+    ]
+  ],
+  "tombs": 2,
+  "schemaVersion": 1,
+  "noTombCells": [
+    [
+      5,
+      15
+    ],
+    [
+      4,
+      15
+    ],
+    [
+      7,
+      12
+    ],
+    [
+      8,
+      12
+    ],
+    [
+      10,
+      12
+    ],
+    [
+      9,
+      12
+    ],
+    [
+      13,
+      9
+    ],
+    [
+      14,
+      9
+    ],
+    [
+      17,
+      9
+    ],
+    [
+      16,
+      9
+    ],
+    [
+      23,
+      12
+    ],
+    [
+      22,
+      12
+    ],
+    [
+      26,
+      9
+    ],
+    [
+      27,
+      9
+    ]
+  ],
+  "design": {
+    "structure": "crown",
+    "chapter": 10,
+    "lesson": "master",
+    "spatialProfile": "wide-landings",
+    "decision": "Three summits demand a different landing angle.",
+    "signature": {
+      "route": "crown",
+      "primaryMechanic": "laser",
+      "secondaryMechanics": [
+        "platforms"
+      ],
+      "trick": "Separate beams have different phases",
+      "decision": "Three summits demand a different landing angle. Read the next landing and the next safe interval",
+      "retryChange": "Wait at the permanent observation ledge; Three summits demand a different landing angle."
+    }
+  },
+  "bindings": [
+    {
+      "id": "key-0",
+      "type": "key",
+      "cell": [
+        15,
+        9
+      ]
+    }
+  ],
+  "lasers": [
+    {
+      "id": "beam-0",
+      "cells": [
+        [
+          13,
+          9
+        ]
+      ],
+      "periodTicks": 180,
+      "safeTicks": 110,
+      "warningTicks": 30,
+      "phaseOffsetTicks": 0,
+      "initiallyEnabled": true
+    },
+    {
+      "id": "beam-1",
+      "cells": [
+        [
+          7,
+          12
+        ]
+      ],
+      "periodTicks": 180,
+      "safeTicks": 110,
+      "warningTicks": 30,
+      "phaseOffsetTicks": 90,
+      "initiallyEnabled": true
+    },
+    {
+      "id": "beam-2",
+      "cells": [
+        [
+          20,
+          12
+        ]
+      ],
+      "periodTicks": 180,
+      "safeTicks": 110,
+      "warningTicks": 30,
+      "phaseOffsetTicks": 0,
+      "initiallyEnabled": true
+    }
+  ],
+  "triggers": []
+}

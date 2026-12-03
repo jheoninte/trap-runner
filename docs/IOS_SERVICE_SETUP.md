@@ -32,6 +32,7 @@ Mac 시작 방법은 `MAC_START.md`를 먼저 참고한다. 이전 `IOS_HANDOFF.
 
 - AdMob 앱 ID: `ca-app-pub-6762072012517736~6973380996`
 - 전면 `ios_interstitial`: `ca-app-pub-6762072012517736/1145717123`
+- 앱 오픈 `ios_app_open`: `ca-app-pub-6762072012517736/2728149690` (2026-12-03 생성 완료)
 - 보상 `ios_rewarded_trap_preview`: `ca-app-pub-6762072012517736/1089876803`, 1 Trap Preview
 - 보상 `ios_rewarded_skip_level`: `ca-app-pub-6762072012517736/3964074274`, 1 Skip Level
 - https://admob.google.com/v2/apps/6973380996/overview?authuser=4
@@ -49,7 +50,8 @@ Mac 시작 방법은 `MAC_START.md`를 먼저 참고한다. 이전 `IOS_HANDOFF.
 - Capacitor 8 iOS Xcode 프로젝트 생성, 서명 팀·Bundle ID·가로 모드·safe area 설정.
 - `src/platform.ts`에서 웹 Poki와 iOS 서비스를 분기. iOS에서는 Poki 스크립트를 로드하지 않는다.
 - AdMob: UMP 허용 후 초기화, 기본 테스트 광고, 보상 이벤트와 닫힘 이벤트 분리, 실패/취소 시 보상 없음, 동시 요청 차단.
-- 전면 광고는 클리어 후 다음 레벨 전환에만 후보. 최소 3회 클리어/180초 간격/첫 180초 유예. 광고 제거 구매자는 제외하며 권한 확인 실패 시 강제 광고를 막는다.
+- 전면 광고는 6스테이지부터 클리어 후 ‘다음’을 누를 때 후보. 첫 1~5스테이지, 사망·재시도·메뉴에는 강제 전면 광고가 없다. 모든 전면 형식은 광고 종료 후 90초 간격을 공유하며 재실행 후에도 유지한다.
+- 앱 오픈은 6스테이지 이상을 연 이용자의 콜드 실행 시 타이틀 로딩 화면에서 한 번만 시도한다. 백그라운드 복귀에는 표시하지 않으며 시작 준비가 지연되면 생략한다. 광고 제거 구매자·권한 미확인 이용자는 두 강제 형식 모두 제외한다. 상세 규칙과 검증은 [AD_POLICY.md](AD_POLICY.md).
 - StoreKit 2 로컬 플러그인: Apple 서명 거래 검증, 현지 가격, 비소모품 복원, 보류/취소/환불 권한 처리. JS 저장값으로 구매 권한을 만들지 않는다.
 - Firebase Analytics: 기본 수집 꺼짐, 별도 선택 후 level_start/level_end/level_skip/ad_reward_earned 이벤트. IDFA 지원 없는 Analytics 의존성을 선택했다.
 - Preferences 저장, 네이티브 Haptics, 백그라운드·광고 복귀 입력 초기화와 오디오 정지.

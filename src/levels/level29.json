@@ -1,0 +1,132 @@
+{
+  "id": 29,
+  "name": {
+    "en": "Moving Ridge",
+    "ko": "움직이는 능선",
+    "ja": "逆流 4",
+    "zh": "交错流向 4",
+    "zh-TW": "交錯流向 4",
+    "id": "Arus Silang 4",
+    "ms": "Arus Bersilang 4",
+    "cs": "Protiproudy 4",
+    "de": "Gegenströmung 4",
+    "es": "Corrientes cruzadas 4",
+    "fr": "Contre-courants 4",
+    "it": "Controcorrente 4",
+    "pl": "Przeciwprądy 4",
+    "pt": "Correntes cruzadas 4",
+    "vi": "Dòng chảy ngược 4",
+    "tr": "Ters Akıntılar 4",
+    "ru": "Встречные потоки 4",
+    "th": "กระแสสวนทาง 4",
+    "hi": "उलटी धाराएँ 4"
+  },
+  "rows": [
+    "################################",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............K^...........E..#",
+    "#............>>>>...<<<<..######",
+    "#..............................#",
+    "#..............................#",
+    "#......<<<<....................#",
+    "#..............................#",
+    "#..P...........................#",
+    "######.........................#",
+    "#..............................#"
+  ],
+  "zones": [],
+  "route": [
+    [
+      9,
+      12
+    ],
+    [
+      15,
+      9
+    ],
+    [
+      22,
+      9
+    ],
+    [
+      28,
+      9
+    ]
+  ],
+  "tombs": 2,
+  "schemaVersion": 1,
+  "noTombCells": [
+    [
+      5,
+      15
+    ],
+    [
+      4,
+      15
+    ],
+    [
+      7,
+      12
+    ],
+    [
+      8,
+      12
+    ],
+    [
+      10,
+      12
+    ],
+    [
+      9,
+      12
+    ],
+    [
+      13,
+      9
+    ],
+    [
+      14,
+      9
+    ],
+    [
+      16,
+      9
+    ],
+    [
+      15,
+      9
+    ],
+    [
+      23,
+      9
+    ],
+    [
+      22,
+      9
+    ]
+  ],
+  "design": {
+    "structure": "high-road",
+    "chapter": 6,
+    "lesson": "combine",
+    "spatialProfile": "wide-landings",
+    "decision": "Precision ascent opens into a fast elevated crossing.",
+    "signature": {
+      "route": "high-road",
+      "primaryMechanic": "belt",
+      "secondaryMechanics": [
+        "gaps"
+      ],
+      "trick": "The floor changes horizontal speed",
+      "decision": "Precision ascent opens into a fast elevated crossing. Brake against the surface before a gap",
+      "retryChange": "Change input before the edge; Precision ascent opens into a fast elevated crossing."
+    }
+  }
+}

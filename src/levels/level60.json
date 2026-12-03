@@ -1,0 +1,179 @@
+{
+  "id": 60,
+  "name": {
+    "en": "Timefall",
+    "ko": "시간의 폭포",
+    "ja": "時計仕掛け 5",
+    "zh": "时钟机关 5",
+    "zh-TW": "時鐘機關 5",
+    "id": "Mesin Jam 5",
+    "ms": "Jentera Jam 5",
+    "cs": "Hodinový stroj 5",
+    "de": "Uhrwerk 5",
+    "es": "Mecanismo 5",
+    "fr": "Mécanique 5",
+    "it": "Ingranaggi 5",
+    "pl": "Mechanizm zegara 5",
+    "pt": "Engrenagens 5",
+    "vi": "Bộ máy đồng hồ 5",
+    "tr": "Saat Mekanizması 5",
+    "ru": "Часовой механизм 5",
+    "th": "กลไกนาฬิกา 5",
+    "hi": "घड़ी का तंत्र 5"
+  },
+  "rows": [
+    "################################",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..P...........................#",
+    "######.........................#",
+    "#..............................#",
+    "#.......L......................#",
+    "#.......#FF....................#",
+    "#..............................#",
+    "#..............L.KS............#",
+    "#..............#DDD............#",
+    "#.....###......................#",
+    "#.....................LK.......#",
+    "#.....................#FF......#",
+    "#............................E.#",
+    "#..........................#####",
+    "#..............................#"
+  ],
+  "zones": [],
+  "route": [
+    [
+      9,
+      7
+    ],
+    [
+      17,
+      10
+    ],
+    [
+      23,
+      13
+    ],
+    [
+      29,
+      15
+    ]
+  ],
+  "tombs": 2,
+  "schemaVersion": 1,
+  "noTombCells": [
+    [
+      5,
+      4
+    ],
+    [
+      4,
+      4
+    ],
+    [
+      10,
+      7
+    ],
+    [
+      9,
+      7
+    ],
+    [
+      18,
+      10
+    ],
+    [
+      17,
+      10
+    ],
+    [
+      24,
+      13
+    ],
+    [
+      23,
+      13
+    ]
+  ],
+  "design": {
+    "structure": "waterfall",
+    "chapter": 12,
+    "lesson": "master",
+    "spatialProfile": "return-spur",
+    "decision": "Delay lateral movement while falling past upper ledges.",
+    "signature": {
+      "route": "waterfall",
+      "primaryMechanic": "blinking-floor",
+      "secondaryMechanics": [
+        "laser"
+      ],
+      "trick": "Two independent timers govern the crossing",
+      "decision": "Delay lateral movement while falling past upper ledges. Match takeoff to both the beam and the landing",
+      "retryChange": "Wait before entering the timed crossing; Delay lateral movement while falling past upper ledges."
+    }
+  },
+  "bindings": [
+    {
+      "id": "key-0",
+      "type": "key",
+      "cell": [
+        17,
+        10
+      ]
+    },
+    {
+      "id": "key-1",
+      "type": "key",
+      "cell": [
+        23,
+        13
+      ]
+    }
+  ],
+  "lasers": [
+    {
+      "id": "beam-0",
+      "cells": [
+        [
+          8,
+          7
+        ]
+      ],
+      "periodTicks": 180,
+      "safeTicks": 110,
+      "warningTicks": 30,
+      "phaseOffsetTicks": 0,
+      "initiallyEnabled": true
+    },
+    {
+      "id": "beam-1",
+      "cells": [
+        [
+          15,
+          10
+        ]
+      ],
+      "periodTicks": 180,
+      "safeTicks": 110,
+      "warningTicks": 30,
+      "phaseOffsetTicks": 90,
+      "initiallyEnabled": true
+    },
+    {
+      "id": "beam-2",
+      "cells": [
+        [
+          22,
+          13
+        ]
+      ],
+      "periodTicks": 180,
+      "safeTicks": 110,
+      "warningTicks": 30,
+      "phaseOffsetTicks": 0,
+      "initiallyEnabled": true
+    }
+  ],
+  "triggers": []
+}

@@ -2,8 +2,9 @@ import { LANGS, langFromTag, type Lang } from './langs';
 import { save, persist } from './save';
 import { zhTW } from './zhTW';
 import { fontStack } from './typography';
+import { extra, type ExtraLang } from './locales/extra';
 
-type Row = Record<Lang, string>;
+type Row = Record<Exclude<Lang, ExtraLang>, string>;
 
 // Order inside each row: en, fr, it, de, es, tr, pt, ru, zh, ja, ko
 const row = (en: string, fr: string, it: string, de: string, es: string, tr: string, pt: string, ru: string, zh: string, ja: string, ko: string): Row =>
@@ -17,6 +18,9 @@ const D = {
   removeAdsDescription: row('One purchase removes forced ads permanently.', 'Un achat supprime définitivement les publicités imposées.', 'Un acquisto rimuove per sempre gli annunci obbligatori.', 'Ein Kauf entfernt erzwungene Werbung dauerhaft.', 'Una compra elimina para siempre los anuncios obligatorios.', 'Tek satın alımla zorunlu reklamları kalıcı olarak kaldırın.', 'Uma compra remove os anúncios obrigatórios para sempre.', 'Одна покупка навсегда отключает обязательную рекламу.', '一次购买，永久移除强制广告。', '一度の購入で強制広告を永久に削除します。', '한 번 구매하면 강제 광고가 영구적으로 제거됩니다.'),
   settings: row('Settings', 'Réglages', 'Impostazioni', 'Einstellungen', 'Ajustes', 'Ayarlar', 'Configurações', 'Настройки', '设置', '設定', '설정'),
   language: row('Language', 'Langue', 'Lingua', 'Sprache', 'Idioma', 'Dil', 'Idioma', 'Язык', '语言', '言語', '언어'),
+  controlsReversed: row('CONTROLS REVERSED', 'COMMANDES INVERSÉES', 'COMANDI INVERTITI', 'STEUERUNG UMGEKEHRT', 'CONTROLES INVERTIDOS', 'KONTROLLER TERS', 'CONTROLES INVERTIDOS', 'УПРАВЛЕНИЕ НАОБОРОТ', '操作反转', '操作反転', '조작 반전'),
+  gameLanguage: row('In-game text language', 'Langue des textes du jeu', 'Lingua dei testi di gioco', 'Sprache der Spieltexte', 'Idioma del texto del juego', 'Oyun metni dili', 'Idioma dos textos do jogo', 'Язык текста в игре', '游戏文字语言', 'ゲーム内テキストの言語', '인게임 텍스트 언어'),
+  languageDescription: row('Choose the language used for text in this game.', 'Choisis la langue des textes de ce jeu.', 'Scegli la lingua dei testi di questo gioco.', 'Wähle die Sprache für die Texte in diesem Spiel.', 'Elige el idioma de los textos del juego.', 'Bu oyundaki metinlerin dilini seç.', 'Escolha o idioma dos textos deste jogo.', 'Выберите язык текста в этой игре.', '选择游戏内文字使用的语言。', 'このゲーム内で表示するテキストの言語を選択します。', '이 게임에서 표시되는 인게임 텍스트의 언어입니다.'),
   vibration: row('Vibration', 'Vibration', 'Vibrazione', 'Vibration', 'Vibración', 'Titreşim', 'Vibração', 'Вибрация', '振动', '振動', '진동'),
   apply: row('Apply', 'Appliquer', 'Applica', 'Anwenden', 'Aplicar', 'Uygula', 'Aplicar', 'Применить', '应用', '適用', '적용'),
   close: row('Close', 'Fermer', 'Chiudi', 'Schließen', 'Cerrar', 'Kapat', 'Fechar', 'Закрыть', '关闭', '閉じる', '닫기'),
@@ -54,8 +58,8 @@ const D = {
   complete: row('LEVEL CLEAR!', 'NIVEAU TERMINÉ !', 'LIVELLO COMPLETATO!', 'LEVEL GESCHAFFT!', '¡NIVEL SUPERADO!', 'SEVİYE TAMAM!', 'FASE CONCLUÍDA!', 'УРОВЕНЬ ПРОЙДЕН!', '通关！', 'ステージクリア！', '레벨 클리어!'),
   time: row('Time', 'Temps', 'Tempo', 'Zeit', 'Tiempo', 'Süre', 'Tempo', 'Время', '用时', 'タイム', '시간'),
   retry: row('Retry', 'Réessayer', 'Riprova', 'Nochmal versuchen', 'Reintentar', 'Tekrar dene', 'Tentar de novo', 'Повторить', '重试', 'リトライ', '다시 도전'),
-  skipAd: row('Skip level (watch ad)', 'Passer le niveau (pub)', 'Salta livello (annuncio)', 'Level überspringen (Werbung)', 'Saltar nivel (ver anuncio)', 'Seviyeyi atla (reklam)', 'Pular fase (ver anúncio)', 'Пропустить уровень (реклама)', '跳过关卡（观看广告）', 'スキップ（広告視聴）', '레벨 건너뛰기 (광고 시청)'),
-  peekAd: row('Reveal traps (watch ad)', 'Révéler les pièges (pub)', 'Mostra trappole (annuncio)', 'Fallen anzeigen (Werbung)', 'Mostrar trampas (anuncio)', 'Tuzakları göster (reklam)', 'Revelar armadilhas (anúncio)', 'Показать ловушки (реклама)', '显示陷阱（观看广告）', '罠を表示（広告視聴）', '함정 미리보기 (광고 시청)'),
+  skipAd: row('Skip level', 'Passer le niveau', 'Salta livello', 'Level überspringen', 'Saltar nivel', 'Seviyeyi atla', 'Pular fase', 'Пропустить уровень', '跳过关卡', 'スキップ', '레벨 건너뛰기'),
+  peekAd: row('Reveal traps', 'Révéler les pièges', 'Mostra trappole', 'Fallen anzeigen', 'Mostrar trampas', 'Tuzakları göster', 'Revelar armadilhas', 'Показать ловушки', '显示陷阱', '罠を表示', '함정 미리보기'),
   clipSave: row('Save clip', 'Enregistrer le clip', 'Salva clip', 'Clip speichern', 'Guardar clip', 'Klibi kaydet', 'Salvar clipe', 'Сохранить клип', '保存片段', 'クリップを保存', '클립 저장 / 공유'),
   clipDone: row('Clip saved!', 'Clip enregistré !', 'Clip salvata!', 'Clip gespeichert!', '¡Clip guardado!', 'Klip kaydedildi!', 'Clipe salvo!', 'Клип сохранён!', '已保存！', '保存しました！', '클립 저장 완료!'),
   clipFail: row('Could not save the clip', "Impossible d'enregistrer le clip", 'Impossibile salvare la clip', 'Clip konnte nicht gespeichert werden', 'No se pudo guardar el clip', 'Klip kaydedilemedi', 'Não foi possível salvar o clipe', 'Не удалось сохранить клип', '无法保存片段', '保存できませんでした', '클립을 저장하지 못했어요'),
@@ -123,6 +127,7 @@ const D = {
 } as const;
 
 export type Key = keyof typeof D;
+export const TEXT_KEYS = Object.keys(D) as Key[];
 
 export let lang: Lang = save.lang && (LANGS as readonly string[]).includes(save.lang) ? save.lang : langFromTag(navigator.language);
 
@@ -131,12 +136,16 @@ export function hydrateLanguage(): void {
   syncTypography();
 }
 
-export function t(k: Key): string { return lang === 'zh-TW' ? zhTW[k] : D[k][lang]; }
+export function t(k: Key, language: Lang = lang): string {
+  if (language in extra) return extra[language as ExtraLang][k];
+  return language === 'zh-TW' ? zhTW[k] : D[k][language as Exclude<Lang, ExtraLang | 'zh-TW'>];
+}
 
 function syncTypography(): void {
   FONT = fontStack(lang);
   document.documentElement.lang = lang === 'zh' ? 'zh-Hans' : lang === 'zh-TW' ? 'zh-Hant' : lang;
   document.documentElement.style.setProperty('--font-ui', FONT);
+  document.documentElement.style.setProperty('--font-display', fontStack(lang, 'heading'));
   const rotate = document.getElementById('rotate-msg');
   if (rotate) rotate.textContent = t('rotate');
 }

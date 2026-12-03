@@ -2,7 +2,7 @@ import Phaser from 'phaser';
 import { Browser } from '@capacitor/browser';
 import { LANGS, LANG_NAME, type Lang } from './langs';
 import { lang, setLang, t } from './i18n';
-import { fontStack } from './typography';
+import { fontStack, loadFonts } from './typography';
 import { audio } from './audio';
 import { haptics } from './haptics';
 import { purchases } from './mobile/purchases';
@@ -62,7 +62,10 @@ function modal(scene: Phaser.Scene, title: string, build: (body: HTMLElement, cl
 
 export function showLanguages(scene: Phaser.Scene, applied: () => void): void {
   let pending: Lang = lang;
-  modal(scene, t('language'), (body, close) => {
+  modal(scene, t('gameLanguage'), (body, close) => {
+    body.closest('dialog')?.classList.add('language-dialog');
+    const description = document.createElement('p'); description.className = 'language-description';
+    description.textContent = t('languageDescription'); body.append(description);
     const list = document.createElement('div'); list.className = 'language-grid'; list.setAttribute('role', 'group'); list.ariaLabel = t('language');
     const choices: HTMLButtonElement[] = [];
     for (const code of LANGS) {
@@ -81,12 +84,20 @@ export function showLanguages(scene: Phaser.Scene, applied: () => void): void {
     body.append(list);
     const footer = document.createElement('footer');
     footer.className = 'language-footer';
-    const apply = icon('check', t('apply'), () => { setLang(pending); close(); applied(); });
+    const apply = icon('check', t('apply'), () => {
+      const selected = pending;
+      apply.disabled = true; apply.setAttribute('aria-busy', 'true');
+      choices.forEach(choice => { choice.disabled = true; });
+      void Promise.race([loadFonts(selected), new Promise<void>(resolve => setTimeout(resolve, 4000))]).then(() => {
+        if (!body.isConnected || !scene.sys.isActive()) return;
+        setLang(selected); close(); applied();
+      });
+    });
     apply.classList.add('confirm'); apply.dataset.action = 'apply-language'; footer.append(apply); body.append(footer);
   }, { closeButton: false });
 }
 
-export function showSettings(scene: Phaser.Scene, changed: () => void = () => {}): void {
+export function showSettings(scene: Phaser.Scene, changed: () => void = () => {}, languageApplied: () => void = () => { scene.scene.restart(); }): void {
   modal(scene, t('settings'), (body, close) => {
     const options = document.createElement('div'); options.className = 'setting-options';
     for (const setting of ['sound', 'vibration'] as const) {
@@ -104,6 +115,13 @@ export function showSettings(scene: Phaser.Scene, changed: () => void = () => {}
       b.dataset.setting = setting; paint(); group.append(label, b); options.append(group);
     }
     body.append(options);
+    const languageButton = document.createElement('button'); languageButton.type = 'button';
+    languageButton.className = 'settings-language'; languageButton.dataset.action = 'change-language';
+    const languageLabel = document.createElement('span'); languageLabel.textContent = t('gameLanguage');
+    const languageValue = document.createElement('strong'); languageValue.textContent = LANG_NAME[lang] + ' ›';
+    languageButton.append(languageLabel, languageValue);
+    languageButton.onclick = () => { audio.sfx('click'); close(); showLanguages(scene, languageApplied); };
+    body.append(languageButton);
     body.closest('dialog')?.classList.add('settings-dialog');
     const links = document.createElement('nav'); links.className = 'settings-links';
     for (const [key, url] of [
@@ -142,6 +160,7 @@ export function showRemoveAds(scene: Phaser.Scene, changed: () => void = () => {
     const restore = document.createElement('button'); restore.type = 'button'; restore.textContent = t('restorePurchases');
     restore.dataset.action = 'restore-purchases';
     const retry = document.createElement('button'); retry.type = 'button'; retry.textContent = t('retry');
+    retry.dataset.action = 'retry-product';
     let loading = false;
     const paint = () => {
       body.closest('dialog')?.classList.toggle('product-owned', purchases.owned);

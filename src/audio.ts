@@ -27,6 +27,9 @@ class AudioEngine {
   private step = 0;
   private suspended = false;
   muted = save.muted;
+  private effects=new Set<AudioScheduledSourceNode>();
+  stopEffects():void {for(const source of this.effects){try{source.stop();}catch{/* already ended */}}this.effects.clear();}
+  private effect(source:AudioScheduledSourceNode):void {this.effects.add(source);source.onended=()=>this.effects.delete(source);}
 
   /** Must be called from a user gesture. Safe to call repeatedly. */
   unlock(): void {
@@ -97,6 +100,7 @@ class AudioEngine {
     g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
     o.connect(g);
     g.connect(bus ?? this.sfxBus);
+    if(!bus||bus===this.sfxBus)this.effect(o);
     o.start(t0);
     o.stop(t0 + dur + 0.02);
   }
@@ -114,14 +118,17 @@ class AudioEngine {
     g.gain.setValueAtTime(vol, t0);
     g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
     s.connect(f); f.connect(g); g.connect(this.sfxBus);
+    this.effect(s);
     s.start(t0);
     s.stop(t0 + dur + 0.02);
   }
 
-  sfx(name: 'jump' | 'land' | 'die' | 'win' | 'pop' | 'crumble' | 'reveal' | 'teleport' | 'flip' | 'click' | 'fall' | 'thud'): void {
+  sfx(name: 'jump' | 'land' | 'die' | 'win' | 'pop' | 'crumble' | 'reveal' | 'teleport' | 'flip' | 'click' | 'fall' | 'thud' | 'spring' | 'key'): void {
     if (!this.ctx || this.muted) return;
     switch (name) {
-      case 'jump': this.tone(300, 0.14, 'square', 0.12, 0, 640); break;
+      case 'spring': this.tone(170, 0.22, 'triangle', 0.22, 0, 1100); break;
+      case 'key': this.tone(1047, 0.14, 'sine', 0.18); this.tone(1568, 0.2, 'sine', 0.15, 0.07); break;
+      case 'jump': this.tone(300, 0.14, 'square', 0.2, 0, 640); break;
       case 'land': this.tone(140, 0.09, 'triangle', 0.2, 0, 60); break;
       case 'die':
         this.tone(420, 0.45, 'sawtooth', 0.2, 0, 50);

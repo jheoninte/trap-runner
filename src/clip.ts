@@ -3,10 +3,11 @@
 
 const MAX_MS = 30_000;
 
-class Clip {
+export class Clip {
   private rec: MediaRecorder | null = null;
-  private chunks: Blob[] = [];
   private stopP: Promise<void> | null = null;
+  private finishRecording: (()=>void) | null = null;
+  private generation=0;
   private timer = 0;
   blob: Blob | null = null;
 
@@ -21,24 +22,33 @@ class Clip {
   start(canvas: HTMLCanvasElement): void {
     if (!this.supported) return;
     void this.stop();
+    const generation=++this.generation;
     this.blob = null;
-    this.chunks = [];
+    this.stopP=null;this.finishRecording=null;
+    const chunks:Blob[]=[];
+    let stream:MediaStream|undefined;
     try {
-      const stream = canvas.captureStream(30);
+      stream = canvas.captureStream(30);
       const types = ['video/webm;codecs=vp9', 'video/webm;codecs=vp8', 'video/webm', 'video/mp4'];
       const mime = types.find((m) => MediaRecorder.isTypeSupported(m));
       const rec = new MediaRecorder(stream, mime ? { mimeType: mime, videoBitsPerSecond: 2_500_000 } : undefined);
-      rec.ondataavailable = (e) => { if (e.data.size > 0) this.chunks.push(e.data); };
-      this.stopP = new Promise<void>((res) => {
-        rec.onstop = () => {
-          if (this.chunks.length) this.blob = new Blob(this.chunks, { type: rec.mimeType || 'video/webm' });
-          res();
-        };
-      });
+      let finished=false,resolve!:()=>void;
+      const done=new Promise<void>(res=>{resolve=res;});
+      const finish=()=>{
+        if(finished)return;finished=true;
+        if(generation===this.generation&&chunks.length)this.blob=new Blob(chunks,{type:rec.mimeType||'video/webm'});
+        stream?.getTracks().forEach(track=>track.stop());resolve();
+      };
+      rec.ondataavailable = (e) => { if (!finished&&e.data.size > 0) chunks.push(e.data); };
+      rec.onstop=finish;
+      rec.onerror=()=>{finish();if(this.rec===rec)this.rec=null;};
+      this.stopP=done;this.finishRecording=finish;
       rec.start(250);
       this.rec = rec;
       this.timer = window.setTimeout(() => void this.stop(), MAX_MS);
     } catch {
+      if(this.finishRecording)this.finishRecording();
+      else stream?.getTracks().forEach(track=>track.stop());
       this.rec = null;
     }
   }
@@ -50,10 +60,11 @@ class Clip {
   async stop(): Promise<void> {
     window.clearTimeout(this.timer);
     const rec = this.rec;
-    if (!rec) return;
+    const done=this.stopP,finish=this.finishRecording;
+    if (!rec) {await done;return;}
     this.rec = null;
-    try { if (rec.state !== 'inactive') rec.stop(); } catch { /* ignore */ }
-    await this.stopP;
+    try { if (rec.state !== 'inactive') rec.stop(); } catch { finish?.(); }
+    await done;
   }
 
   /** Share through the native sheet when possible (phones), otherwise download the file. */

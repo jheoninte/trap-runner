@@ -1,0 +1,160 @@
+{
+  "id": 40,
+  "name": {
+    "en": "Spatial Crown",
+    "ko": "공간의 왕관",
+    "ja": "ポータル交差点 5",
+    "zh": "传送交叉口 5",
+    "zh-TW": "傳送交叉口 5",
+    "id": "Simpang Portal 5",
+    "ms": "Simpang Portal 5",
+    "cs": "Křižovatka portálů 5",
+    "de": "Portalkreuzung 5",
+    "es": "Cruce de portales 5",
+    "fr": "Carrefour des portails 5",
+    "it": "Incrocio di portali 5",
+    "pl": "Skrzyżowanie portali 5",
+    "pt": "Encruzilhada de portais 5",
+    "vi": "Giao lộ dịch chuyển 5",
+    "tr": "Portal Kavşağı 5",
+    "ru": "Перекрёсток порталов 5",
+    "th": "ทางแยกประตูมิติ 5",
+    "hi": "पोर्टल चौराहा 5"
+  },
+  "rows": [
+    "################################",
+    "#...............#..............#",
+    "#...............#..............#",
+    "#...............#..............#",
+    "#...............#..............#",
+    "#...............#..............#",
+    "#...............#..............#",
+    "#...............#..............#",
+    "#...............#..............#",
+    "#...........KaS.#.....E........#",
+    "#..........####.#...####.####..#",
+    "#...............#..............#",
+    "#......###......#..............#",
+    "#..P............#........#####.#",
+    "######..........#..............#",
+    "#...............#....b.........#",
+    "#....###........#..####........#",
+    "#...............#..............#"
+  ],
+  "zones": [],
+  "route": [
+    [
+      8,
+      11
+    ],
+    [
+      12,
+      9
+    ],
+    [
+      21,
+      15
+    ],
+    [
+      27,
+      12
+    ],
+    [
+      22,
+      9
+    ]
+  ],
+  "tombs": 2,
+  "schemaVersion": 1,
+  "noTombCells": [
+    [
+      5,
+      13
+    ],
+    [
+      4,
+      13
+    ],
+    [
+      7,
+      11
+    ],
+    [
+      8,
+      11
+    ],
+    [
+      9,
+      11
+    ],
+    [
+      8,
+      11
+    ],
+    [
+      11,
+      9
+    ],
+    [
+      12,
+      9
+    ],
+    [
+      14,
+      9
+    ],
+    [
+      13,
+      9
+    ],
+    [
+      22,
+      15
+    ],
+    [
+      21,
+      15
+    ],
+    [
+      25,
+      12
+    ],
+    [
+      26,
+      12
+    ],
+    [
+      25,
+      12
+    ],
+    [
+      26,
+      12
+    ],
+    [
+      23,
+      9
+    ],
+    [
+      22,
+      9
+    ]
+  ],
+  "design": {
+    "structure": "portal-crown",
+    "chapter": 8,
+    "lesson": "master",
+    "spatialProfile": "offset-ledges",
+    "decision": "Spend height to cross rooms and recover it at the exit.",
+    "signature": {
+      "route": "portal-crown",
+      "primaryMechanic": "portal",
+      "secondaryMechanics": [
+        "walls"
+      ],
+      "trick": "An arrival keeps horizontal momentum",
+      "decision": "Spend height to cross rooms and recover it at the exit. Control entry speed to prepare the next landing",
+      "retryChange": "Slow before entering the portal; Spend height to cross rooms and recover it at the exit."
+    }
+  }
+}

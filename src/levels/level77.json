@@ -1,0 +1,120 @@
+{
+  "id": 77,
+  "name": {
+    "en": "Inverted Vault",
+    "ko": "거꾸로 된 금고",
+    "ja": "重力の庭 2",
+    "zh": "重力花园 2",
+    "zh-TW": "重力花園 2",
+    "id": "Taman Gravitasi 2",
+    "ms": "Taman Graviti 2",
+    "cs": "Zahrada gravitace 2",
+    "de": "Schwerkraftgarten 2",
+    "es": "Jardín de gravedad 2",
+    "fr": "Jardin de gravité 2",
+    "it": "Giardino gravitazionale 2",
+    "pl": "Ogród grawitacji 2",
+    "pt": "Jardim da gravidade 2",
+    "vi": "Vườn trọng lực 2",
+    "tr": "Yerçekimi Bahçesi 2",
+    "ru": "Сад гравитации 2",
+    "th": "สวนแรงโน้มถ่วง 2",
+    "hi": "गुरुत्व का बगीचा 2"
+  },
+  "rows": [
+    "################################",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#......##################......#",
+    "#.........K.........K..........#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............#...............#",
+    "#..............#...............#",
+    "#..............#...............#",
+    "#..............#...............#",
+    "#.P............#.........^..E..#",
+    "################################",
+    "#..............................#"
+  ],
+  "zones": [
+    {
+      "type": "g",
+      "c0": 8,
+      "r0": 4,
+      "r1": 16,
+      "c1": 22
+    }
+  ],
+  "route": [
+    [
+      6,
+      15
+    ],
+    [
+      10,
+      5
+    ],
+    [
+      20,
+      5
+    ],
+    [
+      24,
+      13
+    ],
+    [
+      28,
+      15
+    ]
+  ],
+  "tombs": 2,
+  "schemaVersion": 1,
+  "noTombCells": [
+    [
+      6,
+      15
+    ],
+    [
+      5,
+      15
+    ],
+    [
+      8,
+      3
+    ],
+    [
+      9,
+      3
+    ],
+    [
+      22,
+      3
+    ],
+    [
+      21,
+      3
+    ]
+  ],
+  "design": {
+    "structure": "gravity-vault",
+    "chapter": 16,
+    "lesson": "develop",
+    "spatialProfile": "split-level",
+    "decision": "Cross a tall inverted vault before the descent.",
+    "signature": {
+      "route": "gravity-vault",
+      "primaryMechanic": "gravity",
+      "secondaryMechanics": [
+        "keys"
+      ],
+      "trick": "The ceiling becomes the route",
+      "decision": "Cross a tall inverted vault before the descent. Collect both ceiling objectives before leaving the field",
+      "retryChange": "Move back for the near ceiling key; Cross a tall inverted vault before the descent."
+    }
+  }
+}

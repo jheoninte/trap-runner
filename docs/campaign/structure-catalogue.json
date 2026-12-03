@@ -1,0 +1,5127 @@
+{
+  "version": 1,
+  "status": "design-capacity-not-playable-levels",
+  "count": 640,
+  "slots": [
+    {
+      "id": "staircase/wide-landings/precision",
+      "structure": "staircase",
+      "spatial": "wide-landings",
+      "encounter": "precision",
+      "status": "planned",
+      "decision": "Launch late from each ledge to gain height."
+    },
+    {
+      "id": "staircase/wide-landings/momentum",
+      "structure": "staircase",
+      "spatial": "wide-landings",
+      "encounter": "momentum",
+      "status": "planned",
+      "decision": "Launch late from each ledge to gain height."
+    },
+    {
+      "id": "staircase/wide-landings/timing",
+      "structure": "staircase",
+      "spatial": "wide-landings",
+      "encounter": "timing",
+      "status": "planned",
+      "decision": "Launch late from each ledge to gain height."
+    },
+    {
+      "id": "staircase/wide-landings/route-memory",
+      "structure": "staircase",
+      "spatial": "wide-landings",
+      "encounter": "route-memory",
+      "status": "planned",
+      "decision": "Launch late from each ledge to gain height."
+    },
+    {
+      "id": "staircase/wide-landings/mixed-mastery",
+      "structure": "staircase",
+      "spatial": "wide-landings",
+      "encounter": "mixed-mastery",
+      "status": "planned",
+      "decision": "Launch late from each ledge to gain height."
+    },
+    {
+      "id": "staircase/offset-ledges/precision",
+      "structure": "staircase",
+      "spatial": "offset-ledges",
+      "encounter": "precision",
+      "status": "planned",
+      "decision": "Launch late from each ledge to gain height."
+    },
+    {
+      "id": "staircase/offset-ledges/momentum",
+      "structure": "staircase",
+      "spatial": "offset-ledges",
+      "encounter": "momentum",
+      "status": "planned",
+      "decision": "Launch late from each ledge to gain height."
+    },
+    {
+      "id": "staircase/offset-ledges/timing",
+      "structure": "staircase",
+      "spatial": "offset-ledges",
+      "encounter": "timing",
+      "status": "planned",
+      "decision": "Launch late from each ledge to gain height."
+    },
+    {
+      "id": "staircase/offset-ledges/route-memory",
+      "structure": "staircase",
+      "spatial": "offset-ledges",
+      "encounter": "route-memory",
+      "status": "planned",
+      "decision": "Launch late from each ledge to gain height."
+    },
+    {
+      "id": "staircase/offset-ledges/mixed-mastery",
+      "structure": "staircase",
+      "spatial": "offset-ledges",
+      "encounter": "mixed-mastery",
+      "status": "planned",
+      "decision": "Launch late from each ledge to gain height."
+    },
+    {
+      "id": "staircase/split-level/precision",
+      "structure": "staircase",
+      "spatial": "split-level",
+      "encounter": "precision",
+      "status": "planned",
+      "decision": "Launch late from each ledge to gain height."
+    },
+    {
+      "id": "staircase/split-level/momentum",
+      "structure": "staircase",
+      "spatial": "split-level",
+      "encounter": "momentum",
+      "status": "planned",
+      "decision": "Launch late from each ledge to gain height."
+    },
+    {
+      "id": "staircase/split-level/timing",
+      "structure": "staircase",
+      "spatial": "split-level",
+      "encounter": "timing",
+      "status": "planned",
+      "decision": "Launch late from each ledge to gain height."
+    },
+    {
+      "id": "staircase/split-level/route-memory",
+      "structure": "staircase",
+      "spatial": "split-level",
+      "encounter": "route-memory",
+      "status": "planned",
+      "decision": "Launch late from each ledge to gain height."
+    },
+    {
+      "id": "staircase/split-level/mixed-mastery",
+      "structure": "staircase",
+      "spatial": "split-level",
+      "encounter": "mixed-mastery",
+      "status": "planned",
+      "decision": "Launch late from each ledge to gain height."
+    },
+    {
+      "id": "staircase/return-spur/precision",
+      "structure": "staircase",
+      "spatial": "return-spur",
+      "encounter": "precision",
+      "status": "planned",
+      "decision": "Launch late from each ledge to gain height."
+    },
+    {
+      "id": "staircase/return-spur/momentum",
+      "structure": "staircase",
+      "spatial": "return-spur",
+      "encounter": "momentum",
+      "status": "planned",
+      "decision": "Launch late from each ledge to gain height."
+    },
+    {
+      "id": "staircase/return-spur/timing",
+      "structure": "staircase",
+      "spatial": "return-spur",
+      "encounter": "timing",
+      "status": "planned",
+      "decision": "Launch late from each ledge to gain height."
+    },
+    {
+      "id": "staircase/return-spur/route-memory",
+      "structure": "staircase",
+      "spatial": "return-spur",
+      "encounter": "route-memory",
+      "status": "planned",
+      "decision": "Launch late from each ledge to gain height."
+    },
+    {
+      "id": "staircase/return-spur/mixed-mastery",
+      "structure": "staircase",
+      "spatial": "return-spur",
+      "encounter": "mixed-mastery",
+      "status": "planned",
+      "decision": "Launch late from each ledge to gain height."
+    },
+    {
+      "id": "ravine/wide-landings/precision",
+      "structure": "ravine",
+      "spatial": "wide-landings",
+      "encounter": "precision",
+      "status": "planned",
+      "decision": "Brake on descent before the climb out."
+    },
+    {
+      "id": "ravine/wide-landings/momentum",
+      "structure": "ravine",
+      "spatial": "wide-landings",
+      "encounter": "momentum",
+      "status": "planned",
+      "decision": "Brake on descent before the climb out."
+    },
+    {
+      "id": "ravine/wide-landings/timing",
+      "structure": "ravine",
+      "spatial": "wide-landings",
+      "encounter": "timing",
+      "status": "planned",
+      "decision": "Brake on descent before the climb out."
+    },
+    {
+      "id": "ravine/wide-landings/route-memory",
+      "structure": "ravine",
+      "spatial": "wide-landings",
+      "encounter": "route-memory",
+      "status": "planned",
+      "decision": "Brake on descent before the climb out."
+    },
+    {
+      "id": "ravine/wide-landings/mixed-mastery",
+      "structure": "ravine",
+      "spatial": "wide-landings",
+      "encounter": "mixed-mastery",
+      "status": "planned",
+      "decision": "Brake on descent before the climb out."
+    },
+    {
+      "id": "ravine/offset-ledges/precision",
+      "structure": "ravine",
+      "spatial": "offset-ledges",
+      "encounter": "precision",
+      "status": "planned",
+      "decision": "Brake on descent before the climb out."
+    },
+    {
+      "id": "ravine/offset-ledges/momentum",
+      "structure": "ravine",
+      "spatial": "offset-ledges",
+      "encounter": "momentum",
+      "status": "planned",
+      "decision": "Brake on descent before the climb out."
+    },
+    {
+      "id": "ravine/offset-ledges/timing",
+      "structure": "ravine",
+      "spatial": "offset-ledges",
+      "encounter": "timing",
+      "status": "planned",
+      "decision": "Brake on descent before the climb out."
+    },
+    {
+      "id": "ravine/offset-ledges/route-memory",
+      "structure": "ravine",
+      "spatial": "offset-ledges",
+      "encounter": "route-memory",
+      "status": "planned",
+      "decision": "Brake on descent before the climb out."
+    },
+    {
+      "id": "ravine/offset-ledges/mixed-mastery",
+      "structure": "ravine",
+      "spatial": "offset-ledges",
+      "encounter": "mixed-mastery",
+      "status": "planned",
+      "decision": "Brake on descent before the climb out."
+    },
+    {
+      "id": "ravine/split-level/precision",
+      "structure": "ravine",
+      "spatial": "split-level",
+      "encounter": "precision",
+      "status": "planned",
+      "decision": "Brake on descent before the climb out."
+    },
+    {
+      "id": "ravine/split-level/momentum",
+      "structure": "ravine",
+      "spatial": "split-level",
+      "encounter": "momentum",
+      "status": "planned",
+      "decision": "Brake on descent before the climb out."
+    },
+    {
+      "id": "ravine/split-level/timing",
+      "structure": "ravine",
+      "spatial": "split-level",
+      "encounter": "timing",
+      "status": "planned",
+      "decision": "Brake on descent before the climb out."
+    },
+    {
+      "id": "ravine/split-level/route-memory",
+      "structure": "ravine",
+      "spatial": "split-level",
+      "encounter": "route-memory",
+      "status": "planned",
+      "decision": "Brake on descent before the climb out."
+    },
+    {
+      "id": "ravine/split-level/mixed-mastery",
+      "structure": "ravine",
+      "spatial": "split-level",
+      "encounter": "mixed-mastery",
+      "status": "planned",
+      "decision": "Brake on descent before the climb out."
+    },
+    {
+      "id": "ravine/return-spur/precision",
+      "structure": "ravine",
+      "spatial": "return-spur",
+      "encounter": "precision",
+      "status": "planned",
+      "decision": "Brake on descent before the climb out."
+    },
+    {
+      "id": "ravine/return-spur/momentum",
+      "structure": "ravine",
+      "spatial": "return-spur",
+      "encounter": "momentum",
+      "status": "planned",
+      "decision": "Brake on descent before the climb out."
+    },
+    {
+      "id": "ravine/return-spur/timing",
+      "structure": "ravine",
+      "spatial": "return-spur",
+      "encounter": "timing",
+      "status": "planned",
+      "decision": "Brake on descent before the climb out."
+    },
+    {
+      "id": "ravine/return-spur/route-memory",
+      "structure": "ravine",
+      "spatial": "return-spur",
+      "encounter": "route-memory",
+      "status": "planned",
+      "decision": "Brake on descent before the climb out."
+    },
+    {
+      "id": "ravine/return-spur/mixed-mastery",
+      "structure": "ravine",
+      "spatial": "return-spur",
+      "encounter": "mixed-mastery",
+      "status": "planned",
+      "decision": "Brake on descent before the climb out."
+    },
+    {
+      "id": "ridge/wide-landings/precision",
+      "structure": "ridge",
+      "spatial": "wide-landings",
+      "encounter": "precision",
+      "status": "planned",
+      "decision": "Switch from climbing to controlled falling at the summit."
+    },
+    {
+      "id": "ridge/wide-landings/momentum",
+      "structure": "ridge",
+      "spatial": "wide-landings",
+      "encounter": "momentum",
+      "status": "planned",
+      "decision": "Switch from climbing to controlled falling at the summit."
+    },
+    {
+      "id": "ridge/wide-landings/timing",
+      "structure": "ridge",
+      "spatial": "wide-landings",
+      "encounter": "timing",
+      "status": "planned",
+      "decision": "Switch from climbing to controlled falling at the summit."
+    },
+    {
+      "id": "ridge/wide-landings/route-memory",
+      "structure": "ridge",
+      "spatial": "wide-landings",
+      "encounter": "route-memory",
+      "status": "planned",
+      "decision": "Switch from climbing to controlled falling at the summit."
+    },
+    {
+      "id": "ridge/wide-landings/mixed-mastery",
+      "structure": "ridge",
+      "spatial": "wide-landings",
+      "encounter": "mixed-mastery",
+      "status": "planned",
+      "decision": "Switch from climbing to controlled falling at the summit."
+    },
+    {
+      "id": "ridge/offset-ledges/precision",
+      "structure": "ridge",
+      "spatial": "offset-ledges",
+      "encounter": "precision",
+      "status": "planned",
+      "decision": "Switch from climbing to controlled falling at the summit."
+    },
+    {
+      "id": "ridge/offset-ledges/momentum",
+      "structure": "ridge",
+      "spatial": "offset-ledges",
+      "encounter": "momentum",
+      "status": "planned",
+      "decision": "Switch from climbing to controlled falling at the summit."
+    },
+    {
+      "id": "ridge/offset-ledges/timing",
+      "structure": "ridge",
+      "spatial": "offset-ledges",
+      "encounter": "timing",
+      "status": "planned",
+      "decision": "Switch from climbing to controlled falling at the summit."
+    },
+    {
+      "id": "ridge/offset-ledges/route-memory",
+      "structure": "ridge",
+      "spatial": "offset-ledges",
+      "encounter": "route-memory",
+      "status": "planned",
+      "decision": "Switch from climbing to controlled falling at the summit."
+    },
+    {
+      "id": "ridge/offset-ledges/mixed-mastery",
+      "structure": "ridge",
+      "spatial": "offset-ledges",
+      "encounter": "mixed-mastery",
+      "status": "planned",
+      "decision": "Switch from climbing to controlled falling at the summit."
+    },
+    {
+      "id": "ridge/split-level/precision",
+      "structure": "ridge",
+      "spatial": "split-level",
+      "encounter": "precision",
+      "status": "planned",
+      "decision": "Switch from climbing to controlled falling at the summit."
+    },
+    {
+      "id": "ridge/split-level/momentum",
+      "structure": "ridge",
+      "spatial": "split-level",
+      "encounter": "momentum",
+      "status": "planned",
+      "decision": "Switch from climbing to controlled falling at the summit."
+    },
+    {
+      "id": "ridge/split-level/timing",
+      "structure": "ridge",
+      "spatial": "split-level",
+      "encounter": "timing",
+      "status": "planned",
+      "decision": "Switch from climbing to controlled falling at the summit."
+    },
+    {
+      "id": "ridge/split-level/route-memory",
+      "structure": "ridge",
+      "spatial": "split-level",
+      "encounter": "route-memory",
+      "status": "planned",
+      "decision": "Switch from climbing to controlled falling at the summit."
+    },
+    {
+      "id": "ridge/split-level/mixed-mastery",
+      "structure": "ridge",
+      "spatial": "split-level",
+      "encounter": "mixed-mastery",
+      "status": "planned",
+      "decision": "Switch from climbing to controlled falling at the summit."
+    },
+    {
+      "id": "ridge/return-spur/precision",
+      "structure": "ridge",
+      "spatial": "return-spur",
+      "encounter": "precision",
+      "status": "planned",
+      "decision": "Switch from climbing to controlled falling at the summit."
+    },
+    {
+      "id": "ridge/return-spur/momentum",
+      "structure": "ridge",
+      "spatial": "return-spur",
+      "encounter": "momentum",
+      "status": "planned",
+      "decision": "Switch from climbing to controlled falling at the summit."
+    },
+    {
+      "id": "ridge/return-spur/timing",
+      "structure": "ridge",
+      "spatial": "return-spur",
+      "encounter": "timing",
+      "status": "planned",
+      "decision": "Switch from climbing to controlled falling at the summit."
+    },
+    {
+      "id": "ridge/return-spur/route-memory",
+      "structure": "ridge",
+      "spatial": "return-spur",
+      "encounter": "route-memory",
+      "status": "planned",
+      "decision": "Switch from climbing to controlled falling at the summit."
+    },
+    {
+      "id": "ridge/return-spur/mixed-mastery",
+      "structure": "ridge",
+      "spatial": "return-spur",
+      "encounter": "mixed-mastery",
+      "status": "planned",
+      "decision": "Switch from climbing to controlled falling at the summit."
+    },
+    {
+      "id": "switchback/wide-landings/precision",
+      "structure": "switchback",
+      "spatial": "wide-landings",
+      "encounter": "precision",
+      "status": "planned",
+      "decision": "Turn back across the upper route instead of running off the right edge."
+    },
+    {
+      "id": "switchback/wide-landings/momentum",
+      "structure": "switchback",
+      "spatial": "wide-landings",
+      "encounter": "momentum",
+      "status": "planned",
+      "decision": "Turn back across the upper route instead of running off the right edge."
+    },
+    {
+      "id": "switchback/wide-landings/timing",
+      "structure": "switchback",
+      "spatial": "wide-landings",
+      "encounter": "timing",
+      "status": "planned",
+      "decision": "Turn back across the upper route instead of running off the right edge."
+    },
+    {
+      "id": "switchback/wide-landings/route-memory",
+      "structure": "switchback",
+      "spatial": "wide-landings",
+      "encounter": "route-memory",
+      "status": "planned",
+      "decision": "Turn back across the upper route instead of running off the right edge."
+    },
+    {
+      "id": "switchback/wide-landings/mixed-mastery",
+      "structure": "switchback",
+      "spatial": "wide-landings",
+      "encounter": "mixed-mastery",
+      "status": "planned",
+      "decision": "Turn back across the upper route instead of running off the right edge."
+    },
+    {
+      "id": "switchback/offset-ledges/precision",
+      "structure": "switchback",
+      "spatial": "offset-ledges",
+      "encounter": "precision",
+      "status": "planned",
+      "decision": "Turn back across the upper route instead of running off the right edge."
+    },
+    {
+      "id": "switchback/offset-ledges/momentum",
+      "structure": "switchback",
+      "spatial": "offset-ledges",
+      "encounter": "momentum",
+      "status": "planned",
+      "decision": "Turn back across the upper route instead of running off the right edge."
+    },
+    {
+      "id": "switchback/offset-ledges/timing",
+      "structure": "switchback",
+      "spatial": "offset-ledges",
+      "encounter": "timing",
+      "status": "planned",
+      "decision": "Turn back across the upper route instead of running off the right edge."
+    },
+    {
+      "id": "switchback/offset-ledges/route-memory",
+      "structure": "switchback",
+      "spatial": "offset-ledges",
+      "encounter": "route-memory",
+      "status": "planned",
+      "decision": "Turn back across the upper route instead of running off the right edge."
+    },
+    {
+      "id": "switchback/offset-ledges/mixed-mastery",
+      "structure": "switchback",
+      "spatial": "offset-ledges",
+      "encounter": "mixed-mastery",
+      "status": "planned",
+      "decision": "Turn back across the upper route instead of running off the right edge."
+    },
+    {
+      "id": "switchback/split-level/precision",
+      "structure": "switchback",
+      "spatial": "split-level",
+      "encounter": "precision",
+      "status": "planned",
+      "decision": "Turn back across the upper route instead of running off the right edge."
+    },
+    {
+      "id": "switchback/split-level/momentum",
+      "structure": "switchback",
+      "spatial": "split-level",
+      "encounter": "momentum",
+      "status": "planned",
+      "decision": "Turn back across the upper route instead of running off the right edge."
+    },
+    {
+      "id": "switchback/split-level/timing",
+      "structure": "switchback",
+      "spatial": "split-level",
+      "encounter": "timing",
+      "status": "planned",
+      "decision": "Turn back across the upper route instead of running off the right edge."
+    },
+    {
+      "id": "switchback/split-level/route-memory",
+      "structure": "switchback",
+      "spatial": "split-level",
+      "encounter": "route-memory",
+      "status": "planned",
+      "decision": "Turn back across the upper route instead of running off the right edge."
+    },
+    {
+      "id": "switchback/split-level/mixed-mastery",
+      "structure": "switchback",
+      "spatial": "split-level",
+      "encounter": "mixed-mastery",
+      "status": "planned",
+      "decision": "Turn back across the upper route instead of running off the right edge."
+    },
+    {
+      "id": "switchback/return-spur/precision",
+      "structure": "switchback",
+      "spatial": "return-spur",
+      "encounter": "precision",
+      "status": "planned",
+      "decision": "Turn back across the upper route instead of running off the right edge."
+    },
+    {
+      "id": "switchback/return-spur/momentum",
+      "structure": "switchback",
+      "spatial": "return-spur",
+      "encounter": "momentum",
+      "status": "planned",
+      "decision": "Turn back across the upper route instead of running off the right edge."
+    },
+    {
+      "id": "switchback/return-spur/timing",
+      "structure": "switchback",
+      "spatial": "return-spur",
+      "encounter": "timing",
+      "status": "planned",
+      "decision": "Turn back across the upper route instead of running off the right edge."
+    },
+    {
+      "id": "switchback/return-spur/route-memory",
+      "structure": "switchback",
+      "spatial": "return-spur",
+      "encounter": "route-memory",
+      "status": "planned",
+      "decision": "Turn back across the upper route instead of running off the right edge."
+    },
+    {
+      "id": "switchback/return-spur/mixed-mastery",
+      "structure": "switchback",
+      "spatial": "return-spur",
+      "encounter": "mixed-mastery",
+      "status": "planned",
+      "decision": "Turn back across the upper route instead of running off the right edge."
+    },
+    {
+      "id": "twin-peaks/wide-landings/precision",
+      "structure": "twin-peaks",
+      "spatial": "wide-landings",
+      "encounter": "precision",
+      "status": "planned",
+      "decision": "Land in the basin with enough room for a second ascent."
+    },
+    {
+      "id": "twin-peaks/wide-landings/momentum",
+      "structure": "twin-peaks",
+      "spatial": "wide-landings",
+      "encounter": "momentum",
+      "status": "planned",
+      "decision": "Land in the basin with enough room for a second ascent."
+    },
+    {
+      "id": "twin-peaks/wide-landings/timing",
+      "structure": "twin-peaks",
+      "spatial": "wide-landings",
+      "encounter": "timing",
+      "status": "planned",
+      "decision": "Land in the basin with enough room for a second ascent."
+    },
+    {
+      "id": "twin-peaks/wide-landings/route-memory",
+      "structure": "twin-peaks",
+      "spatial": "wide-landings",
+      "encounter": "route-memory",
+      "status": "planned",
+      "decision": "Land in the basin with enough room for a second ascent."
+    },
+    {
+      "id": "twin-peaks/wide-landings/mixed-mastery",
+      "structure": "twin-peaks",
+      "spatial": "wide-landings",
+      "encounter": "mixed-mastery",
+      "status": "planned",
+      "decision": "Land in the basin with enough room for a second ascent."
+    },
+    {
+      "id": "twin-peaks/offset-ledges/precision",
+      "structure": "twin-peaks",
+      "spatial": "offset-ledges",
+      "encounter": "precision",
+      "status": "planned",
+      "decision": "Land in the basin with enough room for a second ascent."
+    },
+    {
+      "id": "twin-peaks/offset-ledges/momentum",
+      "structure": "twin-peaks",
+      "spatial": "offset-ledges",
+      "encounter": "momentum",
+      "status": "planned",
+      "decision": "Land in the basin with enough room for a second ascent."
+    },
+    {
+      "id": "twin-peaks/offset-ledges/timing",
+      "structure": "twin-peaks",
+      "spatial": "offset-ledges",
+      "encounter": "timing",
+      "status": "planned",
+      "decision": "Land in the basin with enough room for a second ascent."
+    },
+    {
+      "id": "twin-peaks/offset-ledges/route-memory",
+      "structure": "twin-peaks",
+      "spatial": "offset-ledges",
+      "encounter": "route-memory",
+      "status": "planned",
+      "decision": "Land in the basin with enough room for a second ascent."
+    },
+    {
+      "id": "twin-peaks/offset-ledges/mixed-mastery",
+      "structure": "twin-peaks",
+      "spatial": "offset-ledges",
+      "encounter": "mixed-mastery",
+      "status": "planned",
+      "decision": "Land in the basin with enough room for a second ascent."
+    },
+    {
+      "id": "twin-peaks/split-level/precision",
+      "structure": "twin-peaks",
+      "spatial": "split-level",
+      "encounter": "precision",
+      "status": "planned",
+      "decision": "Land in the basin with enough room for a second ascent."
+    },
+    {
+      "id": "twin-peaks/split-level/momentum",
+      "structure": "twin-peaks",
+      "spatial": "split-level",
+      "encounter": "momentum",
+      "status": "planned",
+      "decision": "Land in the basin with enough room for a second ascent."
+    },
+    {
+      "id": "twin-peaks/split-level/timing",
+      "structure": "twin-peaks",
+      "spatial": "split-level",
+      "encounter": "timing",
+      "status": "planned",
+      "decision": "Land in the basin with enough room for a second ascent."
+    },
+    {
+      "id": "twin-peaks/split-level/route-memory",
+      "structure": "twin-peaks",
+      "spatial": "split-level",
+      "encounter": "route-memory",
+      "status": "planned",
+      "decision": "Land in the basin with enough room for a second ascent."
+    },
+    {
+      "id": "twin-peaks/split-level/mixed-mastery",
+      "structure": "twin-peaks",
+      "spatial": "split-level",
+      "encounter": "mixed-mastery",
+      "status": "planned",
+      "decision": "Land in the basin with enough room for a second ascent."
+    },
+    {
+      "id": "twin-peaks/return-spur/precision",
+      "structure": "twin-peaks",
+      "spatial": "return-spur",
+      "encounter": "precision",
+      "status": "planned",
+      "decision": "Land in the basin with enough room for a second ascent."
+    },
+    {
+      "id": "twin-peaks/return-spur/momentum",
+      "structure": "twin-peaks",
+      "spatial": "return-spur",
+      "encounter": "momentum",
+      "status": "planned",
+      "decision": "Land in the basin with enough room for a second ascent."
+    },
+    {
+      "id": "twin-peaks/return-spur/timing",
+      "structure": "twin-peaks",
+      "spatial": "return-spur",
+      "encounter": "timing",
+      "status": "planned",
+      "decision": "Land in the basin with enough room for a second ascent."
+    },
+    {
+      "id": "twin-peaks/return-spur/route-memory",
+      "structure": "twin-peaks",
+      "spatial": "return-spur",
+      "encounter": "route-memory",
+      "status": "planned",
+      "decision": "Land in the basin with enough room for a second ascent."
+    },
+    {
+      "id": "twin-peaks/return-spur/mixed-mastery",
+      "structure": "twin-peaks",
+      "spatial": "return-spur",
+      "encounter": "mixed-mastery",
+      "status": "planned",
+      "decision": "Land in the basin with enough room for a second ascent."
+    },
+    {
+      "id": "stepping-stones/wide-landings/precision",
+      "structure": "stepping-stones",
+      "spatial": "wide-landings",
+      "encounter": "precision",
+      "status": "planned",
+      "decision": "Choose takeoff points rather than holding jump."
+    },
+    {
+      "id": "stepping-stones/wide-landings/momentum",
+      "structure": "stepping-stones",
+      "spatial": "wide-landings",
+      "encounter": "momentum",
+      "status": "planned",
+      "decision": "Choose takeoff points rather than holding jump."
+    },
+    {
+      "id": "stepping-stones/wide-landings/timing",
+      "structure": "stepping-stones",
+      "spatial": "wide-landings",
+      "encounter": "timing",
+      "status": "planned",
+      "decision": "Choose takeoff points rather than holding jump."
+    },
+    {
+      "id": "stepping-stones/wide-landings/route-memory",
+      "structure": "stepping-stones",
+      "spatial": "wide-landings",
+      "encounter": "route-memory",
+      "status": "planned",
+      "decision": "Choose takeoff points rather than holding jump."
+    },
+    {
+      "id": "stepping-stones/wide-landings/mixed-mastery",
+      "structure": "stepping-stones",
+      "spatial": "wide-landings",
+      "encounter": "mixed-mastery",
+      "status": "planned",
+      "decision": "Choose takeoff points rather than holding jump."
+    },
+    {
+      "id": "stepping-stones/offset-ledges/precision",
+      "structure": "stepping-stones",
+      "spatial": "offset-ledges",
+      "encounter": "precision",
+      "status": "planned",
+      "decision": "Choose takeoff points rather than holding jump."
+    },
+    {
+      "id": "stepping-stones/offset-ledges/momentum",
+      "structure": "stepping-stones",
+      "spatial": "offset-ledges",
+      "encounter": "momentum",
+      "status": "planned",
+      "decision": "Choose takeoff points rather than holding jump."
+    },
+    {
+      "id": "stepping-stones/offset-ledges/timing",
+      "structure": "stepping-stones",
+      "spatial": "offset-ledges",
+      "encounter": "timing",
+      "status": "planned",
+      "decision": "Choose takeoff points rather than holding jump."
+    },
+    {
+      "id": "stepping-stones/offset-ledges/route-memory",
+      "structure": "stepping-stones",
+      "spatial": "offset-ledges",
+      "encounter": "route-memory",
+      "status": "planned",
+      "decision": "Choose takeoff points rather than holding jump."
+    },
+    {
+      "id": "stepping-stones/offset-ledges/mixed-mastery",
+      "structure": "stepping-stones",
+      "spatial": "offset-ledges",
+      "encounter": "mixed-mastery",
+      "status": "planned",
+      "decision": "Choose takeoff points rather than holding jump."
+    },
+    {
+      "id": "stepping-stones/split-level/precision",
+      "structure": "stepping-stones",
+      "spatial": "split-level",
+      "encounter": "precision",
+      "status": "planned",
+      "decision": "Choose takeoff points rather than holding jump."
+    },
+    {
+      "id": "stepping-stones/split-level/momentum",
+      "structure": "stepping-stones",
+      "spatial": "split-level",
+      "encounter": "momentum",
+      "status": "planned",
+      "decision": "Choose takeoff points rather than holding jump."
+    },
+    {
+      "id": "stepping-stones/split-level/timing",
+      "structure": "stepping-stones",
+      "spatial": "split-level",
+      "encounter": "timing",
+      "status": "planned",
+      "decision": "Choose takeoff points rather than holding jump."
+    },
+    {
+      "id": "stepping-stones/split-level/route-memory",
+      "structure": "stepping-stones",
+      "spatial": "split-level",
+      "encounter": "route-memory",
+      "status": "planned",
+      "decision": "Choose takeoff points rather than holding jump."
+    },
+    {
+      "id": "stepping-stones/split-level/mixed-mastery",
+      "structure": "stepping-stones",
+      "spatial": "split-level",
+      "encounter": "mixed-mastery",
+      "status": "planned",
+      "decision": "Choose takeoff points rather than holding jump."
+    },
+    {
+      "id": "stepping-stones/return-spur/precision",
+      "structure": "stepping-stones",
+      "spatial": "return-spur",
+      "encounter": "precision",
+      "status": "planned",
+      "decision": "Choose takeoff points rather than holding jump."
+    },
+    {
+      "id": "stepping-stones/return-spur/momentum",
+      "structure": "stepping-stones",
+      "spatial": "return-spur",
+      "encounter": "momentum",
+      "status": "planned",
+      "decision": "Choose takeoff points rather than holding jump."
+    },
+    {
+      "id": "stepping-stones/return-spur/timing",
+      "structure": "stepping-stones",
+      "spatial": "return-spur",
+      "encounter": "timing",
+      "status": "planned",
+      "decision": "Choose takeoff points rather than holding jump."
+    },
+    {
+      "id": "stepping-stones/return-spur/route-memory",
+      "structure": "stepping-stones",
+      "spatial": "return-spur",
+      "encounter": "route-memory",
+      "status": "planned",
+      "decision": "Choose takeoff points rather than holding jump."
+    },
+    {
+      "id": "stepping-stones/return-spur/mixed-mastery",
+      "structure": "stepping-stones",
+      "spatial": "return-spur",
+      "encounter": "mixed-mastery",
+      "status": "planned",
+      "decision": "Choose takeoff points rather than holding jump."
+    },
+    {
+      "id": "sawtooth/wide-landings/precision",
+      "structure": "sawtooth",
+      "spatial": "wide-landings",
+      "encounter": "precision",
+      "status": "planned",
+      "decision": "Alternate long high jumps and short landings."
+    },
+    {
+      "id": "sawtooth/wide-landings/momentum",
+      "structure": "sawtooth",
+      "spatial": "wide-landings",
+      "encounter": "momentum",
+      "status": "planned",
+      "decision": "Alternate long high jumps and short landings."
+    },
+    {
+      "id": "sawtooth/wide-landings/timing",
+      "structure": "sawtooth",
+      "spatial": "wide-landings",
+      "encounter": "timing",
+      "status": "planned",
+      "decision": "Alternate long high jumps and short landings."
+    },
+    {
+      "id": "sawtooth/wide-landings/route-memory",
+      "structure": "sawtooth",
+      "spatial": "wide-landings",
+      "encounter": "route-memory",
+      "status": "planned",
+      "decision": "Alternate long high jumps and short landings."
+    },
+    {
+      "id": "sawtooth/wide-landings/mixed-mastery",
+      "structure": "sawtooth",
+      "spatial": "wide-landings",
+      "encounter": "mixed-mastery",
+      "status": "planned",
+      "decision": "Alternate long high jumps and short landings."
+    },
+    {
+      "id": "sawtooth/offset-ledges/precision",
+      "structure": "sawtooth",
+      "spatial": "offset-ledges",
+      "encounter": "precision",
+      "status": "planned",
+      "decision": "Alternate long high jumps and short landings."
+    },
+    {
+      "id": "sawtooth/offset-ledges/momentum",
+      "structure": "sawtooth",
+      "spatial": "offset-ledges",
+      "encounter": "momentum",
+      "status": "planned",
+      "decision": "Alternate long high jumps and short landings."
+    },
+    {
+      "id": "sawtooth/offset-ledges/timing",
+      "structure": "sawtooth",
+      "spatial": "offset-ledges",
+      "encounter": "timing",
+      "status": "planned",
+      "decision": "Alternate long high jumps and short landings."
+    },
+    {
+      "id": "sawtooth/offset-ledges/route-memory",
+      "structure": "sawtooth",
+      "spatial": "offset-ledges",
+      "encounter": "route-memory",
+      "status": "planned",
+      "decision": "Alternate long high jumps and short landings."
+    },
+    {
+      "id": "sawtooth/offset-ledges/mixed-mastery",
+      "structure": "sawtooth",
+      "spatial": "offset-ledges",
+      "encounter": "mixed-mastery",
+      "status": "planned",
+      "decision": "Alternate long high jumps and short landings."
+    },
+    {
+      "id": "sawtooth/split-level/precision",
+      "structure": "sawtooth",
+      "spatial": "split-level",
+      "encounter": "precision",
+      "status": "planned",
+      "decision": "Alternate long high jumps and short landings."
+    },
+    {
+      "id": "sawtooth/split-level/momentum",
+      "structure": "sawtooth",
+      "spatial": "split-level",
+      "encounter": "momentum",
+      "status": "planned",
+      "decision": "Alternate long high jumps and short landings."
+    },
+    {
+      "id": "sawtooth/split-level/timing",
+      "structure": "sawtooth",
+      "spatial": "split-level",
+      "encounter": "timing",
+      "status": "planned",
+      "decision": "Alternate long high jumps and short landings."
+    },
+    {
+      "id": "sawtooth/split-level/route-memory",
+      "structure": "sawtooth",
+      "spatial": "split-level",
+      "encounter": "route-memory",
+      "status": "planned",
+      "decision": "Alternate long high jumps and short landings."
+    },
+    {
+      "id": "sawtooth/split-level/mixed-mastery",
+      "structure": "sawtooth",
+      "spatial": "split-level",
+      "encounter": "mixed-mastery",
+      "status": "planned",
+      "decision": "Alternate long high jumps and short landings."
+    },
+    {
+      "id": "sawtooth/return-spur/precision",
+      "structure": "sawtooth",
+      "spatial": "return-spur",
+      "encounter": "precision",
+      "status": "planned",
+      "decision": "Alternate long high jumps and short landings."
+    },
+    {
+      "id": "sawtooth/return-spur/momentum",
+      "structure": "sawtooth",
+      "spatial": "return-spur",
+      "encounter": "momentum",
+      "status": "planned",
+      "decision": "Alternate long high jumps and short landings."
+    },
+    {
+      "id": "sawtooth/return-spur/timing",
+      "structure": "sawtooth",
+      "spatial": "return-spur",
+      "encounter": "timing",
+      "status": "planned",
+      "decision": "Alternate long high jumps and short landings."
+    },
+    {
+      "id": "sawtooth/return-spur/route-memory",
+      "structure": "sawtooth",
+      "spatial": "return-spur",
+      "encounter": "route-memory",
+      "status": "planned",
+      "decision": "Alternate long high jumps and short landings."
+    },
+    {
+      "id": "sawtooth/return-spur/mixed-mastery",
+      "structure": "sawtooth",
+      "spatial": "return-spur",
+      "encounter": "mixed-mastery",
+      "status": "planned",
+      "decision": "Alternate long high jumps and short landings."
+    },
+    {
+      "id": "sunken-causeway/wide-landings/precision",
+      "structure": "sunken-causeway",
+      "spatial": "wide-landings",
+      "encounter": "precision",
+      "status": "planned",
+      "decision": "Keep a reserve of horizontal speed for the final climb."
+    },
+    {
+      "id": "sunken-causeway/wide-landings/momentum",
+      "structure": "sunken-causeway",
+      "spatial": "wide-landings",
+      "encounter": "momentum",
+      "status": "planned",
+      "decision": "Keep a reserve of horizontal speed for the final climb."
+    },
+    {
+      "id": "sunken-causeway/wide-landings/timing",
+      "structure": "sunken-causeway",
+      "spatial": "wide-landings",
+      "encounter": "timing",
+      "status": "planned",
+      "decision": "Keep a reserve of horizontal speed for the final climb."
+    },
+    {
+      "id": "sunken-causeway/wide-landings/route-memory",
+      "structure": "sunken-causeway",
+      "spatial": "wide-landings",
+      "encounter": "route-memory",
+      "status": "planned",
+      "decision": "Keep a reserve of horizontal speed for the final climb."
+    },
+    {
+      "id": "sunken-causeway/wide-landings/mixed-mastery",
+      "structure": "sunken-causeway",
+      "spatial": "wide-landings",
+      "encounter": "mixed-mastery",
+      "status": "planned",
+      "decision": "Keep a reserve of horizontal speed for the final climb."
+    },
+    {
+      "id": "sunken-causeway/offset-ledges/precision",
+      "structure": "sunken-causeway",
+      "spatial": "offset-ledges",
+      "encounter": "precision",
+      "status": "planned",
+      "decision": "Keep a reserve of horizontal speed for the final climb."
+    },
+    {
+      "id": "sunken-causeway/offset-ledges/momentum",
+      "structure": "sunken-causeway",
+      "spatial": "offset-ledges",
+      "encounter": "momentum",
+      "status": "planned",
+      "decision": "Keep a reserve of horizontal speed for the final climb."
+    },
+    {
+      "id": "sunken-causeway/offset-ledges/timing",
+      "structure": "sunken-causeway",
+      "spatial": "offset-ledges",
+      "encounter": "timing",
+      "status": "planned",
+      "decision": "Keep a reserve of horizontal speed for the final climb."
+    },
+    {
+      "id": "sunken-causeway/offset-ledges/route-memory",
+      "structure": "sunken-causeway",
+      "spatial": "offset-ledges",
+      "encounter": "route-memory",
+      "status": "planned",
+      "decision": "Keep a reserve of horizontal speed for the final climb."
+    },
+    {
+      "id": "sunken-causeway/offset-ledges/mixed-mastery",
+      "structure": "sunken-causeway",
+      "spatial": "offset-ledges",
+      "encounter": "mixed-mastery",
+      "status": "planned",
+      "decision": "Keep a reserve of horizontal speed for the final climb."
+    },
+    {
+      "id": "sunken-causeway/split-level/precision",
+      "structure": "sunken-causeway",
+      "spatial": "split-level",
+      "encounter": "precision",
+      "status": "planned",
+      "decision": "Keep a reserve of horizontal speed for the final climb."
+    },
+    {
+      "id": "sunken-causeway/split-level/momentum",
+      "structure": "sunken-causeway",
+      "spatial": "split-level",
+      "encounter": "momentum",
+      "status": "planned",
+      "decision": "Keep a reserve of horizontal speed for the final climb."
+    },
+    {
+      "id": "sunken-causeway/split-level/timing",
+      "structure": "sunken-causeway",
+      "spatial": "split-level",
+      "encounter": "timing",
+      "status": "planned",
+      "decision": "Keep a reserve of horizontal speed for the final climb."
+    },
+    {
+      "id": "sunken-causeway/split-level/route-memory",
+      "structure": "sunken-causeway",
+      "spatial": "split-level",
+      "encounter": "route-memory",
+      "status": "planned",
+      "decision": "Keep a reserve of horizontal speed for the final climb."
+    },
+    {
+      "id": "sunken-causeway/split-level/mixed-mastery",
+      "structure": "sunken-causeway",
+      "spatial": "split-level",
+      "encounter": "mixed-mastery",
+      "status": "planned",
+      "decision": "Keep a reserve of horizontal speed for the final climb."
+    },
+    {
+      "id": "sunken-causeway/return-spur/precision",
+      "structure": "sunken-causeway",
+      "spatial": "return-spur",
+      "encounter": "precision",
+      "status": "planned",
+      "decision": "Keep a reserve of horizontal speed for the final climb."
+    },
+    {
+      "id": "sunken-causeway/return-spur/momentum",
+      "structure": "sunken-causeway",
+      "spatial": "return-spur",
+      "encounter": "momentum",
+      "status": "planned",
+      "decision": "Keep a reserve of horizontal speed for the final climb."
+    },
+    {
+      "id": "sunken-causeway/return-spur/timing",
+      "structure": "sunken-causeway",
+      "spatial": "return-spur",
+      "encounter": "timing",
+      "status": "planned",
+      "decision": "Keep a reserve of horizontal speed for the final climb."
+    },
+    {
+      "id": "sunken-causeway/return-spur/route-memory",
+      "structure": "sunken-causeway",
+      "spatial": "return-spur",
+      "encounter": "route-memory",
+      "status": "planned",
+      "decision": "Keep a reserve of horizontal speed for the final climb."
+    },
+    {
+      "id": "sunken-causeway/return-spur/mixed-mastery",
+      "structure": "sunken-causeway",
+      "spatial": "return-spur",
+      "encounter": "mixed-mastery",
+      "status": "planned",
+      "decision": "Keep a reserve of horizontal speed for the final climb."
+    },
+    {
+      "id": "high-road/wide-landings/precision",
+      "structure": "high-road",
+      "spatial": "wide-landings",
+      "encounter": "precision",
+      "status": "planned",
+      "decision": "Precision ascent opens into a fast elevated crossing."
+    },
+    {
+      "id": "high-road/wide-landings/momentum",
+      "structure": "high-road",
+      "spatial": "wide-landings",
+      "encounter": "momentum",
+      "status": "planned",
+      "decision": "Precision ascent opens into a fast elevated crossing."
+    },
+    {
+      "id": "high-road/wide-landings/timing",
+      "structure": "high-road",
+      "spatial": "wide-landings",
+      "encounter": "timing",
+      "status": "planned",
+      "decision": "Precision ascent opens into a fast elevated crossing."
+    },
+    {
+      "id": "high-road/wide-landings/route-memory",
+      "structure": "high-road",
+      "spatial": "wide-landings",
+      "encounter": "route-memory",
+      "status": "planned",
+      "decision": "Precision ascent opens into a fast elevated crossing."
+    },
+    {
+      "id": "high-road/wide-landings/mixed-mastery",
+      "structure": "high-road",
+      "spatial": "wide-landings",
+      "encounter": "mixed-mastery",
+      "status": "planned",
+      "decision": "Precision ascent opens into a fast elevated crossing."
+    },
+    {
+      "id": "high-road/offset-ledges/precision",
+      "structure": "high-road",
+      "spatial": "offset-ledges",
+      "encounter": "precision",
+      "status": "planned",
+      "decision": "Precision ascent opens into a fast elevated crossing."
+    },
+    {
+      "id": "high-road/offset-ledges/momentum",
+      "structure": "high-road",
+      "spatial": "offset-ledges",
+      "encounter": "momentum",
+      "status": "planned",
+      "decision": "Precision ascent opens into a fast elevated crossing."
+    },
+    {
+      "id": "high-road/offset-ledges/timing",
+      "structure": "high-road",
+      "spatial": "offset-ledges",
+      "encounter": "timing",
+      "status": "planned",
+      "decision": "Precision ascent opens into a fast elevated crossing."
+    },
+    {
+      "id": "high-road/offset-ledges/route-memory",
+      "structure": "high-road",
+      "spatial": "offset-ledges",
+      "encounter": "route-memory",
+      "status": "planned",
+      "decision": "Precision ascent opens into a fast elevated crossing."
+    },
+    {
+      "id": "high-road/offset-ledges/mixed-mastery",
+      "structure": "high-road",
+      "spatial": "offset-ledges",
+      "encounter": "mixed-mastery",
+      "status": "planned",
+      "decision": "Precision ascent opens into a fast elevated crossing."
+    },
+    {
+      "id": "high-road/split-level/precision",
+      "structure": "high-road",
+      "spatial": "split-level",
+      "encounter": "precision",
+      "status": "planned",
+      "decision": "Precision ascent opens into a fast elevated crossing."
+    },
+    {
+      "id": "high-road/split-level/momentum",
+      "structure": "high-road",
+      "spatial": "split-level",
+      "encounter": "momentum",
+      "status": "planned",
+      "decision": "Precision ascent opens into a fast elevated crossing."
+    },
+    {
+      "id": "high-road/split-level/timing",
+      "structure": "high-road",
+      "spatial": "split-level",
+      "encounter": "timing",
+      "status": "planned",
+      "decision": "Precision ascent opens into a fast elevated crossing."
+    },
+    {
+      "id": "high-road/split-level/route-memory",
+      "structure": "high-road",
+      "spatial": "split-level",
+      "encounter": "route-memory",
+      "status": "planned",
+      "decision": "Precision ascent opens into a fast elevated crossing."
+    },
+    {
+      "id": "high-road/split-level/mixed-mastery",
+      "structure": "high-road",
+      "spatial": "split-level",
+      "encounter": "mixed-mastery",
+      "status": "planned",
+      "decision": "Precision ascent opens into a fast elevated crossing."
+    },
+    {
+      "id": "high-road/return-spur/precision",
+      "structure": "high-road",
+      "spatial": "return-spur",
+      "encounter": "precision",
+      "status": "planned",
+      "decision": "Precision ascent opens into a fast elevated crossing."
+    },
+    {
+      "id": "high-road/return-spur/momentum",
+      "structure": "high-road",
+      "spatial": "return-spur",
+      "encounter": "momentum",
+      "status": "planned",
+      "decision": "Precision ascent opens into a fast elevated crossing."
+    },
+    {
+      "id": "high-road/return-spur/timing",
+      "structure": "high-road",
+      "spatial": "return-spur",
+      "encounter": "timing",
+      "status": "planned",
+      "decision": "Precision ascent opens into a fast elevated crossing."
+    },
+    {
+      "id": "high-road/return-spur/route-memory",
+      "structure": "high-road",
+      "spatial": "return-spur",
+      "encounter": "route-memory",
+      "status": "planned",
+      "decision": "Precision ascent opens into a fast elevated crossing."
+    },
+    {
+      "id": "high-road/return-spur/mixed-mastery",
+      "structure": "high-road",
+      "spatial": "return-spur",
+      "encounter": "mixed-mastery",
+      "status": "planned",
+      "decision": "Precision ascent opens into a fast elevated crossing."
+    },
+    {
+      "id": "broken-bridge/wide-landings/precision",
+      "structure": "broken-bridge",
+      "spatial": "wide-landings",
+      "encounter": "precision",
+      "status": "planned",
+      "decision": "Change jump height at every gap."
+    },
+    {
+      "id": "broken-bridge/wide-landings/momentum",
+      "structure": "broken-bridge",
+      "spatial": "wide-landings",
+      "encounter": "momentum",
+      "status": "planned",
+      "decision": "Change jump height at every gap."
+    },
+    {
+      "id": "broken-bridge/wide-landings/timing",
+      "structure": "broken-bridge",
+      "spatial": "wide-landings",
+      "encounter": "timing",
+      "status": "planned",
+      "decision": "Change jump height at every gap."
+    },
+    {
+      "id": "broken-bridge/wide-landings/route-memory",
+      "structure": "broken-bridge",
+      "spatial": "wide-landings",
+      "encounter": "route-memory",
+      "status": "planned",
+      "decision": "Change jump height at every gap."
+    },
+    {
+      "id": "broken-bridge/wide-landings/mixed-mastery",
+      "structure": "broken-bridge",
+      "spatial": "wide-landings",
+      "encounter": "mixed-mastery",
+      "status": "planned",
+      "decision": "Change jump height at every gap."
+    },
+    {
+      "id": "broken-bridge/offset-ledges/precision",
+      "structure": "broken-bridge",
+      "spatial": "offset-ledges",
+      "encounter": "precision",
+      "status": "planned",
+      "decision": "Change jump height at every gap."
+    },
+    {
+      "id": "broken-bridge/offset-ledges/momentum",
+      "structure": "broken-bridge",
+      "spatial": "offset-ledges",
+      "encounter": "momentum",
+      "status": "planned",
+      "decision": "Change jump height at every gap."
+    },
+    {
+      "id": "broken-bridge/offset-ledges/timing",
+      "structure": "broken-bridge",
+      "spatial": "offset-ledges",
+      "encounter": "timing",
+      "status": "planned",
+      "decision": "Change jump height at every gap."
+    },
+    {
+      "id": "broken-bridge/offset-ledges/route-memory",
+      "structure": "broken-bridge",
+      "spatial": "offset-ledges",
+      "encounter": "route-memory",
+      "status": "planned",
+      "decision": "Change jump height at every gap."
+    },
+    {
+      "id": "broken-bridge/offset-ledges/mixed-mastery",
+      "structure": "broken-bridge",
+      "spatial": "offset-ledges",
+      "encounter": "mixed-mastery",
+      "status": "planned",
+      "decision": "Change jump height at every gap."
+    },
+    {
+      "id": "broken-bridge/split-level/precision",
+      "structure": "broken-bridge",
+      "spatial": "split-level",
+      "encounter": "precision",
+      "status": "planned",
+      "decision": "Change jump height at every gap."
+    },
+    {
+      "id": "broken-bridge/split-level/momentum",
+      "structure": "broken-bridge",
+      "spatial": "split-level",
+      "encounter": "momentum",
+      "status": "planned",
+      "decision": "Change jump height at every gap."
+    },
+    {
+      "id": "broken-bridge/split-level/timing",
+      "structure": "broken-bridge",
+      "spatial": "split-level",
+      "encounter": "timing",
+      "status": "planned",
+      "decision": "Change jump height at every gap."
+    },
+    {
+      "id": "broken-bridge/split-level/route-memory",
+      "structure": "broken-bridge",
+      "spatial": "split-level",
+      "encounter": "route-memory",
+      "status": "planned",
+      "decision": "Change jump height at every gap."
+    },
+    {
+      "id": "broken-bridge/split-level/mixed-mastery",
+      "structure": "broken-bridge",
+      "spatial": "split-level",
+      "encounter": "mixed-mastery",
+      "status": "planned",
+      "decision": "Change jump height at every gap."
+    },
+    {
+      "id": "broken-bridge/return-spur/precision",
+      "structure": "broken-bridge",
+      "spatial": "return-spur",
+      "encounter": "precision",
+      "status": "planned",
+      "decision": "Change jump height at every gap."
+    },
+    {
+      "id": "broken-bridge/return-spur/momentum",
+      "structure": "broken-bridge",
+      "spatial": "return-spur",
+      "encounter": "momentum",
+      "status": "planned",
+      "decision": "Change jump height at every gap."
+    },
+    {
+      "id": "broken-bridge/return-spur/timing",
+      "structure": "broken-bridge",
+      "spatial": "return-spur",
+      "encounter": "timing",
+      "status": "planned",
+      "decision": "Change jump height at every gap."
+    },
+    {
+      "id": "broken-bridge/return-spur/route-memory",
+      "structure": "broken-bridge",
+      "spatial": "return-spur",
+      "encounter": "route-memory",
+      "status": "planned",
+      "decision": "Change jump height at every gap."
+    },
+    {
+      "id": "broken-bridge/return-spur/mixed-mastery",
+      "structure": "broken-bridge",
+      "spatial": "return-spur",
+      "encounter": "mixed-mastery",
+      "status": "planned",
+      "decision": "Change jump height at every gap."
+    },
+    {
+      "id": "terraces/wide-landings/precision",
+      "structure": "terraces",
+      "spatial": "wide-landings",
+      "encounter": "precision",
+      "status": "planned",
+      "decision": "Use the flat terraces to stop and read the next obstacle."
+    },
+    {
+      "id": "terraces/wide-landings/momentum",
+      "structure": "terraces",
+      "spatial": "wide-landings",
+      "encounter": "momentum",
+      "status": "planned",
+      "decision": "Use the flat terraces to stop and read the next obstacle."
+    },
+    {
+      "id": "terraces/wide-landings/timing",
+      "structure": "terraces",
+      "spatial": "wide-landings",
+      "encounter": "timing",
+      "status": "planned",
+      "decision": "Use the flat terraces to stop and read the next obstacle."
+    },
+    {
+      "id": "terraces/wide-landings/route-memory",
+      "structure": "terraces",
+      "spatial": "wide-landings",
+      "encounter": "route-memory",
+      "status": "planned",
+      "decision": "Use the flat terraces to stop and read the next obstacle."
+    },
+    {
+      "id": "terraces/wide-landings/mixed-mastery",
+      "structure": "terraces",
+      "spatial": "wide-landings",
+      "encounter": "mixed-mastery",
+      "status": "planned",
+      "decision": "Use the flat terraces to stop and read the next obstacle."
+    },
+    {
+      "id": "terraces/offset-ledges/precision",
+      "structure": "terraces",
+      "spatial": "offset-ledges",
+      "encounter": "precision",
+      "status": "planned",
+      "decision": "Use the flat terraces to stop and read the next obstacle."
+    },
+    {
+      "id": "terraces/offset-ledges/momentum",
+      "structure": "terraces",
+      "spatial": "offset-ledges",
+      "encounter": "momentum",
+      "status": "planned",
+      "decision": "Use the flat terraces to stop and read the next obstacle."
+    },
+    {
+      "id": "terraces/offset-ledges/timing",
+      "structure": "terraces",
+      "spatial": "offset-ledges",
+      "encounter": "timing",
+      "status": "planned",
+      "decision": "Use the flat terraces to stop and read the next obstacle."
+    },
+    {
+      "id": "terraces/offset-ledges/route-memory",
+      "structure": "terraces",
+      "spatial": "offset-ledges",
+      "encounter": "route-memory",
+      "status": "planned",
+      "decision": "Use the flat terraces to stop and read the next obstacle."
+    },
+    {
+      "id": "terraces/offset-ledges/mixed-mastery",
+      "structure": "terraces",
+      "spatial": "offset-ledges",
+      "encounter": "mixed-mastery",
+      "status": "planned",
+      "decision": "Use the flat terraces to stop and read the next obstacle."
+    },
+    {
+      "id": "terraces/split-level/precision",
+      "structure": "terraces",
+      "spatial": "split-level",
+      "encounter": "precision",
+      "status": "planned",
+      "decision": "Use the flat terraces to stop and read the next obstacle."
+    },
+    {
+      "id": "terraces/split-level/momentum",
+      "structure": "terraces",
+      "spatial": "split-level",
+      "encounter": "momentum",
+      "status": "planned",
+      "decision": "Use the flat terraces to stop and read the next obstacle."
+    },
+    {
+      "id": "terraces/split-level/timing",
+      "structure": "terraces",
+      "spatial": "split-level",
+      "encounter": "timing",
+      "status": "planned",
+      "decision": "Use the flat terraces to stop and read the next obstacle."
+    },
+    {
+      "id": "terraces/split-level/route-memory",
+      "structure": "terraces",
+      "spatial": "split-level",
+      "encounter": "route-memory",
+      "status": "planned",
+      "decision": "Use the flat terraces to stop and read the next obstacle."
+    },
+    {
+      "id": "terraces/split-level/mixed-mastery",
+      "structure": "terraces",
+      "spatial": "split-level",
+      "encounter": "mixed-mastery",
+      "status": "planned",
+      "decision": "Use the flat terraces to stop and read the next obstacle."
+    },
+    {
+      "id": "terraces/return-spur/precision",
+      "structure": "terraces",
+      "spatial": "return-spur",
+      "encounter": "precision",
+      "status": "planned",
+      "decision": "Use the flat terraces to stop and read the next obstacle."
+    },
+    {
+      "id": "terraces/return-spur/momentum",
+      "structure": "terraces",
+      "spatial": "return-spur",
+      "encounter": "momentum",
+      "status": "planned",
+      "decision": "Use the flat terraces to stop and read the next obstacle."
+    },
+    {
+      "id": "terraces/return-spur/timing",
+      "structure": "terraces",
+      "spatial": "return-spur",
+      "encounter": "timing",
+      "status": "planned",
+      "decision": "Use the flat terraces to stop and read the next obstacle."
+    },
+    {
+      "id": "terraces/return-spur/route-memory",
+      "structure": "terraces",
+      "spatial": "return-spur",
+      "encounter": "route-memory",
+      "status": "planned",
+      "decision": "Use the flat terraces to stop and read the next obstacle."
+    },
+    {
+      "id": "terraces/return-spur/mixed-mastery",
+      "structure": "terraces",
+      "spatial": "return-spur",
+      "encounter": "mixed-mastery",
+      "status": "planned",
+      "decision": "Use the flat terraces to stop and read the next obstacle."
+    },
+    {
+      "id": "waterfall/wide-landings/precision",
+      "structure": "waterfall",
+      "spatial": "wide-landings",
+      "encounter": "precision",
+      "status": "planned",
+      "decision": "Delay lateral movement while falling past upper ledges."
+    },
+    {
+      "id": "waterfall/wide-landings/momentum",
+      "structure": "waterfall",
+      "spatial": "wide-landings",
+      "encounter": "momentum",
+      "status": "planned",
+      "decision": "Delay lateral movement while falling past upper ledges."
+    },
+    {
+      "id": "waterfall/wide-landings/timing",
+      "structure": "waterfall",
+      "spatial": "wide-landings",
+      "encounter": "timing",
+      "status": "planned",
+      "decision": "Delay lateral movement while falling past upper ledges."
+    },
+    {
+      "id": "waterfall/wide-landings/route-memory",
+      "structure": "waterfall",
+      "spatial": "wide-landings",
+      "encounter": "route-memory",
+      "status": "planned",
+      "decision": "Delay lateral movement while falling past upper ledges."
+    },
+    {
+      "id": "waterfall/wide-landings/mixed-mastery",
+      "structure": "waterfall",
+      "spatial": "wide-landings",
+      "encounter": "mixed-mastery",
+      "status": "planned",
+      "decision": "Delay lateral movement while falling past upper ledges."
+    },
+    {
+      "id": "waterfall/offset-ledges/precision",
+      "structure": "waterfall",
+      "spatial": "offset-ledges",
+      "encounter": "precision",
+      "status": "planned",
+      "decision": "Delay lateral movement while falling past upper ledges."
+    },
+    {
+      "id": "waterfall/offset-ledges/momentum",
+      "structure": "waterfall",
+      "spatial": "offset-ledges",
+      "encounter": "momentum",
+      "status": "planned",
+      "decision": "Delay lateral movement while falling past upper ledges."
+    },
+    {
+      "id": "waterfall/offset-ledges/timing",
+      "structure": "waterfall",
+      "spatial": "offset-ledges",
+      "encounter": "timing",
+      "status": "planned",
+      "decision": "Delay lateral movement while falling past upper ledges."
+    },
+    {
+      "id": "waterfall/offset-ledges/route-memory",
+      "structure": "waterfall",
+      "spatial": "offset-ledges",
+      "encounter": "route-memory",
+      "status": "planned",
+      "decision": "Delay lateral movement while falling past upper ledges."
+    },
+    {
+      "id": "waterfall/offset-ledges/mixed-mastery",
+      "structure": "waterfall",
+      "spatial": "offset-ledges",
+      "encounter": "mixed-mastery",
+      "status": "planned",
+      "decision": "Delay lateral movement while falling past upper ledges."
+    },
+    {
+      "id": "waterfall/split-level/precision",
+      "structure": "waterfall",
+      "spatial": "split-level",
+      "encounter": "precision",
+      "status": "planned",
+      "decision": "Delay lateral movement while falling past upper ledges."
+    },
+    {
+      "id": "waterfall/split-level/momentum",
+      "structure": "waterfall",
+      "spatial": "split-level",
+      "encounter": "momentum",
+      "status": "planned",
+      "decision": "Delay lateral movement while falling past upper ledges."
+    },
+    {
+      "id": "waterfall/split-level/timing",
+      "structure": "waterfall",
+      "spatial": "split-level",
+      "encounter": "timing",
+      "status": "planned",
+      "decision": "Delay lateral movement while falling past upper ledges."
+    },
+    {
+      "id": "waterfall/split-level/route-memory",
+      "structure": "waterfall",
+      "spatial": "split-level",
+      "encounter": "route-memory",
+      "status": "planned",
+      "decision": "Delay lateral movement while falling past upper ledges."
+    },
+    {
+      "id": "waterfall/split-level/mixed-mastery",
+      "structure": "waterfall",
+      "spatial": "split-level",
+      "encounter": "mixed-mastery",
+      "status": "planned",
+      "decision": "Delay lateral movement while falling past upper ledges."
+    },
+    {
+      "id": "waterfall/return-spur/precision",
+      "structure": "waterfall",
+      "spatial": "return-spur",
+      "encounter": "precision",
+      "status": "planned",
+      "decision": "Delay lateral movement while falling past upper ledges."
+    },
+    {
+      "id": "waterfall/return-spur/momentum",
+      "structure": "waterfall",
+      "spatial": "return-spur",
+      "encounter": "momentum",
+      "status": "planned",
+      "decision": "Delay lateral movement while falling past upper ledges."
+    },
+    {
+      "id": "waterfall/return-spur/timing",
+      "structure": "waterfall",
+      "spatial": "return-spur",
+      "encounter": "timing",
+      "status": "planned",
+      "decision": "Delay lateral movement while falling past upper ledges."
+    },
+    {
+      "id": "waterfall/return-spur/route-memory",
+      "structure": "waterfall",
+      "spatial": "return-spur",
+      "encounter": "route-memory",
+      "status": "planned",
+      "decision": "Delay lateral movement while falling past upper ledges."
+    },
+    {
+      "id": "waterfall/return-spur/mixed-mastery",
+      "structure": "waterfall",
+      "spatial": "return-spur",
+      "encounter": "mixed-mastery",
+      "status": "planned",
+      "decision": "Delay lateral movement while falling past upper ledges."
+    },
+    {
+      "id": "return-balcony/wide-landings/precision",
+      "structure": "return-balcony",
+      "spatial": "wide-landings",
+      "encounter": "precision",
+      "status": "planned",
+      "decision": "Retrieve the upper branch before returning toward the entrance."
+    },
+    {
+      "id": "return-balcony/wide-landings/momentum",
+      "structure": "return-balcony",
+      "spatial": "wide-landings",
+      "encounter": "momentum",
+      "status": "planned",
+      "decision": "Retrieve the upper branch before returning toward the entrance."
+    },
+    {
+      "id": "return-balcony/wide-landings/timing",
+      "structure": "return-balcony",
+      "spatial": "wide-landings",
+      "encounter": "timing",
+      "status": "planned",
+      "decision": "Retrieve the upper branch before returning toward the entrance."
+    },
+    {
+      "id": "return-balcony/wide-landings/route-memory",
+      "structure": "return-balcony",
+      "spatial": "wide-landings",
+      "encounter": "route-memory",
+      "status": "planned",
+      "decision": "Retrieve the upper branch before returning toward the entrance."
+    },
+    {
+      "id": "return-balcony/wide-landings/mixed-mastery",
+      "structure": "return-balcony",
+      "spatial": "wide-landings",
+      "encounter": "mixed-mastery",
+      "status": "planned",
+      "decision": "Retrieve the upper branch before returning toward the entrance."
+    },
+    {
+      "id": "return-balcony/offset-ledges/precision",
+      "structure": "return-balcony",
+      "spatial": "offset-ledges",
+      "encounter": "precision",
+      "status": "planned",
+      "decision": "Retrieve the upper branch before returning toward the entrance."
+    },
+    {
+      "id": "return-balcony/offset-ledges/momentum",
+      "structure": "return-balcony",
+      "spatial": "offset-ledges",
+      "encounter": "momentum",
+      "status": "planned",
+      "decision": "Retrieve the upper branch before returning toward the entrance."
+    },
+    {
+      "id": "return-balcony/offset-ledges/timing",
+      "structure": "return-balcony",
+      "spatial": "offset-ledges",
+      "encounter": "timing",
+      "status": "planned",
+      "decision": "Retrieve the upper branch before returning toward the entrance."
+    },
+    {
+      "id": "return-balcony/offset-ledges/route-memory",
+      "structure": "return-balcony",
+      "spatial": "offset-ledges",
+      "encounter": "route-memory",
+      "status": "planned",
+      "decision": "Retrieve the upper branch before returning toward the entrance."
+    },
+    {
+      "id": "return-balcony/offset-ledges/mixed-mastery",
+      "structure": "return-balcony",
+      "spatial": "offset-ledges",
+      "encounter": "mixed-mastery",
+      "status": "planned",
+      "decision": "Retrieve the upper branch before returning toward the entrance."
+    },
+    {
+      "id": "return-balcony/split-level/precision",
+      "structure": "return-balcony",
+      "spatial": "split-level",
+      "encounter": "precision",
+      "status": "planned",
+      "decision": "Retrieve the upper branch before returning toward the entrance."
+    },
+    {
+      "id": "return-balcony/split-level/momentum",
+      "structure": "return-balcony",
+      "spatial": "split-level",
+      "encounter": "momentum",
+      "status": "planned",
+      "decision": "Retrieve the upper branch before returning toward the entrance."
+    },
+    {
+      "id": "return-balcony/split-level/timing",
+      "structure": "return-balcony",
+      "spatial": "split-level",
+      "encounter": "timing",
+      "status": "planned",
+      "decision": "Retrieve the upper branch before returning toward the entrance."
+    },
+    {
+      "id": "return-balcony/split-level/route-memory",
+      "structure": "return-balcony",
+      "spatial": "split-level",
+      "encounter": "route-memory",
+      "status": "planned",
+      "decision": "Retrieve the upper branch before returning toward the entrance."
+    },
+    {
+      "id": "return-balcony/split-level/mixed-mastery",
+      "structure": "return-balcony",
+      "spatial": "split-level",
+      "encounter": "mixed-mastery",
+      "status": "planned",
+      "decision": "Retrieve the upper branch before returning toward the entrance."
+    },
+    {
+      "id": "return-balcony/return-spur/precision",
+      "structure": "return-balcony",
+      "spatial": "return-spur",
+      "encounter": "precision",
+      "status": "planned",
+      "decision": "Retrieve the upper branch before returning toward the entrance."
+    },
+    {
+      "id": "return-balcony/return-spur/momentum",
+      "structure": "return-balcony",
+      "spatial": "return-spur",
+      "encounter": "momentum",
+      "status": "planned",
+      "decision": "Retrieve the upper branch before returning toward the entrance."
+    },
+    {
+      "id": "return-balcony/return-spur/timing",
+      "structure": "return-balcony",
+      "spatial": "return-spur",
+      "encounter": "timing",
+      "status": "planned",
+      "decision": "Retrieve the upper branch before returning toward the entrance."
+    },
+    {
+      "id": "return-balcony/return-spur/route-memory",
+      "structure": "return-balcony",
+      "spatial": "return-spur",
+      "encounter": "route-memory",
+      "status": "planned",
+      "decision": "Retrieve the upper branch before returning toward the entrance."
+    },
+    {
+      "id": "return-balcony/return-spur/mixed-mastery",
+      "structure": "return-balcony",
+      "spatial": "return-spur",
+      "encounter": "mixed-mastery",
+      "status": "planned",
+      "decision": "Retrieve the upper branch before returning toward the entrance."
+    },
+    {
+      "id": "horseshoe/wide-landings/precision",
+      "structure": "horseshoe",
+      "spatial": "wide-landings",
+      "encounter": "precision",
+      "status": "planned",
+      "decision": "Climb out on the inside of the horseshoe."
+    },
+    {
+      "id": "horseshoe/wide-landings/momentum",
+      "structure": "horseshoe",
+      "spatial": "wide-landings",
+      "encounter": "momentum",
+      "status": "planned",
+      "decision": "Climb out on the inside of the horseshoe."
+    },
+    {
+      "id": "horseshoe/wide-landings/timing",
+      "structure": "horseshoe",
+      "spatial": "wide-landings",
+      "encounter": "timing",
+      "status": "planned",
+      "decision": "Climb out on the inside of the horseshoe."
+    },
+    {
+      "id": "horseshoe/wide-landings/route-memory",
+      "structure": "horseshoe",
+      "spatial": "wide-landings",
+      "encounter": "route-memory",
+      "status": "planned",
+      "decision": "Climb out on the inside of the horseshoe."
+    },
+    {
+      "id": "horseshoe/wide-landings/mixed-mastery",
+      "structure": "horseshoe",
+      "spatial": "wide-landings",
+      "encounter": "mixed-mastery",
+      "status": "planned",
+      "decision": "Climb out on the inside of the horseshoe."
+    },
+    {
+      "id": "horseshoe/offset-ledges/precision",
+      "structure": "horseshoe",
+      "spatial": "offset-ledges",
+      "encounter": "precision",
+      "status": "planned",
+      "decision": "Climb out on the inside of the horseshoe."
+    },
+    {
+      "id": "horseshoe/offset-ledges/momentum",
+      "structure": "horseshoe",
+      "spatial": "offset-ledges",
+      "encounter": "momentum",
+      "status": "planned",
+      "decision": "Climb out on the inside of the horseshoe."
+    },
+    {
+      "id": "horseshoe/offset-ledges/timing",
+      "structure": "horseshoe",
+      "spatial": "offset-ledges",
+      "encounter": "timing",
+      "status": "planned",
+      "decision": "Climb out on the inside of the horseshoe."
+    },
+    {
+      "id": "horseshoe/offset-ledges/route-memory",
+      "structure": "horseshoe",
+      "spatial": "offset-ledges",
+      "encounter": "route-memory",
+      "status": "planned",
+      "decision": "Climb out on the inside of the horseshoe."
+    },
+    {
+      "id": "horseshoe/offset-ledges/mixed-mastery",
+      "structure": "horseshoe",
+      "spatial": "offset-ledges",
+      "encounter": "mixed-mastery",
+      "status": "planned",
+      "decision": "Climb out on the inside of the horseshoe."
+    },
+    {
+      "id": "horseshoe/split-level/precision",
+      "structure": "horseshoe",
+      "spatial": "split-level",
+      "encounter": "precision",
+      "status": "planned",
+      "decision": "Climb out on the inside of the horseshoe."
+    },
+    {
+      "id": "horseshoe/split-level/momentum",
+      "structure": "horseshoe",
+      "spatial": "split-level",
+      "encounter": "momentum",
+      "status": "planned",
+      "decision": "Climb out on the inside of the horseshoe."
+    },
+    {
+      "id": "horseshoe/split-level/timing",
+      "structure": "horseshoe",
+      "spatial": "split-level",
+      "encounter": "timing",
+      "status": "planned",
+      "decision": "Climb out on the inside of the horseshoe."
+    },
+    {
+      "id": "horseshoe/split-level/route-memory",
+      "structure": "horseshoe",
+      "spatial": "split-level",
+      "encounter": "route-memory",
+      "status": "planned",
+      "decision": "Climb out on the inside of the horseshoe."
+    },
+    {
+      "id": "horseshoe/split-level/mixed-mastery",
+      "structure": "horseshoe",
+      "spatial": "split-level",
+      "encounter": "mixed-mastery",
+      "status": "planned",
+      "decision": "Climb out on the inside of the horseshoe."
+    },
+    {
+      "id": "horseshoe/return-spur/precision",
+      "structure": "horseshoe",
+      "spatial": "return-spur",
+      "encounter": "precision",
+      "status": "planned",
+      "decision": "Climb out on the inside of the horseshoe."
+    },
+    {
+      "id": "horseshoe/return-spur/momentum",
+      "structure": "horseshoe",
+      "spatial": "return-spur",
+      "encounter": "momentum",
+      "status": "planned",
+      "decision": "Climb out on the inside of the horseshoe."
+    },
+    {
+      "id": "horseshoe/return-spur/timing",
+      "structure": "horseshoe",
+      "spatial": "return-spur",
+      "encounter": "timing",
+      "status": "planned",
+      "decision": "Climb out on the inside of the horseshoe."
+    },
+    {
+      "id": "horseshoe/return-spur/route-memory",
+      "structure": "horseshoe",
+      "spatial": "return-spur",
+      "encounter": "route-memory",
+      "status": "planned",
+      "decision": "Climb out on the inside of the horseshoe."
+    },
+    {
+      "id": "horseshoe/return-spur/mixed-mastery",
+      "structure": "horseshoe",
+      "spatial": "return-spur",
+      "encounter": "mixed-mastery",
+      "status": "planned",
+      "decision": "Climb out on the inside of the horseshoe."
+    },
+    {
+      "id": "crown/wide-landings/precision",
+      "structure": "crown",
+      "spatial": "wide-landings",
+      "encounter": "precision",
+      "status": "planned",
+      "decision": "Three summits demand a different landing angle."
+    },
+    {
+      "id": "crown/wide-landings/momentum",
+      "structure": "crown",
+      "spatial": "wide-landings",
+      "encounter": "momentum",
+      "status": "planned",
+      "decision": "Three summits demand a different landing angle."
+    },
+    {
+      "id": "crown/wide-landings/timing",
+      "structure": "crown",
+      "spatial": "wide-landings",
+      "encounter": "timing",
+      "status": "planned",
+      "decision": "Three summits demand a different landing angle."
+    },
+    {
+      "id": "crown/wide-landings/route-memory",
+      "structure": "crown",
+      "spatial": "wide-landings",
+      "encounter": "route-memory",
+      "status": "planned",
+      "decision": "Three summits demand a different landing angle."
+    },
+    {
+      "id": "crown/wide-landings/mixed-mastery",
+      "structure": "crown",
+      "spatial": "wide-landings",
+      "encounter": "mixed-mastery",
+      "status": "planned",
+      "decision": "Three summits demand a different landing angle."
+    },
+    {
+      "id": "crown/offset-ledges/precision",
+      "structure": "crown",
+      "spatial": "offset-ledges",
+      "encounter": "precision",
+      "status": "planned",
+      "decision": "Three summits demand a different landing angle."
+    },
+    {
+      "id": "crown/offset-ledges/momentum",
+      "structure": "crown",
+      "spatial": "offset-ledges",
+      "encounter": "momentum",
+      "status": "planned",
+      "decision": "Three summits demand a different landing angle."
+    },
+    {
+      "id": "crown/offset-ledges/timing",
+      "structure": "crown",
+      "spatial": "offset-ledges",
+      "encounter": "timing",
+      "status": "planned",
+      "decision": "Three summits demand a different landing angle."
+    },
+    {
+      "id": "crown/offset-ledges/route-memory",
+      "structure": "crown",
+      "spatial": "offset-ledges",
+      "encounter": "route-memory",
+      "status": "planned",
+      "decision": "Three summits demand a different landing angle."
+    },
+    {
+      "id": "crown/offset-ledges/mixed-mastery",
+      "structure": "crown",
+      "spatial": "offset-ledges",
+      "encounter": "mixed-mastery",
+      "status": "planned",
+      "decision": "Three summits demand a different landing angle."
+    },
+    {
+      "id": "crown/split-level/precision",
+      "structure": "crown",
+      "spatial": "split-level",
+      "encounter": "precision",
+      "status": "planned",
+      "decision": "Three summits demand a different landing angle."
+    },
+    {
+      "id": "crown/split-level/momentum",
+      "structure": "crown",
+      "spatial": "split-level",
+      "encounter": "momentum",
+      "status": "planned",
+      "decision": "Three summits demand a different landing angle."
+    },
+    {
+      "id": "crown/split-level/timing",
+      "structure": "crown",
+      "spatial": "split-level",
+      "encounter": "timing",
+      "status": "planned",
+      "decision": "Three summits demand a different landing angle."
+    },
+    {
+      "id": "crown/split-level/route-memory",
+      "structure": "crown",
+      "spatial": "split-level",
+      "encounter": "route-memory",
+      "status": "planned",
+      "decision": "Three summits demand a different landing angle."
+    },
+    {
+      "id": "crown/split-level/mixed-mastery",
+      "structure": "crown",
+      "spatial": "split-level",
+      "encounter": "mixed-mastery",
+      "status": "planned",
+      "decision": "Three summits demand a different landing angle."
+    },
+    {
+      "id": "crown/return-spur/precision",
+      "structure": "crown",
+      "spatial": "return-spur",
+      "encounter": "precision",
+      "status": "planned",
+      "decision": "Three summits demand a different landing angle."
+    },
+    {
+      "id": "crown/return-spur/momentum",
+      "structure": "crown",
+      "spatial": "return-spur",
+      "encounter": "momentum",
+      "status": "planned",
+      "decision": "Three summits demand a different landing angle."
+    },
+    {
+      "id": "crown/return-spur/timing",
+      "structure": "crown",
+      "spatial": "return-spur",
+      "encounter": "timing",
+      "status": "planned",
+      "decision": "Three summits demand a different landing angle."
+    },
+    {
+      "id": "crown/return-spur/route-memory",
+      "structure": "crown",
+      "spatial": "return-spur",
+      "encounter": "route-memory",
+      "status": "planned",
+      "decision": "Three summits demand a different landing angle."
+    },
+    {
+      "id": "crown/return-spur/mixed-mastery",
+      "structure": "crown",
+      "spatial": "return-spur",
+      "encounter": "mixed-mastery",
+      "status": "planned",
+      "decision": "Three summits demand a different landing angle."
+    },
+    {
+      "id": "long-zigzag/wide-landings/precision",
+      "structure": "long-zigzag",
+      "spatial": "wide-landings",
+      "encounter": "precision",
+      "status": "planned",
+      "decision": "A full-width lower run becomes a return journey."
+    },
+    {
+      "id": "long-zigzag/wide-landings/momentum",
+      "structure": "long-zigzag",
+      "spatial": "wide-landings",
+      "encounter": "momentum",
+      "status": "planned",
+      "decision": "A full-width lower run becomes a return journey."
+    },
+    {
+      "id": "long-zigzag/wide-landings/timing",
+      "structure": "long-zigzag",
+      "spatial": "wide-landings",
+      "encounter": "timing",
+      "status": "planned",
+      "decision": "A full-width lower run becomes a return journey."
+    },
+    {
+      "id": "long-zigzag/wide-landings/route-memory",
+      "structure": "long-zigzag",
+      "spatial": "wide-landings",
+      "encounter": "route-memory",
+      "status": "planned",
+      "decision": "A full-width lower run becomes a return journey."
+    },
+    {
+      "id": "long-zigzag/wide-landings/mixed-mastery",
+      "structure": "long-zigzag",
+      "spatial": "wide-landings",
+      "encounter": "mixed-mastery",
+      "status": "planned",
+      "decision": "A full-width lower run becomes a return journey."
+    },
+    {
+      "id": "long-zigzag/offset-ledges/precision",
+      "structure": "long-zigzag",
+      "spatial": "offset-ledges",
+      "encounter": "precision",
+      "status": "planned",
+      "decision": "A full-width lower run becomes a return journey."
+    },
+    {
+      "id": "long-zigzag/offset-ledges/momentum",
+      "structure": "long-zigzag",
+      "spatial": "offset-ledges",
+      "encounter": "momentum",
+      "status": "planned",
+      "decision": "A full-width lower run becomes a return journey."
+    },
+    {
+      "id": "long-zigzag/offset-ledges/timing",
+      "structure": "long-zigzag",
+      "spatial": "offset-ledges",
+      "encounter": "timing",
+      "status": "planned",
+      "decision": "A full-width lower run becomes a return journey."
+    },
+    {
+      "id": "long-zigzag/offset-ledges/route-memory",
+      "structure": "long-zigzag",
+      "spatial": "offset-ledges",
+      "encounter": "route-memory",
+      "status": "planned",
+      "decision": "A full-width lower run becomes a return journey."
+    },
+    {
+      "id": "long-zigzag/offset-ledges/mixed-mastery",
+      "structure": "long-zigzag",
+      "spatial": "offset-ledges",
+      "encounter": "mixed-mastery",
+      "status": "planned",
+      "decision": "A full-width lower run becomes a return journey."
+    },
+    {
+      "id": "long-zigzag/split-level/precision",
+      "structure": "long-zigzag",
+      "spatial": "split-level",
+      "encounter": "precision",
+      "status": "planned",
+      "decision": "A full-width lower run becomes a return journey."
+    },
+    {
+      "id": "long-zigzag/split-level/momentum",
+      "structure": "long-zigzag",
+      "spatial": "split-level",
+      "encounter": "momentum",
+      "status": "planned",
+      "decision": "A full-width lower run becomes a return journey."
+    },
+    {
+      "id": "long-zigzag/split-level/timing",
+      "structure": "long-zigzag",
+      "spatial": "split-level",
+      "encounter": "timing",
+      "status": "planned",
+      "decision": "A full-width lower run becomes a return journey."
+    },
+    {
+      "id": "long-zigzag/split-level/route-memory",
+      "structure": "long-zigzag",
+      "spatial": "split-level",
+      "encounter": "route-memory",
+      "status": "planned",
+      "decision": "A full-width lower run becomes a return journey."
+    },
+    {
+      "id": "long-zigzag/split-level/mixed-mastery",
+      "structure": "long-zigzag",
+      "spatial": "split-level",
+      "encounter": "mixed-mastery",
+      "status": "planned",
+      "decision": "A full-width lower run becomes a return journey."
+    },
+    {
+      "id": "long-zigzag/return-spur/precision",
+      "structure": "long-zigzag",
+      "spatial": "return-spur",
+      "encounter": "precision",
+      "status": "planned",
+      "decision": "A full-width lower run becomes a return journey."
+    },
+    {
+      "id": "long-zigzag/return-spur/momentum",
+      "structure": "long-zigzag",
+      "spatial": "return-spur",
+      "encounter": "momentum",
+      "status": "planned",
+      "decision": "A full-width lower run becomes a return journey."
+    },
+    {
+      "id": "long-zigzag/return-spur/timing",
+      "structure": "long-zigzag",
+      "spatial": "return-spur",
+      "encounter": "timing",
+      "status": "planned",
+      "decision": "A full-width lower run becomes a return journey."
+    },
+    {
+      "id": "long-zigzag/return-spur/route-memory",
+      "structure": "long-zigzag",
+      "spatial": "return-spur",
+      "encounter": "route-memory",
+      "status": "planned",
+      "decision": "A full-width lower run becomes a return journey."
+    },
+    {
+      "id": "long-zigzag/return-spur/mixed-mastery",
+      "structure": "long-zigzag",
+      "spatial": "return-spur",
+      "encounter": "mixed-mastery",
+      "status": "planned",
+      "decision": "A full-width lower run becomes a return journey."
+    },
+    {
+      "id": "spring-viaduct/wide-landings/precision",
+      "structure": "spring-viaduct",
+      "spatial": "wide-landings",
+      "encounter": "precision",
+      "status": "planned",
+      "decision": "Steer an automatic spring arc onto the next landing."
+    },
+    {
+      "id": "spring-viaduct/wide-landings/momentum",
+      "structure": "spring-viaduct",
+      "spatial": "wide-landings",
+      "encounter": "momentum",
+      "status": "planned",
+      "decision": "Steer an automatic spring arc onto the next landing."
+    },
+    {
+      "id": "spring-viaduct/wide-landings/timing",
+      "structure": "spring-viaduct",
+      "spatial": "wide-landings",
+      "encounter": "timing",
+      "status": "planned",
+      "decision": "Steer an automatic spring arc onto the next landing."
+    },
+    {
+      "id": "spring-viaduct/wide-landings/route-memory",
+      "structure": "spring-viaduct",
+      "spatial": "wide-landings",
+      "encounter": "route-memory",
+      "status": "planned",
+      "decision": "Steer an automatic spring arc onto the next landing."
+    },
+    {
+      "id": "spring-viaduct/wide-landings/mixed-mastery",
+      "structure": "spring-viaduct",
+      "spatial": "wide-landings",
+      "encounter": "mixed-mastery",
+      "status": "planned",
+      "decision": "Steer an automatic spring arc onto the next landing."
+    },
+    {
+      "id": "spring-viaduct/offset-ledges/precision",
+      "structure": "spring-viaduct",
+      "spatial": "offset-ledges",
+      "encounter": "precision",
+      "status": "planned",
+      "decision": "Steer an automatic spring arc onto the next landing."
+    },
+    {
+      "id": "spring-viaduct/offset-ledges/momentum",
+      "structure": "spring-viaduct",
+      "spatial": "offset-ledges",
+      "encounter": "momentum",
+      "status": "planned",
+      "decision": "Steer an automatic spring arc onto the next landing."
+    },
+    {
+      "id": "spring-viaduct/offset-ledges/timing",
+      "structure": "spring-viaduct",
+      "spatial": "offset-ledges",
+      "encounter": "timing",
+      "status": "planned",
+      "decision": "Steer an automatic spring arc onto the next landing."
+    },
+    {
+      "id": "spring-viaduct/offset-ledges/route-memory",
+      "structure": "spring-viaduct",
+      "spatial": "offset-ledges",
+      "encounter": "route-memory",
+      "status": "planned",
+      "decision": "Steer an automatic spring arc onto the next landing."
+    },
+    {
+      "id": "spring-viaduct/offset-ledges/mixed-mastery",
+      "structure": "spring-viaduct",
+      "spatial": "offset-ledges",
+      "encounter": "mixed-mastery",
+      "status": "planned",
+      "decision": "Steer an automatic spring arc onto the next landing."
+    },
+    {
+      "id": "spring-viaduct/split-level/precision",
+      "structure": "spring-viaduct",
+      "spatial": "split-level",
+      "encounter": "precision",
+      "status": "planned",
+      "decision": "Steer an automatic spring arc onto the next landing."
+    },
+    {
+      "id": "spring-viaduct/split-level/momentum",
+      "structure": "spring-viaduct",
+      "spatial": "split-level",
+      "encounter": "momentum",
+      "status": "planned",
+      "decision": "Steer an automatic spring arc onto the next landing."
+    },
+    {
+      "id": "spring-viaduct/split-level/timing",
+      "structure": "spring-viaduct",
+      "spatial": "split-level",
+      "encounter": "timing",
+      "status": "planned",
+      "decision": "Steer an automatic spring arc onto the next landing."
+    },
+    {
+      "id": "spring-viaduct/split-level/route-memory",
+      "structure": "spring-viaduct",
+      "spatial": "split-level",
+      "encounter": "route-memory",
+      "status": "planned",
+      "decision": "Steer an automatic spring arc onto the next landing."
+    },
+    {
+      "id": "spring-viaduct/split-level/mixed-mastery",
+      "structure": "spring-viaduct",
+      "spatial": "split-level",
+      "encounter": "mixed-mastery",
+      "status": "planned",
+      "decision": "Steer an automatic spring arc onto the next landing."
+    },
+    {
+      "id": "spring-viaduct/return-spur/precision",
+      "structure": "spring-viaduct",
+      "spatial": "return-spur",
+      "encounter": "precision",
+      "status": "planned",
+      "decision": "Steer an automatic spring arc onto the next landing."
+    },
+    {
+      "id": "spring-viaduct/return-spur/momentum",
+      "structure": "spring-viaduct",
+      "spatial": "return-spur",
+      "encounter": "momentum",
+      "status": "planned",
+      "decision": "Steer an automatic spring arc onto the next landing."
+    },
+    {
+      "id": "spring-viaduct/return-spur/timing",
+      "structure": "spring-viaduct",
+      "spatial": "return-spur",
+      "encounter": "timing",
+      "status": "planned",
+      "decision": "Steer an automatic spring arc onto the next landing."
+    },
+    {
+      "id": "spring-viaduct/return-spur/route-memory",
+      "structure": "spring-viaduct",
+      "spatial": "return-spur",
+      "encounter": "route-memory",
+      "status": "planned",
+      "decision": "Steer an automatic spring arc onto the next landing."
+    },
+    {
+      "id": "spring-viaduct/return-spur/mixed-mastery",
+      "structure": "spring-viaduct",
+      "spatial": "return-spur",
+      "encounter": "mixed-mastery",
+      "status": "planned",
+      "decision": "Steer an automatic spring arc onto the next landing."
+    },
+    {
+      "id": "spring-tower/wide-landings/precision",
+      "structure": "spring-tower",
+      "spatial": "wide-landings",
+      "encounter": "precision",
+      "status": "planned",
+      "decision": "Chain vertical launches then release lateral speed."
+    },
+    {
+      "id": "spring-tower/wide-landings/momentum",
+      "structure": "spring-tower",
+      "spatial": "wide-landings",
+      "encounter": "momentum",
+      "status": "planned",
+      "decision": "Chain vertical launches then release lateral speed."
+    },
+    {
+      "id": "spring-tower/wide-landings/timing",
+      "structure": "spring-tower",
+      "spatial": "wide-landings",
+      "encounter": "timing",
+      "status": "planned",
+      "decision": "Chain vertical launches then release lateral speed."
+    },
+    {
+      "id": "spring-tower/wide-landings/route-memory",
+      "structure": "spring-tower",
+      "spatial": "wide-landings",
+      "encounter": "route-memory",
+      "status": "planned",
+      "decision": "Chain vertical launches then release lateral speed."
+    },
+    {
+      "id": "spring-tower/wide-landings/mixed-mastery",
+      "structure": "spring-tower",
+      "spatial": "wide-landings",
+      "encounter": "mixed-mastery",
+      "status": "planned",
+      "decision": "Chain vertical launches then release lateral speed."
+    },
+    {
+      "id": "spring-tower/offset-ledges/precision",
+      "structure": "spring-tower",
+      "spatial": "offset-ledges",
+      "encounter": "precision",
+      "status": "planned",
+      "decision": "Chain vertical launches then release lateral speed."
+    },
+    {
+      "id": "spring-tower/offset-ledges/momentum",
+      "structure": "spring-tower",
+      "spatial": "offset-ledges",
+      "encounter": "momentum",
+      "status": "planned",
+      "decision": "Chain vertical launches then release lateral speed."
+    },
+    {
+      "id": "spring-tower/offset-ledges/timing",
+      "structure": "spring-tower",
+      "spatial": "offset-ledges",
+      "encounter": "timing",
+      "status": "planned",
+      "decision": "Chain vertical launches then release lateral speed."
+    },
+    {
+      "id": "spring-tower/offset-ledges/route-memory",
+      "structure": "spring-tower",
+      "spatial": "offset-ledges",
+      "encounter": "route-memory",
+      "status": "planned",
+      "decision": "Chain vertical launches then release lateral speed."
+    },
+    {
+      "id": "spring-tower/offset-ledges/mixed-mastery",
+      "structure": "spring-tower",
+      "spatial": "offset-ledges",
+      "encounter": "mixed-mastery",
+      "status": "planned",
+      "decision": "Chain vertical launches then release lateral speed."
+    },
+    {
+      "id": "spring-tower/split-level/precision",
+      "structure": "spring-tower",
+      "spatial": "split-level",
+      "encounter": "precision",
+      "status": "planned",
+      "decision": "Chain vertical launches then release lateral speed."
+    },
+    {
+      "id": "spring-tower/split-level/momentum",
+      "structure": "spring-tower",
+      "spatial": "split-level",
+      "encounter": "momentum",
+      "status": "planned",
+      "decision": "Chain vertical launches then release lateral speed."
+    },
+    {
+      "id": "spring-tower/split-level/timing",
+      "structure": "spring-tower",
+      "spatial": "split-level",
+      "encounter": "timing",
+      "status": "planned",
+      "decision": "Chain vertical launches then release lateral speed."
+    },
+    {
+      "id": "spring-tower/split-level/route-memory",
+      "structure": "spring-tower",
+      "spatial": "split-level",
+      "encounter": "route-memory",
+      "status": "planned",
+      "decision": "Chain vertical launches then release lateral speed."
+    },
+    {
+      "id": "spring-tower/split-level/mixed-mastery",
+      "structure": "spring-tower",
+      "spatial": "split-level",
+      "encounter": "mixed-mastery",
+      "status": "planned",
+      "decision": "Chain vertical launches then release lateral speed."
+    },
+    {
+      "id": "spring-tower/return-spur/precision",
+      "structure": "spring-tower",
+      "spatial": "return-spur",
+      "encounter": "precision",
+      "status": "planned",
+      "decision": "Chain vertical launches then release lateral speed."
+    },
+    {
+      "id": "spring-tower/return-spur/momentum",
+      "structure": "spring-tower",
+      "spatial": "return-spur",
+      "encounter": "momentum",
+      "status": "planned",
+      "decision": "Chain vertical launches then release lateral speed."
+    },
+    {
+      "id": "spring-tower/return-spur/timing",
+      "structure": "spring-tower",
+      "spatial": "return-spur",
+      "encounter": "timing",
+      "status": "planned",
+      "decision": "Chain vertical launches then release lateral speed."
+    },
+    {
+      "id": "spring-tower/return-spur/route-memory",
+      "structure": "spring-tower",
+      "spatial": "return-spur",
+      "encounter": "route-memory",
+      "status": "planned",
+      "decision": "Chain vertical launches then release lateral speed."
+    },
+    {
+      "id": "spring-tower/return-spur/mixed-mastery",
+      "structure": "spring-tower",
+      "spatial": "return-spur",
+      "encounter": "mixed-mastery",
+      "status": "planned",
+      "decision": "Chain vertical launches then release lateral speed."
+    },
+    {
+      "id": "spring-dive/wide-landings/precision",
+      "structure": "spring-dive",
+      "spatial": "wide-landings",
+      "encounter": "precision",
+      "status": "planned",
+      "decision": "Transition from assisted ascent to an unassisted dive."
+    },
+    {
+      "id": "spring-dive/wide-landings/momentum",
+      "structure": "spring-dive",
+      "spatial": "wide-landings",
+      "encounter": "momentum",
+      "status": "planned",
+      "decision": "Transition from assisted ascent to an unassisted dive."
+    },
+    {
+      "id": "spring-dive/wide-landings/timing",
+      "structure": "spring-dive",
+      "spatial": "wide-landings",
+      "encounter": "timing",
+      "status": "planned",
+      "decision": "Transition from assisted ascent to an unassisted dive."
+    },
+    {
+      "id": "spring-dive/wide-landings/route-memory",
+      "structure": "spring-dive",
+      "spatial": "wide-landings",
+      "encounter": "route-memory",
+      "status": "planned",
+      "decision": "Transition from assisted ascent to an unassisted dive."
+    },
+    {
+      "id": "spring-dive/wide-landings/mixed-mastery",
+      "structure": "spring-dive",
+      "spatial": "wide-landings",
+      "encounter": "mixed-mastery",
+      "status": "planned",
+      "decision": "Transition from assisted ascent to an unassisted dive."
+    },
+    {
+      "id": "spring-dive/offset-ledges/precision",
+      "structure": "spring-dive",
+      "spatial": "offset-ledges",
+      "encounter": "precision",
+      "status": "planned",
+      "decision": "Transition from assisted ascent to an unassisted dive."
+    },
+    {
+      "id": "spring-dive/offset-ledges/momentum",
+      "structure": "spring-dive",
+      "spatial": "offset-ledges",
+      "encounter": "momentum",
+      "status": "planned",
+      "decision": "Transition from assisted ascent to an unassisted dive."
+    },
+    {
+      "id": "spring-dive/offset-ledges/timing",
+      "structure": "spring-dive",
+      "spatial": "offset-ledges",
+      "encounter": "timing",
+      "status": "planned",
+      "decision": "Transition from assisted ascent to an unassisted dive."
+    },
+    {
+      "id": "spring-dive/offset-ledges/route-memory",
+      "structure": "spring-dive",
+      "spatial": "offset-ledges",
+      "encounter": "route-memory",
+      "status": "planned",
+      "decision": "Transition from assisted ascent to an unassisted dive."
+    },
+    {
+      "id": "spring-dive/offset-ledges/mixed-mastery",
+      "structure": "spring-dive",
+      "spatial": "offset-ledges",
+      "encounter": "mixed-mastery",
+      "status": "planned",
+      "decision": "Transition from assisted ascent to an unassisted dive."
+    },
+    {
+      "id": "spring-dive/split-level/precision",
+      "structure": "spring-dive",
+      "spatial": "split-level",
+      "encounter": "precision",
+      "status": "planned",
+      "decision": "Transition from assisted ascent to an unassisted dive."
+    },
+    {
+      "id": "spring-dive/split-level/momentum",
+      "structure": "spring-dive",
+      "spatial": "split-level",
+      "encounter": "momentum",
+      "status": "planned",
+      "decision": "Transition from assisted ascent to an unassisted dive."
+    },
+    {
+      "id": "spring-dive/split-level/timing",
+      "structure": "spring-dive",
+      "spatial": "split-level",
+      "encounter": "timing",
+      "status": "planned",
+      "decision": "Transition from assisted ascent to an unassisted dive."
+    },
+    {
+      "id": "spring-dive/split-level/route-memory",
+      "structure": "spring-dive",
+      "spatial": "split-level",
+      "encounter": "route-memory",
+      "status": "planned",
+      "decision": "Transition from assisted ascent to an unassisted dive."
+    },
+    {
+      "id": "spring-dive/split-level/mixed-mastery",
+      "structure": "spring-dive",
+      "spatial": "split-level",
+      "encounter": "mixed-mastery",
+      "status": "planned",
+      "decision": "Transition from assisted ascent to an unassisted dive."
+    },
+    {
+      "id": "spring-dive/return-spur/precision",
+      "structure": "spring-dive",
+      "spatial": "return-spur",
+      "encounter": "precision",
+      "status": "planned",
+      "decision": "Transition from assisted ascent to an unassisted dive."
+    },
+    {
+      "id": "spring-dive/return-spur/momentum",
+      "structure": "spring-dive",
+      "spatial": "return-spur",
+      "encounter": "momentum",
+      "status": "planned",
+      "decision": "Transition from assisted ascent to an unassisted dive."
+    },
+    {
+      "id": "spring-dive/return-spur/timing",
+      "structure": "spring-dive",
+      "spatial": "return-spur",
+      "encounter": "timing",
+      "status": "planned",
+      "decision": "Transition from assisted ascent to an unassisted dive."
+    },
+    {
+      "id": "spring-dive/return-spur/route-memory",
+      "structure": "spring-dive",
+      "spatial": "return-spur",
+      "encounter": "route-memory",
+      "status": "planned",
+      "decision": "Transition from assisted ascent to an unassisted dive."
+    },
+    {
+      "id": "spring-dive/return-spur/mixed-mastery",
+      "structure": "spring-dive",
+      "spatial": "return-spur",
+      "encounter": "mixed-mastery",
+      "status": "planned",
+      "decision": "Transition from assisted ascent to an unassisted dive."
+    },
+    {
+      "id": "spring-return/wide-landings/precision",
+      "structure": "spring-return",
+      "spatial": "wide-landings",
+      "encounter": "precision",
+      "status": "planned",
+      "decision": "Turn in the air after the second launch."
+    },
+    {
+      "id": "spring-return/wide-landings/momentum",
+      "structure": "spring-return",
+      "spatial": "wide-landings",
+      "encounter": "momentum",
+      "status": "planned",
+      "decision": "Turn in the air after the second launch."
+    },
+    {
+      "id": "spring-return/wide-landings/timing",
+      "structure": "spring-return",
+      "spatial": "wide-landings",
+      "encounter": "timing",
+      "status": "planned",
+      "decision": "Turn in the air after the second launch."
+    },
+    {
+      "id": "spring-return/wide-landings/route-memory",
+      "structure": "spring-return",
+      "spatial": "wide-landings",
+      "encounter": "route-memory",
+      "status": "planned",
+      "decision": "Turn in the air after the second launch."
+    },
+    {
+      "id": "spring-return/wide-landings/mixed-mastery",
+      "structure": "spring-return",
+      "spatial": "wide-landings",
+      "encounter": "mixed-mastery",
+      "status": "planned",
+      "decision": "Turn in the air after the second launch."
+    },
+    {
+      "id": "spring-return/offset-ledges/precision",
+      "structure": "spring-return",
+      "spatial": "offset-ledges",
+      "encounter": "precision",
+      "status": "planned",
+      "decision": "Turn in the air after the second launch."
+    },
+    {
+      "id": "spring-return/offset-ledges/momentum",
+      "structure": "spring-return",
+      "spatial": "offset-ledges",
+      "encounter": "momentum",
+      "status": "planned",
+      "decision": "Turn in the air after the second launch."
+    },
+    {
+      "id": "spring-return/offset-ledges/timing",
+      "structure": "spring-return",
+      "spatial": "offset-ledges",
+      "encounter": "timing",
+      "status": "planned",
+      "decision": "Turn in the air after the second launch."
+    },
+    {
+      "id": "spring-return/offset-ledges/route-memory",
+      "structure": "spring-return",
+      "spatial": "offset-ledges",
+      "encounter": "route-memory",
+      "status": "planned",
+      "decision": "Turn in the air after the second launch."
+    },
+    {
+      "id": "spring-return/offset-ledges/mixed-mastery",
+      "structure": "spring-return",
+      "spatial": "offset-ledges",
+      "encounter": "mixed-mastery",
+      "status": "planned",
+      "decision": "Turn in the air after the second launch."
+    },
+    {
+      "id": "spring-return/split-level/precision",
+      "structure": "spring-return",
+      "spatial": "split-level",
+      "encounter": "precision",
+      "status": "planned",
+      "decision": "Turn in the air after the second launch."
+    },
+    {
+      "id": "spring-return/split-level/momentum",
+      "structure": "spring-return",
+      "spatial": "split-level",
+      "encounter": "momentum",
+      "status": "planned",
+      "decision": "Turn in the air after the second launch."
+    },
+    {
+      "id": "spring-return/split-level/timing",
+      "structure": "spring-return",
+      "spatial": "split-level",
+      "encounter": "timing",
+      "status": "planned",
+      "decision": "Turn in the air after the second launch."
+    },
+    {
+      "id": "spring-return/split-level/route-memory",
+      "structure": "spring-return",
+      "spatial": "split-level",
+      "encounter": "route-memory",
+      "status": "planned",
+      "decision": "Turn in the air after the second launch."
+    },
+    {
+      "id": "spring-return/split-level/mixed-mastery",
+      "structure": "spring-return",
+      "spatial": "split-level",
+      "encounter": "mixed-mastery",
+      "status": "planned",
+      "decision": "Turn in the air after the second launch."
+    },
+    {
+      "id": "spring-return/return-spur/precision",
+      "structure": "spring-return",
+      "spatial": "return-spur",
+      "encounter": "precision",
+      "status": "planned",
+      "decision": "Turn in the air after the second launch."
+    },
+    {
+      "id": "spring-return/return-spur/momentum",
+      "structure": "spring-return",
+      "spatial": "return-spur",
+      "encounter": "momentum",
+      "status": "planned",
+      "decision": "Turn in the air after the second launch."
+    },
+    {
+      "id": "spring-return/return-spur/timing",
+      "structure": "spring-return",
+      "spatial": "return-spur",
+      "encounter": "timing",
+      "status": "planned",
+      "decision": "Turn in the air after the second launch."
+    },
+    {
+      "id": "spring-return/return-spur/route-memory",
+      "structure": "spring-return",
+      "spatial": "return-spur",
+      "encounter": "route-memory",
+      "status": "planned",
+      "decision": "Turn in the air after the second launch."
+    },
+    {
+      "id": "spring-return/return-spur/mixed-mastery",
+      "structure": "spring-return",
+      "spatial": "return-spur",
+      "encounter": "mixed-mastery",
+      "status": "planned",
+      "decision": "Turn in the air after the second launch."
+    },
+    {
+      "id": "spring-loop/wide-landings/precision",
+      "structure": "spring-loop",
+      "spatial": "wide-landings",
+      "encounter": "precision",
+      "status": "planned",
+      "decision": "Collect the high objective before dropping to the lower exit."
+    },
+    {
+      "id": "spring-loop/wide-landings/momentum",
+      "structure": "spring-loop",
+      "spatial": "wide-landings",
+      "encounter": "momentum",
+      "status": "planned",
+      "decision": "Collect the high objective before dropping to the lower exit."
+    },
+    {
+      "id": "spring-loop/wide-landings/timing",
+      "structure": "spring-loop",
+      "spatial": "wide-landings",
+      "encounter": "timing",
+      "status": "planned",
+      "decision": "Collect the high objective before dropping to the lower exit."
+    },
+    {
+      "id": "spring-loop/wide-landings/route-memory",
+      "structure": "spring-loop",
+      "spatial": "wide-landings",
+      "encounter": "route-memory",
+      "status": "planned",
+      "decision": "Collect the high objective before dropping to the lower exit."
+    },
+    {
+      "id": "spring-loop/wide-landings/mixed-mastery",
+      "structure": "spring-loop",
+      "spatial": "wide-landings",
+      "encounter": "mixed-mastery",
+      "status": "planned",
+      "decision": "Collect the high objective before dropping to the lower exit."
+    },
+    {
+      "id": "spring-loop/offset-ledges/precision",
+      "structure": "spring-loop",
+      "spatial": "offset-ledges",
+      "encounter": "precision",
+      "status": "planned",
+      "decision": "Collect the high objective before dropping to the lower exit."
+    },
+    {
+      "id": "spring-loop/offset-ledges/momentum",
+      "structure": "spring-loop",
+      "spatial": "offset-ledges",
+      "encounter": "momentum",
+      "status": "planned",
+      "decision": "Collect the high objective before dropping to the lower exit."
+    },
+    {
+      "id": "spring-loop/offset-ledges/timing",
+      "structure": "spring-loop",
+      "spatial": "offset-ledges",
+      "encounter": "timing",
+      "status": "planned",
+      "decision": "Collect the high objective before dropping to the lower exit."
+    },
+    {
+      "id": "spring-loop/offset-ledges/route-memory",
+      "structure": "spring-loop",
+      "spatial": "offset-ledges",
+      "encounter": "route-memory",
+      "status": "planned",
+      "decision": "Collect the high objective before dropping to the lower exit."
+    },
+    {
+      "id": "spring-loop/offset-ledges/mixed-mastery",
+      "structure": "spring-loop",
+      "spatial": "offset-ledges",
+      "encounter": "mixed-mastery",
+      "status": "planned",
+      "decision": "Collect the high objective before dropping to the lower exit."
+    },
+    {
+      "id": "spring-loop/split-level/precision",
+      "structure": "spring-loop",
+      "spatial": "split-level",
+      "encounter": "precision",
+      "status": "planned",
+      "decision": "Collect the high objective before dropping to the lower exit."
+    },
+    {
+      "id": "spring-loop/split-level/momentum",
+      "structure": "spring-loop",
+      "spatial": "split-level",
+      "encounter": "momentum",
+      "status": "planned",
+      "decision": "Collect the high objective before dropping to the lower exit."
+    },
+    {
+      "id": "spring-loop/split-level/timing",
+      "structure": "spring-loop",
+      "spatial": "split-level",
+      "encounter": "timing",
+      "status": "planned",
+      "decision": "Collect the high objective before dropping to the lower exit."
+    },
+    {
+      "id": "spring-loop/split-level/route-memory",
+      "structure": "spring-loop",
+      "spatial": "split-level",
+      "encounter": "route-memory",
+      "status": "planned",
+      "decision": "Collect the high objective before dropping to the lower exit."
+    },
+    {
+      "id": "spring-loop/split-level/mixed-mastery",
+      "structure": "spring-loop",
+      "spatial": "split-level",
+      "encounter": "mixed-mastery",
+      "status": "planned",
+      "decision": "Collect the high objective before dropping to the lower exit."
+    },
+    {
+      "id": "spring-loop/return-spur/precision",
+      "structure": "spring-loop",
+      "spatial": "return-spur",
+      "encounter": "precision",
+      "status": "planned",
+      "decision": "Collect the high objective before dropping to the lower exit."
+    },
+    {
+      "id": "spring-loop/return-spur/momentum",
+      "structure": "spring-loop",
+      "spatial": "return-spur",
+      "encounter": "momentum",
+      "status": "planned",
+      "decision": "Collect the high objective before dropping to the lower exit."
+    },
+    {
+      "id": "spring-loop/return-spur/timing",
+      "structure": "spring-loop",
+      "spatial": "return-spur",
+      "encounter": "timing",
+      "status": "planned",
+      "decision": "Collect the high objective before dropping to the lower exit."
+    },
+    {
+      "id": "spring-loop/return-spur/route-memory",
+      "structure": "spring-loop",
+      "spatial": "return-spur",
+      "encounter": "route-memory",
+      "status": "planned",
+      "decision": "Collect the high objective before dropping to the lower exit."
+    },
+    {
+      "id": "spring-loop/return-spur/mixed-mastery",
+      "structure": "spring-loop",
+      "spatial": "return-spur",
+      "encounter": "mixed-mastery",
+      "status": "planned",
+      "decision": "Collect the high objective before dropping to the lower exit."
+    },
+    {
+      "id": "double-back/wide-landings/precision",
+      "structure": "double-back",
+      "spatial": "wide-landings",
+      "encounter": "precision",
+      "status": "planned",
+      "decision": "Reverse direction while keeping height over the lower path."
+    },
+    {
+      "id": "double-back/wide-landings/momentum",
+      "structure": "double-back",
+      "spatial": "wide-landings",
+      "encounter": "momentum",
+      "status": "planned",
+      "decision": "Reverse direction while keeping height over the lower path."
+    },
+    {
+      "id": "double-back/wide-landings/timing",
+      "structure": "double-back",
+      "spatial": "wide-landings",
+      "encounter": "timing",
+      "status": "planned",
+      "decision": "Reverse direction while keeping height over the lower path."
+    },
+    {
+      "id": "double-back/wide-landings/route-memory",
+      "structure": "double-back",
+      "spatial": "wide-landings",
+      "encounter": "route-memory",
+      "status": "planned",
+      "decision": "Reverse direction while keeping height over the lower path."
+    },
+    {
+      "id": "double-back/wide-landings/mixed-mastery",
+      "structure": "double-back",
+      "spatial": "wide-landings",
+      "encounter": "mixed-mastery",
+      "status": "planned",
+      "decision": "Reverse direction while keeping height over the lower path."
+    },
+    {
+      "id": "double-back/offset-ledges/precision",
+      "structure": "double-back",
+      "spatial": "offset-ledges",
+      "encounter": "precision",
+      "status": "planned",
+      "decision": "Reverse direction while keeping height over the lower path."
+    },
+    {
+      "id": "double-back/offset-ledges/momentum",
+      "structure": "double-back",
+      "spatial": "offset-ledges",
+      "encounter": "momentum",
+      "status": "planned",
+      "decision": "Reverse direction while keeping height over the lower path."
+    },
+    {
+      "id": "double-back/offset-ledges/timing",
+      "structure": "double-back",
+      "spatial": "offset-ledges",
+      "encounter": "timing",
+      "status": "planned",
+      "decision": "Reverse direction while keeping height over the lower path."
+    },
+    {
+      "id": "double-back/offset-ledges/route-memory",
+      "structure": "double-back",
+      "spatial": "offset-ledges",
+      "encounter": "route-memory",
+      "status": "planned",
+      "decision": "Reverse direction while keeping height over the lower path."
+    },
+    {
+      "id": "double-back/offset-ledges/mixed-mastery",
+      "structure": "double-back",
+      "spatial": "offset-ledges",
+      "encounter": "mixed-mastery",
+      "status": "planned",
+      "decision": "Reverse direction while keeping height over the lower path."
+    },
+    {
+      "id": "double-back/split-level/precision",
+      "structure": "double-back",
+      "spatial": "split-level",
+      "encounter": "precision",
+      "status": "planned",
+      "decision": "Reverse direction while keeping height over the lower path."
+    },
+    {
+      "id": "double-back/split-level/momentum",
+      "structure": "double-back",
+      "spatial": "split-level",
+      "encounter": "momentum",
+      "status": "planned",
+      "decision": "Reverse direction while keeping height over the lower path."
+    },
+    {
+      "id": "double-back/split-level/timing",
+      "structure": "double-back",
+      "spatial": "split-level",
+      "encounter": "timing",
+      "status": "planned",
+      "decision": "Reverse direction while keeping height over the lower path."
+    },
+    {
+      "id": "double-back/split-level/route-memory",
+      "structure": "double-back",
+      "spatial": "split-level",
+      "encounter": "route-memory",
+      "status": "planned",
+      "decision": "Reverse direction while keeping height over the lower path."
+    },
+    {
+      "id": "double-back/split-level/mixed-mastery",
+      "structure": "double-back",
+      "spatial": "split-level",
+      "encounter": "mixed-mastery",
+      "status": "planned",
+      "decision": "Reverse direction while keeping height over the lower path."
+    },
+    {
+      "id": "double-back/return-spur/precision",
+      "structure": "double-back",
+      "spatial": "return-spur",
+      "encounter": "precision",
+      "status": "planned",
+      "decision": "Reverse direction while keeping height over the lower path."
+    },
+    {
+      "id": "double-back/return-spur/momentum",
+      "structure": "double-back",
+      "spatial": "return-spur",
+      "encounter": "momentum",
+      "status": "planned",
+      "decision": "Reverse direction while keeping height over the lower path."
+    },
+    {
+      "id": "double-back/return-spur/timing",
+      "structure": "double-back",
+      "spatial": "return-spur",
+      "encounter": "timing",
+      "status": "planned",
+      "decision": "Reverse direction while keeping height over the lower path."
+    },
+    {
+      "id": "double-back/return-spur/route-memory",
+      "structure": "double-back",
+      "spatial": "return-spur",
+      "encounter": "route-memory",
+      "status": "planned",
+      "decision": "Reverse direction while keeping height over the lower path."
+    },
+    {
+      "id": "double-back/return-spur/mixed-mastery",
+      "structure": "double-back",
+      "spatial": "return-spur",
+      "encounter": "mixed-mastery",
+      "status": "planned",
+      "decision": "Reverse direction while keeping height over the lower path."
+    },
+    {
+      "id": "portal-lock/wide-landings/precision",
+      "structure": "portal-lock",
+      "spatial": "wide-landings",
+      "encounter": "precision",
+      "status": "planned",
+      "decision": "A portal bypasses a wall after a side objective."
+    },
+    {
+      "id": "portal-lock/wide-landings/momentum",
+      "structure": "portal-lock",
+      "spatial": "wide-landings",
+      "encounter": "momentum",
+      "status": "planned",
+      "decision": "A portal bypasses a wall after a side objective."
+    },
+    {
+      "id": "portal-lock/wide-landings/timing",
+      "structure": "portal-lock",
+      "spatial": "wide-landings",
+      "encounter": "timing",
+      "status": "planned",
+      "decision": "A portal bypasses a wall after a side objective."
+    },
+    {
+      "id": "portal-lock/wide-landings/route-memory",
+      "structure": "portal-lock",
+      "spatial": "wide-landings",
+      "encounter": "route-memory",
+      "status": "planned",
+      "decision": "A portal bypasses a wall after a side objective."
+    },
+    {
+      "id": "portal-lock/wide-landings/mixed-mastery",
+      "structure": "portal-lock",
+      "spatial": "wide-landings",
+      "encounter": "mixed-mastery",
+      "status": "planned",
+      "decision": "A portal bypasses a wall after a side objective."
+    },
+    {
+      "id": "portal-lock/offset-ledges/precision",
+      "structure": "portal-lock",
+      "spatial": "offset-ledges",
+      "encounter": "precision",
+      "status": "planned",
+      "decision": "A portal bypasses a wall after a side objective."
+    },
+    {
+      "id": "portal-lock/offset-ledges/momentum",
+      "structure": "portal-lock",
+      "spatial": "offset-ledges",
+      "encounter": "momentum",
+      "status": "planned",
+      "decision": "A portal bypasses a wall after a side objective."
+    },
+    {
+      "id": "portal-lock/offset-ledges/timing",
+      "structure": "portal-lock",
+      "spatial": "offset-ledges",
+      "encounter": "timing",
+      "status": "planned",
+      "decision": "A portal bypasses a wall after a side objective."
+    },
+    {
+      "id": "portal-lock/offset-ledges/route-memory",
+      "structure": "portal-lock",
+      "spatial": "offset-ledges",
+      "encounter": "route-memory",
+      "status": "planned",
+      "decision": "A portal bypasses a wall after a side objective."
+    },
+    {
+      "id": "portal-lock/offset-ledges/mixed-mastery",
+      "structure": "portal-lock",
+      "spatial": "offset-ledges",
+      "encounter": "mixed-mastery",
+      "status": "planned",
+      "decision": "A portal bypasses a wall after a side objective."
+    },
+    {
+      "id": "portal-lock/split-level/precision",
+      "structure": "portal-lock",
+      "spatial": "split-level",
+      "encounter": "precision",
+      "status": "planned",
+      "decision": "A portal bypasses a wall after a side objective."
+    },
+    {
+      "id": "portal-lock/split-level/momentum",
+      "structure": "portal-lock",
+      "spatial": "split-level",
+      "encounter": "momentum",
+      "status": "planned",
+      "decision": "A portal bypasses a wall after a side objective."
+    },
+    {
+      "id": "portal-lock/split-level/timing",
+      "structure": "portal-lock",
+      "spatial": "split-level",
+      "encounter": "timing",
+      "status": "planned",
+      "decision": "A portal bypasses a wall after a side objective."
+    },
+    {
+      "id": "portal-lock/split-level/route-memory",
+      "structure": "portal-lock",
+      "spatial": "split-level",
+      "encounter": "route-memory",
+      "status": "planned",
+      "decision": "A portal bypasses a wall after a side objective."
+    },
+    {
+      "id": "portal-lock/split-level/mixed-mastery",
+      "structure": "portal-lock",
+      "spatial": "split-level",
+      "encounter": "mixed-mastery",
+      "status": "planned",
+      "decision": "A portal bypasses a wall after a side objective."
+    },
+    {
+      "id": "portal-lock/return-spur/precision",
+      "structure": "portal-lock",
+      "spatial": "return-spur",
+      "encounter": "precision",
+      "status": "planned",
+      "decision": "A portal bypasses a wall after a side objective."
+    },
+    {
+      "id": "portal-lock/return-spur/momentum",
+      "structure": "portal-lock",
+      "spatial": "return-spur",
+      "encounter": "momentum",
+      "status": "planned",
+      "decision": "A portal bypasses a wall after a side objective."
+    },
+    {
+      "id": "portal-lock/return-spur/timing",
+      "structure": "portal-lock",
+      "spatial": "return-spur",
+      "encounter": "timing",
+      "status": "planned",
+      "decision": "A portal bypasses a wall after a side objective."
+    },
+    {
+      "id": "portal-lock/return-spur/route-memory",
+      "structure": "portal-lock",
+      "spatial": "return-spur",
+      "encounter": "route-memory",
+      "status": "planned",
+      "decision": "A portal bypasses a wall after a side objective."
+    },
+    {
+      "id": "portal-lock/return-spur/mixed-mastery",
+      "structure": "portal-lock",
+      "spatial": "return-spur",
+      "encounter": "mixed-mastery",
+      "status": "planned",
+      "decision": "A portal bypasses a wall after a side objective."
+    },
+    {
+      "id": "portal-rooftop/wide-landings/precision",
+      "structure": "portal-rooftop",
+      "spatial": "wide-landings",
+      "encounter": "precision",
+      "status": "planned",
+      "decision": "Drop through a portal then climb the far tower."
+    },
+    {
+      "id": "portal-rooftop/wide-landings/momentum",
+      "structure": "portal-rooftop",
+      "spatial": "wide-landings",
+      "encounter": "momentum",
+      "status": "planned",
+      "decision": "Drop through a portal then climb the far tower."
+    },
+    {
+      "id": "portal-rooftop/wide-landings/timing",
+      "structure": "portal-rooftop",
+      "spatial": "wide-landings",
+      "encounter": "timing",
+      "status": "planned",
+      "decision": "Drop through a portal then climb the far tower."
+    },
+    {
+      "id": "portal-rooftop/wide-landings/route-memory",
+      "structure": "portal-rooftop",
+      "spatial": "wide-landings",
+      "encounter": "route-memory",
+      "status": "planned",
+      "decision": "Drop through a portal then climb the far tower."
+    },
+    {
+      "id": "portal-rooftop/wide-landings/mixed-mastery",
+      "structure": "portal-rooftop",
+      "spatial": "wide-landings",
+      "encounter": "mixed-mastery",
+      "status": "planned",
+      "decision": "Drop through a portal then climb the far tower."
+    },
+    {
+      "id": "portal-rooftop/offset-ledges/precision",
+      "structure": "portal-rooftop",
+      "spatial": "offset-ledges",
+      "encounter": "precision",
+      "status": "planned",
+      "decision": "Drop through a portal then climb the far tower."
+    },
+    {
+      "id": "portal-rooftop/offset-ledges/momentum",
+      "structure": "portal-rooftop",
+      "spatial": "offset-ledges",
+      "encounter": "momentum",
+      "status": "planned",
+      "decision": "Drop through a portal then climb the far tower."
+    },
+    {
+      "id": "portal-rooftop/offset-ledges/timing",
+      "structure": "portal-rooftop",
+      "spatial": "offset-ledges",
+      "encounter": "timing",
+      "status": "planned",
+      "decision": "Drop through a portal then climb the far tower."
+    },
+    {
+      "id": "portal-rooftop/offset-ledges/route-memory",
+      "structure": "portal-rooftop",
+      "spatial": "offset-ledges",
+      "encounter": "route-memory",
+      "status": "planned",
+      "decision": "Drop through a portal then climb the far tower."
+    },
+    {
+      "id": "portal-rooftop/offset-ledges/mixed-mastery",
+      "structure": "portal-rooftop",
+      "spatial": "offset-ledges",
+      "encounter": "mixed-mastery",
+      "status": "planned",
+      "decision": "Drop through a portal then climb the far tower."
+    },
+    {
+      "id": "portal-rooftop/split-level/precision",
+      "structure": "portal-rooftop",
+      "spatial": "split-level",
+      "encounter": "precision",
+      "status": "planned",
+      "decision": "Drop through a portal then climb the far tower."
+    },
+    {
+      "id": "portal-rooftop/split-level/momentum",
+      "structure": "portal-rooftop",
+      "spatial": "split-level",
+      "encounter": "momentum",
+      "status": "planned",
+      "decision": "Drop through a portal then climb the far tower."
+    },
+    {
+      "id": "portal-rooftop/split-level/timing",
+      "structure": "portal-rooftop",
+      "spatial": "split-level",
+      "encounter": "timing",
+      "status": "planned",
+      "decision": "Drop through a portal then climb the far tower."
+    },
+    {
+      "id": "portal-rooftop/split-level/route-memory",
+      "structure": "portal-rooftop",
+      "spatial": "split-level",
+      "encounter": "route-memory",
+      "status": "planned",
+      "decision": "Drop through a portal then climb the far tower."
+    },
+    {
+      "id": "portal-rooftop/split-level/mixed-mastery",
+      "structure": "portal-rooftop",
+      "spatial": "split-level",
+      "encounter": "mixed-mastery",
+      "status": "planned",
+      "decision": "Drop through a portal then climb the far tower."
+    },
+    {
+      "id": "portal-rooftop/return-spur/precision",
+      "structure": "portal-rooftop",
+      "spatial": "return-spur",
+      "encounter": "precision",
+      "status": "planned",
+      "decision": "Drop through a portal then climb the far tower."
+    },
+    {
+      "id": "portal-rooftop/return-spur/momentum",
+      "structure": "portal-rooftop",
+      "spatial": "return-spur",
+      "encounter": "momentum",
+      "status": "planned",
+      "decision": "Drop through a portal then climb the far tower."
+    },
+    {
+      "id": "portal-rooftop/return-spur/timing",
+      "structure": "portal-rooftop",
+      "spatial": "return-spur",
+      "encounter": "timing",
+      "status": "planned",
+      "decision": "Drop through a portal then climb the far tower."
+    },
+    {
+      "id": "portal-rooftop/return-spur/route-memory",
+      "structure": "portal-rooftop",
+      "spatial": "return-spur",
+      "encounter": "route-memory",
+      "status": "planned",
+      "decision": "Drop through a portal then climb the far tower."
+    },
+    {
+      "id": "portal-rooftop/return-spur/mixed-mastery",
+      "structure": "portal-rooftop",
+      "spatial": "return-spur",
+      "encounter": "mixed-mastery",
+      "status": "planned",
+      "decision": "Drop through a portal then climb the far tower."
+    },
+    {
+      "id": "portal-basin/wide-landings/precision",
+      "structure": "portal-basin",
+      "spatial": "wide-landings",
+      "encounter": "precision",
+      "status": "planned",
+      "decision": "The lower portal leads into an uphill second room."
+    },
+    {
+      "id": "portal-basin/wide-landings/momentum",
+      "structure": "portal-basin",
+      "spatial": "wide-landings",
+      "encounter": "momentum",
+      "status": "planned",
+      "decision": "The lower portal leads into an uphill second room."
+    },
+    {
+      "id": "portal-basin/wide-landings/timing",
+      "structure": "portal-basin",
+      "spatial": "wide-landings",
+      "encounter": "timing",
+      "status": "planned",
+      "decision": "The lower portal leads into an uphill second room."
+    },
+    {
+      "id": "portal-basin/wide-landings/route-memory",
+      "structure": "portal-basin",
+      "spatial": "wide-landings",
+      "encounter": "route-memory",
+      "status": "planned",
+      "decision": "The lower portal leads into an uphill second room."
+    },
+    {
+      "id": "portal-basin/wide-landings/mixed-mastery",
+      "structure": "portal-basin",
+      "spatial": "wide-landings",
+      "encounter": "mixed-mastery",
+      "status": "planned",
+      "decision": "The lower portal leads into an uphill second room."
+    },
+    {
+      "id": "portal-basin/offset-ledges/precision",
+      "structure": "portal-basin",
+      "spatial": "offset-ledges",
+      "encounter": "precision",
+      "status": "planned",
+      "decision": "The lower portal leads into an uphill second room."
+    },
+    {
+      "id": "portal-basin/offset-ledges/momentum",
+      "structure": "portal-basin",
+      "spatial": "offset-ledges",
+      "encounter": "momentum",
+      "status": "planned",
+      "decision": "The lower portal leads into an uphill second room."
+    },
+    {
+      "id": "portal-basin/offset-ledges/timing",
+      "structure": "portal-basin",
+      "spatial": "offset-ledges",
+      "encounter": "timing",
+      "status": "planned",
+      "decision": "The lower portal leads into an uphill second room."
+    },
+    {
+      "id": "portal-basin/offset-ledges/route-memory",
+      "structure": "portal-basin",
+      "spatial": "offset-ledges",
+      "encounter": "route-memory",
+      "status": "planned",
+      "decision": "The lower portal leads into an uphill second room."
+    },
+    {
+      "id": "portal-basin/offset-ledges/mixed-mastery",
+      "structure": "portal-basin",
+      "spatial": "offset-ledges",
+      "encounter": "mixed-mastery",
+      "status": "planned",
+      "decision": "The lower portal leads into an uphill second room."
+    },
+    {
+      "id": "portal-basin/split-level/precision",
+      "structure": "portal-basin",
+      "spatial": "split-level",
+      "encounter": "precision",
+      "status": "planned",
+      "decision": "The lower portal leads into an uphill second room."
+    },
+    {
+      "id": "portal-basin/split-level/momentum",
+      "structure": "portal-basin",
+      "spatial": "split-level",
+      "encounter": "momentum",
+      "status": "planned",
+      "decision": "The lower portal leads into an uphill second room."
+    },
+    {
+      "id": "portal-basin/split-level/timing",
+      "structure": "portal-basin",
+      "spatial": "split-level",
+      "encounter": "timing",
+      "status": "planned",
+      "decision": "The lower portal leads into an uphill second room."
+    },
+    {
+      "id": "portal-basin/split-level/route-memory",
+      "structure": "portal-basin",
+      "spatial": "split-level",
+      "encounter": "route-memory",
+      "status": "planned",
+      "decision": "The lower portal leads into an uphill second room."
+    },
+    {
+      "id": "portal-basin/split-level/mixed-mastery",
+      "structure": "portal-basin",
+      "spatial": "split-level",
+      "encounter": "mixed-mastery",
+      "status": "planned",
+      "decision": "The lower portal leads into an uphill second room."
+    },
+    {
+      "id": "portal-basin/return-spur/precision",
+      "structure": "portal-basin",
+      "spatial": "return-spur",
+      "encounter": "precision",
+      "status": "planned",
+      "decision": "The lower portal leads into an uphill second room."
+    },
+    {
+      "id": "portal-basin/return-spur/momentum",
+      "structure": "portal-basin",
+      "spatial": "return-spur",
+      "encounter": "momentum",
+      "status": "planned",
+      "decision": "The lower portal leads into an uphill second room."
+    },
+    {
+      "id": "portal-basin/return-spur/timing",
+      "structure": "portal-basin",
+      "spatial": "return-spur",
+      "encounter": "timing",
+      "status": "planned",
+      "decision": "The lower portal leads into an uphill second room."
+    },
+    {
+      "id": "portal-basin/return-spur/route-memory",
+      "structure": "portal-basin",
+      "spatial": "return-spur",
+      "encounter": "route-memory",
+      "status": "planned",
+      "decision": "The lower portal leads into an uphill second room."
+    },
+    {
+      "id": "portal-basin/return-spur/mixed-mastery",
+      "structure": "portal-basin",
+      "spatial": "return-spur",
+      "encounter": "mixed-mastery",
+      "status": "planned",
+      "decision": "The lower portal leads into an uphill second room."
+    },
+    {
+      "id": "portal-return/wide-landings/precision",
+      "structure": "portal-return",
+      "spatial": "wide-landings",
+      "encounter": "precision",
+      "status": "planned",
+      "decision": "Change elevation across a wall rather than crossing a gap."
+    },
+    {
+      "id": "portal-return/wide-landings/momentum",
+      "structure": "portal-return",
+      "spatial": "wide-landings",
+      "encounter": "momentum",
+      "status": "planned",
+      "decision": "Change elevation across a wall rather than crossing a gap."
+    },
+    {
+      "id": "portal-return/wide-landings/timing",
+      "structure": "portal-return",
+      "spatial": "wide-landings",
+      "encounter": "timing",
+      "status": "planned",
+      "decision": "Change elevation across a wall rather than crossing a gap."
+    },
+    {
+      "id": "portal-return/wide-landings/route-memory",
+      "structure": "portal-return",
+      "spatial": "wide-landings",
+      "encounter": "route-memory",
+      "status": "planned",
+      "decision": "Change elevation across a wall rather than crossing a gap."
+    },
+    {
+      "id": "portal-return/wide-landings/mixed-mastery",
+      "structure": "portal-return",
+      "spatial": "wide-landings",
+      "encounter": "mixed-mastery",
+      "status": "planned",
+      "decision": "Change elevation across a wall rather than crossing a gap."
+    },
+    {
+      "id": "portal-return/offset-ledges/precision",
+      "structure": "portal-return",
+      "spatial": "offset-ledges",
+      "encounter": "precision",
+      "status": "planned",
+      "decision": "Change elevation across a wall rather than crossing a gap."
+    },
+    {
+      "id": "portal-return/offset-ledges/momentum",
+      "structure": "portal-return",
+      "spatial": "offset-ledges",
+      "encounter": "momentum",
+      "status": "planned",
+      "decision": "Change elevation across a wall rather than crossing a gap."
+    },
+    {
+      "id": "portal-return/offset-ledges/timing",
+      "structure": "portal-return",
+      "spatial": "offset-ledges",
+      "encounter": "timing",
+      "status": "planned",
+      "decision": "Change elevation across a wall rather than crossing a gap."
+    },
+    {
+      "id": "portal-return/offset-ledges/route-memory",
+      "structure": "portal-return",
+      "spatial": "offset-ledges",
+      "encounter": "route-memory",
+      "status": "planned",
+      "decision": "Change elevation across a wall rather than crossing a gap."
+    },
+    {
+      "id": "portal-return/offset-ledges/mixed-mastery",
+      "structure": "portal-return",
+      "spatial": "offset-ledges",
+      "encounter": "mixed-mastery",
+      "status": "planned",
+      "decision": "Change elevation across a wall rather than crossing a gap."
+    },
+    {
+      "id": "portal-return/split-level/precision",
+      "structure": "portal-return",
+      "spatial": "split-level",
+      "encounter": "precision",
+      "status": "planned",
+      "decision": "Change elevation across a wall rather than crossing a gap."
+    },
+    {
+      "id": "portal-return/split-level/momentum",
+      "structure": "portal-return",
+      "spatial": "split-level",
+      "encounter": "momentum",
+      "status": "planned",
+      "decision": "Change elevation across a wall rather than crossing a gap."
+    },
+    {
+      "id": "portal-return/split-level/timing",
+      "structure": "portal-return",
+      "spatial": "split-level",
+      "encounter": "timing",
+      "status": "planned",
+      "decision": "Change elevation across a wall rather than crossing a gap."
+    },
+    {
+      "id": "portal-return/split-level/route-memory",
+      "structure": "portal-return",
+      "spatial": "split-level",
+      "encounter": "route-memory",
+      "status": "planned",
+      "decision": "Change elevation across a wall rather than crossing a gap."
+    },
+    {
+      "id": "portal-return/split-level/mixed-mastery",
+      "structure": "portal-return",
+      "spatial": "split-level",
+      "encounter": "mixed-mastery",
+      "status": "planned",
+      "decision": "Change elevation across a wall rather than crossing a gap."
+    },
+    {
+      "id": "portal-return/return-spur/precision",
+      "structure": "portal-return",
+      "spatial": "return-spur",
+      "encounter": "precision",
+      "status": "planned",
+      "decision": "Change elevation across a wall rather than crossing a gap."
+    },
+    {
+      "id": "portal-return/return-spur/momentum",
+      "structure": "portal-return",
+      "spatial": "return-spur",
+      "encounter": "momentum",
+      "status": "planned",
+      "decision": "Change elevation across a wall rather than crossing a gap."
+    },
+    {
+      "id": "portal-return/return-spur/timing",
+      "structure": "portal-return",
+      "spatial": "return-spur",
+      "encounter": "timing",
+      "status": "planned",
+      "decision": "Change elevation across a wall rather than crossing a gap."
+    },
+    {
+      "id": "portal-return/return-spur/route-memory",
+      "structure": "portal-return",
+      "spatial": "return-spur",
+      "encounter": "route-memory",
+      "status": "planned",
+      "decision": "Change elevation across a wall rather than crossing a gap."
+    },
+    {
+      "id": "portal-return/return-spur/mixed-mastery",
+      "structure": "portal-return",
+      "spatial": "return-spur",
+      "encounter": "mixed-mastery",
+      "status": "planned",
+      "decision": "Change elevation across a wall rather than crossing a gap."
+    },
+    {
+      "id": "portal-crown/wide-landings/precision",
+      "structure": "portal-crown",
+      "spatial": "wide-landings",
+      "encounter": "precision",
+      "status": "planned",
+      "decision": "Spend height to cross rooms and recover it at the exit."
+    },
+    {
+      "id": "portal-crown/wide-landings/momentum",
+      "structure": "portal-crown",
+      "spatial": "wide-landings",
+      "encounter": "momentum",
+      "status": "planned",
+      "decision": "Spend height to cross rooms and recover it at the exit."
+    },
+    {
+      "id": "portal-crown/wide-landings/timing",
+      "structure": "portal-crown",
+      "spatial": "wide-landings",
+      "encounter": "timing",
+      "status": "planned",
+      "decision": "Spend height to cross rooms and recover it at the exit."
+    },
+    {
+      "id": "portal-crown/wide-landings/route-memory",
+      "structure": "portal-crown",
+      "spatial": "wide-landings",
+      "encounter": "route-memory",
+      "status": "planned",
+      "decision": "Spend height to cross rooms and recover it at the exit."
+    },
+    {
+      "id": "portal-crown/wide-landings/mixed-mastery",
+      "structure": "portal-crown",
+      "spatial": "wide-landings",
+      "encounter": "mixed-mastery",
+      "status": "planned",
+      "decision": "Spend height to cross rooms and recover it at the exit."
+    },
+    {
+      "id": "portal-crown/offset-ledges/precision",
+      "structure": "portal-crown",
+      "spatial": "offset-ledges",
+      "encounter": "precision",
+      "status": "planned",
+      "decision": "Spend height to cross rooms and recover it at the exit."
+    },
+    {
+      "id": "portal-crown/offset-ledges/momentum",
+      "structure": "portal-crown",
+      "spatial": "offset-ledges",
+      "encounter": "momentum",
+      "status": "planned",
+      "decision": "Spend height to cross rooms and recover it at the exit."
+    },
+    {
+      "id": "portal-crown/offset-ledges/timing",
+      "structure": "portal-crown",
+      "spatial": "offset-ledges",
+      "encounter": "timing",
+      "status": "planned",
+      "decision": "Spend height to cross rooms and recover it at the exit."
+    },
+    {
+      "id": "portal-crown/offset-ledges/route-memory",
+      "structure": "portal-crown",
+      "spatial": "offset-ledges",
+      "encounter": "route-memory",
+      "status": "planned",
+      "decision": "Spend height to cross rooms and recover it at the exit."
+    },
+    {
+      "id": "portal-crown/offset-ledges/mixed-mastery",
+      "structure": "portal-crown",
+      "spatial": "offset-ledges",
+      "encounter": "mixed-mastery",
+      "status": "planned",
+      "decision": "Spend height to cross rooms and recover it at the exit."
+    },
+    {
+      "id": "portal-crown/split-level/precision",
+      "structure": "portal-crown",
+      "spatial": "split-level",
+      "encounter": "precision",
+      "status": "planned",
+      "decision": "Spend height to cross rooms and recover it at the exit."
+    },
+    {
+      "id": "portal-crown/split-level/momentum",
+      "structure": "portal-crown",
+      "spatial": "split-level",
+      "encounter": "momentum",
+      "status": "planned",
+      "decision": "Spend height to cross rooms and recover it at the exit."
+    },
+    {
+      "id": "portal-crown/split-level/timing",
+      "structure": "portal-crown",
+      "spatial": "split-level",
+      "encounter": "timing",
+      "status": "planned",
+      "decision": "Spend height to cross rooms and recover it at the exit."
+    },
+    {
+      "id": "portal-crown/split-level/route-memory",
+      "structure": "portal-crown",
+      "spatial": "split-level",
+      "encounter": "route-memory",
+      "status": "planned",
+      "decision": "Spend height to cross rooms and recover it at the exit."
+    },
+    {
+      "id": "portal-crown/split-level/mixed-mastery",
+      "structure": "portal-crown",
+      "spatial": "split-level",
+      "encounter": "mixed-mastery",
+      "status": "planned",
+      "decision": "Spend height to cross rooms and recover it at the exit."
+    },
+    {
+      "id": "portal-crown/return-spur/precision",
+      "structure": "portal-crown",
+      "spatial": "return-spur",
+      "encounter": "precision",
+      "status": "planned",
+      "decision": "Spend height to cross rooms and recover it at the exit."
+    },
+    {
+      "id": "portal-crown/return-spur/momentum",
+      "structure": "portal-crown",
+      "spatial": "return-spur",
+      "encounter": "momentum",
+      "status": "planned",
+      "decision": "Spend height to cross rooms and recover it at the exit."
+    },
+    {
+      "id": "portal-crown/return-spur/timing",
+      "structure": "portal-crown",
+      "spatial": "return-spur",
+      "encounter": "timing",
+      "status": "planned",
+      "decision": "Spend height to cross rooms and recover it at the exit."
+    },
+    {
+      "id": "portal-crown/return-spur/route-memory",
+      "structure": "portal-crown",
+      "spatial": "return-spur",
+      "encounter": "route-memory",
+      "status": "planned",
+      "decision": "Spend height to cross rooms and recover it at the exit."
+    },
+    {
+      "id": "portal-crown/return-spur/mixed-mastery",
+      "structure": "portal-crown",
+      "spatial": "return-spur",
+      "encounter": "mixed-mastery",
+      "status": "planned",
+      "decision": "Spend height to cross rooms and recover it at the exit."
+    },
+    {
+      "id": "gravity-arch/wide-landings/precision",
+      "structure": "gravity-arch",
+      "spatial": "wide-landings",
+      "encounter": "precision",
+      "status": "planned",
+      "decision": "Walk the ceiling to collect the key, then leave the gravity field."
+    },
+    {
+      "id": "gravity-arch/wide-landings/momentum",
+      "structure": "gravity-arch",
+      "spatial": "wide-landings",
+      "encounter": "momentum",
+      "status": "planned",
+      "decision": "Walk the ceiling to collect the key, then leave the gravity field."
+    },
+    {
+      "id": "gravity-arch/wide-landings/timing",
+      "structure": "gravity-arch",
+      "spatial": "wide-landings",
+      "encounter": "timing",
+      "status": "planned",
+      "decision": "Walk the ceiling to collect the key, then leave the gravity field."
+    },
+    {
+      "id": "gravity-arch/wide-landings/route-memory",
+      "structure": "gravity-arch",
+      "spatial": "wide-landings",
+      "encounter": "route-memory",
+      "status": "planned",
+      "decision": "Walk the ceiling to collect the key, then leave the gravity field."
+    },
+    {
+      "id": "gravity-arch/wide-landings/mixed-mastery",
+      "structure": "gravity-arch",
+      "spatial": "wide-landings",
+      "encounter": "mixed-mastery",
+      "status": "planned",
+      "decision": "Walk the ceiling to collect the key, then leave the gravity field."
+    },
+    {
+      "id": "gravity-arch/offset-ledges/precision",
+      "structure": "gravity-arch",
+      "spatial": "offset-ledges",
+      "encounter": "precision",
+      "status": "planned",
+      "decision": "Walk the ceiling to collect the key, then leave the gravity field."
+    },
+    {
+      "id": "gravity-arch/offset-ledges/momentum",
+      "structure": "gravity-arch",
+      "spatial": "offset-ledges",
+      "encounter": "momentum",
+      "status": "planned",
+      "decision": "Walk the ceiling to collect the key, then leave the gravity field."
+    },
+    {
+      "id": "gravity-arch/offset-ledges/timing",
+      "structure": "gravity-arch",
+      "spatial": "offset-ledges",
+      "encounter": "timing",
+      "status": "planned",
+      "decision": "Walk the ceiling to collect the key, then leave the gravity field."
+    },
+    {
+      "id": "gravity-arch/offset-ledges/route-memory",
+      "structure": "gravity-arch",
+      "spatial": "offset-ledges",
+      "encounter": "route-memory",
+      "status": "planned",
+      "decision": "Walk the ceiling to collect the key, then leave the gravity field."
+    },
+    {
+      "id": "gravity-arch/offset-ledges/mixed-mastery",
+      "structure": "gravity-arch",
+      "spatial": "offset-ledges",
+      "encounter": "mixed-mastery",
+      "status": "planned",
+      "decision": "Walk the ceiling to collect the key, then leave the gravity field."
+    },
+    {
+      "id": "gravity-arch/split-level/precision",
+      "structure": "gravity-arch",
+      "spatial": "split-level",
+      "encounter": "precision",
+      "status": "planned",
+      "decision": "Walk the ceiling to collect the key, then leave the gravity field."
+    },
+    {
+      "id": "gravity-arch/split-level/momentum",
+      "structure": "gravity-arch",
+      "spatial": "split-level",
+      "encounter": "momentum",
+      "status": "planned",
+      "decision": "Walk the ceiling to collect the key, then leave the gravity field."
+    },
+    {
+      "id": "gravity-arch/split-level/timing",
+      "structure": "gravity-arch",
+      "spatial": "split-level",
+      "encounter": "timing",
+      "status": "planned",
+      "decision": "Walk the ceiling to collect the key, then leave the gravity field."
+    },
+    {
+      "id": "gravity-arch/split-level/route-memory",
+      "structure": "gravity-arch",
+      "spatial": "split-level",
+      "encounter": "route-memory",
+      "status": "planned",
+      "decision": "Walk the ceiling to collect the key, then leave the gravity field."
+    },
+    {
+      "id": "gravity-arch/split-level/mixed-mastery",
+      "structure": "gravity-arch",
+      "spatial": "split-level",
+      "encounter": "mixed-mastery",
+      "status": "planned",
+      "decision": "Walk the ceiling to collect the key, then leave the gravity field."
+    },
+    {
+      "id": "gravity-arch/return-spur/precision",
+      "structure": "gravity-arch",
+      "spatial": "return-spur",
+      "encounter": "precision",
+      "status": "planned",
+      "decision": "Walk the ceiling to collect the key, then leave the gravity field."
+    },
+    {
+      "id": "gravity-arch/return-spur/momentum",
+      "structure": "gravity-arch",
+      "spatial": "return-spur",
+      "encounter": "momentum",
+      "status": "planned",
+      "decision": "Walk the ceiling to collect the key, then leave the gravity field."
+    },
+    {
+      "id": "gravity-arch/return-spur/timing",
+      "structure": "gravity-arch",
+      "spatial": "return-spur",
+      "encounter": "timing",
+      "status": "planned",
+      "decision": "Walk the ceiling to collect the key, then leave the gravity field."
+    },
+    {
+      "id": "gravity-arch/return-spur/route-memory",
+      "structure": "gravity-arch",
+      "spatial": "return-spur",
+      "encounter": "route-memory",
+      "status": "planned",
+      "decision": "Walk the ceiling to collect the key, then leave the gravity field."
+    },
+    {
+      "id": "gravity-arch/return-spur/mixed-mastery",
+      "structure": "gravity-arch",
+      "spatial": "return-spur",
+      "encounter": "mixed-mastery",
+      "status": "planned",
+      "decision": "Walk the ceiling to collect the key, then leave the gravity field."
+    },
+    {
+      "id": "gravity-vault/wide-landings/precision",
+      "structure": "gravity-vault",
+      "spatial": "wide-landings",
+      "encounter": "precision",
+      "status": "planned",
+      "decision": "Cross a tall inverted vault before the descent."
+    },
+    {
+      "id": "gravity-vault/wide-landings/momentum",
+      "structure": "gravity-vault",
+      "spatial": "wide-landings",
+      "encounter": "momentum",
+      "status": "planned",
+      "decision": "Cross a tall inverted vault before the descent."
+    },
+    {
+      "id": "gravity-vault/wide-landings/timing",
+      "structure": "gravity-vault",
+      "spatial": "wide-landings",
+      "encounter": "timing",
+      "status": "planned",
+      "decision": "Cross a tall inverted vault before the descent."
+    },
+    {
+      "id": "gravity-vault/wide-landings/route-memory",
+      "structure": "gravity-vault",
+      "spatial": "wide-landings",
+      "encounter": "route-memory",
+      "status": "planned",
+      "decision": "Cross a tall inverted vault before the descent."
+    },
+    {
+      "id": "gravity-vault/wide-landings/mixed-mastery",
+      "structure": "gravity-vault",
+      "spatial": "wide-landings",
+      "encounter": "mixed-mastery",
+      "status": "planned",
+      "decision": "Cross a tall inverted vault before the descent."
+    },
+    {
+      "id": "gravity-vault/offset-ledges/precision",
+      "structure": "gravity-vault",
+      "spatial": "offset-ledges",
+      "encounter": "precision",
+      "status": "planned",
+      "decision": "Cross a tall inverted vault before the descent."
+    },
+    {
+      "id": "gravity-vault/offset-ledges/momentum",
+      "structure": "gravity-vault",
+      "spatial": "offset-ledges",
+      "encounter": "momentum",
+      "status": "planned",
+      "decision": "Cross a tall inverted vault before the descent."
+    },
+    {
+      "id": "gravity-vault/offset-ledges/timing",
+      "structure": "gravity-vault",
+      "spatial": "offset-ledges",
+      "encounter": "timing",
+      "status": "planned",
+      "decision": "Cross a tall inverted vault before the descent."
+    },
+    {
+      "id": "gravity-vault/offset-ledges/route-memory",
+      "structure": "gravity-vault",
+      "spatial": "offset-ledges",
+      "encounter": "route-memory",
+      "status": "planned",
+      "decision": "Cross a tall inverted vault before the descent."
+    },
+    {
+      "id": "gravity-vault/offset-ledges/mixed-mastery",
+      "structure": "gravity-vault",
+      "spatial": "offset-ledges",
+      "encounter": "mixed-mastery",
+      "status": "planned",
+      "decision": "Cross a tall inverted vault before the descent."
+    },
+    {
+      "id": "gravity-vault/split-level/precision",
+      "structure": "gravity-vault",
+      "spatial": "split-level",
+      "encounter": "precision",
+      "status": "planned",
+      "decision": "Cross a tall inverted vault before the descent."
+    },
+    {
+      "id": "gravity-vault/split-level/momentum",
+      "structure": "gravity-vault",
+      "spatial": "split-level",
+      "encounter": "momentum",
+      "status": "planned",
+      "decision": "Cross a tall inverted vault before the descent."
+    },
+    {
+      "id": "gravity-vault/split-level/timing",
+      "structure": "gravity-vault",
+      "spatial": "split-level",
+      "encounter": "timing",
+      "status": "planned",
+      "decision": "Cross a tall inverted vault before the descent."
+    },
+    {
+      "id": "gravity-vault/split-level/route-memory",
+      "structure": "gravity-vault",
+      "spatial": "split-level",
+      "encounter": "route-memory",
+      "status": "planned",
+      "decision": "Cross a tall inverted vault before the descent."
+    },
+    {
+      "id": "gravity-vault/split-level/mixed-mastery",
+      "structure": "gravity-vault",
+      "spatial": "split-level",
+      "encounter": "mixed-mastery",
+      "status": "planned",
+      "decision": "Cross a tall inverted vault before the descent."
+    },
+    {
+      "id": "gravity-vault/return-spur/precision",
+      "structure": "gravity-vault",
+      "spatial": "return-spur",
+      "encounter": "precision",
+      "status": "planned",
+      "decision": "Cross a tall inverted vault before the descent."
+    },
+    {
+      "id": "gravity-vault/return-spur/momentum",
+      "structure": "gravity-vault",
+      "spatial": "return-spur",
+      "encounter": "momentum",
+      "status": "planned",
+      "decision": "Cross a tall inverted vault before the descent."
+    },
+    {
+      "id": "gravity-vault/return-spur/timing",
+      "structure": "gravity-vault",
+      "spatial": "return-spur",
+      "encounter": "timing",
+      "status": "planned",
+      "decision": "Cross a tall inverted vault before the descent."
+    },
+    {
+      "id": "gravity-vault/return-spur/route-memory",
+      "structure": "gravity-vault",
+      "spatial": "return-spur",
+      "encounter": "route-memory",
+      "status": "planned",
+      "decision": "Cross a tall inverted vault before the descent."
+    },
+    {
+      "id": "gravity-vault/return-spur/mixed-mastery",
+      "structure": "gravity-vault",
+      "spatial": "return-spur",
+      "encounter": "mixed-mastery",
+      "status": "planned",
+      "decision": "Cross a tall inverted vault before the descent."
+    },
+    {
+      "id": "gravity-canopy/wide-landings/precision",
+      "structure": "gravity-canopy",
+      "spatial": "wide-landings",
+      "encounter": "precision",
+      "status": "planned",
+      "decision": "Read the underside as the new floor."
+    },
+    {
+      "id": "gravity-canopy/wide-landings/momentum",
+      "structure": "gravity-canopy",
+      "spatial": "wide-landings",
+      "encounter": "momentum",
+      "status": "planned",
+      "decision": "Read the underside as the new floor."
+    },
+    {
+      "id": "gravity-canopy/wide-landings/timing",
+      "structure": "gravity-canopy",
+      "spatial": "wide-landings",
+      "encounter": "timing",
+      "status": "planned",
+      "decision": "Read the underside as the new floor."
+    },
+    {
+      "id": "gravity-canopy/wide-landings/route-memory",
+      "structure": "gravity-canopy",
+      "spatial": "wide-landings",
+      "encounter": "route-memory",
+      "status": "planned",
+      "decision": "Read the underside as the new floor."
+    },
+    {
+      "id": "gravity-canopy/wide-landings/mixed-mastery",
+      "structure": "gravity-canopy",
+      "spatial": "wide-landings",
+      "encounter": "mixed-mastery",
+      "status": "planned",
+      "decision": "Read the underside as the new floor."
+    },
+    {
+      "id": "gravity-canopy/offset-ledges/precision",
+      "structure": "gravity-canopy",
+      "spatial": "offset-ledges",
+      "encounter": "precision",
+      "status": "planned",
+      "decision": "Read the underside as the new floor."
+    },
+    {
+      "id": "gravity-canopy/offset-ledges/momentum",
+      "structure": "gravity-canopy",
+      "spatial": "offset-ledges",
+      "encounter": "momentum",
+      "status": "planned",
+      "decision": "Read the underside as the new floor."
+    },
+    {
+      "id": "gravity-canopy/offset-ledges/timing",
+      "structure": "gravity-canopy",
+      "spatial": "offset-ledges",
+      "encounter": "timing",
+      "status": "planned",
+      "decision": "Read the underside as the new floor."
+    },
+    {
+      "id": "gravity-canopy/offset-ledges/route-memory",
+      "structure": "gravity-canopy",
+      "spatial": "offset-ledges",
+      "encounter": "route-memory",
+      "status": "planned",
+      "decision": "Read the underside as the new floor."
+    },
+    {
+      "id": "gravity-canopy/offset-ledges/mixed-mastery",
+      "structure": "gravity-canopy",
+      "spatial": "offset-ledges",
+      "encounter": "mixed-mastery",
+      "status": "planned",
+      "decision": "Read the underside as the new floor."
+    },
+    {
+      "id": "gravity-canopy/split-level/precision",
+      "structure": "gravity-canopy",
+      "spatial": "split-level",
+      "encounter": "precision",
+      "status": "planned",
+      "decision": "Read the underside as the new floor."
+    },
+    {
+      "id": "gravity-canopy/split-level/momentum",
+      "structure": "gravity-canopy",
+      "spatial": "split-level",
+      "encounter": "momentum",
+      "status": "planned",
+      "decision": "Read the underside as the new floor."
+    },
+    {
+      "id": "gravity-canopy/split-level/timing",
+      "structure": "gravity-canopy",
+      "spatial": "split-level",
+      "encounter": "timing",
+      "status": "planned",
+      "decision": "Read the underside as the new floor."
+    },
+    {
+      "id": "gravity-canopy/split-level/route-memory",
+      "structure": "gravity-canopy",
+      "spatial": "split-level",
+      "encounter": "route-memory",
+      "status": "planned",
+      "decision": "Read the underside as the new floor."
+    },
+    {
+      "id": "gravity-canopy/split-level/mixed-mastery",
+      "structure": "gravity-canopy",
+      "spatial": "split-level",
+      "encounter": "mixed-mastery",
+      "status": "planned",
+      "decision": "Read the underside as the new floor."
+    },
+    {
+      "id": "gravity-canopy/return-spur/precision",
+      "structure": "gravity-canopy",
+      "spatial": "return-spur",
+      "encounter": "precision",
+      "status": "planned",
+      "decision": "Read the underside as the new floor."
+    },
+    {
+      "id": "gravity-canopy/return-spur/momentum",
+      "structure": "gravity-canopy",
+      "spatial": "return-spur",
+      "encounter": "momentum",
+      "status": "planned",
+      "decision": "Read the underside as the new floor."
+    },
+    {
+      "id": "gravity-canopy/return-spur/timing",
+      "structure": "gravity-canopy",
+      "spatial": "return-spur",
+      "encounter": "timing",
+      "status": "planned",
+      "decision": "Read the underside as the new floor."
+    },
+    {
+      "id": "gravity-canopy/return-spur/route-memory",
+      "structure": "gravity-canopy",
+      "spatial": "return-spur",
+      "encounter": "route-memory",
+      "status": "planned",
+      "decision": "Read the underside as the new floor."
+    },
+    {
+      "id": "gravity-canopy/return-spur/mixed-mastery",
+      "structure": "gravity-canopy",
+      "spatial": "return-spur",
+      "encounter": "mixed-mastery",
+      "status": "planned",
+      "decision": "Read the underside as the new floor."
+    },
+    {
+      "id": "gravity-corridor/wide-landings/precision",
+      "structure": "gravity-corridor",
+      "spatial": "wide-landings",
+      "encounter": "precision",
+      "status": "planned",
+      "decision": "Brake before leaving an inverted corridor."
+    },
+    {
+      "id": "gravity-corridor/wide-landings/momentum",
+      "structure": "gravity-corridor",
+      "spatial": "wide-landings",
+      "encounter": "momentum",
+      "status": "planned",
+      "decision": "Brake before leaving an inverted corridor."
+    },
+    {
+      "id": "gravity-corridor/wide-landings/timing",
+      "structure": "gravity-corridor",
+      "spatial": "wide-landings",
+      "encounter": "timing",
+      "status": "planned",
+      "decision": "Brake before leaving an inverted corridor."
+    },
+    {
+      "id": "gravity-corridor/wide-landings/route-memory",
+      "structure": "gravity-corridor",
+      "spatial": "wide-landings",
+      "encounter": "route-memory",
+      "status": "planned",
+      "decision": "Brake before leaving an inverted corridor."
+    },
+    {
+      "id": "gravity-corridor/wide-landings/mixed-mastery",
+      "structure": "gravity-corridor",
+      "spatial": "wide-landings",
+      "encounter": "mixed-mastery",
+      "status": "planned",
+      "decision": "Brake before leaving an inverted corridor."
+    },
+    {
+      "id": "gravity-corridor/offset-ledges/precision",
+      "structure": "gravity-corridor",
+      "spatial": "offset-ledges",
+      "encounter": "precision",
+      "status": "planned",
+      "decision": "Brake before leaving an inverted corridor."
+    },
+    {
+      "id": "gravity-corridor/offset-ledges/momentum",
+      "structure": "gravity-corridor",
+      "spatial": "offset-ledges",
+      "encounter": "momentum",
+      "status": "planned",
+      "decision": "Brake before leaving an inverted corridor."
+    },
+    {
+      "id": "gravity-corridor/offset-ledges/timing",
+      "structure": "gravity-corridor",
+      "spatial": "offset-ledges",
+      "encounter": "timing",
+      "status": "planned",
+      "decision": "Brake before leaving an inverted corridor."
+    },
+    {
+      "id": "gravity-corridor/offset-ledges/route-memory",
+      "structure": "gravity-corridor",
+      "spatial": "offset-ledges",
+      "encounter": "route-memory",
+      "status": "planned",
+      "decision": "Brake before leaving an inverted corridor."
+    },
+    {
+      "id": "gravity-corridor/offset-ledges/mixed-mastery",
+      "structure": "gravity-corridor",
+      "spatial": "offset-ledges",
+      "encounter": "mixed-mastery",
+      "status": "planned",
+      "decision": "Brake before leaving an inverted corridor."
+    },
+    {
+      "id": "gravity-corridor/split-level/precision",
+      "structure": "gravity-corridor",
+      "spatial": "split-level",
+      "encounter": "precision",
+      "status": "planned",
+      "decision": "Brake before leaving an inverted corridor."
+    },
+    {
+      "id": "gravity-corridor/split-level/momentum",
+      "structure": "gravity-corridor",
+      "spatial": "split-level",
+      "encounter": "momentum",
+      "status": "planned",
+      "decision": "Brake before leaving an inverted corridor."
+    },
+    {
+      "id": "gravity-corridor/split-level/timing",
+      "structure": "gravity-corridor",
+      "spatial": "split-level",
+      "encounter": "timing",
+      "status": "planned",
+      "decision": "Brake before leaving an inverted corridor."
+    },
+    {
+      "id": "gravity-corridor/split-level/route-memory",
+      "structure": "gravity-corridor",
+      "spatial": "split-level",
+      "encounter": "route-memory",
+      "status": "planned",
+      "decision": "Brake before leaving an inverted corridor."
+    },
+    {
+      "id": "gravity-corridor/split-level/mixed-mastery",
+      "structure": "gravity-corridor",
+      "spatial": "split-level",
+      "encounter": "mixed-mastery",
+      "status": "planned",
+      "decision": "Brake before leaving an inverted corridor."
+    },
+    {
+      "id": "gravity-corridor/return-spur/precision",
+      "structure": "gravity-corridor",
+      "spatial": "return-spur",
+      "encounter": "precision",
+      "status": "planned",
+      "decision": "Brake before leaving an inverted corridor."
+    },
+    {
+      "id": "gravity-corridor/return-spur/momentum",
+      "structure": "gravity-corridor",
+      "spatial": "return-spur",
+      "encounter": "momentum",
+      "status": "planned",
+      "decision": "Brake before leaving an inverted corridor."
+    },
+    {
+      "id": "gravity-corridor/return-spur/timing",
+      "structure": "gravity-corridor",
+      "spatial": "return-spur",
+      "encounter": "timing",
+      "status": "planned",
+      "decision": "Brake before leaving an inverted corridor."
+    },
+    {
+      "id": "gravity-corridor/return-spur/route-memory",
+      "structure": "gravity-corridor",
+      "spatial": "return-spur",
+      "encounter": "route-memory",
+      "status": "planned",
+      "decision": "Brake before leaving an inverted corridor."
+    },
+    {
+      "id": "gravity-corridor/return-spur/mixed-mastery",
+      "structure": "gravity-corridor",
+      "spatial": "return-spur",
+      "encounter": "mixed-mastery",
+      "status": "planned",
+      "decision": "Brake before leaving an inverted corridor."
+    },
+    {
+      "id": "gravity-crown/wide-landings/precision",
+      "structure": "gravity-crown",
+      "spatial": "wide-landings",
+      "encounter": "precision",
+      "status": "planned",
+      "decision": "Use a long inverted route to bypass ground obstacles."
+    },
+    {
+      "id": "gravity-crown/wide-landings/momentum",
+      "structure": "gravity-crown",
+      "spatial": "wide-landings",
+      "encounter": "momentum",
+      "status": "planned",
+      "decision": "Use a long inverted route to bypass ground obstacles."
+    },
+    {
+      "id": "gravity-crown/wide-landings/timing",
+      "structure": "gravity-crown",
+      "spatial": "wide-landings",
+      "encounter": "timing",
+      "status": "planned",
+      "decision": "Use a long inverted route to bypass ground obstacles."
+    },
+    {
+      "id": "gravity-crown/wide-landings/route-memory",
+      "structure": "gravity-crown",
+      "spatial": "wide-landings",
+      "encounter": "route-memory",
+      "status": "planned",
+      "decision": "Use a long inverted route to bypass ground obstacles."
+    },
+    {
+      "id": "gravity-crown/wide-landings/mixed-mastery",
+      "structure": "gravity-crown",
+      "spatial": "wide-landings",
+      "encounter": "mixed-mastery",
+      "status": "planned",
+      "decision": "Use a long inverted route to bypass ground obstacles."
+    },
+    {
+      "id": "gravity-crown/offset-ledges/precision",
+      "structure": "gravity-crown",
+      "spatial": "offset-ledges",
+      "encounter": "precision",
+      "status": "planned",
+      "decision": "Use a long inverted route to bypass ground obstacles."
+    },
+    {
+      "id": "gravity-crown/offset-ledges/momentum",
+      "structure": "gravity-crown",
+      "spatial": "offset-ledges",
+      "encounter": "momentum",
+      "status": "planned",
+      "decision": "Use a long inverted route to bypass ground obstacles."
+    },
+    {
+      "id": "gravity-crown/offset-ledges/timing",
+      "structure": "gravity-crown",
+      "spatial": "offset-ledges",
+      "encounter": "timing",
+      "status": "planned",
+      "decision": "Use a long inverted route to bypass ground obstacles."
+    },
+    {
+      "id": "gravity-crown/offset-ledges/route-memory",
+      "structure": "gravity-crown",
+      "spatial": "offset-ledges",
+      "encounter": "route-memory",
+      "status": "planned",
+      "decision": "Use a long inverted route to bypass ground obstacles."
+    },
+    {
+      "id": "gravity-crown/offset-ledges/mixed-mastery",
+      "structure": "gravity-crown",
+      "spatial": "offset-ledges",
+      "encounter": "mixed-mastery",
+      "status": "planned",
+      "decision": "Use a long inverted route to bypass ground obstacles."
+    },
+    {
+      "id": "gravity-crown/split-level/precision",
+      "structure": "gravity-crown",
+      "spatial": "split-level",
+      "encounter": "precision",
+      "status": "planned",
+      "decision": "Use a long inverted route to bypass ground obstacles."
+    },
+    {
+      "id": "gravity-crown/split-level/momentum",
+      "structure": "gravity-crown",
+      "spatial": "split-level",
+      "encounter": "momentum",
+      "status": "planned",
+      "decision": "Use a long inverted route to bypass ground obstacles."
+    },
+    {
+      "id": "gravity-crown/split-level/timing",
+      "structure": "gravity-crown",
+      "spatial": "split-level",
+      "encounter": "timing",
+      "status": "planned",
+      "decision": "Use a long inverted route to bypass ground obstacles."
+    },
+    {
+      "id": "gravity-crown/split-level/route-memory",
+      "structure": "gravity-crown",
+      "spatial": "split-level",
+      "encounter": "route-memory",
+      "status": "planned",
+      "decision": "Use a long inverted route to bypass ground obstacles."
+    },
+    {
+      "id": "gravity-crown/split-level/mixed-mastery",
+      "structure": "gravity-crown",
+      "spatial": "split-level",
+      "encounter": "mixed-mastery",
+      "status": "planned",
+      "decision": "Use a long inverted route to bypass ground obstacles."
+    },
+    {
+      "id": "gravity-crown/return-spur/precision",
+      "structure": "gravity-crown",
+      "spatial": "return-spur",
+      "encounter": "precision",
+      "status": "planned",
+      "decision": "Use a long inverted route to bypass ground obstacles."
+    },
+    {
+      "id": "gravity-crown/return-spur/momentum",
+      "structure": "gravity-crown",
+      "spatial": "return-spur",
+      "encounter": "momentum",
+      "status": "planned",
+      "decision": "Use a long inverted route to bypass ground obstacles."
+    },
+    {
+      "id": "gravity-crown/return-spur/timing",
+      "structure": "gravity-crown",
+      "spatial": "return-spur",
+      "encounter": "timing",
+      "status": "planned",
+      "decision": "Use a long inverted route to bypass ground obstacles."
+    },
+    {
+      "id": "gravity-crown/return-spur/route-memory",
+      "structure": "gravity-crown",
+      "spatial": "return-spur",
+      "encounter": "route-memory",
+      "status": "planned",
+      "decision": "Use a long inverted route to bypass ground obstacles."
+    },
+    {
+      "id": "gravity-crown/return-spur/mixed-mastery",
+      "structure": "gravity-crown",
+      "spatial": "return-spur",
+      "encounter": "mixed-mastery",
+      "status": "planned",
+      "decision": "Use a long inverted route to bypass ground obstacles."
+    }
+  ]
+}

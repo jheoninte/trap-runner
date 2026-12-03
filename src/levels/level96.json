@@ -1,0 +1,287 @@
+{
+  "id": 96,
+  "name": {
+    "en": "Back to the Start",
+    "ko": "처음으로 돌아가",
+    "ja": "トリックスターの王冠 1",
+    "zh": "捣蛋鬼王冠 1",
+    "zh-TW": "搗蛋鬼王冠 1",
+    "id": "Mahkota Penipu 1",
+    "ms": "Mahkota Penipu 1",
+    "cs": "Koruna šibala 1",
+    "de": "Krone des Tricksters 1",
+    "es": "Corona del bromista 1",
+    "fr": "Couronne du farceur 1",
+    "it": "Corona del burlone 1",
+    "pl": "Korona oszusta 1",
+    "pt": "Coroa do trapaceiro 1",
+    "vi": "Vương miện tinh quái 1",
+    "tr": "Düzenbazın Tacı 1",
+    "ru": "Корона трикстера 1",
+    "th": "มงกุฎจอมป่วน 1",
+    "hi": "चालबाज़ का ताज 1"
+  },
+  "rows": [
+    "################################",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#.....E........................#",
+    "#...####...LK..................#",
+    "#..........#>>....L............#",
+    "#.................#<<<.........#",
+    "#.....................L.K......#",
+    "#.....................#>>>>....#",
+    "#..............L...............#",
+    "#..............#<<<............#",
+    "#.......L......................#",
+    "#.......#>>....................#",
+    "#..P...........................#",
+    "######.........................#",
+    "#..............................#"
+  ],
+  "zones": [
+    {
+      "type": "c",
+      "c0": 14,
+      "c1": 19,
+      "r0": 7,
+      "r1": 17
+    }
+  ],
+  "route": [
+    [
+      9,
+      13
+    ],
+    [
+      17,
+      11
+    ],
+    [
+      24,
+      9
+    ],
+    [
+      20,
+      7
+    ],
+    [
+      12,
+      6
+    ],
+    [
+      6,
+      5
+    ]
+  ],
+  "tombs": 1,
+  "schemaVersion": 1,
+  "noTombCells": [
+    [
+      5,
+      15
+    ],
+    [
+      4,
+      15
+    ],
+    [
+      8,
+      13
+    ],
+    [
+      9,
+      13
+    ],
+    [
+      10,
+      13
+    ],
+    [
+      9,
+      13
+    ],
+    [
+      15,
+      11
+    ],
+    [
+      16,
+      11
+    ],
+    [
+      18,
+      11
+    ],
+    [
+      17,
+      11
+    ],
+    [
+      22,
+      9
+    ],
+    [
+      23,
+      9
+    ],
+    [
+      22,
+      9
+    ],
+    [
+      23,
+      9
+    ],
+    [
+      21,
+      7
+    ],
+    [
+      20,
+      7
+    ],
+    [
+      18,
+      7
+    ],
+    [
+      19,
+      7
+    ],
+    [
+      13,
+      6
+    ],
+    [
+      12,
+      6
+    ],
+    [
+      11,
+      6
+    ],
+    [
+      12,
+      6
+    ],
+    [
+      7,
+      5
+    ],
+    [
+      6,
+      5
+    ]
+  ],
+  "design": {
+    "structure": "switchback",
+    "chapter": 20,
+    "lesson": "introduce",
+    "spatialProfile": "return-spur",
+    "decision": "Turn back across the upper route instead of running off the right edge.",
+    "signature": {
+      "route": "switchback",
+      "primaryMechanic": "combined-route",
+      "secondaryMechanics": [
+        "keys"
+      ],
+      "trick": "Earlier movement lessons guard the final objective",
+      "decision": "Turn back across the upper route instead of running off the right edge. Link the learned decisions without adding a new rule",
+      "retryChange": "Plan the next landing before leaving safety; Turn back across the upper route instead of running off the right edge."
+    }
+  },
+  "bindings": [
+    {
+      "id": "key-0",
+      "type": "key",
+      "cell": [
+        12,
+        6
+      ]
+    },
+    {
+      "id": "key-1",
+      "type": "key",
+      "cell": [
+        24,
+        9
+      ]
+    }
+  ],
+  "lasers": [
+    {
+      "id": "beam-0",
+      "cells": [
+        [
+          11,
+          6
+        ]
+      ],
+      "periodTicks": 180,
+      "safeTicks": 110,
+      "warningTicks": 30,
+      "phaseOffsetTicks": 0,
+      "initiallyEnabled": true
+    },
+    {
+      "id": "beam-1",
+      "cells": [
+        [
+          18,
+          7
+        ]
+      ],
+      "periodTicks": 180,
+      "safeTicks": 110,
+      "warningTicks": 30,
+      "phaseOffsetTicks": 90,
+      "initiallyEnabled": true
+    },
+    {
+      "id": "beam-2",
+      "cells": [
+        [
+          22,
+          9
+        ]
+      ],
+      "periodTicks": 180,
+      "safeTicks": 110,
+      "warningTicks": 30,
+      "phaseOffsetTicks": 0,
+      "initiallyEnabled": true
+    },
+    {
+      "id": "beam-3",
+      "cells": [
+        [
+          15,
+          11
+        ]
+      ],
+      "periodTicks": 180,
+      "safeTicks": 110,
+      "warningTicks": 30,
+      "phaseOffsetTicks": 90,
+      "initiallyEnabled": true
+    },
+    {
+      "id": "beam-4",
+      "cells": [
+        [
+          8,
+          13
+        ]
+      ],
+      "periodTicks": 180,
+      "safeTicks": 110,
+      "warningTicks": 30,
+      "phaseOffsetTicks": 0,
+      "initiallyEnabled": true
+    }
+  ],
+  "triggers": []
+}

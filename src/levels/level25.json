@@ -1,0 +1,132 @@
+{
+  "id": 25,
+  "name": {
+    "en": "Full Circle",
+    "ko": "다시 아래로",
+    "ja": "ばねの洞窟 5",
+    "zh": "弹簧洞穴 5",
+    "zh-TW": "彈簧洞穴 5",
+    "id": "Gua Pegas 5",
+    "ms": "Gua Spring 5",
+    "cs": "Pružinové jeskyně 5",
+    "de": "Federhöhlen 5",
+    "es": "Cuevas elásticas 5",
+    "fr": "Grottes à ressorts 5",
+    "it": "Caverne a molla 5",
+    "pl": "Jaskinie sprężyn 5",
+    "pt": "Cavernas de molas 5",
+    "vi": "Hang lò xo 5",
+    "tr": "Yaylı Mağaralar 5",
+    "ru": "Пружинные пещеры 5",
+    "th": "ถ้ำสปริง 5",
+    "hi": "स्प्रिंग गुफाएँ 5"
+  },
+  "rows": [
+    "################################",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..................K.^.........#",
+    "#................#####.........#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#.......###BB............#####.#",
+    "#..............................#",
+    "#..............................#",
+    "#....................E.........#",
+    "#..P...............#####.......#",
+    "####BB.........................#",
+    "#..............................#"
+  ],
+  "zones": [],
+  "route": [
+    [
+      10,
+      10
+    ],
+    [
+      19,
+      5
+    ],
+    [
+      27,
+      10
+    ],
+    [
+      21,
+      14
+    ]
+  ],
+  "tombs": 2,
+  "schemaVersion": 1,
+  "noTombCells": [
+    [
+      5,
+      15
+    ],
+    [
+      4,
+      15
+    ],
+    [
+      8,
+      10
+    ],
+    [
+      9,
+      10
+    ],
+    [
+      12,
+      10
+    ],
+    [
+      11,
+      10
+    ],
+    [
+      17,
+      5
+    ],
+    [
+      18,
+      5
+    ],
+    [
+      21,
+      5
+    ],
+    [
+      20,
+      5
+    ],
+    [
+      25,
+      10
+    ],
+    [
+      26,
+      10
+    ]
+  ],
+  "design": {
+    "structure": "spring-loop",
+    "chapter": 5,
+    "lesson": "master",
+    "spatialProfile": "wide-landings",
+    "decision": "Collect the high objective before dropping to the lower exit.",
+    "signature": {
+      "route": "spring-loop",
+      "primaryMechanic": "spring",
+      "secondaryMechanics": [
+        "spikes"
+      ],
+      "trick": "Automatic full-height launch",
+      "decision": "Collect the high objective before dropping to the lower exit. Steer the arc onto the landing",
+      "retryChange": "Release horizontal input before landing; Collect the high objective before dropping to the lower exit."
+    }
+  }
+}

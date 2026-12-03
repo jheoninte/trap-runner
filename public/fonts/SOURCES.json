@@ -1,37 +1,169 @@
 {
-  "repository": "https://github.com/google/fonts",
-  "revision": "659809eda7ec80537c26fcc286990c183a71dab0",
-  "weight": 600,
+  "googleFontsRevision": "659809eda7ec80537c26fcc286990c183a71dab0",
   "fonts": [
     {
-      "file": "space-grotesk.woff2",
-      "source": "https://raw.githubusercontent.com/google/fonts/659809eda7ec80537c26fcc286990c183a71dab0/ofl/spacegrotesk/SpaceGrotesk%5Bwght%5D.ttf",
-      "license": "space-grotesk-OFL.txt",
-      "sha256": "60f67b04016bda43b490f497198ef282f72b25745d71158d47c85cdb4b845cc4"
+      "file": "thai.woff2",
+      "family": "Neon Thai",
+      "weight": 600,
+      "axes": {},
+      "source": "https://raw.githubusercontent.com/google/fonts/659809eda7ec80537c26fcc286990c183a71dab0/ofl/mitr/Mitr-Medium.ttf",
+      "sourceSha256": "847340933424d473bff6d011bc08543a2a2d2a670985a93e3431e3ac8926068f",
+      "license": "thai-OFL.txt",
+      "sha256": "3809cbcdbaa5ce59acc70b20c3071224f0efe483864b8f69c3bb5a77cbc85173"
     },
     {
-      "file": "noto-sans-kr.woff2",
-      "source": "https://raw.githubusercontent.com/google/fonts/659809eda7ec80537c26fcc286990c183a71dab0/ofl/notosanskr/NotoSansKR%5Bwght%5D.ttf",
-      "license": "noto-sans-kr-OFL.txt",
-      "sha256": "9fd02d1c56d20f64a8e5194cff6fa58bf41dee0e093cae0d7ba545fc899fde60"
+      "file": "thai-bold.woff2",
+      "family": "Neon Thai",
+      "weight": 800,
+      "axes": {},
+      "source": "https://raw.githubusercontent.com/google/fonts/659809eda7ec80537c26fcc286990c183a71dab0/ofl/mitr/Mitr-Bold.ttf",
+      "sourceSha256": "92349c05cd6a35549d0fb3e9b0d7d73059717e212cbda182ee28e5917150bc34",
+      "license": "thai-OFL.txt",
+      "sha256": "1a9da3426ba401232d05dd13a136407c4863012d6c1da5d9ee39492c80e6d90a"
     },
     {
-      "file": "noto-sans-jp.woff2",
-      "source": "https://raw.githubusercontent.com/google/fonts/659809eda7ec80537c26fcc286990c183a71dab0/ofl/notosansjp/NotoSansJP%5Bwght%5D.ttf",
-      "license": "noto-sans-jp-OFL.txt",
-      "sha256": "4b50cf58733d2ef32bd019f29a6416e53fbd0c15273c4d10af3c51e1ee107502"
+      "file": "deva.woff2",
+      "family": "Neon Deva",
+      "weight": 600,
+      "axes": {
+        "wght": 600
+      },
+      "source": "https://raw.githubusercontent.com/google/fonts/659809eda7ec80537c26fcc286990c183a71dab0/ofl/baloo2/Baloo2%5Bwght%5D.ttf",
+      "sourceSha256": "d47a6852548059b1db49a1319d06d499d546c3fa2237cf9eee9c43c8abb025c2",
+      "license": "deva-OFL.txt",
+      "sha256": "6302a42a95dab74adf284b938c2ef4002e24a379b82930dfd2487c4c4ddf4bef"
     },
     {
-      "file": "noto-sans-sc.woff2",
-      "source": "https://raw.githubusercontent.com/google/fonts/659809eda7ec80537c26fcc286990c183a71dab0/ofl/notosanssc/NotoSansSC%5Bwght%5D.ttf",
-      "license": "noto-sans-sc-OFL.txt",
-      "sha256": "28079a95b6f815e14c663cab713a17f061cd67ce90f490bea18d57199116972e"
+      "file": "deva-bold.woff2",
+      "family": "Neon Deva",
+      "weight": 800,
+      "axes": {
+        "wght": 800
+      },
+      "source": "https://raw.githubusercontent.com/google/fonts/659809eda7ec80537c26fcc286990c183a71dab0/ofl/baloo2/Baloo2%5Bwght%5D.ttf",
+      "sourceSha256": "d47a6852548059b1db49a1319d06d499d546c3fa2237cf9eee9c43c8abb025c2",
+      "license": "deva-OFL.txt",
+      "sha256": "320cff53b7ccfca3e947b454fed622eeac87eeb81ba93099429ae12eafac1b2d"
     },
     {
-      "file": "noto-sans-tc.woff2",
-      "source": "https://raw.githubusercontent.com/google/fonts/659809eda7ec80537c26fcc286990c183a71dab0/ofl/notosanstc/NotoSansTC%5Bwght%5D.ttf",
-      "license": "noto-sans-tc-OFL.txt",
-      "sha256": "ae854b967a9d92de389630c50bc5e22316d47677489e8240887b0775f2c989b0"
+      "file": "nunito.woff2",
+      "family": "Neon UI",
+      "weight": 600,
+      "axes": {
+        "wght": 600
+      },
+      "source": "https://raw.githubusercontent.com/google/fonts/659809eda7ec80537c26fcc286990c183a71dab0/ofl/nunito/Nunito%5Bwght%5D.ttf",
+      "sourceSha256": "bb55a5ca5c2042335b3991af27c4d0705d0ef41cac6164ac737fd8f2a1e85207",
+      "license": "nunito-OFL.txt",
+      "sha256": "4fbc946f6aaa145f67cd237c8b9a90ec47904e92c7c6c50026840188170341e4"
+    },
+    {
+      "file": "nunito-bold.woff2",
+      "family": "Neon UI",
+      "weight": 800,
+      "axes": {
+        "wght": 800
+      },
+      "source": "https://raw.githubusercontent.com/google/fonts/659809eda7ec80537c26fcc286990c183a71dab0/ofl/nunito/Nunito%5Bwght%5D.ttf",
+      "sourceSha256": "bb55a5ca5c2042335b3991af27c4d0705d0ef41cac6164ac737fd8f2a1e85207",
+      "license": "nunito-OFL.txt",
+      "sha256": "5773b310ae242dce885583fa6a4228328cd4ad7a2b2c03570cce021fc5122d88"
+    },
+    {
+      "file": "lilita.woff2",
+      "family": "Neon Display",
+      "weight": 800,
+      "axes": {},
+      "source": "https://raw.githubusercontent.com/google/fonts/659809eda7ec80537c26fcc286990c183a71dab0/ofl/lilitaone/LilitaOne-Regular.ttf",
+      "sourceSha256": "f5b641c45c69d772ee4eda687bc9fda411d5cad6b0b45371491da4580cbc8d59",
+      "license": "lilita-OFL.txt",
+      "sha256": "7646690b70727f9dfe3bb87d067f26bf6e1e0f04c70415007cade3f78f08eec2"
+    },
+    {
+      "file": "round-kr.woff2",
+      "family": "Neon Round KR",
+      "weight": 600,
+      "axes": {},
+      "source": "https://hangeul.naver.com/hangeul_static/webfont/zips/nanum-square-round.zip",
+      "sourceSha256": "61fd37816a1ee1a9336876742392d80bdafd340e5124a088aeda20446e2e15de",
+      "license": "nanum-square-round-OFL.txt",
+      "sha256": "a52c15b394391c89d5e66a79d85b8a4bb494774e39d1e8605c5d6f5f310b8887"
+    },
+    {
+      "file": "round-kr-bold.woff2",
+      "family": "Neon Round KR",
+      "weight": 800,
+      "axes": {},
+      "source": "https://hangeul.naver.com/hangeul_static/webfont/zips/nanum-square-round.zip",
+      "sourceSha256": "9e845fc35c5bc4a5b7ed59d85a1760059de5ce55b5e5a4d7535f7efa87695e39",
+      "license": "nanum-square-round-OFL.txt",
+      "sha256": "f66e90a27d75832c265dbed9c917844548321ddb1b5a52c9ea4c76e8299dae5c"
+    },
+    {
+      "file": "round-jp.woff2",
+      "family": "Neon Round JP",
+      "weight": 600,
+      "axes": {},
+      "source": "https://raw.githubusercontent.com/google/fonts/659809eda7ec80537c26fcc286990c183a71dab0/ofl/mplusrounded1c/MPLUSRounded1c-Medium.ttf",
+      "sourceSha256": "8c4bf1b2b3ec7eb1956b0603197a95dafa5981e4b17053f7948d149ecc37972d",
+      "license": "mplus-rounded-OFL.txt",
+      "sha256": "432bc77f98fc60b46b9f4d440b05061774c1c99bbd474b60b7a7cf478022ba98"
+    },
+    {
+      "file": "round-jp-bold.woff2",
+      "family": "Neon Round JP",
+      "weight": 800,
+      "axes": {},
+      "source": "https://raw.githubusercontent.com/google/fonts/659809eda7ec80537c26fcc286990c183a71dab0/ofl/mplusrounded1c/MPLUSRounded1c-Bold.ttf",
+      "sourceSha256": "c698330e24aadd0da80cab1f321eee9c052d41b66ef84e7e5379e81fb084a890",
+      "license": "mplus-rounded-OFL.txt",
+      "sha256": "f8795b0e121451c7f9b43befe6935f4f9fc5ffc9bcc7e6a049d28865a02950f5"
+    },
+    {
+      "file": "round-sc.woff2",
+      "family": "Neon Round SC",
+      "weight": 600,
+      "axes": {
+        "wght": 600,
+        "ROND": 100
+      },
+      "source": "https://github.com/CyanoHao/Resource-Han-Rounded/releases/download/v1.910/RHR-CFF2-CN-1.910.7z",
+      "sourceSha256": "ee3f276c9f9ee77c726d4e9c88350a3de73fb297633c54d510971ee636dceb1e",
+      "license": "round-sc-OFL.txt",
+      "sha256": "681970d87ea3cbc08f05f75399bdb10ed94ccb75340b6087a700d547a20468b7"
+    },
+    {
+      "file": "round-sc-bold.woff2",
+      "family": "Neon Round SC",
+      "weight": 800,
+      "axes": {
+        "wght": 800,
+        "ROND": 100
+      },
+      "source": "https://github.com/CyanoHao/Resource-Han-Rounded/releases/download/v1.910/RHR-CFF2-CN-1.910.7z",
+      "sourceSha256": "ee3f276c9f9ee77c726d4e9c88350a3de73fb297633c54d510971ee636dceb1e",
+      "license": "round-sc-OFL.txt",
+      "sha256": "a9c9825908498bce0d45d4a472756f33f984d53ce5b96a2c4439b347833d7c31"
+    },
+    {
+      "file": "round-tc.woff2",
+      "family": "Neon Round TC",
+      "weight": 600,
+      "axes": {},
+      "source": "https://raw.githubusercontent.com/ButTaiwan/gensen-font/d347d3fffcb45e08857052433a0b432ed4f7ace8/otf/TW/GenSenRounded2TW-M.otf",
+      "sourceSha256": "b8286a42c534d31ca136c377ab3a3add7cf63058c67de8fec78e784ab26ec077",
+      "license": "round-tc-OFL.txt",
+      "sha256": "f999dc962724068fd597280d3917f18fc22e73b56212cf1530e1acb87d1bd84d"
+    },
+    {
+      "file": "round-tc-bold.woff2",
+      "family": "Neon Round TC",
+      "weight": 800,
+      "axes": {},
+      "source": "https://raw.githubusercontent.com/ButTaiwan/gensen-font/d347d3fffcb45e08857052433a0b432ed4f7ace8/otf/TW/GenSenRounded2TW-B.otf",
+      "sourceSha256": "050f9ebf394faab3c0ba59092ae3e4b6686b349eadb3018d76d385c5829a1267",
+      "license": "round-tc-OFL.txt",
+      "sha256": "e325fcf05e4f8056415b876c60f658a902503ce362c7a2e5365db7b64b5f1aaa"
     }
   ]
 }

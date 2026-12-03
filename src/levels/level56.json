@@ -1,0 +1,203 @@
+{
+  "id": 56,
+  "name": {
+    "en": "No Need to Rush",
+    "ko": "서두르지 마",
+    "ja": "時計仕掛け 1",
+    "zh": "时钟机关 1",
+    "zh-TW": "時鐘機關 1",
+    "id": "Mesin Jam 1",
+    "ms": "Jentera Jam 1",
+    "cs": "Hodinový stroj 1",
+    "de": "Uhrwerk 1",
+    "es": "Mecanismo 1",
+    "fr": "Mécanique 1",
+    "it": "Ingranaggi 1",
+    "pl": "Mechanizm zegara 1",
+    "pt": "Engrenagens 1",
+    "vi": "Bộ máy đồng hồ 1",
+    "tr": "Saat Mekanizması 1",
+    "ru": "Часовой механизм 1",
+    "th": "กลไกนาฬิกา 1",
+    "hi": "घड़ी का तंत्र 1"
+  },
+  "rows": [
+    "################################",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#............L.K...............#",
+    "#............#DDD..........E...#",
+    "#......L................######.#",
+    "#......#FF........LK...........#",
+    "#..P..............#FF..........#",
+    "######.........................#",
+    "#..............................#"
+  ],
+  "zones": [],
+  "route": [
+    [
+      8,
+      13
+    ],
+    [
+      15,
+      11
+    ],
+    [
+      19,
+      14
+    ],
+    [
+      27,
+      12
+    ]
+  ],
+  "tombs": 2,
+  "schemaVersion": 1,
+  "noTombCells": [
+    [
+      5,
+      15
+    ],
+    [
+      4,
+      15
+    ],
+    [
+      7,
+      13
+    ],
+    [
+      8,
+      13
+    ],
+    [
+      9,
+      13
+    ],
+    [
+      8,
+      13
+    ],
+    [
+      13,
+      11
+    ],
+    [
+      14,
+      11
+    ],
+    [
+      16,
+      11
+    ],
+    [
+      15,
+      11
+    ],
+    [
+      20,
+      14
+    ],
+    [
+      19,
+      14
+    ],
+    [
+      24,
+      12
+    ],
+    [
+      25,
+      12
+    ]
+  ],
+  "design": {
+    "structure": "twin-peaks",
+    "chapter": 12,
+    "lesson": "introduce",
+    "spatialProfile": "return-spur",
+    "decision": "Land in the basin with enough room for a second ascent.",
+    "signature": {
+      "route": "twin-peaks",
+      "primaryMechanic": "blinking-floor",
+      "secondaryMechanics": [
+        "laser"
+      ],
+      "trick": "Two independent timers govern the crossing",
+      "decision": "Land in the basin with enough room for a second ascent. Match takeoff to both the beam and the landing",
+      "retryChange": "Wait before entering the timed crossing; Land in the basin with enough room for a second ascent."
+    }
+  },
+  "bindings": [
+    {
+      "id": "key-0",
+      "type": "key",
+      "cell": [
+        15,
+        11
+      ]
+    },
+    {
+      "id": "key-1",
+      "type": "key",
+      "cell": [
+        19,
+        14
+      ]
+    }
+  ],
+  "lasers": [
+    {
+      "id": "beam-0",
+      "cells": [
+        [
+          13,
+          11
+        ]
+      ],
+      "periodTicks": 180,
+      "safeTicks": 110,
+      "warningTicks": 30,
+      "phaseOffsetTicks": 0,
+      "initiallyEnabled": true
+    },
+    {
+      "id": "beam-1",
+      "cells": [
+        [
+          7,
+          13
+        ]
+      ],
+      "periodTicks": 180,
+      "safeTicks": 110,
+      "warningTicks": 30,
+      "phaseOffsetTicks": 90,
+      "initiallyEnabled": true
+    },
+    {
+      "id": "beam-2",
+      "cells": [
+        [
+          18,
+          14
+        ]
+      ],
+      "periodTicks": 180,
+      "safeTicks": 110,
+      "warningTicks": 30,
+      "phaseOffsetTicks": 0,
+      "initiallyEnabled": true
+    }
+  ],
+  "triggers": []
+}

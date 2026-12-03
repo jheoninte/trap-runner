@@ -1,0 +1,124 @@
+{
+  "id": 42,
+  "name": {
+    "en": "Ravine Key",
+    "ko": "계곡의 열쇠",
+    "ja": "鍵の金庫 2",
+    "zh": "钥匙宝库 2",
+    "zh-TW": "鑰匙寶庫 2",
+    "id": "Brankas Kunci 2",
+    "ms": "Bilik Kebal Kunci 2",
+    "cs": "Trezor klíčů 2",
+    "de": "Der Schlüsseltresor 2",
+    "es": "La bóveda de llaves 2",
+    "fr": "Le coffre aux clés 2",
+    "it": "La cassaforte 2",
+    "pl": "Skarbiec kluczy 2",
+    "pt": "O cofre das chaves 2",
+    "vi": "Kho chìa khóa 2",
+    "tr": "Anahtar Kasası 2",
+    "ru": "Хранилище ключей 2",
+    "th": "ห้องนิรภัยกุญแจ 2",
+    "hi": "चाबी का खजाना 2"
+  },
+  "rows": [
+    "################################",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..P...........................#",
+    "######.........................#",
+    "#..............................#",
+    "#..............................#",
+    "#.......####...................#",
+    "#..............................#",
+    "#...............K^..........E..#",
+    "#.............####........######",
+    "#..............................#",
+    "#...................####.......#",
+    "#..............................#",
+    "#..............................#"
+  ],
+  "zones": [],
+  "route": [
+    [
+      10,
+      9
+    ],
+    [
+      16,
+      12
+    ],
+    [
+      22,
+      14
+    ],
+    [
+      28,
+      12
+    ]
+  ],
+  "tombs": 2,
+  "schemaVersion": 1,
+  "noTombCells": [
+    [
+      5,
+      6
+    ],
+    [
+      4,
+      6
+    ],
+    [
+      11,
+      9
+    ],
+    [
+      10,
+      9
+    ],
+    [
+      17,
+      12
+    ],
+    [
+      16,
+      12
+    ],
+    [
+      23,
+      14
+    ],
+    [
+      22,
+      14
+    ],
+    [
+      26,
+      12
+    ],
+    [
+      27,
+      12
+    ]
+  ],
+  "design": {
+    "structure": "ravine",
+    "chapter": 9,
+    "lesson": "develop",
+    "spatialProfile": "wide-landings",
+    "decision": "Brake on descent before the climb out.",
+    "signature": {
+      "route": "ravine",
+      "primaryMechanic": "keys",
+      "secondaryMechanics": [
+        "gates"
+      ],
+      "trick": "The exit waits for a side objective",
+      "decision": "Brake on descent before the climb out. Visit the objective before committing to the exit",
+      "retryChange": "Return for the missing key; Brake on descent before the climb out."
+    }
+  }
+}

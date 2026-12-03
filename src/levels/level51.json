@@ -1,0 +1,148 @@
+{
+  "id": 51,
+  "name": {
+    "en": "Keep Moving",
+    "ko": "멈추면 무너져",
+    "ja": "崩れる足跡 1",
+    "zh": "崩塌足迹 1",
+    "zh-TW": "崩塌足跡 1",
+    "id": "Langkah Runtuh 1",
+    "ms": "Jejak Runtuh 1",
+    "cs": "Křehké kroky 1",
+    "de": "Brüchige Schritte 1",
+    "es": "Pasos que caen 1",
+    "fr": "Pas fragiles 1",
+    "it": "Passi fragili 1",
+    "pl": "Kruche kroki 1",
+    "pt": "Passos frágeis 1",
+    "vi": "Bước chân sụp đổ 1",
+    "tr": "Çöken Adımlar 1",
+    "ru": "Хрупкие шаги 1",
+    "th": "รอยเท้าถล่ม 1",
+    "hi": "ढहते कदम 1"
+  },
+  "rows": [
+    "################################",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#...........................E..#",
+    "#.........................######",
+    "#..............................#",
+    "#...................#FF........#",
+    "#...............K..............#",
+    "#.............#FFF.............#",
+    "#..............................#",
+    "#.......#FF....................#",
+    "#..P...........................#",
+    "######.........................#",
+    "#..............................#"
+  ],
+  "zones": [],
+  "route": [
+    [
+      9,
+      13
+    ],
+    [
+      16,
+      11
+    ],
+    [
+      21,
+      9
+    ],
+    [
+      28,
+      7
+    ]
+  ],
+  "tombs": 2,
+  "schemaVersion": 1,
+  "noTombCells": [
+    [
+      5,
+      15
+    ],
+    [
+      4,
+      15
+    ],
+    [
+      8,
+      13
+    ],
+    [
+      9,
+      13
+    ],
+    [
+      10,
+      13
+    ],
+    [
+      9,
+      13
+    ],
+    [
+      14,
+      11
+    ],
+    [
+      15,
+      11
+    ],
+    [
+      17,
+      11
+    ],
+    [
+      16,
+      11
+    ],
+    [
+      20,
+      9
+    ],
+    [
+      21,
+      9
+    ],
+    [
+      22,
+      9
+    ],
+    [
+      21,
+      9
+    ],
+    [
+      26,
+      7
+    ],
+    [
+      27,
+      7
+    ]
+  ],
+  "design": {
+    "structure": "staircase",
+    "chapter": 11,
+    "lesson": "introduce",
+    "spatialProfile": "offset-ledges",
+    "decision": "Launch late from each ledge to gain height.",
+    "signature": {
+      "route": "staircase",
+      "primaryMechanic": "crumble",
+      "secondaryMechanics": [
+        "gaps"
+      ],
+      "trick": "A touched platform will not wait",
+      "decision": "Launch late from each ledge to gain height. Continue toward a permanent corner",
+      "retryChange": "Leave the temporary platform earlier; Launch late from each ledge to gain height."
+    }
+  }
+}

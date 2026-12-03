@@ -1,0 +1,144 @@
+{
+  "id": 38,
+  "name": {
+    "en": "Downward Shortcut",
+    "ko": "아래로 가는 지름길",
+    "ja": "ポータル交差点 3",
+    "zh": "传送交叉口 3",
+    "zh-TW": "傳送交叉口 3",
+    "id": "Simpang Portal 3",
+    "ms": "Simpang Portal 3",
+    "cs": "Křižovatka portálů 3",
+    "de": "Portalkreuzung 3",
+    "es": "Cruce de portales 3",
+    "fr": "Carrefour des portails 3",
+    "it": "Incrocio di portali 3",
+    "pl": "Skrzyżowanie portali 3",
+    "pt": "Encruzilhada de portais 3",
+    "vi": "Giao lộ dịch chuyển 3",
+    "tr": "Portal Kavşağı 3",
+    "ru": "Перекрёсток порталов 3",
+    "th": "ทางแยกประตูมิติ 3",
+    "hi": "पोर्टल चौराहा 3"
+  },
+  "rows": [
+    "################################",
+    "#...............#..............#",
+    "#...............#..............#",
+    "#...............#..............#",
+    "#...............#..............#",
+    "#...............#..............#",
+    "#...............#..............#",
+    "#...............#..............#",
+    "#...............#.....E........#",
+    "#...............#...####.####..#",
+    "#..P............#..............#",
+    "######..........#..............#",
+    "#...............#........#####.#",
+    "#......###......#..............#",
+    "#...........Ka^.#....b.........#",
+    "#..........####.#..####........#",
+    "#...............#..............#",
+    "#....###........#..............#"
+  ],
+  "zones": [],
+  "route": [
+    [
+      8,
+      12
+    ],
+    [
+      12,
+      14
+    ],
+    [
+      21,
+      14
+    ],
+    [
+      27,
+      11
+    ],
+    [
+      22,
+      8
+    ]
+  ],
+  "tombs": 2,
+  "schemaVersion": 1,
+  "noTombCells": [
+    [
+      5,
+      10
+    ],
+    [
+      4,
+      10
+    ],
+    [
+      9,
+      12
+    ],
+    [
+      8,
+      12
+    ],
+    [
+      14,
+      14
+    ],
+    [
+      13,
+      14
+    ],
+    [
+      22,
+      14
+    ],
+    [
+      21,
+      14
+    ],
+    [
+      25,
+      11
+    ],
+    [
+      26,
+      11
+    ],
+    [
+      25,
+      11
+    ],
+    [
+      26,
+      11
+    ],
+    [
+      23,
+      8
+    ],
+    [
+      22,
+      8
+    ]
+  ],
+  "design": {
+    "structure": "portal-basin",
+    "chapter": 8,
+    "lesson": "twist",
+    "spatialProfile": "offset-ledges",
+    "decision": "The lower portal leads into an uphill second room.",
+    "signature": {
+      "route": "portal-basin",
+      "primaryMechanic": "portal",
+      "secondaryMechanics": [
+        "walls"
+      ],
+      "trick": "An arrival keeps horizontal momentum",
+      "decision": "The lower portal leads into an uphill second room. Control entry speed to prepare the next landing",
+      "retryChange": "Slow before entering the portal; The lower portal leads into an uphill second room."
+    }
+  }
+}

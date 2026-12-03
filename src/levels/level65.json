@@ -1,0 +1,245 @@
+{
+  "id": 65,
+  "name": {
+    "en": "Long Way Home",
+    "ko": "긴 귀갓길",
+    "ja": "遠い帰り道 5",
+    "zh": "漫长归途 5",
+    "zh-TW": "漫長歸途 5",
+    "id": "Jalan Pulang Panjang 5",
+    "ms": "Jalan Pulang Jauh 5",
+    "cs": "Dlouhá cesta domů 5",
+    "de": "Der lange Heimweg 5",
+    "es": "El largo regreso 5",
+    "fr": "Le long retour 5",
+    "it": "Il lungo ritorno 5",
+    "pl": "Długa droga do domu 5",
+    "pt": "O longo retorno 5",
+    "vi": "Đường về xa 5",
+    "tr": "Uzun Dönüş 5",
+    "ru": "Долгий путь домой 5",
+    "th": "ทางกลับอันยาวไกล 5",
+    "hi": "घर की लंबी राह 5"
+  },
+  "rows": [
+    "################################",
+    "#..............................#",
+    "#..............................#",
+    "#.....E........................#",
+    "#...#####......................#",
+    "#.............K................#",
+    "#...........####...............#",
+    "#..............................#",
+    "#...................####.......#",
+    "#..........................K...#",
+    "#........................#FFF..#",
+    "#....................S.........#",
+    "#................#####.........#",
+    "#..............................#",
+    "#.......####...................#",
+    "#..P...........................#",
+    "######.........................#",
+    "#..............................#"
+  ],
+  "zones": [],
+  "route": [
+    [
+      10,
+      13
+    ],
+    [
+      19,
+      11
+    ],
+    [
+      27,
+      9
+    ],
+    [
+      22,
+      7
+    ],
+    [
+      14,
+      5
+    ],
+    [
+      6,
+      3
+    ]
+  ],
+  "tombs": 2,
+  "schemaVersion": 1,
+  "noTombCells": [
+    [
+      5,
+      15
+    ],
+    [
+      4,
+      15
+    ],
+    [
+      8,
+      13
+    ],
+    [
+      9,
+      13
+    ],
+    [
+      11,
+      13
+    ],
+    [
+      10,
+      13
+    ],
+    [
+      17,
+      11
+    ],
+    [
+      18,
+      11
+    ],
+    [
+      21,
+      11
+    ],
+    [
+      20,
+      11
+    ],
+    [
+      25,
+      9
+    ],
+    [
+      26,
+      9
+    ],
+    [
+      25,
+      9
+    ],
+    [
+      26,
+      9
+    ],
+    [
+      23,
+      7
+    ],
+    [
+      22,
+      7
+    ],
+    [
+      20,
+      7
+    ],
+    [
+      21,
+      7
+    ],
+    [
+      15,
+      5
+    ],
+    [
+      14,
+      5
+    ],
+    [
+      12,
+      5
+    ],
+    [
+      13,
+      5
+    ],
+    [
+      8,
+      3
+    ],
+    [
+      7,
+      3
+    ]
+  ],
+  "design": {
+    "structure": "double-back",
+    "chapter": 13,
+    "lesson": "master",
+    "spatialProfile": "split-level",
+    "decision": "Reverse direction while keeping height over the lower path.",
+    "signature": {
+      "route": "double-back",
+      "primaryMechanic": "keys",
+      "secondaryMechanics": [
+        "triggered-crumble"
+      ],
+      "trick": "Collecting a key changes its platform after a warning",
+      "decision": "Reverse direction while keeping height over the lower path. Plan the return before picking up the key",
+      "retryChange": "Depart via the upper return path; Reverse direction while keeping height over the lower path."
+    }
+  },
+  "bindings": [
+    {
+      "id": "key-0",
+      "type": "key",
+      "cell": [
+        14,
+        5
+      ]
+    },
+    {
+      "id": "key-1",
+      "type": "key",
+      "cell": [
+        27,
+        9
+      ]
+    },
+    {
+      "id": "reaction-floor",
+      "type": "crumble",
+      "cells": [
+        [
+          26,
+          10
+        ],
+        [
+          27,
+          10
+        ],
+        [
+          28,
+          10
+        ]
+      ],
+      "activation": "trigger"
+    }
+  ],
+  "lasers": [],
+  "triggers": [
+    {
+      "id": "key-reaction",
+      "condition": {
+        "event": "collectKey",
+        "key": "key-1"
+      },
+      "priority": 0,
+      "maxFires": 1,
+      "cooldownTicks": 0,
+      "actions": [
+        {
+          "cmd": "startCrumble",
+          "target": "reaction-floor",
+          "delayTicks": 24
+        }
+      ]
+    }
+  ]
+}

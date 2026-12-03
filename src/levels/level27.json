@@ -1,0 +1,132 @@
+{
+  "id": 27,
+  "name": {
+    "en": "Against the Belt",
+    "ko": "역류를 거슬러",
+    "ja": "逆流 2",
+    "zh": "交错流向 2",
+    "zh-TW": "交錯流向 2",
+    "id": "Arus Silang 2",
+    "ms": "Arus Bersilang 2",
+    "cs": "Protiproudy 2",
+    "de": "Gegenströmung 2",
+    "es": "Corrientes cruzadas 2",
+    "fr": "Contre-courants 2",
+    "it": "Controcorrente 2",
+    "pl": "Przeciwprądy 2",
+    "pt": "Correntes cruzadas 2",
+    "vi": "Dòng chảy ngược 2",
+    "tr": "Ters Akıntılar 2",
+    "ru": "Встречные потоки 2",
+    "th": "กระแสสวนทาง 2",
+    "hi": "उलटी धाराएँ 2"
+  },
+  "rows": [
+    "################################",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#......<<<<........<<<<........#",
+    "#..P...........K^...........E..#",
+    "######.......>>>>.........######",
+    "#..............................#"
+  ],
+  "zones": [],
+  "route": [
+    [
+      9,
+      13
+    ],
+    [
+      15,
+      15
+    ],
+    [
+      21,
+      13
+    ],
+    [
+      28,
+      15
+    ]
+  ],
+  "tombs": 2,
+  "schemaVersion": 1,
+  "noTombCells": [
+    [
+      5,
+      15
+    ],
+    [
+      4,
+      15
+    ],
+    [
+      7,
+      13
+    ],
+    [
+      8,
+      13
+    ],
+    [
+      10,
+      13
+    ],
+    [
+      9,
+      13
+    ],
+    [
+      16,
+      15
+    ],
+    [
+      15,
+      15
+    ],
+    [
+      19,
+      13
+    ],
+    [
+      20,
+      13
+    ],
+    [
+      22,
+      13
+    ],
+    [
+      21,
+      13
+    ]
+  ],
+  "design": {
+    "structure": "sawtooth",
+    "chapter": 6,
+    "lesson": "develop",
+    "spatialProfile": "wide-landings",
+    "decision": "Alternate long high jumps and short landings.",
+    "signature": {
+      "route": "sawtooth",
+      "primaryMechanic": "belt",
+      "secondaryMechanics": [
+        "gaps"
+      ],
+      "trick": "The floor changes horizontal speed",
+      "decision": "Alternate long high jumps and short landings. Brake against the surface before a gap",
+      "retryChange": "Change input before the edge; Alternate long high jumps and short landings."
+    }
+  }
+}

@@ -11,9 +11,21 @@
     "preview": "vite preview",
     "ios:sync": "npm run build && cap sync ios && npm run ios:prepare",
     "ios:open": "cap open ios",
-    "test:mobile": "tsx --test tools/mobile.test.ts",
+    "test:mobile": "tsx --test tools/mobile.test.ts tools/adService.test.ts",
+    "test:languages": "tsx --test tools/languages.test.ts",
     "mac:check": "node tools/check-ios.mjs",
-    "ios:prepare": "node tools/prepare-ios.mjs"
+    "ios:prepare": "node tools/prepare-ios.mjs",
+    "test:stages": "tsx --test tools/stages.test.ts",
+    "test:legacy": "tsx tools/regression.ts",
+    "test:content": "tsx tools/content-check.ts",
+    "test:retry": "tsx tools/retry-audit.ts",
+    "content:generate": "tsx tools/generate-campaign.ts",
+    "content:replays": "tsx tools/export-replays.ts",
+    "review:release": "node tools/review-release.mjs",
+    "review:campaign-ui": "node tools/review-campaign-ui.mjs",
+    "check:release": "npm run typecheck && npm run test:stages && npm run test:clips && npm run test:mobile && npm run test:languages && npm run test:legacy && npm run solve && npm run test:content && npm run test:retry && npm run build",
+    "test:clips": "tsx --test tools/clip.test.ts",
+    "review:audio": "node tools/review-audio.mjs"
   },
   "dependencies": {
     "@capacitor-community/admob": "^8.5.1",

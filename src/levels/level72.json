@@ -1,0 +1,144 @@
+{
+  "id": 72,
+  "name": {
+    "en": "Follow That Door",
+    "ko": "문을 따라 점프",
+    "ja": "逃げる線路 2",
+    "zh": "逃跑轨道 2",
+    "zh-TW": "逃跑軌道 2",
+    "id": "Rel Pelarian 2",
+    "ms": "Landasan Lari 2",
+    "cs": "Prchající koleje 2",
+    "de": "Flüchtende Gleise 2",
+    "es": "Raíles en fuga 2",
+    "fr": "Rails en fuite 2",
+    "it": "Binari in fuga 2",
+    "pl": "Uciekające tory 2",
+    "pt": "Trilhos em fuga 2",
+    "vi": "Đường ray bỏ chạy 2",
+    "tr": "Kaçan Raylar 2",
+    "ru": "Бегущие рельсы 2",
+    "th": "รางหลบหนี 2",
+    "hi": "भागती पटरियाँ 2"
+  },
+  "rows": [
+    "################################",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#...................R..........#",
+    "#......<<<.........<<<.........#",
+    "#..P...........K^...........r..#",
+    "######.......>>>>.........######",
+    "#..............................#"
+  ],
+  "zones": [],
+  "route": [
+    [
+      8,
+      13
+    ],
+    [
+      15,
+      15
+    ],
+    [
+      20,
+      13
+    ],
+    [
+      28,
+      15
+    ]
+  ],
+  "tombs": 2,
+  "schemaVersion": 1,
+  "noTombCells": [
+    [
+      5,
+      15
+    ],
+    [
+      4,
+      15
+    ],
+    [
+      7,
+      13
+    ],
+    [
+      8,
+      13
+    ],
+    [
+      9,
+      13
+    ],
+    [
+      8,
+      13
+    ],
+    [
+      16,
+      15
+    ],
+    [
+      15,
+      15
+    ],
+    [
+      19,
+      13
+    ],
+    [
+      20,
+      13
+    ],
+    [
+      21,
+      13
+    ],
+    [
+      20,
+      13
+    ]
+  ],
+  "design": {
+    "structure": "sawtooth",
+    "chapter": 15,
+    "lesson": "develop",
+    "spatialProfile": "split-level",
+    "decision": "Alternate long high jumps and short landings.",
+    "signature": {
+      "route": "sawtooth",
+      "primaryMechanic": "fleeing-exit",
+      "secondaryMechanics": [
+        "belt"
+      ],
+      "trick": "The goal moves to a new platform",
+      "decision": "Alternate long high jumps and short landings. Follow the destination rather than the old doorway",
+      "retryChange": "Turn toward the final settling point; Alternate long high jumps and short landings."
+    }
+  },
+  "bindings": [
+    {
+      "id": "key-0",
+      "type": "key",
+      "cell": [
+        15,
+        15
+      ]
+    }
+  ],
+  "lasers": [],
+  "triggers": []
+}

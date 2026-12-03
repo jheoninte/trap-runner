@@ -1,0 +1,160 @@
+{
+  "id": 36,
+  "name": {
+    "en": "Beyond the Wall",
+    "ko": "벽 너머의 약속",
+    "ja": "ポータル交差点 1",
+    "zh": "传送交叉口 1",
+    "zh-TW": "傳送交叉口 1",
+    "id": "Simpang Portal 1",
+    "ms": "Simpang Portal 1",
+    "cs": "Křižovatka portálů 1",
+    "de": "Portalkreuzung 1",
+    "es": "Cruce de portales 1",
+    "fr": "Carrefour des portails 1",
+    "it": "Incrocio di portali 1",
+    "pl": "Skrzyżowanie portali 1",
+    "pt": "Encruzilhada de portais 1",
+    "vi": "Giao lộ dịch chuyển 1",
+    "tr": "Portal Kavşağı 1",
+    "ru": "Перекрёсток порталов 1",
+    "th": "ทางแยกประตูมิติ 1",
+    "hi": "पोर्टल चौराहा 1"
+  },
+  "rows": [
+    "################################",
+    "#...............#..............#",
+    "#...............#..............#",
+    "#...............#..............#",
+    "#...............#..............#",
+    "#...............#..............#",
+    "#...............#..............#",
+    "#...............#..............#",
+    "#...............#..............#",
+    "#...............#.....E........#",
+    "#...............#...####.####..#",
+    "#...........Ka..#..............#",
+    "#..........####.#..............#",
+    "#...............#........#####.#",
+    "#......###......#..............#",
+    "#..P............#....b.........#",
+    "######..........#..####........#",
+    "#...............#..............#"
+  ],
+  "zones": [],
+  "route": [
+    [
+      8,
+      13
+    ],
+    [
+      12,
+      11
+    ],
+    [
+      21,
+      15
+    ],
+    [
+      27,
+      12
+    ],
+    [
+      22,
+      9
+    ]
+  ],
+  "tombs": 2,
+  "schemaVersion": 1,
+  "noTombCells": [
+    [
+      5,
+      15
+    ],
+    [
+      4,
+      15
+    ],
+    [
+      7,
+      13
+    ],
+    [
+      8,
+      13
+    ],
+    [
+      9,
+      13
+    ],
+    [
+      8,
+      13
+    ],
+    [
+      11,
+      11
+    ],
+    [
+      12,
+      11
+    ],
+    [
+      14,
+      11
+    ],
+    [
+      13,
+      11
+    ],
+    [
+      22,
+      15
+    ],
+    [
+      21,
+      15
+    ],
+    [
+      25,
+      12
+    ],
+    [
+      26,
+      12
+    ],
+    [
+      25,
+      12
+    ],
+    [
+      26,
+      12
+    ],
+    [
+      23,
+      9
+    ],
+    [
+      22,
+      9
+    ]
+  ],
+  "design": {
+    "structure": "portal-lock",
+    "chapter": 8,
+    "lesson": "introduce",
+    "spatialProfile": "offset-ledges",
+    "decision": "A portal bypasses a wall after a side objective.",
+    "signature": {
+      "route": "portal-lock",
+      "primaryMechanic": "portal",
+      "secondaryMechanics": [
+        "walls"
+      ],
+      "trick": "An arrival keeps horizontal momentum",
+      "decision": "A portal bypasses a wall after a side objective. Control entry speed to prepare the next landing",
+      "retryChange": "Slow before entering the portal; A portal bypasses a wall after a side objective."
+    }
+  }
+}

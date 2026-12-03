@@ -1,4 +1,5 @@
-// 4 chapters x 5 levels. Each chapter swaps the backdrop palette (and is named on the menu).
+// Launch: 20 chapters x 5 levels. Keep the first four atmospheres stable for existing saves.
+import { CHAPTER_THEME_ORDER } from './campaign';
 export const LEVELS_PER_CHAPTER = 5;
 
 export interface Palette {
@@ -16,6 +17,15 @@ export const CHAPTERS: Palette[] = [
   { top: '#090724', mid: '#191344', bottom: '#39317f', glowA: 'rgba(120,65,224,0.12)', glowB: 'rgba(45,99,210,0.10)', accent: 0xc6a0ff },
   { top: '#070922', mid: '#121a46', bottom: '#303874', glowA: 'rgba(95,85,219,0.12)', glowB: 'rgba(207,130,63,0.08)', accent: 0xffca7b },
 ];
+
+const EXPANSION_ACCENTS = [0x63ffbd,0xffdf66,0xffba7a,0xff7f9b,0x87caff,0xa5a0ff,0xe2ac84,0xffb0df,
+  0xb49aff,0x6af4df,0xf2d28b,0xffa78e,0x91e0ed,0xceb5ff,0xff967e,0xffe0a0];
+for (const index of CHAPTER_THEME_ORDER) {
+  const accent=EXPANSION_ACCENTS[index];
+  const base = CHAPTERS[index % 4];
+  CHAPTERS.push({ ...base, accent,
+    glowA: `rgba(${accent >> 16},${(accent >> 8) & 255},${accent & 255},0.12)` });
+}
 
 export function chapterOf(levelIndex: number): number {
   return Math.min(CHAPTERS.length - 1, Math.floor(levelIndex / LEVELS_PER_CHAPTER));

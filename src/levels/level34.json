@@ -1,0 +1,172 @@
+{
+  "id": 34,
+  "name": {
+    "en": "Upper Return",
+    "ko": "상층 왕복",
+    "ja": "空への階段 4",
+    "zh": "天空阶梯 4",
+    "zh-TW": "天空階梯 4",
+    "id": "Menuju Langit 4",
+    "ms": "Menuju Langit 4",
+    "cs": "Vzhůru k nebi 4",
+    "de": "Himmelwärts 4",
+    "es": "Hacia el cielo 4",
+    "fr": "Vers le ciel 4",
+    "it": "Verso il cielo 4",
+    "pl": "Ku niebu 4",
+    "pt": "Rumo ao céu 4",
+    "vi": "Lên trời cao 4",
+    "tr": "Gökyüzüne 4",
+    "ru": "Ввысь 4",
+    "th": "สู่ท้องฟ้า 4",
+    "hi": "आकाश की ओर 4"
+  },
+  "rows": [
+    "################################",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#.....E........................#",
+    "#...####...###....####.........#",
+    "#.......................K......#",
+    "#.....................#####....#",
+    "#.................S............#",
+    "#..............####............#",
+    "#..P....###....................#",
+    "######.........................#",
+    "#..............................#"
+  ],
+  "zones": [],
+  "route": [
+    [
+      9,
+      14
+    ],
+    [
+      17,
+      13
+    ],
+    [
+      24,
+      11
+    ],
+    [
+      20,
+      9
+    ],
+    [
+      12,
+      9
+    ],
+    [
+      6,
+      9
+    ]
+  ],
+  "tombs": 2,
+  "schemaVersion": 1,
+  "noTombCells": [
+    [
+      5,
+      15
+    ],
+    [
+      4,
+      15
+    ],
+    [
+      8,
+      14
+    ],
+    [
+      9,
+      14
+    ],
+    [
+      10,
+      14
+    ],
+    [
+      9,
+      14
+    ],
+    [
+      15,
+      13
+    ],
+    [
+      16,
+      13
+    ],
+    [
+      18,
+      13
+    ],
+    [
+      17,
+      13
+    ],
+    [
+      22,
+      11
+    ],
+    [
+      23,
+      11
+    ],
+    [
+      22,
+      11
+    ],
+    [
+      23,
+      11
+    ],
+    [
+      21,
+      9
+    ],
+    [
+      20,
+      9
+    ],
+    [
+      18,
+      9
+    ],
+    [
+      19,
+      9
+    ],
+    [
+      11,
+      9
+    ],
+    [
+      12,
+      9
+    ]
+  ],
+  "design": {
+    "structure": "long-zigzag",
+    "chapter": 7,
+    "lesson": "combine",
+    "spatialProfile": "offset-ledges",
+    "decision": "A full-width lower run becomes a return journey.",
+    "signature": {
+      "route": "long-zigzag",
+      "primaryMechanic": "vertical-route",
+      "secondaryMechanics": [
+        "spikes"
+      ],
+      "trick": "The route changes elevation and direction",
+      "decision": "A full-width lower run becomes a return journey. Choose takeoff and landing height",
+      "retryChange": "Turn before the last platform ends; A full-width lower run becomes a return journey."
+    }
+  }
+}

@@ -1,0 +1,120 @@
+{
+  "id": 76,
+  "name": {
+    "en": "Walk the Ceiling",
+    "ko": "천장을 걷다",
+    "ja": "重力の庭 1",
+    "zh": "重力花园 1",
+    "zh-TW": "重力花園 1",
+    "id": "Taman Gravitasi 1",
+    "ms": "Taman Graviti 1",
+    "cs": "Zahrada gravitace 1",
+    "de": "Schwerkraftgarten 1",
+    "es": "Jardín de gravedad 1",
+    "fr": "Jardin de gravité 1",
+    "it": "Giardino gravitazionale 1",
+    "pl": "Ogród grawitacji 1",
+    "pt": "Jardim da gravidade 1",
+    "vi": "Vườn trọng lực 1",
+    "tr": "Yerçekimi Bahçesi 1",
+    "ru": "Сад гравитации 1",
+    "th": "สวนแรงโน้มถ่วง 1",
+    "hi": "गुरुत्व का बगीचा 1"
+  },
+  "rows": [
+    "################################",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#......##################......#",
+    "#.........K.........K..........#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............#...............#",
+    "#..............#...............#",
+    "#..............#...............#",
+    "#..............#...............#",
+    "#.P............#............E..#",
+    "################################",
+    "#..............................#"
+  ],
+  "zones": [
+    {
+      "type": "g",
+      "c0": 8,
+      "r0": 5,
+      "r1": 16,
+      "c1": 22
+    }
+  ],
+  "route": [
+    [
+      6,
+      15
+    ],
+    [
+      10,
+      6
+    ],
+    [
+      20,
+      6
+    ],
+    [
+      24,
+      13
+    ],
+    [
+      28,
+      15
+    ]
+  ],
+  "tombs": 2,
+  "schemaVersion": 1,
+  "noTombCells": [
+    [
+      6,
+      15
+    ],
+    [
+      5,
+      15
+    ],
+    [
+      8,
+      4
+    ],
+    [
+      9,
+      4
+    ],
+    [
+      22,
+      4
+    ],
+    [
+      21,
+      4
+    ]
+  ],
+  "design": {
+    "structure": "gravity-arch",
+    "chapter": 16,
+    "lesson": "introduce",
+    "spatialProfile": "split-level",
+    "decision": "Walk the ceiling to collect the key, then leave the gravity field.",
+    "signature": {
+      "route": "gravity-arch",
+      "primaryMechanic": "gravity",
+      "secondaryMechanics": [
+        "keys"
+      ],
+      "trick": "The ceiling becomes the route",
+      "decision": "Walk the ceiling to collect the key, then leave the gravity field. Collect both ceiling objectives before leaving the field",
+      "retryChange": "Move back for the near ceiling key; Walk the ceiling to collect the key, then leave the gravity field."
+    }
+  }
+}

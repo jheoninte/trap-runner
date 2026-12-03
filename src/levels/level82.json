@@ -1,0 +1,124 @@
+{
+  "id": 82,
+  "name": {
+    "en": "Mirror Stones",
+    "ko": "거울 징검다리",
+    "ja": "鏡の工場 2",
+    "zh": "镜像工厂 2",
+    "zh-TW": "鏡像工廠 2",
+    "id": "Pabrik Cermin 2",
+    "ms": "Kilang Cermin 2",
+    "cs": "Továrna zrcadel 2",
+    "de": "Spiegelfabrik 2",
+    "es": "Fábrica de espejos 2",
+    "fr": "Fabrique des miroirs 2",
+    "it": "Fabbrica di specchi 2",
+    "pl": "Fabryka luster 2",
+    "pt": "Fábrica de espelhos 2",
+    "vi": "Nhà máy gương 2",
+    "tr": "Ayna Fabrikası 2",
+    "ru": "Фабрика зеркал 2",
+    "th": "โรงงานกระจก 2",
+    "hi": "आईना कारखाना 2"
+  },
+  "rows": [
+    "################################",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..P.............K^..........E.#",
+    "######..###....####...###...####",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#"
+  ],
+  "zones": [
+    {
+      "type": "c",
+      "c0": 14,
+      "c1": 19,
+      "r0": 9,
+      "r1": 17
+    }
+  ],
+  "route": [
+    [
+      9,
+      13
+    ],
+    [
+      17,
+      13
+    ],
+    [
+      23,
+      13
+    ],
+    [
+      29,
+      13
+    ]
+  ],
+  "tombs": 2,
+  "schemaVersion": 1,
+  "noTombCells": [
+    [
+      5,
+      13
+    ],
+    [
+      4,
+      13
+    ],
+    [
+      10,
+      13
+    ],
+    [
+      9,
+      13
+    ],
+    [
+      18,
+      13
+    ],
+    [
+      17,
+      13
+    ],
+    [
+      24,
+      13
+    ],
+    [
+      23,
+      13
+    ]
+  ],
+  "design": {
+    "structure": "stepping-stones",
+    "chapter": 17,
+    "lesson": "develop",
+    "spatialProfile": "offset-ledges",
+    "decision": "Choose takeoff points rather than holding jump.",
+    "signature": {
+      "route": "stepping-stones",
+      "primaryMechanic": "input-invert",
+      "secondaryMechanics": [
+        "gaps"
+      ],
+      "trick": "The same held key changes world direction",
+      "decision": "Choose takeoff points rather than holding jump. Read zone boundaries before steering",
+      "retryChange": "Reverse the physical input at the boundary; Choose takeoff points rather than holding jump."
+    }
+  }
+}

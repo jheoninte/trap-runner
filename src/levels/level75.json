@@ -1,0 +1,200 @@
+{
+  "id": 75,
+  "name": {
+    "en": "Last U-Turn",
+    "ko": "마지막 유턴",
+    "ja": "逃げる線路 5",
+    "zh": "逃跑轨道 5",
+    "zh-TW": "逃跑軌道 5",
+    "id": "Rel Pelarian 5",
+    "ms": "Landasan Lari 5",
+    "cs": "Prchající koleje 5",
+    "de": "Flüchtende Gleise 5",
+    "es": "Raíles en fuga 5",
+    "fr": "Rails en fuite 5",
+    "it": "Binari in fuga 5",
+    "pl": "Uciekające tory 5",
+    "pt": "Trilhos em fuga 5",
+    "vi": "Đường ray bỏ chạy 5",
+    "tr": "Kaçan Raylar 5",
+    "ru": "Бегущие рельсы 5",
+    "th": "รางหลบหนี 5",
+    "hi": "भागती पटरियाँ 5"
+  },
+  "rows": [
+    "################################",
+    "#..............................#",
+    "#..............................#",
+    "#.....r........................#",
+    "#...#####......................#",
+    "#.............R................#",
+    "#...........>>>>...............#",
+    "#..............................#",
+    "#...................<<<<.......#",
+    "#..........................K...#",
+    "#........................>>>>..#",
+    "#....................S.........#",
+    "#................<<<<<.........#",
+    "#..............................#",
+    "#.......>>>>...................#",
+    "#..P...........................#",
+    "######.........................#",
+    "#..............................#"
+  ],
+  "zones": [],
+  "route": [
+    [
+      10,
+      13
+    ],
+    [
+      19,
+      11
+    ],
+    [
+      27,
+      9
+    ],
+    [
+      22,
+      7
+    ],
+    [
+      14,
+      5
+    ],
+    [
+      6,
+      3
+    ]
+  ],
+  "tombs": 2,
+  "schemaVersion": 1,
+  "noTombCells": [
+    [
+      5,
+      15
+    ],
+    [
+      4,
+      15
+    ],
+    [
+      8,
+      13
+    ],
+    [
+      9,
+      13
+    ],
+    [
+      11,
+      13
+    ],
+    [
+      10,
+      13
+    ],
+    [
+      17,
+      11
+    ],
+    [
+      18,
+      11
+    ],
+    [
+      21,
+      11
+    ],
+    [
+      20,
+      11
+    ],
+    [
+      25,
+      9
+    ],
+    [
+      26,
+      9
+    ],
+    [
+      25,
+      9
+    ],
+    [
+      26,
+      9
+    ],
+    [
+      23,
+      7
+    ],
+    [
+      22,
+      7
+    ],
+    [
+      20,
+      7
+    ],
+    [
+      21,
+      7
+    ],
+    [
+      15,
+      5
+    ],
+    [
+      14,
+      5
+    ],
+    [
+      12,
+      5
+    ],
+    [
+      13,
+      5
+    ],
+    [
+      8,
+      3
+    ],
+    [
+      7,
+      3
+    ]
+  ],
+  "design": {
+    "structure": "double-back",
+    "chapter": 15,
+    "lesson": "master",
+    "spatialProfile": "split-level",
+    "decision": "Reverse direction while keeping height over the lower path.",
+    "signature": {
+      "route": "double-back",
+      "primaryMechanic": "fleeing-exit",
+      "secondaryMechanics": [
+        "belt"
+      ],
+      "trick": "The goal moves to a new platform",
+      "decision": "Reverse direction while keeping height over the lower path. Follow the destination rather than the old doorway",
+      "retryChange": "Turn toward the final settling point; Reverse direction while keeping height over the lower path."
+    }
+  },
+  "bindings": [
+    {
+      "id": "key-0",
+      "type": "key",
+      "cell": [
+        27,
+        9
+      ]
+    }
+  ],
+  "lasers": [],
+  "triggers": []
+}

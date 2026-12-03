@@ -1,0 +1,140 @@
+{
+  "id": 84,
+  "name": {
+    "en": "Opposite Ledge",
+    "ko": "반대편 발판",
+    "ja": "鏡の工場 4",
+    "zh": "镜像工厂 4",
+    "zh-TW": "鏡像工廠 4",
+    "id": "Pabrik Cermin 4",
+    "ms": "Kilang Cermin 4",
+    "cs": "Továrna zrcadel 4",
+    "de": "Spiegelfabrik 4",
+    "es": "Fábrica de espejos 4",
+    "fr": "Fabrique des miroirs 4",
+    "it": "Fabbrica di specchi 4",
+    "pl": "Fabryka luster 4",
+    "pt": "Fábrica de espelhos 4",
+    "vi": "Nhà máy gương 4",
+    "tr": "Ayna Fabrikası 4",
+    "ru": "Фабрика зеркал 4",
+    "th": "โรงงานกระจก 4",
+    "hi": "आईना कारखाना 4"
+  },
+  "rows": [
+    "################################",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..P.............KS..........E.#",
+    "######.........####........#####",
+    "#..............................#",
+    "#.......###...........###......#",
+    "#..............................#",
+    "#..............................#"
+  ],
+  "zones": [
+    {
+      "type": "c",
+      "c0": 14,
+      "c1": 19,
+      "r0": 8,
+      "r1": 17
+    }
+  ],
+  "route": [
+    [
+      9,
+      14
+    ],
+    [
+      17,
+      12
+    ],
+    [
+      23,
+      14
+    ],
+    [
+      29,
+      12
+    ]
+  ],
+  "tombs": 2,
+  "schemaVersion": 1,
+  "noTombCells": [
+    [
+      5,
+      12
+    ],
+    [
+      4,
+      12
+    ],
+    [
+      10,
+      14
+    ],
+    [
+      9,
+      14
+    ],
+    [
+      15,
+      12
+    ],
+    [
+      16,
+      12
+    ],
+    [
+      18,
+      12
+    ],
+    [
+      17,
+      12
+    ],
+    [
+      24,
+      14
+    ],
+    [
+      23,
+      14
+    ],
+    [
+      27,
+      12
+    ],
+    [
+      28,
+      12
+    ]
+  ],
+  "design": {
+    "structure": "broken-bridge",
+    "chapter": 17,
+    "lesson": "combine",
+    "spatialProfile": "offset-ledges",
+    "decision": "Change jump height at every gap.",
+    "signature": {
+      "route": "broken-bridge",
+      "primaryMechanic": "input-invert",
+      "secondaryMechanics": [
+        "gaps"
+      ],
+      "trick": "The same held key changes world direction",
+      "decision": "Change jump height at every gap. Read zone boundaries before steering",
+      "retryChange": "Reverse the physical input at the boundary; Change jump height at every gap."
+    }
+  }
+}

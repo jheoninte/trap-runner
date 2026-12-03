@@ -1,7 +1,7 @@
 import Phaser from 'phaser';
-import { LEVELS, LevelMeta } from '../levels';
+import { LEVELS, UPCOMING_LEVELS, CONTENT_VERSION, LevelMeta } from '../levels';
 import {
-  World, Level, TILE, W, H, PW, PH, COLS, EV, KIND, DT, moverX, DISAP_PERIOD, DISAP_VISIBLE, Input, Zone, HS_ARM, RUN_FRAMES, Z_WARN, zX, qDelay,
+  World, Level, TILE, W, H, PW, PH, COLS, EV, KIND, DT, moverX, DISAP_PERIOD, DISAP_VISIBLE, Input, Zone, HS_ARM, RUN_FRAMES, Z_WARN, zX, qDelay, laserPhase, laserActive, LASER_SAFE, LASER_WARN,
 } from '../sim';
 import { COL, ensureBackdrop } from '../art';
 import { VISUAL } from '../visuals';
@@ -15,8 +15,10 @@ import { nativeAds } from '../mobile/ads';
 import { analytics } from '../mobile/analytics';
 import { Browser } from '@capacitor/browser';
 import { save, persist } from '../save';
-import { t, lang, FONT } from '../i18n';
-import { text, button, iconButton, drawPauseIcon, drawSoundIcon, drawMenuIcon, drawSettingsIcon, addVideoIcon, removeAdsButton } from '../ui';
+import { t, lang, TEXT_KEYS } from '../i18n';
+import type { Lang } from '../langs';
+import { fontStack, type TextRole } from '../typography';
+import { text, button, iconButton, drawPauseIcon, drawSoundIcon, drawMenuIcon, drawSettingsIcon, addVideoIcon, addRewardedAdIcon, removeAdsButton, type Btn } from '../ui';
 import { showSettings, showRemoveAds } from '../settings';
 
 type State = 'ready' | 'play' | 'dead' | 'paused' | 'win' | 'break' | 'panel';
@@ -32,6 +34,7 @@ const VIEW_HEIGHT = H + TOUCH_HEIGHT;
 
 export class GameScene extends Phaser.Scene {
   private idx = 0;
+  private previewContent=false;
   private meta!: LevelMeta;
   private lv!: Level;
   private world!: World;
@@ -53,6 +56,10 @@ export class GameScene extends Phaser.Scene {
   private moverSprites: Phaser.GameObjects.Image[] = [];
   private fallerSprites: Phaser.GameObjects.Image[] = [];
   private zoneIcons: { img: Phaser.GameObjects.Image; zone: Zone; baseY: number; baseX: number }[] = [];
+  private mechanismArt: { art: Phaser.GameObjects.Graphics; cell: number; kind: number }[] = [];
+  private keyArt: Phaser.GameObjects.Graphics[] = [];
+  private laserArt: Phaser.GameObjects.Graphics[] = [];
+  private exitLock?: Phaser.GameObjects.Text;
   private grid!: Phaser.GameObjects.TileSprite;
 
   private player!: Phaser.GameObjects.Container;
@@ -81,8 +88,8 @@ export class GameScene extends Phaser.Scene {
   private panel?: Phaser.GameObjects.Container;
   private muteIcon!: Phaser.GameObjects.Graphics;
   private revText!: Phaser.GameObjects.Text;
-  private peekBtn!: Phaser.GameObjects.Container;
-  private skipBtn!: Phaser.GameObjects.Container;
+  private peekBtn!: Btn;
+  private skipBtn!: Btn;
   private offerClose!: Phaser.GameObjects.Container;
   private offersDismissed = false;
   // tombstones: every non-fall death leaves a solid block on the spot (max meta.tombs per level)
@@ -95,12 +102,18 @@ export class GameScene extends Phaser.Scene {
   private ceremony?: Phaser.GameObjects.Container;
   private controlGuide?: Phaser.GameObjects.Container;
   private entering = false;
+  private effectEpoch=0;
+  private runTimers=new Set<Phaser.Time.TimerEvent>();
+  private runFx=new Set<Phaser.GameObjects.GameObject>();
+  private peekGraphics?:Phaser.GameObjects.Graphics;
   private enterTransition = false;
 
   constructor() { super('Game'); }
 
   init(data: { index: number; transition?: boolean }): void {
-    this.idx = data.index ?? 0;
+    const index=Number.isInteger(data.index)?data.index:0;
+    this.previewContent=import.meta.env.DEV&&index>=LEVELS.length&&index<LEVELS.length+UPCOMING_LEVELS.length;
+    this.idx=this.previewContent?index:Phaser.Math.Clamp(index,0,LEVELS.length-1);
     this.enterTransition = !!data.transition;
   }
 
@@ -120,15 +133,17 @@ export class GameScene extends Phaser.Scene {
     this.jumpPrev = false; this.jumpQueued = false;
     this.resetTouch();
     this.cellSprites.clear(); this.hsSprites = []; this.fakeSprites = []; this.kSprites = []; this.zSprites = []; this.moverSprites = []; this.fallerSprites = []; this.zoneIcons = [];
+    this.mechanismArt = []; this.keyArt = []; this.laserArt = []; this.exitLock = undefined;
     this.panel = undefined;
     this.peeked = false;
+    this.peekGraphics=undefined;
     this.offersDismissed = false;
     this.tomb = new Uint8Array(COLS * 18); this.tombOrder = []; this.tombSprites = new Map();
     this.sx = 1; this.sy = 1; this.lastRev = false;
     this.activeFx = { bursts: 0, puffs: 0, rings: 0 };
     this.cameras.main.resetFX();
 
-    this.meta = LEVELS[this.idx];
+    this.meta = this.previewContent?UPCOMING_LEVELS[this.idx-LEVELS.length]:LEVELS[this.idx];
     this.lv = new Level(this.meta.def);
     this.reveal = new Uint8Array(COLS * 18);
     this.world = new World(this.lv, this.reveal, this.tomb);
@@ -139,6 +154,7 @@ export class GameScene extends Phaser.Scene {
     this.buildZones();
     this.buildTiles();
     this.buildHazards();
+    this.buildMechanisms();
     this.buildActors();
     this.buildHud();
     this.buildInput();
@@ -174,6 +190,8 @@ export class GameScene extends Phaser.Scene {
     window.addEventListener('blur', onBlur);
     window.addEventListener('resize', onResize);
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
+      this.resetRunEffects();
+      void clip.stop();
       this.alive = false;
       document.removeEventListener('visibilitychange', onHide);
       window.removeEventListener('blur', onBlur);
@@ -255,6 +273,11 @@ export class GameScene extends Phaser.Scene {
       const k = lv.kind[i];
       if (k === KIND.NONE) continue;
       const x = (i % COLS) * TILE + TILE / 2, y = Math.floor(i / COLS) * TILE + TILE / 2;
+      if (k === KIND.SPRING || k === KIND.BELT || k === KIND.GATE) {
+        const img = this.add.image(x, y, 'tile').setDepth(5);
+        this.cellSprites.set(i, img);
+        continue;
+      }
       if (k === KIND.SOLID) {
         const exposed = i < COLS || lv.kind[i - COLS] === KIND.NONE;
         this.add.image(x, y, exposed ? 'tile' : 'tile_core').setDepth(5);
@@ -355,6 +378,50 @@ export class GameScene extends Phaser.Scene {
     });
   }
 
+  /** Clear silhouettes reuse the existing tiles; every collision mechanic has visible world feedback. */
+  private buildMechanisms(): void {
+    this.lv.kind.forEach((kind, cell) => {
+      if (kind !== KIND.SPRING && kind !== KIND.BELT && kind !== KIND.GATE) return;
+      const x = (cell % COLS) * TILE, y = Math.floor(cell / COLS) * TILE;
+      const art = this.add.graphics().setPosition(x, y).setDepth(6).setName(`mechanism-${cell}`);
+      if (kind === KIND.SPRING) {
+        art.fillStyle(0x63ffbd).fillRect(2, 1, 36, 7);
+        art.lineStyle(3, 0x9effd5);
+        for(const y of [21,32])art.beginPath().moveTo(12,y).lineTo(20,y-7).lineTo(28,y).strokePath();
+        const inGravity=(row:number)=>this.lv.zones.some(z=>z.type==='g'&&x/TILE+0.5>=z.c0&&x/TILE+0.5<z.c1+1&&row>=z.r0&&row<z.r1+1);
+        const above=inGravity(y/TILE-0.5),below=inGravity(y/TILE+1.5);
+        if(above&&below)art.setScale(1,-1).setY(y+TILE);
+        else if(!above&&below){art.fillStyle(0x63ffbd).fillRect(2,33,36,7);art.lineStyle(2,0x9effd5).beginPath().moveTo(4,19).lineTo(8,25).lineTo(12,19).strokePath();}
+      } else if (kind === KIND.BELT) {
+        art.fillStyle(0xffca7b).fillRect(2, 1, 36, 5);
+        const dir = this.lv.belt[cell];
+        art.lineStyle(3, 0xffca7b);
+        for (const cx of [12, 26]) art.beginPath().moveTo(cx - dir * 4, 14).lineTo(cx + dir * 4, 21).lineTo(cx - dir * 4, 28).strokePath();
+      } else {
+        art.fillStyle(0xffd75e, 0.3).fillRect(0, 0, TILE, TILE);
+        art.lineStyle(3, 0xffd75e).strokeRect(4, 3, 32, 34);
+        for (const xx of [12, 20, 28]) art.lineBetween(xx, 4, xx, 37);
+      }
+      this.mechanismArt.push({ art, cell, kind });
+    });
+    this.lv.keys.forEach((key, index) => {
+      const art = this.add.graphics().setPosition((key.col + 0.5) * TILE, (key.row + 0.5) * TILE).setDepth(7).setName(`key-${index}`);
+      art.lineStyle(4, 0xffdf66).strokeCircle(-5, -5, 7).lineBetween(0, 0, 11, 11).lineBetween(7, 7, 12, 2).lineBetween(11, 11, 16, 6);
+      this.keyArt.push(art);
+    });
+    this.lv.lasers.forEach((laser, index) => {
+      const art = this.add.graphics().setPosition(laser.col * TILE, laser.row * TILE).setDepth(7).setName(`laser-${index}`);
+      this.laserArt.push(art);
+    });
+    if (this.lv.keys.length) {
+      const e = this.lv.exit;
+      const key=this.add.graphics().setPosition(e.x+TILE/2-26,e.y-18).setScale(0.65).setDepth(8);
+      key.lineStyle(4,0xffdf66).strokeCircle(-5,-5,7).lineBetween(0,0,11,11).lineBetween(7,7,12,2).lineBetween(11,11,16,6);
+      this.exitLock = text(this, e.x + TILE / 2+12, e.y - 20, `0/${this.lv.keys.length}`, 30, '#ffdf66')
+        .setDepth(8).setName('exit-key-count');
+    }
+  }
+
   private buildActors(): void {
     this.contact = this.add.image(0, 0, 'contact').setDepth(8);
     this.aura = this.add.image(0, 0, 'light_halo').setTint(COL.mint).setAlpha(0.42).setBlendMode(Phaser.BlendModes.ADD).setDepth(9);
@@ -380,9 +447,9 @@ export class GameScene extends Phaser.Scene {
   private buildHud(): void {
     const name = `${this.idx + 1}  ${this.meta.name[lang]}`;
     const hud = VISUAL.hud;
-    const title = text(this, hud.title.x, hud.title.y, name, 26, '#edf7ff').setOrigin(0, 0.5).setDepth(30);
+    const title = text(this, hud.title.x, hud.title.y, name, 32, '#edf7ff').setOrigin(0, 0.5).setDepth(30).setName('hud-level-title');
     const plate = this.add.graphics().setDepth(29).setVisible(!THUMB_MODE);
-    this.deathText = text(this, hud.deaths.x, hud.deaths.y, `${t('deaths')}: 0`, 24, '#ffb0bb', undefined, false).setOrigin(0, 0.5).setDepth(30);
+    this.deathText = text(this, hud.deaths.x, hud.deaths.y, `${t('deaths')}: 0`, 30, '#ffb0bb', undefined, false).setOrigin(0, 0.5).setDepth(30);
     this.revText = text(this, W / 2, 56, '', 28, '#ffa347', '#ffa347').setDepth(30).setAlpha(0);
 
     text(this, W - 24, H - 22, t('title'), 18, '#e4d9f6', '#171b35', false).setOrigin(1, 0.5).setDepth(31); // watermark for shared clips
@@ -391,13 +458,13 @@ export class GameScene extends Phaser.Scene {
       if (this.state !== 'ready') return;
       void this.peekWithAd(false);
     }, COL.yellow, 32).setDepth(30);
-    addVideoIcon(this, this.peekBtn, 480);
+    addRewardedAdIcon(this, this.peekBtn, 480);
 
     this.skipBtn = button(this, W / 2, 324, 480, 104, t('skipAd'), () => {
       if (this.state !== 'ready') return;
       void this.skipWithAd();
     }, COL.magenta, 32).setDepth(30);
-    addVideoIcon(this, this.skipBtn, 480);
+    addRewardedAdIcon(this, this.skipBtn, 480);
 
     // close button: hides both ad offers for the rest of this level
     this.offerClose = button(this, W / 2 + 310, 204, 104, 104, 'X', () => {
@@ -417,17 +484,17 @@ export class GameScene extends Phaser.Scene {
       [pause, snd, menu].forEach((b, i) => b.setPosition(W - margin - size / 2 - i * (size + gap), margin + size / 2).setScale(size / 64));
       const maxTitleWidth = Math.max(120, W - 3 * size - 2 * gap - 3 * margin - 30);
       title.setScale(Math.min(1, maxTitleWidth / Math.max(1, title.width)));
-      plate.clear().fillStyle(0x1b203e, 0.96).fillRect(14, 10, Math.max(250, title.displayWidth + 28), 70);
-      plate.fillStyle(VISUAL.surface, 1).fillRect(14, 10, 3, 70);
+      plate.clear().fillStyle(0x1b203e, 0.96).fillRect(14, 10, Math.max(250, title.displayWidth + 28), 82);
+      plate.fillStyle(VISUAL.surface, 1).fillRect(14, 10, 3, 82);
     };
     layout();
+    this.events.on('language-changed', layout);
+    this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => this.events.off('language-changed', layout));
     this.scale.on(Phaser.Scale.Events.RESIZE, layout);
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => this.scale.off(Phaser.Scale.Events.RESIZE, layout));
 
-    this.hintText = this.add.text(hud.hint.x, hud.hint.y, '', {
-      fontFamily: FONT, fontSize: '24px', color: '#ffffff', fontStyle: 'bold', align: 'center',
-      backgroundColor: '#07101e', padding: { x: 18, y: 8 },
-    }).setOrigin(0.5).setDepth(30);
+    this.hintText = text(this, hud.hint.x, hud.hint.y, '', 24, '#ffffff', undefined, false)
+      .setBackgroundColor('#07101e').setPadding(18, 8).setDepth(30);
   }
 
   private buildInput(): void {
@@ -551,6 +618,7 @@ export class GameScene extends Phaser.Scene {
     if (this.state !== 'play' && this.state !== 'ready') return;
     if (this.state === 'play') platform.gameplayStop();
     void clip.stop();
+    this.resetRunEffects();
     this.world.reset();
     this.acc = 0; this.frames = 0; this.jumpQueued = false; this.resumeMode = false;
     this.syncWorld(16);
@@ -561,7 +629,7 @@ export class GameScene extends Phaser.Scene {
   private beginPlay(): void {
     if (this.state !== 'ready') return;
     this.state = 'play';
-    if (!this.resumeMode) analytics.event('level_start', { level_id: this.idx + 1 });
+    if (!this.resumeMode) analytics.event('level_start', { content_version: CONTENT_VERSION, level_id: this.idx + 1 });
     if (this.resumeMode) clip.resume(); else clip.start(this.game.canvas);
     this.resumeMode = false;
     this.tweens.killTweensOf(this.hintText);
@@ -612,6 +680,17 @@ export class GameScene extends Phaser.Scene {
       const cellX = (c: number) => (c % COLS) * TILE + TILE / 2;
       const cellY = (c: number) => Math.floor(c / COLS) * TILE + TILE / 2;
       switch (code) {
+        case EV.SPRING:
+          haptics.tap(); audio.sfx('spring'); this.sx = 0.65; this.sy = 1.45;
+          this.ripple(cellX(d), cellY(d) - 18, COL.mint, 1.1, true);
+          this.burst(cellX(d), cellY(d) - 18, COL.mint, 12, 150);
+          break;
+        case EV.KEY: {
+          haptics.tap(); audio.sfx('key');
+          const key = this.lv.keys[d];
+          this.burst((key.col + 0.5) * TILE, (key.row + 0.5) * TILE, COL.yellow, 14, 160);
+          break;
+        }
         case EV.JUMP:
           haptics.tap();
           audio.sfx('jump'); this.sx = 0.72; this.sy = 1.32;
@@ -682,33 +761,49 @@ export class GameScene extends Phaser.Scene {
     ev.length = 0;
   }
 
+  private trackFx<T extends Phaser.GameObjects.GameObject>(object:T):T {
+    this.runFx.add(object);object.once('destroy',()=>this.runFx.delete(object));return object;
+  }
+  private runLater(delay:number,callback:(isCurrent:()=>boolean)=>unknown):Phaser.Time.TimerEvent {
+    const epoch=this.effectEpoch;
+    const isCurrent=()=>this.alive&&epoch===this.effectEpoch;
+    const timer=this.time.delayedCall(delay,()=>{this.runTimers.delete(timer);if(isCurrent())void callback(isCurrent);});
+    this.runTimers.add(timer);return timer;
+  }
+  private resetRunEffects():void {
+    this.effectEpoch++;this.runTimers.forEach(timer=>timer.remove(false));this.runTimers.clear();
+    for(const fx of this.runFx){this.tweens.killTweensOf(fx);fx.destroy();}this.runFx.clear();
+    this.activeFx={bursts:0,puffs:0,rings:0};this.cameras.main?.resetFX();audio.stopEffects();
+    this.sx=1;this.sy=1;
+  }
+
   private puff(x: number, y: number, n: number, tint: number): void {
     if (this.activeFx.puffs >= VISUAL.budget.puffs) return;
     this.activeFx.puffs++;
-    const e = this.add.particles(x, y, 'spark', {
+    const e = this.trackFx(this.add.particles(x, y, 'spark', {
       lifespan: 360, speed: { min: 30, max: 110 }, angle: { min: 200, max: 340 }, scale: { start: 0.7, end: 0 },
       alpha: { start: 0.7, end: 0 }, tint, emitting: false, maxParticles: 10,
-    }).setDepth(9);
+    }).setDepth(9));
     e.explode(n);
-    this.time.delayedCall(500, () => { e.destroy(); this.activeFx.puffs--; });
+    this.runLater(500, () => { e.destroy(); this.activeFx.puffs--; });
   }
 
   private burst(x: number, y: number, tint: number, n: number, speed: number): void {
     if (this.activeFx.bursts >= VISUAL.budget.bursts) return;
     this.activeFx.bursts++;
-    const e = this.add.particles(x, y, 'spark', {
+    const e = this.trackFx(this.add.particles(x, y, 'spark', {
       lifespan: { min: 350, max: 800 }, speed: { min: speed * 0.3, max: speed }, scale: { start: 1, end: 0 },
       alpha: { start: 1, end: 0 }, tint, blendMode: 'ADD', gravityY: 200, emitting: false, maxParticles: VISUAL.budget.burstParticles,
-    }).setDepth(11);
+    }).setDepth(11));
     e.explode(Math.min(n, VISUAL.budget.burstParticles));
-    this.time.delayedCall(900, () => { e.destroy(); this.activeFx.bursts--; });
+    this.runLater(900, () => { e.destroy(); this.activeFx.bursts--; });
   }
 
   private ripple(x: number, y: number, tint: number, size: number, flat = false): void {
     if (this.activeFx.rings >= VISUAL.budget.rings) return;
     this.activeFx.rings++;
-    const ring = this.add.image(x, y, 'ripple').setTint(tint).setDepth(11)
-      .setBlendMode(Phaser.BlendModes.ADD).setAlpha(0.65).setScale(0.16, flat ? 0.05 : 0.16);
+    const ring = this.trackFx(this.add.image(x, y, 'ripple').setTint(tint).setDepth(11)
+      .setBlendMode(Phaser.BlendModes.ADD).setAlpha(0.65).setScale(0.16, flat ? 0.05 : 0.16));
     this.tweens.add({ targets: ring, scaleX: size, scaleY: flat ? size * 0.22 : size,
       alpha: 0, duration: flat ? 260 : 420, ease: 'Cubic.easeOut',
       onComplete: () => { ring.destroy(); this.activeFx.rings--; } });
@@ -718,6 +813,34 @@ export class GameScene extends Phaser.Scene {
   private syncWorld(delta: number): void {
     const w = this.world, lv = this.lv;
     const pcx = w.x + PW / 2, pcy = w.y + PH / 2;
+
+    const required=lv.stage.exitMask<0?lv.allKeys:lv.stage.exitMask;
+    const unlocked = (w.keyMask&required)===required;
+    this.mechanismArt.forEach(({ art, cell, kind }) => {
+      if (kind === KIND.GATE) { const open=w.gateOpenAt(cell);art.setVisible(!open); this.cellSprites.get(cell)?.setVisible(!open); }
+      if(kind===KIND.BELT){const binding=lv.stage.bindingAt[cell];const dir=binding>=0&&w.stage.belts[binding]?w.stage.belts[binding]:lv.belt[cell];art.setScale(dir/lv.belt[cell],1).setX((cell%COLS)*TILE+(dir===lv.belt[cell]?0:TILE));}
+    });
+    this.keyArt.forEach((art, index) => {
+      art.setVisible(!(w.keyMask & (1 << index)));
+      art.setY((lv.keys[index].row + 0.5) * TILE + Math.sin(w.t / 14 + index) * 3);
+    });
+    if (this.exitLock) {
+      const count = lv.keys.reduce((n, _, i) => n + +!!((w.keyMask&required)&(1<<i)), 0);
+      const total=lv.keys.reduce((n,_,i)=>n+ +!!(required&(1<<i)),0);
+      this.exitLock.setText(`${count}/${total}`).setColor(unlocked ? '#63ffbd' : '#ffdf66');
+      this.exitImg.setTint(unlocked ? 0xffffff : 0xaba58a);
+    }
+    this.laserArt.forEach((art, index) => {
+      const phase = w.laserPhaseAt(index);
+      const active = w.laserActiveAt(index), enabled=w.laserEnabledAt(index);
+      const warning = enabled && !active && phase >= w.laserSafeAt(index) - w.laserWarningAt(index);
+      art.clear().fillStyle(0x6b87a0).fillRect(9, 0, 22, 5).fillRect(9, 35, 22, 5);
+      art.lineStyle(active ? 8 : 3, active ? 0xff526e : warning ? 0xffca7b : 0x91aecb, active ? 1 : warning ? 0.9 : 0.75);
+      if(active||warning)art.lineBetween(20, 5, 20, 35);
+      else for(let y=6;y<34;y+=8)art.lineBetween(20,y,20,y+4);
+      if (active) art.lineStyle(2, 0xffffff).lineBetween(20, 5, 20, 35);
+      if (warning) art.fillStyle(0xffca7b, Math.floor(w.t / 5) % 2 ? 1 : 0.25).fillCircle(20, 3, 4);
+    });
 
     // dynamic cells
     this.cellSprites.forEach((img, i) => {
@@ -794,8 +917,9 @@ export class GameScene extends Phaser.Scene {
       if (!img) return;
       const d = qDelay(lv.qMode[i], i % COLS);
       const bx = (i % COLS) * TILE + TILE / 2, by = Math.floor(i / COLS) * TILE + TILE / 2;
-      const shaking = w.tripped >= 0 && w.tripped > d - 12;
-      img.setVisible(w.tripped < d).setPosition(bx + (shaking ? Math.sin(w.t * 2.7) * 2.2 : 0), by);
+      const elapsed=w.tripElapsedAt(i);
+      const shaking = elapsed >= 0 && elapsed > d - 12;
+      img.setVisible(elapsed < d).setPosition(bx + (shaking ? Math.sin(w.t * 2.7) * 2.2 : 0), by);
     });
 
     // flying spikes: warning flash at the edge they come from, then the spike itself
@@ -867,7 +991,7 @@ export class GameScene extends Phaser.Scene {
     // reverse-controls banner
     if (w.rev !== this.lastRev) {
       this.lastRev = w.rev;
-      this.revText.setText(w.rev ? '⇄  CONTROLS REVERSED' : '');
+      this.revText.setText(w.rev ? `⇄  ${t('controlsReversed')}` : '');
       this.tweens.killTweensOf(this.revText);
       this.revText.setAlpha(w.rev ? 1 : 0);
     }
@@ -915,7 +1039,7 @@ export class GameScene extends Phaser.Scene {
     this.state = 'dead';
     platform.gameplayStop();
     this.deaths++;
-    analytics.event('level_end', { level_id: this.idx + 1, success: 0, deaths: this.deaths, time: this.frames / 60 });
+    analytics.event('level_end', { content_version: CONTENT_VERSION, level_id: this.idx + 1, success: 0, deaths: this.deaths, time: this.frames / 60 });
     this.deathText.setText(`${t('deaths')}: ${this.deaths}`);
     audio.sfx('die');
     haptics.death();
@@ -932,24 +1056,24 @@ export class GameScene extends Phaser.Scene {
     this.syncWorld(16);
 
     // short-form moment: slow-mo + a taunt that names what just killed you (this is what ends up in the clip)
-    const taunt = text(this, W / 2, 190, this.tauntFor(w.deathCause), 52, '#ffb3dc', '#ff3da6').setDepth(35);
+    const taunt = this.trackFx(text(this, W / 2, 190, this.tauntFor(w.deathCause), 52, '#ffb3dc', '#ff3da6').setDepth(35));
     if (!this.reducedMotion) {
       taunt.setScale(0.8);
       this.tweens.add({ targets: taunt, scale: 1, duration: 120, ease: 'Back.easeOut' });
     }
     this.time.timeScale = 0.35; this.tweens.timeScale = 0.35;
-    this.time.delayedCall(190, () => {          // ~0.55s of real time at 0.35x: quick respawn, still a readable beat
+    this.runLater(190, (isCurrent) => {          // ~0.55s of real time at 0.35x: quick respawn, still a readable beat
       void (async () => {
         this.time.timeScale = 1; this.tweens.timeScale = 1;
         taunt.destroy();
         this.ceremony?.destroy(); this.ceremony = undefined;
         const stopped = clip.stop();  // end the clip here, before any ad break or restart screen
-        if (!this.alive) return;
+        if (!isCurrent()) return;
         this.leaveTombstone();
         const trouble = this.deaths >= TROUBLE_PANEL_EVERY && this.deaths % TROUBLE_PANEL_EVERY === 0;
         if (trouble) {
           await stopped;              // the clip must be ready before the panel offers it
-          if (!this.alive) return;
+          if (!isCurrent()) return;
           this.showTroublePanel();
         } else {
           void this.restart(true);
@@ -962,7 +1086,8 @@ export class GameScene extends Phaser.Scene {
   private leaveTombstone(): void {
     const w = this.world, lv = this.lv;
     if (w.deathCause === 'void' || this.meta.tombs <= 0) return;
-    const c = Math.floor((w.x + PW / 2) / TILE), r = Math.floor((w.y + PH - 1) / TILE);
+    const candidate=w.tombCell();if(candidate<0)return;
+    const c=candidate%COLS,r=Math.floor(candidate/COLS);
     if (r < 1 || r > 16 || c < 1 || c > COLS - 2) return;
     const i = r * COLS + c;
     if (this.tomb[i] || lv.kind[i] !== KIND.NONE) return;
@@ -1018,6 +1143,7 @@ export class GameScene extends Phaser.Scene {
 
   private async restart(afterDeath = false, noAd = false): Promise<void> {
     if (!this.alive) return;
+    const epoch=this.effectEpoch;
     this.hidePanel();
     this.state = 'break';
     if (noAd) {
@@ -1026,7 +1152,8 @@ export class GameScene extends Phaser.Scene {
       // The platform applies AdMob frequency and placement rules.
       await platform.commercialBreak(() => audio.setSuspended(true), () => audio.setSuspended(false));
     }
-    if (!this.alive) return;
+    if (!this.alive||epoch!==this.effectEpoch) return;
+    this.resetRunEffects();
     this.world.reset();
     this.acc = 0; this.frames = 0; this.jumpQueued = false;
     this.syncWorld(16);
@@ -1038,8 +1165,7 @@ export class GameScene extends Phaser.Scene {
     if (this.state !== 'play') return;
     this.state = 'win';
     haptics.win();
-    platform.levelCleared();
-    analytics.event('level_end', { level_id: this.idx + 1, success: 1, deaths: this.deaths, time: this.frames / 60 });
+    analytics.event('level_end', { content_version: CONTENT_VERSION, level_id: this.idx + 1, success: 1, deaths: this.deaths, time: this.frames / 60 });
     platform.gameplayStop();
     audio.sfx('win');
     const w = this.world;
@@ -1048,24 +1174,26 @@ export class GameScene extends Phaser.Scene {
     if (!this.reducedMotion) this.cameras.main.flash(180, 100, 190, 140);
     this.endCeremony(true);
     for (let i = 0; i < 4; i++) {
-      this.time.delayedCall(i * 140, () => {
+      this.runLater(i * 140, () => {
         if (!this.alive) return;
         this.burst(w.x + PW / 2 + Phaser.Math.Between(-60, 60), w.y + Phaser.Math.Between(-70, 0), [VISUAL.goal, VISUAL.player, VISUAL.goal, 0xfff1ce][i], 18, 240);
         if (i === 2) this.radiance.flash(w.x + PW / 2, w.y + PH / 2 - 45, VISUAL.goal, 1.3, true);
       });
     }
     const secs = this.frames / 60;
+    if(!this.previewContent){
     const best = save.bestDeaths[this.idx];
     if (best === undefined || this.deaths < best) save.bestDeaths[this.idx] = this.deaths;
     const bt = save.bestTime[this.idx];
     if (bt === undefined || secs < bt) save.bestTime[this.idx] = secs;
     save.unlocked = Math.max(save.unlocked, Math.min(this.idx + 1, LEVELS.length - 1));
     persist();
+    }
 
-    const last = this.idx >= LEVELS.length - 1;
-    this.time.delayedCall(950, async () => {
+    const last = this.idx >= LEVELS.length + (this.previewContent?UPCOMING_LEVELS.length:0) - 1;
+    this.runLater(950, async (isCurrent) => {
       await clip.stop();
-      if (!this.alive) return;
+      if (!isCurrent()) return;
       this.ceremony?.destroy(); this.ceremony = undefined;
       this.showPanel(t('complete'), [`${t('time')}: ${secs.toFixed(1)}s     ${t('deaths')}: ${this.deaths}`, this.tombsMade > 0 ? `${t('tombs')}: ${this.tombsMade}` : '', last ? t('more') : ''], [
         last
@@ -1126,8 +1254,9 @@ export class GameScene extends Phaser.Scene {
   /** Rewarded ad: outlines every hidden trap on this level (until the level is left). */
   private async peekWithAd(fromPanel: boolean): Promise<void> {
     if (this.peeked || this.state === 'break') return;
+    const epoch=this.effectEpoch;
     const ok = await this.requestReward('trap_preview');
-    if (!this.alive) return;
+    if (!this.alive||epoch!==this.effectEpoch) return;
     if (ok) {
       this.peeked = true;
       this.buildPeek();
@@ -1141,13 +1270,14 @@ export class GameScene extends Phaser.Scene {
   }
 
   private async requestReward(placement: 'trap_preview' | 'skip_level'): Promise<boolean> {
+    const epoch=this.effectEpoch;
     this.state = 'break';
     this.resetTouch(); this.jumpQueued = false; this.jumpPrev = false;
     this.input.keyboard?.resetKeys();
     this.showPanel(t('adLoading'), [], []);
     try { return await platform.rewardedBreak(() => this.adStart(), () => this.adEnd(), placement); }
     catch { return false; }
-    finally { if (this.alive) this.adEnd(); }
+    finally { if (this.alive&&epoch===this.effectEpoch) this.adEnd(); }
   }
 
   private showAdFailure(retry: () => void, back: () => void): void {
@@ -1159,8 +1289,9 @@ export class GameScene extends Phaser.Scene {
   }
 
   private buildPeek(): void {
+    if(this.peekGraphics?.active)return;
     const lv = this.lv;
-    const g = this.add.graphics().setDepth(12);
+    const g = this.add.graphics().setDepth(12);this.peekGraphics=g;
     const dashRect = (x: number, y: number, w: number, h: number, col: number) => {
       g.lineStyle(2.5, col, 1);
       for (let xx = x; xx < x + w; xx += 10) { g.lineBetween(xx, y, Math.min(xx + 5, x + w), y); g.lineBetween(xx, y + h, Math.min(xx + 5, x + w), y + h); }
@@ -1180,11 +1311,22 @@ export class GameScene extends Phaser.Scene {
       if (k === KIND.GHOST) { dashRect(x + 2, y + 2, TILE - 4, TILE - 4, COL.red); cross(x + TILE / 2, y + TILE / 2, COL.red); }
       else if (k === KIND.HIDDEN) dashRect(x + 2, y + 2, TILE - 4, TILE - 4, COL.purple);
       else if (k === KIND.FALLER) { dashRect(x + 2, y + 2, TILE - 4, TILE - 4, COL.orange); arrowDown(x + TILE / 2, y + TILE + 6, COL.orange); }
+      else if(k===KIND.CRUMBLE||k===KIND.DISAP)dashRect(x+2,y+2,TILE-4,TILE-4,COL.orange);
     }
     for (const hs of lv.hspikes) {
       const x = hs.col * TILE, y = hs.row * TILE;
       g.lineStyle(3, COL.red, 1);
       g.strokeTriangle(x + 6, y + 40, x + 20, y + 17, x + 34, y + 40);
+    }
+    for(const laser of lv.lasers)dashRect(laser.col*TILE+12,laser.row*TILE+2,16,TILE-4,COL.red);
+    for(const trigger of lv.stage.triggers){
+      let source:{x:number;y:number}|undefined;
+      if(trigger.region){const z=trigger.region;dashRect(z.c0*TILE,z.r0*TILE,(z.c1-z.c0+1)*TILE,(z.r1-z.r0+1)*TILE,COL.yellow);source={x:(z.c0+z.c1+1)*TILE/2,y:(z.r0+z.r1+1)*TILE/2};}
+      else if(trigger.event==='collectKey'){const cell=lv.stage.bindings[trigger.source].cells[0];source={x:(cell%COLS+0.5)*TILE,y:(Math.floor(cell/COLS)+0.5)*TILE};g.lineStyle(3,COL.yellow).strokeCircle(source.x,source.y,22);}
+      for(const ai of trigger.actions){const a=lv.stage.actions[ai],target=lv.stage.bindings[a.target];if(!target||a.op===6)continue;
+        for(const cell of target.cells)dashRect((cell%COLS)*TILE+2,Math.floor(cell/COLS)*TILE+2,TILE-4,TILE-4,COL.orange);
+        if(source&&target.cells.length){const cell=target.cells[0],x=(cell%COLS+0.5)*TILE,y=(Math.floor(cell/COLS)+0.5)*TILE;g.lineStyle(2,COL.yellow,0.65).lineBetween(source.x,source.y,x,y);const angle=Math.atan2(y-source.y,x-source.x);g.lineBetween(x,y,x-12*Math.cos(angle-0.5),y-12*Math.sin(angle-0.5));g.lineBetween(x,y,x-12*Math.cos(angle+0.5),y-12*Math.sin(angle+0.5));}
+      }
     }
     for (const f of lv.fakes) { dashRect(f.x + 2, f.y + 2, TILE - 4, TILE - 4, COL.red); cross(f.x + TILE / 2, f.y + TILE / 2, COL.red); }
     // fleeing exit: every hop of its path, ending at the real position
@@ -1217,13 +1359,16 @@ export class GameScene extends Phaser.Scene {
 
   private async skipWithAd(fromPanel = this.state === 'panel'): Promise<void> {
     if (this.state === 'break') return;
+    const epoch=this.effectEpoch;
     const ok = await this.requestReward('skip_level');
-    if (!this.alive) return;
+    if (!this.alive||epoch!==this.effectEpoch) return;
     if (ok) {
-      analytics.event('level_skip', { level_id: this.idx + 1 });
+      analytics.event('level_skip', { content_version: CONTENT_VERSION, level_id: this.idx + 1 });
+      if(!this.previewContent){
       save.unlocked = Math.max(save.unlocked, Math.min(this.idx + 1, LEVELS.length - 1));
       persist();
-      if (this.idx + 1 < LEVELS.length) this.transitionToStage(this.idx + 1);
+      }
+      if (this.idx + 1 < LEVELS.length+(this.previewContent?UPCOMING_LEVELS.length:0)) this.transitionToStage(this.idx + 1);
       else this.scene.start('Menu');
     } else {
       this.showAdFailure(() => void this.skipWithAd(fromPanel), () => {
@@ -1234,10 +1379,11 @@ export class GameScene extends Phaser.Scene {
 
   private async goNext(i: number): Promise<void> {
     if (this.state === 'break') return;
+    const epoch=this.effectEpoch;
     this.hidePanel();
     this.state = 'break';
-    await platform.commercialBreak(() => this.adStart(), () => this.adEnd(), 'level_clear');
-    if (!this.alive) return;
+    await platform.commercialBreak(() => this.adStart(), () => this.adEnd(), 'level_clear', this.idx + 1);
+    if (!this.alive||epoch!==this.effectEpoch) return;
     this.transitionToStage(i);
   }
 
@@ -1245,6 +1391,7 @@ export class GameScene extends Phaser.Scene {
     this.deaths = 0; this.tombsMade = 0;
     this.tomb.fill(0); this.tombOrder = [];
     this.tombSprites.forEach((s) => s.destroy()); this.tombSprites.clear();
+    this.reveal.fill(0);this.peeked=false;this.peekGraphics?.destroy();this.peekGraphics=undefined;this.offersDismissed=false;
     this.deathText.setText(`${t('deaths')}: 0`);
     this.world.won = false;
     await this.restart();
@@ -1267,7 +1414,7 @@ export class GameScene extends Phaser.Scene {
     platform.gameplayStop();
     this.showPanel(t('paused'), [], [
       { label: t('resume'), color: COL.green, fn: () => void this.resume() },
-      { label: t('restart'), color: COL.yellow, fn: () => { this.resumeMode = false; void this.restart(); } },
+      { label: t('restart'), color: COL.yellow, fn: () => { this.resumeMode = false; void this.replay(); } },
       { label: t('menu'), color: COL.cyan, fn: () => this.toMenu() },
       ...(platform.native ? [{ label: t('privacySettings'), color: COL.mint, fn: () => this.showPrivacy() }] : []),
     ]);
@@ -1290,6 +1437,27 @@ export class GameScene extends Phaser.Scene {
   private showShop(): void {
     // Reuse the illustrated product UI from home over the paused scene.
     showRemoveAds(this);
+  }
+
+  /** Refresh UI while leaving the simulation, deaths, tombstones and timer intact. */
+  private refreshLanguage(previous: Lang): void {
+    const replacements = new Map(TEXT_KEYS.map(key => [t(key, previous), t(key)]));
+    const visit = (objects: Phaser.GameObjects.GameObject[]) => {
+      for (const object of objects) {
+        if (object === this.panel) continue;
+        if (object instanceof Phaser.GameObjects.Text) {
+          object.setFontFamily(fontStack(lang, (object.getData('text-role') || 'info') as TextRole));
+          object.setText(replacements.get(object.text) ?? object.text);
+        } else if (object instanceof Phaser.GameObjects.Container) visit(object.list);
+      }
+    };
+    visit(this.children.list);
+    (this.children.getByName('hud-level-title') as Phaser.GameObjects.Text).setText(`${this.idx + 1}  ${this.meta.name[lang]}`);
+    this.deathText.setText(`${t('deaths')}: ${this.deaths}`);
+    this.peekBtn.setLabel(t('peekAd')); addRewardedAdIcon(this, this.peekBtn, 480);
+    this.skipBtn.setLabel(t('skipAd')); addRewardedAdIcon(this, this.skipBtn, 480);
+    this.events.emit('language-changed');
+    this.state = 'play'; this.pause();
   }
 
   private showPrivacy(message = ''): void {
@@ -1362,7 +1530,10 @@ export class GameScene extends Phaser.Scene {
     c.add(heading);
     if (title === t('paused')) {
       const settings = iconButton(this, W / 2 + width / 2 - 38 * unit, heading.y, drawSettingsIcon,
-        () => showSettings(this, () => drawSoundIcon(this.muteIcon, audio.muted)));
+        () => {
+          const previous = lang;
+          showSettings(this, () => drawSoundIcon(this.muteIcon, audio.muted), () => this.refreshLanguage(previous));
+        });
       settings.setScale(0.75 * unit).setName('pause-settings');
       c.add(settings);
       const shop = removeAdsButton(this, W / 2 - width / 2 + 42 * unit, heading.y, 64 * unit, () => this.showShop());
@@ -1373,7 +1544,8 @@ export class GameScene extends Phaser.Scene {
     y += buttonMargin;
     for (const b of buttons) {
       const btn = button(this, W / 2, y + buttonHeight / 2, buttonWidth, buttonHeight, b.label, b.fn, b.color, (compact ? 16 : 24) * unit, b.primary);
-      if (b.ad || b.video) addVideoIcon(this, btn, buttonWidth);
+      if (b.ad) addRewardedAdIcon(this, btn, buttonWidth);
+      else if (b.video) addVideoIcon(this, btn, buttonWidth);
       c.add(btn);
       y += buttonHeight + gap;
     }

@@ -1,0 +1,195 @@
+{
+  "id": 58,
+  "name": {
+    "en": "Clockwork Bridge",
+    "ko": "시계 다리",
+    "ja": "時計仕掛け 3",
+    "zh": "时钟机关 3",
+    "zh-TW": "時鐘機關 3",
+    "id": "Mesin Jam 3",
+    "ms": "Jentera Jam 3",
+    "cs": "Hodinový stroj 3",
+    "de": "Uhrwerk 3",
+    "es": "Mecanismo 3",
+    "fr": "Mécanique 3",
+    "it": "Ingranaggi 3",
+    "pl": "Mechanizm zegara 3",
+    "pt": "Engrenagens 3",
+    "vi": "Bộ máy đồng hồ 3",
+    "tr": "Saat Mekanizması 3",
+    "ru": "Часовой механизм 3",
+    "th": "กลไกนาฬิกา 3",
+    "hi": "घड़ी का तंत्र 3"
+  },
+  "rows": [
+    "################################",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..P...........L.K^..........E.#",
+    "######.........#DDD........#####",
+    "#.......L.............LK.......#",
+    "#.......#FF...........#FF......#",
+    "#..............................#",
+    "#..............................#"
+  ],
+  "zones": [],
+  "route": [
+    [
+      9,
+      14
+    ],
+    [
+      17,
+      12
+    ],
+    [
+      23,
+      14
+    ],
+    [
+      29,
+      12
+    ]
+  ],
+  "tombs": 2,
+  "schemaVersion": 1,
+  "noTombCells": [
+    [
+      5,
+      12
+    ],
+    [
+      4,
+      12
+    ],
+    [
+      10,
+      14
+    ],
+    [
+      9,
+      14
+    ],
+    [
+      15,
+      12
+    ],
+    [
+      16,
+      12
+    ],
+    [
+      18,
+      12
+    ],
+    [
+      17,
+      12
+    ],
+    [
+      24,
+      14
+    ],
+    [
+      23,
+      14
+    ],
+    [
+      27,
+      12
+    ],
+    [
+      28,
+      12
+    ]
+  ],
+  "design": {
+    "structure": "broken-bridge",
+    "chapter": 12,
+    "lesson": "twist",
+    "spatialProfile": "return-spur",
+    "decision": "Change jump height at every gap.",
+    "signature": {
+      "route": "broken-bridge",
+      "primaryMechanic": "blinking-floor",
+      "secondaryMechanics": [
+        "laser"
+      ],
+      "trick": "Two independent timers govern the crossing",
+      "decision": "Change jump height at every gap. Match takeoff to both the beam and the landing",
+      "retryChange": "Wait before entering the timed crossing; Change jump height at every gap."
+    }
+  },
+  "bindings": [
+    {
+      "id": "key-0",
+      "type": "key",
+      "cell": [
+        17,
+        12
+      ]
+    },
+    {
+      "id": "key-1",
+      "type": "key",
+      "cell": [
+        23,
+        14
+      ]
+    }
+  ],
+  "lasers": [
+    {
+      "id": "beam-0",
+      "cells": [
+        [
+          15,
+          12
+        ]
+      ],
+      "periodTicks": 180,
+      "safeTicks": 110,
+      "warningTicks": 30,
+      "phaseOffsetTicks": 0,
+      "initiallyEnabled": true
+    },
+    {
+      "id": "beam-1",
+      "cells": [
+        [
+          8,
+          14
+        ]
+      ],
+      "periodTicks": 180,
+      "safeTicks": 110,
+      "warningTicks": 30,
+      "phaseOffsetTicks": 90,
+      "initiallyEnabled": true
+    },
+    {
+      "id": "beam-2",
+      "cells": [
+        [
+          22,
+          14
+        ]
+      ],
+      "periodTicks": 180,
+      "safeTicks": 110,
+      "warningTicks": 30,
+      "phaseOffsetTicks": 0,
+      "initiallyEnabled": true
+    }
+  ],
+  "triggers": []
+}

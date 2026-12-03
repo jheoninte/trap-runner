@@ -1,0 +1,144 @@
+{
+  "id": 88,
+  "name": {
+    "en": "Missing Passage",
+    "ko": "사라진 길목",
+    "ja": "偽りの地平線 3",
+    "zh": "虚假地平线 3",
+    "zh-TW": "虛假地平線 3",
+    "id": "Cakrawala Palsu 3",
+    "ms": "Ufuk Palsu 3",
+    "cs": "Falešné obzory 3",
+    "de": "Falsche Horizonte 3",
+    "es": "Falsos horizontes 3",
+    "fr": "Faux horizons 3",
+    "it": "Falsi orizzonti 3",
+    "pl": "Fałszywe horyzonty 3",
+    "pt": "Falsos horizontes 3",
+    "vi": "Chân trời giả 3",
+    "tr": "Sahte Ufuklar 3",
+    "ru": "Ложные горизонты 3",
+    "th": "ขอบฟ้าลวง 3",
+    "hi": "झूठे क्षितिज 3"
+  },
+  "rows": [
+    "################################",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..P...........................#",
+    "######.......................E.#",
+    "#..........................#####",
+    "#................K.....K.......#",
+    "#.......##N....###H...##N......#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#.....###......................#"
+  ],
+  "zones": [],
+  "route": [
+    [
+      9,
+      12
+    ],
+    [
+      17,
+      12
+    ],
+    [
+      23,
+      12
+    ],
+    [
+      29,
+      10
+    ]
+  ],
+  "tombs": 2,
+  "schemaVersion": 1,
+  "noTombCells": [
+    [
+      5,
+      9
+    ],
+    [
+      4,
+      9
+    ],
+    [
+      10,
+      12
+    ],
+    [
+      9,
+      12
+    ],
+    [
+      18,
+      12
+    ],
+    [
+      17,
+      12
+    ],
+    [
+      24,
+      12
+    ],
+    [
+      23,
+      12
+    ],
+    [
+      27,
+      10
+    ],
+    [
+      28,
+      10
+    ]
+  ],
+  "design": {
+    "structure": "sunken-causeway",
+    "chapter": 18,
+    "lesson": "twist",
+    "spatialProfile": "return-spur",
+    "decision": "Keep a reserve of horizontal speed for the final climb.",
+    "signature": {
+      "route": "sunken-causeway",
+      "primaryMechanic": "ghost-floor",
+      "secondaryMechanics": [
+        "hidden-spikes"
+      ],
+      "trick": "An apparent edge does not support weight",
+      "decision": "Keep a reserve of horizontal speed for the final climb. Use revealed geometry rather than the silhouette",
+      "retryChange": "Take off before the false edge; Keep a reserve of horizontal speed for the final climb."
+    }
+  },
+  "bindings": [
+    {
+      "id": "key-0",
+      "type": "key",
+      "cell": [
+        17,
+        12
+      ]
+    },
+    {
+      "id": "key-1",
+      "type": "key",
+      "cell": [
+        23,
+        12
+      ]
+    }
+  ],
+  "lasers": [],
+  "triggers": []
+}

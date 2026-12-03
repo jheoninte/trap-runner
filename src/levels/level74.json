@@ -1,0 +1,184 @@
+{
+  "id": 74,
+  "name": {
+    "en": "The Returning Door",
+    "ko": "되돌아온 문",
+    "ja": "逃げる線路 4",
+    "zh": "逃跑轨道 4",
+    "zh-TW": "逃跑軌道 4",
+    "id": "Rel Pelarian 4",
+    "ms": "Landasan Lari 4",
+    "cs": "Prchající koleje 4",
+    "de": "Flüchtende Gleise 4",
+    "es": "Raíles en fuga 4",
+    "fr": "Rails en fuite 4",
+    "it": "Binari in fuga 4",
+    "pl": "Uciekające tory 4",
+    "pt": "Trilhos em fuga 4",
+    "vi": "Đường ray bỏ chạy 4",
+    "tr": "Kaçan Raylar 4",
+    "ru": "Бегущие рельсы 4",
+    "th": "รางหลบหนี 4",
+    "hi": "भागती पटरियाँ 4"
+  },
+  "rows": [
+    "################################",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#.....r.....R..................#",
+    "#...####...<<<....>>>>.........#",
+    "#.......................K......#",
+    "#.....................<<<<<....#",
+    "#.................S............#",
+    "#..............>>>>............#",
+    "#..P....<<<....................#",
+    "######.........................#",
+    "#..............................#"
+  ],
+  "zones": [],
+  "route": [
+    [
+      9,
+      14
+    ],
+    [
+      17,
+      13
+    ],
+    [
+      24,
+      11
+    ],
+    [
+      20,
+      9
+    ],
+    [
+      12,
+      9
+    ],
+    [
+      6,
+      9
+    ]
+  ],
+  "tombs": 2,
+  "schemaVersion": 1,
+  "noTombCells": [
+    [
+      5,
+      15
+    ],
+    [
+      4,
+      15
+    ],
+    [
+      8,
+      14
+    ],
+    [
+      9,
+      14
+    ],
+    [
+      10,
+      14
+    ],
+    [
+      9,
+      14
+    ],
+    [
+      15,
+      13
+    ],
+    [
+      16,
+      13
+    ],
+    [
+      18,
+      13
+    ],
+    [
+      17,
+      13
+    ],
+    [
+      22,
+      11
+    ],
+    [
+      23,
+      11
+    ],
+    [
+      22,
+      11
+    ],
+    [
+      23,
+      11
+    ],
+    [
+      21,
+      9
+    ],
+    [
+      20,
+      9
+    ],
+    [
+      18,
+      9
+    ],
+    [
+      19,
+      9
+    ],
+    [
+      11,
+      9
+    ],
+    [
+      12,
+      9
+    ]
+  ],
+  "design": {
+    "structure": "long-zigzag",
+    "chapter": 15,
+    "lesson": "combine",
+    "spatialProfile": "split-level",
+    "decision": "A full-width lower run becomes a return journey.",
+    "signature": {
+      "route": "long-zigzag",
+      "primaryMechanic": "fleeing-exit",
+      "secondaryMechanics": [
+        "belt"
+      ],
+      "trick": "The goal moves to a new platform",
+      "decision": "A full-width lower run becomes a return journey. Follow the destination rather than the old doorway",
+      "retryChange": "Turn toward the final settling point; A full-width lower run becomes a return journey."
+    }
+  },
+  "bindings": [
+    {
+      "id": "key-0",
+      "type": "key",
+      "cell": [
+        24,
+        11
+      ]
+    }
+  ],
+  "lasers": [],
+  "triggers": []
+}

@@ -1,5 +1,5 @@
 // Levels are plain data: one JSON file per level in src/levels/ (ASCII grid + zones + solver route + texts).
-// To add a level: drop in levelNN.json, import it below and append it to RAW. Then run `npm run solve`.
+// Pack registration and activation: docs/campaign/UPDATE_WORKFLOW.md. Keep existing IDs stable.
 //
 // Grid legend (32 x 18):  # solid  F crumbling  N ghost (looks solid)  H hidden block  D blinking  X falling ceiling
 //   ^ / v floor / ceiling spike  S / s hidden floor / ceiling spike  M patrol saw  P start  E exit
@@ -8,6 +8,10 @@
 import type { LevelDef } from './sim';
 import { LANGS, type Lang } from './langs';
 import { traditionalLevels } from './zhTW';
+import extraLevelNames from './locales/levels.json';
+import { EXPANSION } from './levels/expansion';
+import updatePack from './updates/afterhours.json';
+import manifest from './content-manifest.json';
 
 import l01 from './levels/level01.json';
 import l02 from './levels/level02.json';
@@ -51,25 +55,47 @@ interface RawLevel {
   zones: { type: string; c0: number; r0: number; c1: number; r1: number }[];
   route: number[][];
   tombs?: number;
+  schemaVersion?: LevelDef['schemaVersion'];
+  bindings?: LevelDef['bindings'];
+  lasers?: LevelDef['lasers'];
+  signals?: LevelDef['signals'];
+  triggers?: LevelDef['triggers'];
+  noTombCells?: LevelDef['noTombCells'];
+  previewAnnotations?: LevelDef['previewAnnotations'];
 }
 
 const RAW: RawLevel[] = [
   l01, l02, l03, l04, l05, l06, l07, l08, l09, l10,
   l11, l12, l13, l14, l15, l16, l17, l18, l19, l20,
+  ...(EXPANSION as unknown as RawLevel[]),
 ];
 
 function texts(id: number, field: 'name' | 'hint', src: Record<string, string>): Record<Lang, string> {
   const out = {} as Record<Lang, string>;
-  for (const l of LANGS) out[l] = src[l] ?? src.en ?? (field === 'name' ? `Level ${id}` : ''); // never show an undefined string
-  out['zh-TW'] = field === 'name' ? traditionalLevels[id - 1] : (src['zh-TW'] ?? '');
+  for (const l of LANGS) {
+    const translated = field === 'name' && l in extraLevelNames ? extraLevelNames[l as keyof typeof extraLevelNames][id - 1] : undefined;
+    out[l] = translated ?? src[l] ?? src.en ?? (field === 'name' ? `Level ${id}` : '');
+  }
+  out['zh-TW'] = field === 'name' ? (traditionalLevels[id - 1] ?? src['zh-TW'] ?? src.en ?? `Level ${id}`) : (src['zh-TW'] ?? '');
   return out;
 }
 
-export const LEVELS: LevelMeta[] = RAW.map((r) => ({
+function toMeta(r:RawLevel):LevelMeta { return {
   id: r.id,
   name: texts(r.id, 'name', r.name),
   hint: texts(r.id, 'hint', r.hint ?? {}),
-  def: { rows: r.rows, zones: r.zones as LevelDef['zones'] },
+  def: { rows: r.rows, zones: r.zones as LevelDef['zones'],
+    ...(r.schemaVersion===undefined?{}:{schemaVersion:r.schemaVersion,bindings:r.bindings,lasers:r.lasers,signals:r.signals,triggers:r.triggers,noTombCells:r.noTombCells,previewAnnotations:r.previewAnnotations}) },
   route: r.route as [number, number][],
   tombs: r.tombs ?? 3,
-}));
+}; }
+const packs:Record<string,RawLevel[]>={launch:RAW,afterhours:updatePack.levels as unknown as RawLevel[]};
+if(manifest.schemaVersion!==1)throw Error('Unsupported content manifest');
+if(new Set(manifest.activePacks).size!==manifest.activePacks.length)throw Error('Duplicate active pack');
+for(const id of manifest.activePacks)if(!packs[id]||manifest.packs.find(p=>p.id===id)?.status!=='ready')throw Error(`Content pack ${id} is not ready`);
+export const LEVELS: LevelMeta[] = manifest.activePacks.flatMap(id=>packs[id]).map(toMeta);
+if(LEVELS.length!==manifest.expectedActiveLevels||LEVELS.some((level,i)=>level.id!==i+1))throw Error('Active campaign IDs/count do not match manifest');
+/** Prepared content stays outside launch unlocks and is accessible only to explicit dev review. */
+export const UPCOMING_LEVELS: LevelMeta[] = manifest.packs.filter(p=>!manifest.activePacks.includes(p.id)).flatMap(p=>{if(!packs[p.id])throw Error(`Unknown pack ${p.id}`);return packs[p.id];}).map(toMeta);
+export const CONTENT_VERSION=manifest.contentVersion;
+export const UPDATE_PACK={id:updatePack.id,version:updatePack.contentVersion,status:manifest.packs.find(p=>p.id===updatePack.id)?.status??'preview',levels:packs.afterhours.map(toMeta)};

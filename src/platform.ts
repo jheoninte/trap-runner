@@ -28,10 +28,12 @@ export const platform = {
   loadingFinished(): void { /* Native startup is managed by Capacitor. */ },
   gameplayStart(): void { /* Retained lifecycle boundary for the game scenes. */ },
   gameplayStop(): void { /* Retained lifecycle boundary for the game scenes. */ },
-  levelCleared(): void { if (isIOS) nativeAds.levelCleared(); },
-  async commercialBreak(onStart: () => void, onEnd: () => void, placement = 'other'): Promise<void> {
+  async appOpenBreak(onStart: () => void, onEnd: () => void, isLoading: () => boolean): Promise<void> {
+    if (isIOS) await nativeAds.appOpen(onStart, onEnd, isLoading);
+  },
+  async commercialBreak(onStart: () => void, onEnd: () => void, placement = 'other', completedLevel = 0): Promise<void> {
     if (isIOS) {
-      if (placement === 'level_clear') await nativeAds.interstitial(onStart, onEnd);
+      if (placement === 'level_clear') await nativeAds.interstitial(completedLevel, onStart, onEnd);
     }
   },
   async rewardedBreak(onStart: () => void, onEnd: () => void, placement: RewardPlacement): Promise<boolean> {

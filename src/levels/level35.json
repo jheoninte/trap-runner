@@ -1,0 +1,188 @@
+{
+  "id": 35,
+  "name": {
+    "en": "Stairway to Stars",
+    "ko": "별을 향한 계단",
+    "ja": "空への階段 5",
+    "zh": "天空阶梯 5",
+    "zh-TW": "天空階梯 5",
+    "id": "Menuju Langit 5",
+    "ms": "Menuju Langit 5",
+    "cs": "Vzhůru k nebi 5",
+    "de": "Himmelwärts 5",
+    "es": "Hacia el cielo 5",
+    "fr": "Vers le ciel 5",
+    "it": "Verso il cielo 5",
+    "pl": "Ku niebu 5",
+    "pt": "Rumo ao céu 5",
+    "vi": "Lên trời cao 5",
+    "tr": "Gökyüzüne 5",
+    "ru": "Ввысь 5",
+    "th": "สู่ท้องฟ้า 5",
+    "hi": "आकाश की ओर 5"
+  },
+  "rows": [
+    "################################",
+    "#..............................#",
+    "#..............................#",
+    "#.....E........................#",
+    "#...#####......................#",
+    "#..............................#",
+    "#...........####...............#",
+    "#..............................#",
+    "#...................####.......#",
+    "#..........................K...#",
+    "#........................####..#",
+    "#....................S.........#",
+    "#................#####.........#",
+    "#..............................#",
+    "#.......####...................#",
+    "#..P...........................#",
+    "######.........................#",
+    "#..............................#"
+  ],
+  "zones": [],
+  "route": [
+    [
+      10,
+      13
+    ],
+    [
+      19,
+      11
+    ],
+    [
+      27,
+      9
+    ],
+    [
+      22,
+      7
+    ],
+    [
+      14,
+      5
+    ],
+    [
+      6,
+      3
+    ]
+  ],
+  "tombs": 2,
+  "schemaVersion": 1,
+  "noTombCells": [
+    [
+      5,
+      15
+    ],
+    [
+      4,
+      15
+    ],
+    [
+      8,
+      13
+    ],
+    [
+      9,
+      13
+    ],
+    [
+      11,
+      13
+    ],
+    [
+      10,
+      13
+    ],
+    [
+      17,
+      11
+    ],
+    [
+      18,
+      11
+    ],
+    [
+      21,
+      11
+    ],
+    [
+      20,
+      11
+    ],
+    [
+      25,
+      9
+    ],
+    [
+      26,
+      9
+    ],
+    [
+      25,
+      9
+    ],
+    [
+      26,
+      9
+    ],
+    [
+      23,
+      7
+    ],
+    [
+      22,
+      7
+    ],
+    [
+      20,
+      7
+    ],
+    [
+      21,
+      7
+    ],
+    [
+      15,
+      5
+    ],
+    [
+      14,
+      5
+    ],
+    [
+      12,
+      5
+    ],
+    [
+      13,
+      5
+    ],
+    [
+      8,
+      3
+    ],
+    [
+      7,
+      3
+    ]
+  ],
+  "design": {
+    "structure": "double-back",
+    "chapter": 7,
+    "lesson": "master",
+    "spatialProfile": "offset-ledges",
+    "decision": "Reverse direction while keeping height over the lower path.",
+    "signature": {
+      "route": "double-back",
+      "primaryMechanic": "vertical-route",
+      "secondaryMechanics": [
+        "spikes"
+      ],
+      "trick": "The route changes elevation and direction",
+      "decision": "Reverse direction while keeping height over the lower path. Choose takeoff and landing height",
+      "retryChange": "Turn before the last platform ends; Reverse direction while keeping height over the lower path."
+    }
+  }
+}

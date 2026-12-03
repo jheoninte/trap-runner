@@ -11,6 +11,7 @@ export interface SaveData {
   controlsIntroduced?: boolean;
   lang?: Lang;
   analyticsConsent?: boolean;
+  lastAdExposureAt?: number;        // persisted at presentation and close; all fullscreen formats
 }
 
 const KEY = 'neon-trickster.v1';

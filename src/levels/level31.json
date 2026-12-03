@@ -1,0 +1,132 @@
+{
+  "id": 31,
+  "name": {
+    "en": "Summit Breather",
+    "ko": "정상에서 숨 고르기",
+    "ja": "空への階段 1",
+    "zh": "天空阶梯 1",
+    "zh-TW": "天空階梯 1",
+    "id": "Menuju Langit 1",
+    "ms": "Menuju Langit 1",
+    "cs": "Vzhůru k nebi 1",
+    "de": "Himmelwärts 1",
+    "es": "Hacia el cielo 1",
+    "fr": "Vers le ciel 1",
+    "it": "Verso il cielo 1",
+    "pl": "Ku niebu 1",
+    "pt": "Rumo ao céu 1",
+    "vi": "Lên trời cao 1",
+    "tr": "Gökyüzüne 1",
+    "ru": "Ввысь 1",
+    "th": "สู่ท้องฟ้า 1",
+    "hi": "आकाश की ओर 1"
+  },
+  "rows": [
+    "################################",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............K...............#",
+    "#............#####.............#",
+    "#..............................#",
+    "#......###..........###........#",
+    "#..P........................E..#",
+    "######....................######",
+    "#..............................#"
+  ],
+  "zones": [],
+  "route": [
+    [
+      8,
+      13
+    ],
+    [
+      15,
+      11
+    ],
+    [
+      21,
+      13
+    ],
+    [
+      28,
+      15
+    ]
+  ],
+  "tombs": 2,
+  "schemaVersion": 1,
+  "noTombCells": [
+    [
+      5,
+      15
+    ],
+    [
+      4,
+      15
+    ],
+    [
+      7,
+      13
+    ],
+    [
+      8,
+      13
+    ],
+    [
+      9,
+      13
+    ],
+    [
+      8,
+      13
+    ],
+    [
+      13,
+      11
+    ],
+    [
+      14,
+      11
+    ],
+    [
+      17,
+      11
+    ],
+    [
+      16,
+      11
+    ],
+    [
+      22,
+      13
+    ],
+    [
+      21,
+      13
+    ]
+  ],
+  "design": {
+    "structure": "ridge",
+    "chapter": 7,
+    "lesson": "introduce",
+    "spatialProfile": "offset-ledges",
+    "decision": "Switch from climbing to controlled falling at the summit.",
+    "signature": {
+      "route": "ridge",
+      "primaryMechanic": "vertical-route",
+      "secondaryMechanics": [
+        "spikes"
+      ],
+      "trick": "The route changes elevation and direction",
+      "decision": "Switch from climbing to controlled falling at the summit. Choose takeoff and landing height",
+      "retryChange": "Turn before the last platform ends; Switch from climbing to controlled falling at the summit."
+    }
+  }
+}

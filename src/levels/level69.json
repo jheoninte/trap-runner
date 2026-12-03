@@ -1,0 +1,167 @@
+{
+  "id": 69,
+  "name": {
+    "en": "Neon U-Turn",
+    "ko": "네온 유턴",
+    "ja": "ネオン飛行 4",
+    "zh": "霓虹飞行 4",
+    "zh-TW": "霓虹飛行 4",
+    "id": "Terbang Neon 4",
+    "ms": "Penerbangan Neon 4",
+    "cs": "Neonový let 4",
+    "de": "Neonflug 4",
+    "es": "Vuelo neón 4",
+    "fr": "Vol néon 4",
+    "it": "Volo al neon 4",
+    "pl": "Neonowy lot 4",
+    "pt": "Voo neon 4",
+    "vi": "Chuyến bay neon 4",
+    "tr": "Neon Uçuş 4",
+    "ru": "Неоновый полёт 4",
+    "th": "บินนีออน 4",
+    "hi": "नियॉन उड़ान 4"
+  },
+  "rows": [
+    "################################",
+    "#..............................#",
+    "#..............................#",
+    "#...............L..............#",
+    "#.......E.....###..............#",
+    "#.....#####.............K..S...#",
+    "#....................#######...#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..........###BB...............#",
+    "#..............................#",
+    "#..............................#",
+    "#........###...................#",
+    "#...P..........................#",
+    "#.###BB........................#",
+    "#..............................#"
+  ],
+  "zones": [],
+  "route": [
+    [
+      13,
+      10
+    ],
+    [
+      24,
+      5
+    ],
+    [
+      15,
+      3
+    ],
+    [
+      8,
+      4
+    ]
+  ],
+  "tombs": 2,
+  "schemaVersion": 1,
+  "noTombCells": [
+    [
+      6,
+      15
+    ],
+    [
+      5,
+      15
+    ],
+    [
+      11,
+      10
+    ],
+    [
+      12,
+      10
+    ],
+    [
+      15,
+      10
+    ],
+    [
+      14,
+      10
+    ],
+    [
+      21,
+      5
+    ],
+    [
+      22,
+      5
+    ],
+    [
+      21,
+      5
+    ],
+    [
+      22,
+      5
+    ],
+    [
+      16,
+      3
+    ],
+    [
+      15,
+      3
+    ],
+    [
+      14,
+      3
+    ],
+    [
+      15,
+      3
+    ]
+  ],
+  "design": {
+    "structure": "spring-return",
+    "chapter": 14,
+    "lesson": "combine",
+    "spatialProfile": "split-level",
+    "decision": "Turn in the air after the second launch.",
+    "signature": {
+      "route": "spring-return",
+      "primaryMechanic": "spring",
+      "secondaryMechanics": [
+        "laser"
+      ],
+      "trick": "A safe launch also needs a safe arrival phase",
+      "decision": "Turn in the air after the second launch. Read the landing before using the spring",
+      "retryChange": "Choose a later launch moment; Turn in the air after the second launch."
+    }
+  },
+  "bindings": [
+    {
+      "id": "key-0",
+      "type": "key",
+      "cell": [
+        24,
+        5
+      ]
+    }
+  ],
+  "lasers": [
+    {
+      "id": "beam-0",
+      "cells": [
+        [
+          16,
+          3
+        ]
+      ],
+      "periodTicks": 180,
+      "safeTicks": 110,
+      "warningTicks": 30,
+      "phaseOffsetTicks": 0,
+      "initiallyEnabled": true
+    }
+  ],
+  "triggers": []
+}

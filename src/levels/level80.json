@@ -1,0 +1,120 @@
+{
+  "id": 80,
+  "name": {
+    "en": "Gravity Crown",
+    "ko": "중력의 왕관",
+    "ja": "重力の庭 5",
+    "zh": "重力花园 5",
+    "zh-TW": "重力花園 5",
+    "id": "Taman Gravitasi 5",
+    "ms": "Taman Graviti 5",
+    "cs": "Zahrada gravitace 5",
+    "de": "Schwerkraftgarten 5",
+    "es": "Jardín de gravedad 5",
+    "fr": "Jardin de gravité 5",
+    "it": "Giardino gravitazionale 5",
+    "pl": "Ogród grawitacji 5",
+    "pt": "Jardim da gravidade 5",
+    "vi": "Vườn trọng lực 5",
+    "tr": "Yerçekimi Bahçesi 5",
+    "ru": "Сад гравитации 5",
+    "th": "สวนแรงโน้มถ่วง 5",
+    "hi": "गुरुत्व का बगीचा 5"
+  },
+  "rows": [
+    "################################",
+    "#..............................#",
+    "#..............................#",
+    "#......##################......#",
+    "#.........K.........K..........#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............#...............#",
+    "#..............#...............#",
+    "#..............#...............#",
+    "#..............#...............#",
+    "#.P............#.........S..E..#",
+    "################################",
+    "#..............................#"
+  ],
+  "zones": [
+    {
+      "type": "g",
+      "c0": 8,
+      "r0": 3,
+      "r1": 16,
+      "c1": 22
+    }
+  ],
+  "route": [
+    [
+      6,
+      15
+    ],
+    [
+      10,
+      4
+    ],
+    [
+      20,
+      4
+    ],
+    [
+      24,
+      13
+    ],
+    [
+      28,
+      15
+    ]
+  ],
+  "tombs": 2,
+  "schemaVersion": 1,
+  "noTombCells": [
+    [
+      6,
+      15
+    ],
+    [
+      5,
+      15
+    ],
+    [
+      8,
+      2
+    ],
+    [
+      9,
+      2
+    ],
+    [
+      22,
+      2
+    ],
+    [
+      21,
+      2
+    ]
+  ],
+  "design": {
+    "structure": "gravity-crown",
+    "chapter": 16,
+    "lesson": "master",
+    "spatialProfile": "split-level",
+    "decision": "Use a long inverted route to bypass ground obstacles.",
+    "signature": {
+      "route": "gravity-crown",
+      "primaryMechanic": "gravity",
+      "secondaryMechanics": [
+        "keys"
+      ],
+      "trick": "The ceiling becomes the route",
+      "decision": "Use a long inverted route to bypass ground obstacles. Collect both ceiling objectives before leaving the field",
+      "retryChange": "Move back for the near ceiling key; Use a long inverted route to bypass ground obstacles."
+    }
+  }
+}

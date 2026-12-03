@@ -1,0 +1,120 @@
+{
+  "id": 21,
+  "name": {
+    "en": "First Launch",
+    "ko": "첫 도약",
+    "ja": "ばねの洞窟 1",
+    "zh": "弹簧洞穴 1",
+    "zh-TW": "彈簧洞穴 1",
+    "id": "Gua Pegas 1",
+    "ms": "Gua Spring 1",
+    "cs": "Pružinové jeskyně 1",
+    "de": "Federhöhlen 1",
+    "es": "Cuevas elásticas 1",
+    "fr": "Grottes à ressorts 1",
+    "it": "Caverne a molla 1",
+    "pl": "Jaskinie sprężyn 1",
+    "pt": "Cavernas de molas 1",
+    "vi": "Hang lò xo 1",
+    "tr": "Yaylı Mağaralar 1",
+    "ru": "Пружинные пещеры 1",
+    "th": "ถ้ำสปริง 1",
+    "hi": "स्प्रिंग गुफाएँ 1"
+  },
+  "rows": [
+    "################################",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..........................E...#",
+    "#........................#####.#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#.......#####....###BB.........#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..P...........................#",
+    "####BB.........................#",
+    "#..............................#"
+  ],
+  "zones": [],
+  "route": [
+    [
+      10,
+      10
+    ],
+    [
+      19,
+      10
+    ],
+    [
+      27,
+      5
+    ]
+  ],
+  "tombs": 2,
+  "schemaVersion": 1,
+  "noTombCells": [
+    [
+      5,
+      15
+    ],
+    [
+      4,
+      15
+    ],
+    [
+      8,
+      10
+    ],
+    [
+      9,
+      10
+    ],
+    [
+      12,
+      10
+    ],
+    [
+      11,
+      10
+    ],
+    [
+      21,
+      10
+    ],
+    [
+      20,
+      10
+    ],
+    [
+      25,
+      5
+    ],
+    [
+      26,
+      5
+    ]
+  ],
+  "design": {
+    "structure": "spring-viaduct",
+    "chapter": 5,
+    "lesson": "introduce",
+    "spatialProfile": "wide-landings",
+    "decision": "Steer an automatic spring arc onto the next landing.",
+    "signature": {
+      "route": "spring-viaduct",
+      "primaryMechanic": "spring",
+      "secondaryMechanics": [
+        "spikes"
+      ],
+      "trick": "Automatic full-height launch",
+      "decision": "Steer an automatic spring arc onto the next landing. Steer the arc onto the landing",
+      "retryChange": "Release horizontal input before landing; Steer an automatic spring arc onto the next landing."
+    }
+  }
+}

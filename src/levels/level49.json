@@ -1,0 +1,213 @@
+{
+  "id": 49,
+  "name": {
+    "en": "Returning Beam",
+    "ko": "돌아오는 광선",
+    "ja": "レーザーのリズム 4",
+    "zh": "激光节奏 4",
+    "zh-TW": "雷射節奏 4",
+    "id": "Irama Laser 4",
+    "ms": "Irama Laser 4",
+    "cs": "Laserový rytmus 4",
+    "de": "Lasertakt 4",
+    "es": "Ritmo láser 4",
+    "fr": "Rythme laser 4",
+    "it": "Ritmo laser 4",
+    "pl": "Laserowy rytm 4",
+    "pt": "Ritmo laser 4",
+    "vi": "Nhịp laser 4",
+    "tr": "Lazer Ritmi 4",
+    "ru": "Лазерный ритм 4",
+    "th": "จังหวะเลเซอร์ 4",
+    "hi": "लेज़र की लय 4"
+  },
+  "rows": [
+    "################################",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..P...........................#",
+    "######.........................#",
+    "#.............E................#",
+    "#..........L####...............#",
+    "#.......####..........L........#",
+    "#..................####........#",
+    "#................KL............#",
+    "#..............####............#",
+    "#...........................L..#",
+    "#......................BB####..#",
+    "#..............................#",
+    "#..............................#"
+  ],
+  "zones": [],
+  "route": [
+    [
+      10,
+      9
+    ],
+    [
+      17,
+      12
+    ],
+    [
+      25,
+      14
+    ],
+    [
+      21,
+      10
+    ],
+    [
+      14,
+      8
+    ]
+  ],
+  "tombs": 2,
+  "schemaVersion": 1,
+  "noTombCells": [
+    [
+      5,
+      6
+    ],
+    [
+      4,
+      6
+    ],
+    [
+      11,
+      9
+    ],
+    [
+      10,
+      9
+    ],
+    [
+      18,
+      12
+    ],
+    [
+      17,
+      12
+    ],
+    [
+      23,
+      14
+    ],
+    [
+      24,
+      14
+    ],
+    [
+      22,
+      10
+    ],
+    [
+      21,
+      10
+    ],
+    [
+      19,
+      10
+    ],
+    [
+      20,
+      10
+    ],
+    [
+      15,
+      8
+    ],
+    [
+      14,
+      8
+    ]
+  ],
+  "design": {
+    "structure": "horseshoe",
+    "chapter": 10,
+    "lesson": "combine",
+    "spatialProfile": "wide-landings",
+    "decision": "Climb out on the inside of the horseshoe.",
+    "signature": {
+      "route": "horseshoe",
+      "primaryMechanic": "laser",
+      "secondaryMechanics": [
+        "platforms"
+      ],
+      "trick": "Separate beams have different phases",
+      "decision": "Climb out on the inside of the horseshoe. Read the next landing and the next safe interval",
+      "retryChange": "Wait at the permanent observation ledge; Climb out on the inside of the horseshoe."
+    }
+  },
+  "bindings": [
+    {
+      "id": "key-0",
+      "type": "key",
+      "cell": [
+        17,
+        12
+      ]
+    }
+  ],
+  "lasers": [
+    {
+      "id": "beam-0",
+      "cells": [
+        [
+          11,
+          9
+        ]
+      ],
+      "periodTicks": 180,
+      "safeTicks": 110,
+      "warningTicks": 30,
+      "phaseOffsetTicks": 0,
+      "initiallyEnabled": true
+    },
+    {
+      "id": "beam-1",
+      "cells": [
+        [
+          22,
+          10
+        ]
+      ],
+      "periodTicks": 180,
+      "safeTicks": 110,
+      "warningTicks": 30,
+      "phaseOffsetTicks": 90,
+      "initiallyEnabled": true
+    },
+    {
+      "id": "beam-2",
+      "cells": [
+        [
+          18,
+          12
+        ]
+      ],
+      "periodTicks": 180,
+      "safeTicks": 110,
+      "warningTicks": 30,
+      "phaseOffsetTicks": 0,
+      "initiallyEnabled": true
+    },
+    {
+      "id": "beam-3",
+      "cells": [
+        [
+          28,
+          14
+        ]
+      ],
+      "periodTicks": 180,
+      "safeTicks": 110,
+      "warningTicks": 30,
+      "phaseOffsetTicks": 90,
+      "initiallyEnabled": true
+    }
+  ],
+  "triggers": []
+}

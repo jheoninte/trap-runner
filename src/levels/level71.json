@@ -1,0 +1,160 @@
+{
+  "id": 71,
+  "name": {
+    "en": "Ridge Chase",
+    "ko": "능선 위 추격",
+    "ja": "逃げる線路 1",
+    "zh": "逃跑轨道 1",
+    "zh-TW": "逃跑軌道 1",
+    "id": "Rel Pelarian 1",
+    "ms": "Landasan Lari 1",
+    "cs": "Prchající koleje 1",
+    "de": "Flüchtende Gleise 1",
+    "es": "Raíles en fuga 1",
+    "fr": "Rails en fuite 1",
+    "it": "Binari in fuga 1",
+    "pl": "Uciekające tory 1",
+    "pt": "Trilhos em fuga 1",
+    "vi": "Đường ray bỏ chạy 1",
+    "tr": "Kaçan Raylar 1",
+    "ru": "Бегущие рельсы 1",
+    "th": "รางหลบหนี 1",
+    "hi": "भागती पटरियाँ 1"
+  },
+  "rows": [
+    "################################",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#...........................r..#",
+    "#.........................######",
+    "#....................R.........#",
+    "#...................>>>........#",
+    "#...............K..............#",
+    "#.............<<<<.............#",
+    "#..............................#",
+    "#.......>>>....................#",
+    "#..P...........................#",
+    "######.........................#",
+    "#..............................#"
+  ],
+  "zones": [],
+  "route": [
+    [
+      9,
+      13
+    ],
+    [
+      16,
+      11
+    ],
+    [
+      21,
+      9
+    ],
+    [
+      28,
+      7
+    ]
+  ],
+  "tombs": 2,
+  "schemaVersion": 1,
+  "noTombCells": [
+    [
+      5,
+      15
+    ],
+    [
+      4,
+      15
+    ],
+    [
+      8,
+      13
+    ],
+    [
+      9,
+      13
+    ],
+    [
+      10,
+      13
+    ],
+    [
+      9,
+      13
+    ],
+    [
+      14,
+      11
+    ],
+    [
+      15,
+      11
+    ],
+    [
+      17,
+      11
+    ],
+    [
+      16,
+      11
+    ],
+    [
+      20,
+      9
+    ],
+    [
+      21,
+      9
+    ],
+    [
+      22,
+      9
+    ],
+    [
+      21,
+      9
+    ],
+    [
+      26,
+      7
+    ],
+    [
+      27,
+      7
+    ]
+  ],
+  "design": {
+    "structure": "staircase",
+    "chapter": 15,
+    "lesson": "introduce",
+    "spatialProfile": "split-level",
+    "decision": "Launch late from each ledge to gain height.",
+    "signature": {
+      "route": "staircase",
+      "primaryMechanic": "fleeing-exit",
+      "secondaryMechanics": [
+        "belt"
+      ],
+      "trick": "The goal moves to a new platform",
+      "decision": "Launch late from each ledge to gain height. Follow the destination rather than the old doorway",
+      "retryChange": "Turn toward the final settling point; Launch late from each ledge to gain height."
+    }
+  },
+  "bindings": [
+    {
+      "id": "key-0",
+      "type": "key",
+      "cell": [
+        16,
+        11
+      ]
+    }
+  ],
+  "lasers": [],
+  "triggers": []
+}

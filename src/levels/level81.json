@@ -1,0 +1,132 @@
+{
+  "id": 81,
+  "name": {
+    "en": "Reverse Descent",
+    "ko": "반대로 내려가기",
+    "ja": "鏡の工場 1",
+    "zh": "镜像工厂 1",
+    "zh-TW": "鏡像工廠 1",
+    "id": "Pabrik Cermin 1",
+    "ms": "Kilang Cermin 1",
+    "cs": "Továrna zrcadel 1",
+    "de": "Spiegelfabrik 1",
+    "es": "Fábrica de espejos 1",
+    "fr": "Fabrique des miroirs 1",
+    "it": "Fabbrica di specchi 1",
+    "pl": "Fabryka luster 1",
+    "pt": "Fábrica de espelhos 1",
+    "vi": "Nhà máy gương 1",
+    "tr": "Ayna Fabrikası 1",
+    "ru": "Фабрика зеркал 1",
+    "th": "โรงงานกระจก 1",
+    "hi": "आईना कारखाना 1"
+  },
+  "rows": [
+    "################################",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..P...........................#",
+    "######.........................#",
+    "#..............................#",
+    "#..............................#",
+    "#.......###....................#",
+    "#..............................#",
+    "#...............K...........E..#",
+    "#.............####........######",
+    "#.....###......................#",
+    "#...................###........#",
+    "#..............................#",
+    "#..............................#"
+  ],
+  "zones": [
+    {
+      "type": "c",
+      "c0": 13,
+      "c1": 18,
+      "r0": 8,
+      "r1": 17
+    }
+  ],
+  "route": [
+    [
+      9,
+      9
+    ],
+    [
+      16,
+      12
+    ],
+    [
+      21,
+      14
+    ],
+    [
+      28,
+      12
+    ]
+  ],
+  "tombs": 2,
+  "schemaVersion": 1,
+  "noTombCells": [
+    [
+      5,
+      6
+    ],
+    [
+      4,
+      6
+    ],
+    [
+      10,
+      9
+    ],
+    [
+      9,
+      9
+    ],
+    [
+      17,
+      12
+    ],
+    [
+      16,
+      12
+    ],
+    [
+      22,
+      14
+    ],
+    [
+      21,
+      14
+    ],
+    [
+      26,
+      12
+    ],
+    [
+      27,
+      12
+    ]
+  ],
+  "design": {
+    "structure": "ravine",
+    "chapter": 17,
+    "lesson": "introduce",
+    "spatialProfile": "offset-ledges",
+    "decision": "Brake on descent before the climb out.",
+    "signature": {
+      "route": "ravine",
+      "primaryMechanic": "input-invert",
+      "secondaryMechanics": [
+        "gaps"
+      ],
+      "trick": "The same held key changes world direction",
+      "decision": "Brake on descent before the climb out. Read zone boundaries before steering",
+      "retryChange": "Reverse the physical input at the boundary; Brake on descent before the climb out."
+    }
+  }
+}

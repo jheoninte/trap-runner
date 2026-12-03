@@ -1,0 +1,221 @@
+{
+  "id": 95,
+  "name": {
+    "en": "Two-World Trial",
+    "ko": "두 세계의 시험",
+    "ja": "試練の炉 5",
+    "zh": "试炼熔炉 5",
+    "zh-TW": "試煉熔爐 5",
+    "id": "Ujian Berat 5",
+    "ms": "Ujian Getir 5",
+    "cs": "Zkouška ohněm 5",
+    "de": "Feuerprobe 5",
+    "es": "El crisol 5",
+    "fr": "Le creuset 5",
+    "it": "Il crogiolo 5",
+    "pl": "Próba ognia 5",
+    "pt": "O crisol 5",
+    "vi": "Lò thử thách 5",
+    "tr": "Sınav Ocağı 5",
+    "ru": "Горнило 5",
+    "th": "บททดสอบ 5",
+    "hi": "कड़ी परीक्षा 5"
+  },
+  "rows": [
+    "################################",
+    "#...............#..............#",
+    "#...............#..............#",
+    "#...............#..............#",
+    "#...............#..............#",
+    "#...............#..............#",
+    "#...............#..............#",
+    "#...............#..............#",
+    "#...............#.....E........#",
+    "#...............#...####.####..#",
+    "#..P............#..............#",
+    "######..........#........L.K...#",
+    "#......L........#........#<<<<.#",
+    "#......#>>......#..............#",
+    "#..........LKaS.#..L.b.........#",
+    "#..........#<<<.#..#>>>........#",
+    "#...............#..............#",
+    "#....###........#..............#"
+  ],
+  "zones": [],
+  "route": [
+    [
+      8,
+      12
+    ],
+    [
+      12,
+      14
+    ],
+    [
+      21,
+      14
+    ],
+    [
+      27,
+      11
+    ],
+    [
+      22,
+      8
+    ]
+  ],
+  "tombs": 1,
+  "schemaVersion": 1,
+  "noTombCells": [
+    [
+      5,
+      10
+    ],
+    [
+      4,
+      10
+    ],
+    [
+      9,
+      12
+    ],
+    [
+      8,
+      12
+    ],
+    [
+      14,
+      14
+    ],
+    [
+      13,
+      14
+    ],
+    [
+      22,
+      14
+    ],
+    [
+      21,
+      14
+    ],
+    [
+      25,
+      11
+    ],
+    [
+      26,
+      11
+    ],
+    [
+      25,
+      11
+    ],
+    [
+      26,
+      11
+    ],
+    [
+      23,
+      8
+    ],
+    [
+      22,
+      8
+    ]
+  ],
+  "design": {
+    "structure": "portal-basin",
+    "chapter": 19,
+    "lesson": "master",
+    "spatialProfile": "return-spur",
+    "decision": "The lower portal leads into an uphill second room.",
+    "signature": {
+      "route": "portal-basin",
+      "primaryMechanic": "combined-route",
+      "secondaryMechanics": [
+        "laser"
+      ],
+      "trick": "Position and timing constrain the same jump",
+      "decision": "The lower portal leads into an uphill second room. Resolve the landing before committing to the next action",
+      "retryChange": "Separate observation from the crossing; The lower portal leads into an uphill second room."
+    }
+  },
+  "bindings": [
+    {
+      "id": "key-0",
+      "type": "key",
+      "cell": [
+        27,
+        11
+      ]
+    },
+    {
+      "id": "key-1",
+      "type": "key",
+      "cell": [
+        12,
+        14
+      ]
+    }
+  ],
+  "lasers": [
+    {
+      "id": "beam-0",
+      "cells": [
+        [
+          25,
+          11
+        ]
+      ],
+      "periodTicks": 180,
+      "safeTicks": 110,
+      "warningTicks": 30,
+      "phaseOffsetTicks": 0,
+      "initiallyEnabled": true
+    },
+    {
+      "id": "beam-1",
+      "cells": [
+        [
+          7,
+          12
+        ]
+      ],
+      "periodTicks": 180,
+      "safeTicks": 110,
+      "warningTicks": 30,
+      "phaseOffsetTicks": 90,
+      "initiallyEnabled": true
+    },
+    {
+      "id": "beam-2",
+      "cells": [
+        [
+          11,
+          14
+        ]
+      ],
+      "periodTicks": 180,
+      "safeTicks": 110,
+      "warningTicks": 30,
+      "phaseOffsetTicks": 0,
+      "initiallyEnabled": true
+    },
+    {
+      "id": "beam-3",
+      "cells": [
+        [
+          19,
+          14
+        ]
+      ],
+      "periodTicks": 180,
+      "safeTicks": 110,
+      "warningTicks": 30,
+      "phaseOffsetTicks": 90,
+      "initiallyEnabled": true
+    }
+  ],
+  "triggers": []
+}

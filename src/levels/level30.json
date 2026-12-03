@@ -1,0 +1,132 @@
+{
+  "id": 30,
+  "name": {
+    "en": "Speed Gap",
+    "ko": "속도의 틈",
+    "ja": "逆流 5",
+    "zh": "交错流向 5",
+    "zh-TW": "交錯流向 5",
+    "id": "Arus Silang 5",
+    "ms": "Arus Bersilang 5",
+    "cs": "Protiproudy 5",
+    "de": "Gegenströmung 5",
+    "es": "Corrientes cruzadas 5",
+    "fr": "Contre-courants 5",
+    "it": "Controcorrente 5",
+    "pl": "Przeciwprądy 5",
+    "pt": "Correntes cruzadas 5",
+    "vi": "Dòng chảy ngược 5",
+    "tr": "Ters Akıntılar 5",
+    "ru": "Встречные потоки 5",
+    "th": "กระแสสวนทาง 5",
+    "hi": "उलटी धाराएँ 5"
+  },
+  "rows": [
+    "################################",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..P.............K^..........E.#",
+    "######.........<<<<........#####",
+    "#..............................#",
+    "#.......>>>>..........>>>>.....#",
+    "#..............................#",
+    "#..............................#"
+  ],
+  "zones": [],
+  "route": [
+    [
+      10,
+      14
+    ],
+    [
+      17,
+      12
+    ],
+    [
+      24,
+      14
+    ],
+    [
+      29,
+      12
+    ]
+  ],
+  "tombs": 2,
+  "schemaVersion": 1,
+  "noTombCells": [
+    [
+      5,
+      12
+    ],
+    [
+      4,
+      12
+    ],
+    [
+      11,
+      14
+    ],
+    [
+      10,
+      14
+    ],
+    [
+      15,
+      12
+    ],
+    [
+      16,
+      12
+    ],
+    [
+      18,
+      12
+    ],
+    [
+      17,
+      12
+    ],
+    [
+      25,
+      14
+    ],
+    [
+      24,
+      14
+    ],
+    [
+      27,
+      12
+    ],
+    [
+      28,
+      12
+    ]
+  ],
+  "design": {
+    "structure": "broken-bridge",
+    "chapter": 6,
+    "lesson": "master",
+    "spatialProfile": "wide-landings",
+    "decision": "Change jump height at every gap.",
+    "signature": {
+      "route": "broken-bridge",
+      "primaryMechanic": "belt",
+      "secondaryMechanics": [
+        "gaps"
+      ],
+      "trick": "The floor changes horizontal speed",
+      "decision": "Change jump height at every gap. Brake against the surface before a gap",
+      "retryChange": "Change input before the edge; Change jump height at every gap."
+    }
+  }
+}

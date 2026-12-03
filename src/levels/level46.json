@@ -1,0 +1,169 @@
+{
+  "id": 46,
+  "name": {
+    "en": "Wait for Green",
+    "ko": "초록불을 기다려",
+    "ja": "レーザーのリズム 1",
+    "zh": "激光节奏 1",
+    "zh-TW": "雷射節奏 1",
+    "id": "Irama Laser 1",
+    "ms": "Irama Laser 1",
+    "cs": "Laserový rytmus 1",
+    "de": "Lasertakt 1",
+    "es": "Ritmo láser 1",
+    "fr": "Rythme laser 1",
+    "it": "Ritmo laser 1",
+    "pl": "Laserowy rytm 1",
+    "pt": "Ritmo laser 1",
+    "vi": "Nhịp laser 1",
+    "tr": "Lazer Ritmi 1",
+    "ru": "Лазерный ритм 1",
+    "th": "จังหวะเลเซอร์ 1",
+    "hi": "लेज़र की लय 1"
+  },
+  "rows": [
+    "################################",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#...........................E..#",
+    "#........................#######",
+    "#................L.............#",
+    "#................######........#",
+    "#........L..K..................#",
+    "#........######................#",
+    "#...P..........................#",
+    "#######........................#",
+    "#..............................#"
+  ],
+  "zones": [],
+  "route": [
+    [
+      12,
+      13
+    ],
+    [
+      20,
+      11
+    ],
+    [
+      28,
+      9
+    ]
+  ],
+  "tombs": 2,
+  "schemaVersion": 1,
+  "noTombCells": [
+    [
+      6,
+      15
+    ],
+    [
+      5,
+      15
+    ],
+    [
+      9,
+      13
+    ],
+    [
+      10,
+      13
+    ],
+    [
+      14,
+      13
+    ],
+    [
+      13,
+      13
+    ],
+    [
+      17,
+      11
+    ],
+    [
+      18,
+      11
+    ],
+    [
+      22,
+      11
+    ],
+    [
+      21,
+      11
+    ],
+    [
+      25,
+      9
+    ],
+    [
+      26,
+      9
+    ]
+  ],
+  "design": {
+    "structure": "terraces",
+    "chapter": 10,
+    "lesson": "introduce",
+    "spatialProfile": "wide-landings",
+    "decision": "Use the flat terraces to stop and read the next obstacle.",
+    "signature": {
+      "route": "terraces",
+      "primaryMechanic": "laser",
+      "secondaryMechanics": [
+        "platforms"
+      ],
+      "trick": "Separate beams have different phases",
+      "decision": "Use the flat terraces to stop and read the next obstacle. Read the next landing and the next safe interval",
+      "retryChange": "Wait at the permanent observation ledge; Use the flat terraces to stop and read the next obstacle."
+    }
+  },
+  "bindings": [
+    {
+      "id": "key-0",
+      "type": "key",
+      "cell": [
+        12,
+        13
+      ]
+    }
+  ],
+  "lasers": [
+    {
+      "id": "beam-0",
+      "cells": [
+        [
+          17,
+          11
+        ]
+      ],
+      "periodTicks": 180,
+      "safeTicks": 110,
+      "warningTicks": 30,
+      "phaseOffsetTicks": 0,
+      "initiallyEnabled": true
+    },
+    {
+      "id": "beam-1",
+      "cells": [
+        [
+          9,
+          13
+        ]
+      ],
+      "periodTicks": 180,
+      "safeTicks": 110,
+      "warningTicks": 30,
+      "phaseOffsetTicks": 90,
+      "initiallyEnabled": true
+    }
+  ],
+  "triggers": []
+}

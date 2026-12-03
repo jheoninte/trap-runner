@@ -1,0 +1,152 @@
+{
+  "id": 87,
+  "name": {
+    "en": "The Real Ridge",
+    "ko": "진짜 능선",
+    "ja": "偽りの地平線 2",
+    "zh": "虚假地平线 2",
+    "zh-TW": "虛假地平線 2",
+    "id": "Cakrawala Palsu 2",
+    "ms": "Ufuk Palsu 2",
+    "cs": "Falešné obzory 2",
+    "de": "Falsche Horizonte 2",
+    "es": "Falsos horizontes 2",
+    "fr": "Faux horizons 2",
+    "it": "Falsi orizzonti 2",
+    "pl": "Fałszywe horyzonty 2",
+    "pt": "Falsos horizontes 2",
+    "vi": "Chân trời giả 2",
+    "tr": "Sahte Ufuklar 2",
+    "ru": "Ложные горизонты 2",
+    "th": "ขอบฟ้าลวง 2",
+    "hi": "झूठे क्षितिज 2"
+  },
+  "rows": [
+    "################################",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............K...............#",
+    "#............####H.............#",
+    "#....................K.........#",
+    "#......##N..........##N........#",
+    "#..P........................E..#",
+    "######....................######",
+    "#..............................#"
+  ],
+  "zones": [],
+  "route": [
+    [
+      8,
+      13
+    ],
+    [
+      15,
+      11
+    ],
+    [
+      21,
+      13
+    ],
+    [
+      28,
+      15
+    ]
+  ],
+  "tombs": 2,
+  "schemaVersion": 1,
+  "noTombCells": [
+    [
+      5,
+      15
+    ],
+    [
+      4,
+      15
+    ],
+    [
+      7,
+      13
+    ],
+    [
+      8,
+      13
+    ],
+    [
+      9,
+      13
+    ],
+    [
+      8,
+      13
+    ],
+    [
+      13,
+      11
+    ],
+    [
+      14,
+      11
+    ],
+    [
+      17,
+      11
+    ],
+    [
+      16,
+      11
+    ],
+    [
+      22,
+      13
+    ],
+    [
+      21,
+      13
+    ]
+  ],
+  "design": {
+    "structure": "ridge",
+    "chapter": 18,
+    "lesson": "develop",
+    "spatialProfile": "return-spur",
+    "decision": "Switch from climbing to controlled falling at the summit.",
+    "signature": {
+      "route": "ridge",
+      "primaryMechanic": "ghost-floor",
+      "secondaryMechanics": [
+        "hidden-spikes"
+      ],
+      "trick": "An apparent edge does not support weight",
+      "decision": "Switch from climbing to controlled falling at the summit. Use revealed geometry rather than the silhouette",
+      "retryChange": "Take off before the false edge; Switch from climbing to controlled falling at the summit."
+    }
+  },
+  "bindings": [
+    {
+      "id": "key-0",
+      "type": "key",
+      "cell": [
+        15,
+        11
+      ]
+    },
+    {
+      "id": "key-1",
+      "type": "key",
+      "cell": [
+        21,
+        13
+      ]
+    }
+  ],
+  "lasers": [],
+  "triggers": []
+}

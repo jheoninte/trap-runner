@@ -1,0 +1,140 @@
+{
+  "id": 52,
+  "name": {
+    "en": "Crumbling Summits",
+    "ko": "무너지는 봉우리",
+    "ja": "崩れる足跡 2",
+    "zh": "崩塌足迹 2",
+    "zh-TW": "崩塌足跡 2",
+    "id": "Langkah Runtuh 2",
+    "ms": "Jejak Runtuh 2",
+    "cs": "Křehké kroky 2",
+    "de": "Brüchige Schritte 2",
+    "es": "Pasos que caen 2",
+    "fr": "Pas fragiles 2",
+    "it": "Passi fragili 2",
+    "pl": "Kruche kroki 2",
+    "pt": "Passos frágeis 2",
+    "vi": "Bước chân sụp đổ 2",
+    "tr": "Çöken Adımlar 2",
+    "ru": "Хрупкие шаги 2",
+    "th": "รอยเท้าถล่ม 2",
+    "hi": "ढहते कदम 2"
+  },
+  "rows": [
+    "################################",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............K^..............#",
+    "#............#FFF..........E...#",
+    "#.......................######.#",
+    "#......#FF.....................#",
+    "#..P..............#FF..........#",
+    "######.........................#",
+    "#..............................#"
+  ],
+  "zones": [],
+  "route": [
+    [
+      8,
+      13
+    ],
+    [
+      15,
+      11
+    ],
+    [
+      19,
+      14
+    ],
+    [
+      27,
+      12
+    ]
+  ],
+  "tombs": 2,
+  "schemaVersion": 1,
+  "noTombCells": [
+    [
+      5,
+      15
+    ],
+    [
+      4,
+      15
+    ],
+    [
+      7,
+      13
+    ],
+    [
+      8,
+      13
+    ],
+    [
+      9,
+      13
+    ],
+    [
+      8,
+      13
+    ],
+    [
+      13,
+      11
+    ],
+    [
+      14,
+      11
+    ],
+    [
+      16,
+      11
+    ],
+    [
+      15,
+      11
+    ],
+    [
+      20,
+      14
+    ],
+    [
+      19,
+      14
+    ],
+    [
+      24,
+      12
+    ],
+    [
+      25,
+      12
+    ]
+  ],
+  "design": {
+    "structure": "twin-peaks",
+    "chapter": 11,
+    "lesson": "develop",
+    "spatialProfile": "offset-ledges",
+    "decision": "Land in the basin with enough room for a second ascent.",
+    "signature": {
+      "route": "twin-peaks",
+      "primaryMechanic": "crumble",
+      "secondaryMechanics": [
+        "gaps"
+      ],
+      "trick": "A touched platform will not wait",
+      "decision": "Land in the basin with enough room for a second ascent. Continue toward a permanent corner",
+      "retryChange": "Leave the temporary platform earlier; Land in the basin with enough room for a second ascent."
+    }
+  }
+}

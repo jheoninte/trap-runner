@@ -1,0 +1,132 @@
+{
+  "id": 67,
+  "name": {
+    "en": "Laser Tower",
+    "ko": "레이저 탑",
+    "ja": "ネオン飛行 2",
+    "zh": "霓虹飞行 2",
+    "zh-TW": "霓虹飛行 2",
+    "id": "Terbang Neon 2",
+    "ms": "Penerbangan Neon 2",
+    "cs": "Neonový let 2",
+    "de": "Neonflug 2",
+    "es": "Vuelo neón 2",
+    "fr": "Vol néon 2",
+    "it": "Volo al neon 2",
+    "pl": "Neonowy lot 2",
+    "pt": "Voo neon 2",
+    "vi": "Chuyến bay neon 2",
+    "tr": "Neon Uçuş 2",
+    "ru": "Неоновый полёт 2",
+    "th": "บินนีออน 2",
+    "hi": "नियॉन उड़ान 2"
+  },
+  "rows": [
+    "################################",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#.....................^........#",
+    "#.................#####........#",
+    "#...........................E..#",
+    "#.........................####.#",
+    "#..............................#",
+    "#..........K...................#",
+    "#........###BB.................#",
+    "#..............................#",
+    "#..............................#",
+    "#......###.....................#",
+    "#..P...........................#",
+    "####BB.........................#",
+    "#..............................#"
+  ],
+  "zones": [],
+  "route": [
+    [
+      11,
+      10
+    ],
+    [
+      20,
+      5
+    ],
+    [
+      28,
+      7
+    ]
+  ],
+  "tombs": 2,
+  "schemaVersion": 1,
+  "noTombCells": [
+    [
+      5,
+      15
+    ],
+    [
+      4,
+      15
+    ],
+    [
+      9,
+      10
+    ],
+    [
+      10,
+      10
+    ],
+    [
+      13,
+      10
+    ],
+    [
+      12,
+      10
+    ],
+    [
+      18,
+      5
+    ],
+    [
+      19,
+      5
+    ],
+    [
+      22,
+      5
+    ],
+    [
+      21,
+      5
+    ]
+  ],
+  "design": {
+    "structure": "spring-tower",
+    "chapter": 14,
+    "lesson": "develop",
+    "spatialProfile": "split-level",
+    "decision": "Chain vertical launches then release lateral speed.",
+    "signature": {
+      "route": "spring-tower",
+      "primaryMechanic": "spring",
+      "secondaryMechanics": [
+        "laser"
+      ],
+      "trick": "A safe launch also needs a safe arrival phase",
+      "decision": "Chain vertical launches then release lateral speed. Read the landing before using the spring",
+      "retryChange": "Choose a later launch moment; Chain vertical launches then release lateral speed."
+    }
+  },
+  "bindings": [
+    {
+      "id": "key-0",
+      "type": "key",
+      "cell": [
+        11,
+        10
+      ]
+    }
+  ],
+  "lasers": [],
+  "triggers": []
+}

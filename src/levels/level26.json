@@ -1,0 +1,116 @@
+{
+  "id": 26,
+  "name": {
+    "en": "Ride the Flow",
+    "ko": "흐름에 올라",
+    "ja": "逆流 1",
+    "zh": "交错流向 1",
+    "zh-TW": "交錯流向 1",
+    "id": "Arus Silang 1",
+    "ms": "Arus Bersilang 1",
+    "cs": "Protiproudy 1",
+    "de": "Gegenströmung 1",
+    "es": "Corrientes cruzadas 1",
+    "fr": "Contre-courants 1",
+    "it": "Controcorrente 1",
+    "pl": "Przeciwprądy 1",
+    "pt": "Correntes cruzadas 1",
+    "vi": "Dòng chảy ngược 1",
+    "tr": "Ters Akıntılar 1",
+    "ru": "Встречные потоки 1",
+    "th": "กระแสสวนทาง 1",
+    "hi": "उलटी धाराएँ 1"
+  },
+  "rows": [
+    "################################",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..P.............K...........E.#",
+    "######..>>>>...<<<<...>>>>..####",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#"
+  ],
+  "zones": [],
+  "route": [
+    [
+      10,
+      13
+    ],
+    [
+      17,
+      13
+    ],
+    [
+      24,
+      13
+    ],
+    [
+      29,
+      13
+    ]
+  ],
+  "tombs": 2,
+  "schemaVersion": 1,
+  "noTombCells": [
+    [
+      5,
+      13
+    ],
+    [
+      4,
+      13
+    ],
+    [
+      11,
+      13
+    ],
+    [
+      10,
+      13
+    ],
+    [
+      18,
+      13
+    ],
+    [
+      17,
+      13
+    ],
+    [
+      25,
+      13
+    ],
+    [
+      24,
+      13
+    ]
+  ],
+  "design": {
+    "structure": "stepping-stones",
+    "chapter": 6,
+    "lesson": "introduce",
+    "spatialProfile": "wide-landings",
+    "decision": "Choose takeoff points rather than holding jump.",
+    "signature": {
+      "route": "stepping-stones",
+      "primaryMechanic": "belt",
+      "secondaryMechanics": [
+        "gaps"
+      ],
+      "trick": "The floor changes horizontal speed",
+      "decision": "Choose takeoff points rather than holding jump. Brake against the surface before a gap",
+      "retryChange": "Change input before the edge; Choose takeoff points rather than holding jump."
+    }
+  }
+}

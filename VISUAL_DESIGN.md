@@ -345,3 +345,11 @@ Phaser와 기존 절차적 Canvas 텍스처를 유지한다. 추가 이미지나
 
 개발 서버에서 `?reviewLevel=8`처럼 1–20 레벨을 직접 열 수 있다. 프로덕션에는 적용되지 않는다.
 검수 범위와 미확인 항목은 `FEEL_TUNING.md`에 기록한다.
+
+## Rounded mobile typography · 2026-12-03
+
+Typography now uses distinct display and info roles with rounded localized CJK
+families, shared casual Latin headings and steady-width UI numerals. Use thin,
+sharp dark edges only on large overlaid text; keep small CJK counters open.
+Canvas text uses 2x–3x rasterization and extra vertical padding. Font provenance,
+weight mapping and validation live in `TYPOGRAPHY_DECISION.md`.

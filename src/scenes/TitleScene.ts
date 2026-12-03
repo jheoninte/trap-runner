@@ -91,7 +91,10 @@ export class TitleScene extends Phaser.Scene {
     this.tweens.add({ targets: progress, value: 0.9, duration: reducedMotion ? 350 : 1300, ease: 'Sine.easeOut',
       onUpdate: () => { fill.width = 380 * progress.value; percent.setText(`${Math.round(progress.value * 100)}%`); },
       onComplete: () => {
-        void startup.ready.then(() => {
+        void startup.ready.then(async () => {
+          if (!this.scene.isActive()) return;
+          await platform.appOpenBreak(() => audio.setSuspended(true),
+            () => audio.setSuspended(document.hidden || !platform.appActive), () => this.scene.isActive());
           if (!this.scene.isActive()) return;
           this.tweens.add({ targets: progress, value: 1, duration: reducedMotion ? 80 : 220,
             onUpdate: () => { fill.width = 380 * progress.value; percent.setText(`${Math.round(progress.value * 100)}%`); },

@@ -1,0 +1,128 @@
+{
+  "id": 54,
+  "name": {
+    "en": "Brief Refuge",
+    "ko": "잠깐의 안식",
+    "ja": "崩れる足跡 4",
+    "zh": "崩塌足迹 4",
+    "zh-TW": "崩塌足跡 4",
+    "id": "Langkah Runtuh 4",
+    "ms": "Jejak Runtuh 4",
+    "cs": "Křehké kroky 4",
+    "de": "Brüchige Schritte 4",
+    "es": "Pasos que caen 4",
+    "fr": "Pas fragiles 4",
+    "it": "Passi fragili 4",
+    "pl": "Kruche kroki 4",
+    "pt": "Passos frágeis 4",
+    "vi": "Bước chân sụp đổ 4",
+    "tr": "Çöken Adımlar 4",
+    "ru": "Хрупкие шаги 4",
+    "th": "รอยเท้าถล่ม 4",
+    "hi": "ढहते कदम 4"
+  },
+  "rows": [
+    "################################",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..........................E...#",
+    "#........................#####.#",
+    "#.....................S........#",
+    "#................#FFFFF........#",
+    "#..........K...................#",
+    "#........#FFFF.................#",
+    "#...P..........................#",
+    "#######........................#",
+    "#..............................#"
+  ],
+  "zones": [],
+  "route": [
+    [
+      11,
+      13
+    ],
+    [
+      20,
+      11
+    ],
+    [
+      27,
+      9
+    ]
+  ],
+  "tombs": 2,
+  "schemaVersion": 1,
+  "noTombCells": [
+    [
+      6,
+      15
+    ],
+    [
+      5,
+      15
+    ],
+    [
+      9,
+      13
+    ],
+    [
+      10,
+      13
+    ],
+    [
+      13,
+      13
+    ],
+    [
+      12,
+      13
+    ],
+    [
+      17,
+      11
+    ],
+    [
+      18,
+      11
+    ],
+    [
+      22,
+      11
+    ],
+    [
+      21,
+      11
+    ],
+    [
+      25,
+      9
+    ],
+    [
+      26,
+      9
+    ]
+  ],
+  "design": {
+    "structure": "terraces",
+    "chapter": 11,
+    "lesson": "combine",
+    "spatialProfile": "offset-ledges",
+    "decision": "Use the flat terraces to stop and read the next obstacle.",
+    "signature": {
+      "route": "terraces",
+      "primaryMechanic": "crumble",
+      "secondaryMechanics": [
+        "gaps"
+      ],
+      "trick": "A touched platform will not wait",
+      "decision": "Use the flat terraces to stop and read the next obstacle. Continue toward a permanent corner",
+      "retryChange": "Leave the temporary platform earlier; Use the flat terraces to stop and read the next obstacle."
+    }
+  }
+}

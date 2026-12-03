@@ -6,7 +6,7 @@
     "strict": true,
     "noUnusedLocals": false,
     "skipLibCheck": true,
-    "lib": ["ES2020", "DOM"],
+    "lib": ["ES2020", "ES2022.Intl", "DOM"],
     "types": ["vite/client", "node"],
     "isolatedModules": true,
     "resolveJsonModule": true

@@ -1,0 +1,203 @@
+{
+  "id": 91,
+  "name": {
+    "en": "Crown Trial",
+    "ko": "왕관의 시련",
+    "ja": "試練の炉 1",
+    "zh": "试炼熔炉 1",
+    "zh-TW": "試煉熔爐 1",
+    "id": "Ujian Berat 1",
+    "ms": "Ujian Getir 1",
+    "cs": "Zkouška ohněm 1",
+    "de": "Feuerprobe 1",
+    "es": "El crisol 1",
+    "fr": "Le creuset 1",
+    "it": "Il crogiolo 1",
+    "pl": "Próba ognia 1",
+    "pt": "O crisol 1",
+    "vi": "Lò thử thách 1",
+    "tr": "Sınav Ocağı 1",
+    "ru": "Горнило 1",
+    "th": "บททดสอบ 1",
+    "hi": "कड़ी परीक्षा 1"
+  },
+  "rows": [
+    "################################",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#............L.K............E..#",
+    "#............#<<<<........######",
+    "#..............................#",
+    "#......L............LK.........#",
+    "#......#>>..........#>>........#",
+    "#..............................#",
+    "#..P...........................#",
+    "######.........................#",
+    "#....###.......................#"
+  ],
+  "zones": [],
+  "route": [
+    [
+      8,
+      12
+    ],
+    [
+      15,
+      9
+    ],
+    [
+      21,
+      12
+    ],
+    [
+      28,
+      9
+    ]
+  ],
+  "tombs": 1,
+  "schemaVersion": 1,
+  "noTombCells": [
+    [
+      5,
+      15
+    ],
+    [
+      4,
+      15
+    ],
+    [
+      7,
+      12
+    ],
+    [
+      8,
+      12
+    ],
+    [
+      9,
+      12
+    ],
+    [
+      8,
+      12
+    ],
+    [
+      13,
+      9
+    ],
+    [
+      14,
+      9
+    ],
+    [
+      17,
+      9
+    ],
+    [
+      16,
+      9
+    ],
+    [
+      22,
+      12
+    ],
+    [
+      21,
+      12
+    ],
+    [
+      26,
+      9
+    ],
+    [
+      27,
+      9
+    ]
+  ],
+  "design": {
+    "structure": "crown",
+    "chapter": 19,
+    "lesson": "introduce",
+    "spatialProfile": "return-spur",
+    "decision": "Three summits demand a different landing angle.",
+    "signature": {
+      "route": "crown",
+      "primaryMechanic": "combined-route",
+      "secondaryMechanics": [
+        "laser"
+      ],
+      "trick": "Position and timing constrain the same jump",
+      "decision": "Three summits demand a different landing angle. Resolve the landing before committing to the next action",
+      "retryChange": "Separate observation from the crossing; Three summits demand a different landing angle."
+    }
+  },
+  "bindings": [
+    {
+      "id": "key-0",
+      "type": "key",
+      "cell": [
+        15,
+        9
+      ]
+    },
+    {
+      "id": "key-1",
+      "type": "key",
+      "cell": [
+        21,
+        12
+      ]
+    }
+  ],
+  "lasers": [
+    {
+      "id": "beam-0",
+      "cells": [
+        [
+          13,
+          9
+        ]
+      ],
+      "periodTicks": 180,
+      "safeTicks": 110,
+      "warningTicks": 30,
+      "phaseOffsetTicks": 0,
+      "initiallyEnabled": true
+    },
+    {
+      "id": "beam-1",
+      "cells": [
+        [
+          7,
+          12
+        ]
+      ],
+      "periodTicks": 180,
+      "safeTicks": 110,
+      "warningTicks": 30,
+      "phaseOffsetTicks": 90,
+      "initiallyEnabled": true
+    },
+    {
+      "id": "beam-2",
+      "cells": [
+        [
+          20,
+          12
+        ]
+      ],
+      "periodTicks": 180,
+      "safeTicks": 110,
+      "warningTicks": 30,
+      "phaseOffsetTicks": 0,
+      "initiallyEnabled": true
+    }
+  ],
+  "triggers": []
+}

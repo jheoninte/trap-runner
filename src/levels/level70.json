@@ -1,0 +1,173 @@
+{
+  "id": 70,
+  "name": {
+    "en": "End of the Loop",
+    "ko": "고리의 끝",
+    "ja": "ネオン飛行 5",
+    "zh": "霓虹飞行 5",
+    "zh-TW": "霓虹飛行 5",
+    "id": "Terbang Neon 5",
+    "ms": "Penerbangan Neon 5",
+    "cs": "Neonový let 5",
+    "de": "Neonflug 5",
+    "es": "Vuelo neón 5",
+    "fr": "Vol néon 5",
+    "it": "Volo al neon 5",
+    "pl": "Neonowy lot 5",
+    "pt": "Voo neon 5",
+    "vi": "Chuyến bay neon 5",
+    "tr": "Neon Uçuş 5",
+    "ru": "Неоновый полёт 5",
+    "th": "บินนีออน 5",
+    "hi": "नियॉन उड़ान 5"
+  },
+  "rows": [
+    "################################",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..................K.S.........#",
+    "#................#####.........#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#.......L................L.....#",
+    "#.......###BB............####..#",
+    "#..............................#",
+    "#..............................#",
+    "#.....###............E.........#",
+    "#..P...............#####.......#",
+    "####BB.........................#",
+    "#..............................#"
+  ],
+  "zones": [],
+  "route": [
+    [
+      10,
+      10
+    ],
+    [
+      19,
+      5
+    ],
+    [
+      27,
+      10
+    ],
+    [
+      21,
+      14
+    ]
+  ],
+  "tombs": 2,
+  "schemaVersion": 1,
+  "noTombCells": [
+    [
+      5,
+      15
+    ],
+    [
+      4,
+      15
+    ],
+    [
+      8,
+      10
+    ],
+    [
+      9,
+      10
+    ],
+    [
+      12,
+      10
+    ],
+    [
+      11,
+      10
+    ],
+    [
+      17,
+      5
+    ],
+    [
+      18,
+      5
+    ],
+    [
+      21,
+      5
+    ],
+    [
+      20,
+      5
+    ],
+    [
+      25,
+      10
+    ],
+    [
+      26,
+      10
+    ]
+  ],
+  "design": {
+    "structure": "spring-loop",
+    "chapter": 14,
+    "lesson": "master",
+    "spatialProfile": "split-level",
+    "decision": "Collect the high objective before dropping to the lower exit.",
+    "signature": {
+      "route": "spring-loop",
+      "primaryMechanic": "spring",
+      "secondaryMechanics": [
+        "laser"
+      ],
+      "trick": "A safe launch also needs a safe arrival phase",
+      "decision": "Collect the high objective before dropping to the lower exit. Read the landing before using the spring",
+      "retryChange": "Choose a later launch moment; Collect the high objective before dropping to the lower exit."
+    }
+  },
+  "bindings": [
+    {
+      "id": "key-0",
+      "type": "key",
+      "cell": [
+        19,
+        5
+      ]
+    }
+  ],
+  "lasers": [
+    {
+      "id": "beam-0",
+      "cells": [
+        [
+          8,
+          10
+        ]
+      ],
+      "periodTicks": 180,
+      "safeTicks": 110,
+      "warningTicks": 30,
+      "phaseOffsetTicks": 0,
+      "initiallyEnabled": true
+    },
+    {
+      "id": "beam-1",
+      "cells": [
+        [
+          25,
+          10
+        ]
+      ],
+      "periodTicks": 180,
+      "safeTicks": 110,
+      "warningTicks": 30,
+      "phaseOffsetTicks": 90,
+      "initiallyEnabled": true
+    }
+  ],
+  "triggers": []
+}

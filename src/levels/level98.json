@@ -1,0 +1,195 @@
+{
+  "id": 98,
+  "name": {
+    "en": "The Final Loop",
+    "ko": "최후의 고리",
+    "ja": "トリックスターの王冠 3",
+    "zh": "捣蛋鬼王冠 3",
+    "zh-TW": "搗蛋鬼王冠 3",
+    "id": "Mahkota Penipu 3",
+    "ms": "Mahkota Penipu 3",
+    "cs": "Koruna šibala 3",
+    "de": "Krone des Tricksters 3",
+    "es": "Corona del bromista 3",
+    "fr": "Couronne du farceur 3",
+    "it": "Corona del burlone 3",
+    "pl": "Korona oszusta 3",
+    "pt": "Coroa do trapaceiro 3",
+    "vi": "Vương miện tinh quái 3",
+    "tr": "Düzenbazın Tacı 3",
+    "ru": "Корона трикстера 3",
+    "th": "มงกุฎจอมป่วน 3",
+    "hi": "चालबाज़ का ताज 3"
+  },
+  "rows": [
+    "################################",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#................L.K.^.........#",
+    "#................#<<<<.........#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#.......L................L.K...#",
+    "#.......#>>BB............#>>>..#",
+    "#..............................#",
+    "#..............................#",
+    "#....................E.........#",
+    "#..P..###..........#####.......#",
+    "####BB.........................#",
+    "#..............................#"
+  ],
+  "zones": [],
+  "route": [
+    [
+      10,
+      10
+    ],
+    [
+      19,
+      5
+    ],
+    [
+      27,
+      10
+    ],
+    [
+      21,
+      14
+    ]
+  ],
+  "tombs": 1,
+  "schemaVersion": 1,
+  "noTombCells": [
+    [
+      5,
+      15
+    ],
+    [
+      4,
+      15
+    ],
+    [
+      8,
+      10
+    ],
+    [
+      9,
+      10
+    ],
+    [
+      12,
+      10
+    ],
+    [
+      11,
+      10
+    ],
+    [
+      17,
+      5
+    ],
+    [
+      18,
+      5
+    ],
+    [
+      21,
+      5
+    ],
+    [
+      20,
+      5
+    ],
+    [
+      25,
+      10
+    ],
+    [
+      26,
+      10
+    ]
+  ],
+  "design": {
+    "structure": "spring-loop",
+    "chapter": 20,
+    "lesson": "twist",
+    "spatialProfile": "return-spur",
+    "decision": "Collect the high objective before dropping to the lower exit.",
+    "signature": {
+      "route": "spring-loop",
+      "primaryMechanic": "combined-route",
+      "secondaryMechanics": [
+        "keys"
+      ],
+      "trick": "Earlier movement lessons guard the final objective",
+      "decision": "Collect the high objective before dropping to the lower exit. Link the learned decisions without adding a new rule",
+      "retryChange": "Plan the next landing before leaving safety; Collect the high objective before dropping to the lower exit."
+    }
+  },
+  "bindings": [
+    {
+      "id": "key-0",
+      "type": "key",
+      "cell": [
+        19,
+        5
+      ]
+    },
+    {
+      "id": "key-1",
+      "type": "key",
+      "cell": [
+        27,
+        10
+      ]
+    }
+  ],
+  "lasers": [
+    {
+      "id": "beam-0",
+      "cells": [
+        [
+          17,
+          5
+        ]
+      ],
+      "periodTicks": 180,
+      "safeTicks": 110,
+      "warningTicks": 30,
+      "phaseOffsetTicks": 0,
+      "initiallyEnabled": true
+    },
+    {
+      "id": "beam-1",
+      "cells": [
+        [
+          8,
+          10
+        ]
+      ],
+      "periodTicks": 180,
+      "safeTicks": 110,
+      "warningTicks": 30,
+      "phaseOffsetTicks": 90,
+      "initiallyEnabled": true
+    },
+    {
+      "id": "beam-2",
+      "cells": [
+        [
+          25,
+          10
+        ]
+      ],
+      "periodTicks": 180,
+      "safeTicks": 110,
+      "warningTicks": 30,
+      "phaseOffsetTicks": 0,
+      "initiallyEnabled": true
+    }
+  ],
+  "triggers": []
+}

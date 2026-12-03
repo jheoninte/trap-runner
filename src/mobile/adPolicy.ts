@@ -1,15 +1,24 @@
-/** Only cleared-level transitions qualify. Death, retry, resume and menu never count. */
+export const AD_COOLDOWN_MS = 90_000;
+export const FIRST_AD_LEVEL = 6;
+
+/** Stage numbers are 1-based. All fullscreen formats share a persisted cooldown. */
 export class AdPolicy {
-  private clears = 0;
-  private lastShown: number;
-  constructor(private readonly started = Date.now(), private readonly interval = 180_000) {
-    this.lastShown = started;
+  constructor(private readonly lastExposure: () => number | undefined = () => undefined,
+    private readonly interval = AD_COOLDOWN_MS) {}
+
+  eligible(now: number, completedLevel: number, owns: boolean, entitlementReady: boolean): boolean {
+    return Number.isInteger(completedLevel) && completedLevel >= FIRST_AD_LEVEL
+      && this.allowed(now, owns, entitlementReady);
   }
-  cleared(): void { this.clears++; }
-  eligible(now: number, owns: boolean, entitlementReady: boolean): boolean {
-    return entitlementReady && !owns && this.clears >= 3
-      && now - this.started >= this.interval && now - this.lastShown >= this.interval;
+
+  appOpenEligible(now: number, highestUnlockedLevel: number, owns: boolean, entitlementReady: boolean): boolean {
+    return Number.isInteger(highestUnlockedLevel) && highestUnlockedLevel >= FIRST_AD_LEVEL
+      && this.allowed(now, owns, entitlementReady);
   }
-  shown(now: number): void { this.clears = 0; this.lastShown = now; }
-  rewarded(now: number): void { this.shown(now); }
+
+  private allowed(now: number, owns: boolean, entitlementReady: boolean): boolean {
+    if (owns || !entitlementReady) return false;
+    const last = this.lastExposure();
+    return last === undefined || !Number.isFinite(last) || now - last >= this.interval;
+  }
 }

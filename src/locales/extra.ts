@@ -1,0 +1,10 @@
+import type { Key } from '../i18n';
+import id from './id.json';
+import th from './th.json';
+import cs from './cs.json';
+import hi from './hi.json';
+import vi from './vi.json';
+import pl from './pl.json';
+import ms from './ms.json';
+export type ExtraLang = 'id' | 'th' | 'cs' | 'hi' | 'vi' | 'pl' | 'ms';
+export const extra = { id, th, cs, hi, vi, pl, ms } satisfies Record<ExtraLang, Record<Key, string>>;

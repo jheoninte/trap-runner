@@ -1,0 +1,132 @@
+{
+  "id": 83,
+  "name": {
+    "en": "Backwards Home",
+    "ko": "뒤집힌 귀갓길",
+    "ja": "鏡の工場 3",
+    "zh": "镜像工厂 3",
+    "zh-TW": "鏡像工廠 3",
+    "id": "Pabrik Cermin 3",
+    "ms": "Kilang Cermin 3",
+    "cs": "Továrna zrcadel 3",
+    "de": "Spiegelfabrik 3",
+    "es": "Fábrica de espejos 3",
+    "fr": "Fabrique des miroirs 3",
+    "it": "Fabbrica di specchi 3",
+    "pl": "Fabryka luster 3",
+    "pt": "Fábrica de espelhos 3",
+    "vi": "Nhà máy gương 3",
+    "tr": "Ayna Fabrikası 3",
+    "ru": "Фабрика зеркал 3",
+    "th": "โรงงานกระจก 3",
+    "hi": "आईना कारखाना 3"
+  },
+  "rows": [
+    "################################",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..P...........................#",
+    "######.......................E.#",
+    "#..........................#####",
+    "#................K^............#",
+    "#.......###....####...###......#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#.....###......................#"
+  ],
+  "zones": [
+    {
+      "type": "c",
+      "c0": 14,
+      "c1": 19,
+      "r0": 8,
+      "r1": 17
+    }
+  ],
+  "route": [
+    [
+      9,
+      12
+    ],
+    [
+      17,
+      12
+    ],
+    [
+      23,
+      12
+    ],
+    [
+      29,
+      10
+    ]
+  ],
+  "tombs": 2,
+  "schemaVersion": 1,
+  "noTombCells": [
+    [
+      5,
+      9
+    ],
+    [
+      4,
+      9
+    ],
+    [
+      10,
+      12
+    ],
+    [
+      9,
+      12
+    ],
+    [
+      18,
+      12
+    ],
+    [
+      17,
+      12
+    ],
+    [
+      24,
+      12
+    ],
+    [
+      23,
+      12
+    ],
+    [
+      27,
+      10
+    ],
+    [
+      28,
+      10
+    ]
+  ],
+  "design": {
+    "structure": "sunken-causeway",
+    "chapter": 17,
+    "lesson": "twist",
+    "spatialProfile": "offset-ledges",
+    "decision": "Keep a reserve of horizontal speed for the final climb.",
+    "signature": {
+      "route": "sunken-causeway",
+      "primaryMechanic": "input-invert",
+      "secondaryMechanics": [
+        "gaps"
+      ],
+      "trick": "The same held key changes world direction",
+      "decision": "Keep a reserve of horizontal speed for the final climb. Read zone boundaries before steering",
+      "retryChange": "Reverse the physical input at the boundary; Keep a reserve of horizontal speed for the final climb."
+    }
+  }
+}

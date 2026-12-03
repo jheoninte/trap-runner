@@ -1,0 +1,120 @@
+{
+  "id": 78,
+  "name": {
+    "en": "Under the Canopy",
+    "ko": "잎사귀 아래",
+    "ja": "重力の庭 3",
+    "zh": "重力花园 3",
+    "zh-TW": "重力花園 3",
+    "id": "Taman Gravitasi 3",
+    "ms": "Taman Graviti 3",
+    "cs": "Zahrada gravitace 3",
+    "de": "Schwerkraftgarten 3",
+    "es": "Jardín de gravedad 3",
+    "fr": "Jardin de gravité 3",
+    "it": "Giardino gravitazionale 3",
+    "pl": "Ogród grawitacji 3",
+    "pt": "Jardim da gravidade 3",
+    "vi": "Vườn trọng lực 3",
+    "tr": "Yerçekimi Bahçesi 3",
+    "ru": "Сад гравитации 3",
+    "th": "สวนแรงโน้มถ่วง 3",
+    "hi": "गुरुत्व का बगीचा 3"
+  },
+  "rows": [
+    "################################",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#......##################......#",
+    "#.........K.........K..........#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............#...............#",
+    "#..............#...............#",
+    "#..............#...............#",
+    "#..............#...............#",
+    "#.P............#.........^..E..#",
+    "################################",
+    "#..............................#"
+  ],
+  "zones": [
+    {
+      "type": "g",
+      "c0": 8,
+      "r0": 6,
+      "r1": 16,
+      "c1": 22
+    }
+  ],
+  "route": [
+    [
+      6,
+      15
+    ],
+    [
+      10,
+      7
+    ],
+    [
+      20,
+      7
+    ],
+    [
+      24,
+      13
+    ],
+    [
+      28,
+      15
+    ]
+  ],
+  "tombs": 2,
+  "schemaVersion": 1,
+  "noTombCells": [
+    [
+      6,
+      15
+    ],
+    [
+      5,
+      15
+    ],
+    [
+      8,
+      5
+    ],
+    [
+      9,
+      5
+    ],
+    [
+      22,
+      5
+    ],
+    [
+      21,
+      5
+    ]
+  ],
+  "design": {
+    "structure": "gravity-canopy",
+    "chapter": 16,
+    "lesson": "twist",
+    "spatialProfile": "split-level",
+    "decision": "Read the underside as the new floor.",
+    "signature": {
+      "route": "gravity-canopy",
+      "primaryMechanic": "gravity",
+      "secondaryMechanics": [
+        "keys"
+      ],
+      "trick": "The ceiling becomes the route",
+      "decision": "Read the underside as the new floor. Collect both ceiling objectives before leaving the field",
+      "retryChange": "Move back for the near ceiling key; Read the underside as the new floor."
+    }
+  }
+}

@@ -1,0 +1,237 @@
+{
+  "id": 100,
+  "name": {
+    "en": "The Hundredth Trick",
+    "ko": "백 번째 장난",
+    "ja": "トリックスターの王冠 5",
+    "zh": "捣蛋鬼王冠 5",
+    "zh-TW": "搗蛋鬼王冠 5",
+    "id": "Mahkota Penipu 5",
+    "ms": "Mahkota Penipu 5",
+    "cs": "Koruna šibala 5",
+    "de": "Krone des Tricksters 5",
+    "es": "Corona del bromista 5",
+    "fr": "Couronne du farceur 5",
+    "it": "Corona del burlone 5",
+    "pl": "Korona oszusta 5",
+    "pt": "Coroa do trapaceiro 5",
+    "vi": "Vương miện tinh quái 5",
+    "tr": "Düzenbazın Tacı 5",
+    "ru": "Корона трикстера 5",
+    "th": "มงกุฎจอมป่วน 5",
+    "hi": "चालबाज़ का ताज 5"
+  },
+  "rows": [
+    "################################",
+    "#...............#..............#",
+    "#...............#..............#",
+    "#...............#..............#",
+    "#...............#..............#",
+    "#...............#..............#",
+    "#...............#..............#",
+    "#...............#..............#",
+    "#...............#..............#",
+    "#..........LKaS.#.....E........#",
+    "#..........#<<<.#...####.####..#",
+    "#......L........#..............#",
+    "#......#>>......#........L.K...#",
+    "#..P............#........#<<<<.#",
+    "######..........#..............#",
+    "#...............#..L.b.........#",
+    "#....###........#..#>>>........#",
+    "#...............#..............#"
+  ],
+  "zones": [],
+  "route": [
+    [
+      8,
+      11
+    ],
+    [
+      12,
+      9
+    ],
+    [
+      21,
+      15
+    ],
+    [
+      27,
+      12
+    ],
+    [
+      22,
+      9
+    ]
+  ],
+  "tombs": 1,
+  "schemaVersion": 1,
+  "noTombCells": [
+    [
+      5,
+      13
+    ],
+    [
+      4,
+      13
+    ],
+    [
+      7,
+      11
+    ],
+    [
+      8,
+      11
+    ],
+    [
+      9,
+      11
+    ],
+    [
+      8,
+      11
+    ],
+    [
+      11,
+      9
+    ],
+    [
+      12,
+      9
+    ],
+    [
+      14,
+      9
+    ],
+    [
+      13,
+      9
+    ],
+    [
+      22,
+      15
+    ],
+    [
+      21,
+      15
+    ],
+    [
+      25,
+      12
+    ],
+    [
+      26,
+      12
+    ],
+    [
+      25,
+      12
+    ],
+    [
+      26,
+      12
+    ],
+    [
+      23,
+      9
+    ],
+    [
+      22,
+      9
+    ]
+  ],
+  "design": {
+    "structure": "portal-crown",
+    "chapter": 20,
+    "lesson": "master",
+    "spatialProfile": "return-spur",
+    "decision": "Spend height to cross rooms and recover it at the exit.",
+    "signature": {
+      "route": "portal-crown",
+      "primaryMechanic": "combined-route",
+      "secondaryMechanics": [
+        "keys"
+      ],
+      "trick": "Earlier movement lessons guard the final objective",
+      "decision": "Spend height to cross rooms and recover it at the exit. Link the learned decisions without adding a new rule",
+      "retryChange": "Plan the next landing before leaving safety; Spend height to cross rooms and recover it at the exit."
+    }
+  },
+  "bindings": [
+    {
+      "id": "key-0",
+      "type": "key",
+      "cell": [
+        12,
+        9
+      ]
+    },
+    {
+      "id": "key-1",
+      "type": "key",
+      "cell": [
+        27,
+        12
+      ]
+    }
+  ],
+  "lasers": [
+    {
+      "id": "beam-0",
+      "cells": [
+        [
+          11,
+          9
+        ]
+      ],
+      "periodTicks": 180,
+      "safeTicks": 110,
+      "warningTicks": 30,
+      "phaseOffsetTicks": 0,
+      "initiallyEnabled": true
+    },
+    {
+      "id": "beam-1",
+      "cells": [
+        [
+          7,
+          11
+        ]
+      ],
+      "periodTicks": 180,
+      "safeTicks": 110,
+      "warningTicks": 30,
+      "phaseOffsetTicks": 90,
+      "initiallyEnabled": true
+    },
+    {
+      "id": "beam-2",
+      "cells": [
+        [
+          25,
+          12
+        ]
+      ],
+      "periodTicks": 180,
+      "safeTicks": 110,
+      "warningTicks": 30,
+      "phaseOffsetTicks": 0,
+      "initiallyEnabled": true
+    },
+    {
+      "id": "beam-3",
+      "cells": [
+        [
+          19,
+          15
+        ]
+      ],
+      "periodTicks": 180,
+      "safeTicks": 110,
+      "warningTicks": 30,
+      "phaseOffsetTicks": 90,
+      "initiallyEnabled": true
+    }
+  ],
+  "triggers": []
+}

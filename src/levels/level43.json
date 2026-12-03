@@ -1,0 +1,132 @@
+{
+  "id": 43,
+  "name": {
+    "en": "Over the Ridge",
+    "ko": "능선을 넘어",
+    "ja": "鍵の金庫 3",
+    "zh": "钥匙宝库 3",
+    "zh-TW": "鑰匙寶庫 3",
+    "id": "Brankas Kunci 3",
+    "ms": "Bilik Kebal Kunci 3",
+    "cs": "Trezor klíčů 3",
+    "de": "Der Schlüsseltresor 3",
+    "es": "La bóveda de llaves 3",
+    "fr": "Le coffre aux clés 3",
+    "it": "La cassaforte 3",
+    "pl": "Skarbiec kluczy 3",
+    "pt": "O cofre das chaves 3",
+    "vi": "Kho chìa khóa 3",
+    "tr": "Anahtar Kasası 3",
+    "ru": "Хранилище ключей 3",
+    "th": "ห้องนิรภัยกุญแจ 3",
+    "hi": "चाबी का खजाना 3"
+  },
+  "rows": [
+    "################################",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............K.^.............#",
+    "#............#####.............#",
+    "#..............................#",
+    "#......####.........####.......#",
+    "#..P........................E..#",
+    "######....................######",
+    "#..............................#"
+  ],
+  "zones": [],
+  "route": [
+    [
+      9,
+      13
+    ],
+    [
+      15,
+      11
+    ],
+    [
+      22,
+      13
+    ],
+    [
+      28,
+      15
+    ]
+  ],
+  "tombs": 2,
+  "schemaVersion": 1,
+  "noTombCells": [
+    [
+      5,
+      15
+    ],
+    [
+      4,
+      15
+    ],
+    [
+      7,
+      13
+    ],
+    [
+      8,
+      13
+    ],
+    [
+      10,
+      13
+    ],
+    [
+      9,
+      13
+    ],
+    [
+      13,
+      11
+    ],
+    [
+      14,
+      11
+    ],
+    [
+      17,
+      11
+    ],
+    [
+      16,
+      11
+    ],
+    [
+      23,
+      13
+    ],
+    [
+      22,
+      13
+    ]
+  ],
+  "design": {
+    "structure": "ridge",
+    "chapter": 9,
+    "lesson": "twist",
+    "spatialProfile": "wide-landings",
+    "decision": "Switch from climbing to controlled falling at the summit.",
+    "signature": {
+      "route": "ridge",
+      "primaryMechanic": "keys",
+      "secondaryMechanics": [
+        "gates"
+      ],
+      "trick": "The exit waits for a side objective",
+      "decision": "Switch from climbing to controlled falling at the summit. Visit the objective before committing to the exit",
+      "retryChange": "Return for the missing key; Switch from climbing to controlled falling at the summit."
+    }
+  }
+}

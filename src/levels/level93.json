@@ -1,0 +1,169 @@
+{
+  "id": 93,
+  "name": {
+    "en": "Furnace Dive",
+    "ko": "용광로 다이브",
+    "ja": "試練の炉 3",
+    "zh": "试炼熔炉 3",
+    "zh-TW": "試煉熔爐 3",
+    "id": "Ujian Berat 3",
+    "ms": "Ujian Getir 3",
+    "cs": "Zkouška ohněm 3",
+    "de": "Feuerprobe 3",
+    "es": "El crisol 3",
+    "fr": "Le creuset 3",
+    "it": "Il crogiolo 3",
+    "pl": "Próba ognia 3",
+    "pt": "O crisol 3",
+    "vi": "Lò thử thách 3",
+    "tr": "Sınav Ocağı 3",
+    "ru": "Горнило 3",
+    "th": "บททดสอบ 3",
+    "hi": "कड़ी परीक्षा 3"
+  },
+  "rows": [
+    "################################",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#...............L.K.^..........#",
+    "#...............#<<<<..........#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#.......L.K...............E....#",
+    "#.......#>BB............#####..#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..P..###......................#",
+    "####BB.........................#",
+    "#..............................#",
+    "#..............................#"
+  ],
+  "zones": [],
+  "route": [
+    [
+      9,
+      9
+    ],
+    [
+      18,
+      4
+    ],
+    [
+      26,
+      9
+    ]
+  ],
+  "tombs": 1,
+  "schemaVersion": 1,
+  "noTombCells": [
+    [
+      5,
+      14
+    ],
+    [
+      4,
+      14
+    ],
+    [
+      8,
+      9
+    ],
+    [
+      9,
+      9
+    ],
+    [
+      11,
+      9
+    ],
+    [
+      10,
+      9
+    ],
+    [
+      16,
+      4
+    ],
+    [
+      17,
+      4
+    ],
+    [
+      20,
+      4
+    ],
+    [
+      19,
+      4
+    ]
+  ],
+  "design": {
+    "structure": "spring-dive",
+    "chapter": 19,
+    "lesson": "twist",
+    "spatialProfile": "return-spur",
+    "decision": "Transition from assisted ascent to an unassisted dive.",
+    "signature": {
+      "route": "spring-dive",
+      "primaryMechanic": "combined-route",
+      "secondaryMechanics": [
+        "laser"
+      ],
+      "trick": "Position and timing constrain the same jump",
+      "decision": "Transition from assisted ascent to an unassisted dive. Resolve the landing before committing to the next action",
+      "retryChange": "Separate observation from the crossing; Transition from assisted ascent to an unassisted dive."
+    }
+  },
+  "bindings": [
+    {
+      "id": "key-0",
+      "type": "key",
+      "cell": [
+        18,
+        4
+      ]
+    },
+    {
+      "id": "key-1",
+      "type": "key",
+      "cell": [
+        10,
+        9
+      ]
+    }
+  ],
+  "lasers": [
+    {
+      "id": "beam-0",
+      "cells": [
+        [
+          16,
+          4
+        ]
+      ],
+      "periodTicks": 180,
+      "safeTicks": 110,
+      "warningTicks": 30,
+      "phaseOffsetTicks": 0,
+      "initiallyEnabled": true
+    },
+    {
+      "id": "beam-1",
+      "cells": [
+        [
+          8,
+          9
+        ]
+      ],
+      "periodTicks": 180,
+      "safeTicks": 110,
+      "warningTicks": 30,
+      "phaseOffsetTicks": 90,
+      "initiallyEnabled": true
+    }
+  ],
+  "triggers": []
+}

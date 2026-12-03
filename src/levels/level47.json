@@ -1,0 +1,171 @@
+{
+  "id": 47,
+  "name": {
+    "en": "Lightfall",
+    "ko": "빛의 폭포",
+    "ja": "レーザーのリズム 2",
+    "zh": "激光节奏 2",
+    "zh-TW": "雷射節奏 2",
+    "id": "Irama Laser 2",
+    "ms": "Irama Laser 2",
+    "cs": "Laserový rytmus 2",
+    "de": "Lasertakt 2",
+    "es": "Ritmo láser 2",
+    "fr": "Rythme laser 2",
+    "it": "Ritmo laser 2",
+    "pl": "Laserowy rytm 2",
+    "pt": "Ritmo laser 2",
+    "vi": "Nhịp laser 2",
+    "tr": "Lazer Ritmi 2",
+    "ru": "Лазерный ритм 2",
+    "th": "จังหวะเลเซอร์ 2",
+    "hi": "लेज़र की लय 2"
+  },
+  "rows": [
+    "################################",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..P...........................#",
+    "######.........................#",
+    "#..............................#",
+    "#..........L...................#",
+    "#.......####...................#",
+    "#..............................#",
+    "#................KL............#",
+    "#..............####............#",
+    "#..............................#",
+    "#........................L.....#",
+    "#.....................####.....#",
+    "#............................E.#",
+    "#..........................#####",
+    "#..............................#"
+  ],
+  "zones": [],
+  "route": [
+    [
+      10,
+      7
+    ],
+    [
+      17,
+      10
+    ],
+    [
+      24,
+      13
+    ],
+    [
+      29,
+      15
+    ]
+  ],
+  "tombs": 2,
+  "schemaVersion": 1,
+  "noTombCells": [
+    [
+      5,
+      4
+    ],
+    [
+      4,
+      4
+    ],
+    [
+      11,
+      7
+    ],
+    [
+      10,
+      7
+    ],
+    [
+      18,
+      10
+    ],
+    [
+      17,
+      10
+    ],
+    [
+      25,
+      13
+    ],
+    [
+      24,
+      13
+    ]
+  ],
+  "design": {
+    "structure": "waterfall",
+    "chapter": 10,
+    "lesson": "develop",
+    "spatialProfile": "wide-landings",
+    "decision": "Delay lateral movement while falling past upper ledges.",
+    "signature": {
+      "route": "waterfall",
+      "primaryMechanic": "laser",
+      "secondaryMechanics": [
+        "platforms"
+      ],
+      "trick": "Separate beams have different phases",
+      "decision": "Delay lateral movement while falling past upper ledges. Read the next landing and the next safe interval",
+      "retryChange": "Wait at the permanent observation ledge; Delay lateral movement while falling past upper ledges."
+    }
+  },
+  "bindings": [
+    {
+      "id": "key-0",
+      "type": "key",
+      "cell": [
+        17,
+        10
+      ]
+    }
+  ],
+  "lasers": [
+    {
+      "id": "beam-0",
+      "cells": [
+        [
+          11,
+          7
+        ]
+      ],
+      "periodTicks": 180,
+      "safeTicks": 110,
+      "warningTicks": 30,
+      "phaseOffsetTicks": 0,
+      "initiallyEnabled": true
+    },
+    {
+      "id": "beam-1",
+      "cells": [
+        [
+          18,
+          10
+        ]
+      ],
+      "periodTicks": 180,
+      "safeTicks": 110,
+      "warningTicks": 30,
+      "phaseOffsetTicks": 90,
+      "initiallyEnabled": true
+    },
+    {
+      "id": "beam-2",
+      "cells": [
+        [
+          25,
+          13
+        ]
+      ],
+      "periodTicks": 180,
+      "safeTicks": 110,
+      "warningTicks": 30,
+      "phaseOffsetTicks": 0,
+      "initiallyEnabled": true
+    }
+  ],
+  "triggers": []
+}

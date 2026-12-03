@@ -1,0 +1,120 @@
+{
+  "id": 22,
+  "name": {
+    "en": "Double Ascent",
+    "ko": "두 번의 비상",
+    "ja": "ばねの洞窟 2",
+    "zh": "弹簧洞穴 2",
+    "zh-TW": "彈簧洞穴 2",
+    "id": "Gua Pegas 2",
+    "ms": "Gua Spring 2",
+    "cs": "Pružinové jeskyně 2",
+    "de": "Federhöhlen 2",
+    "es": "Cuevas elásticas 2",
+    "fr": "Grottes à ressorts 2",
+    "it": "Caverne a molla 2",
+    "pl": "Jaskinie sprężyn 2",
+    "pt": "Cavernas de molas 2",
+    "vi": "Hang lò xo 2",
+    "tr": "Yaylı Mağaralar 2",
+    "ru": "Пружинные пещеры 2",
+    "th": "ถ้ำสปริง 2",
+    "hi": "स्प्रिंग गुफाएँ 2"
+  },
+  "rows": [
+    "################################",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#.....................^........#",
+    "#.................#####........#",
+    "#...........................E..#",
+    "#.........................######",
+    "#..............................#",
+    "#..........K...................#",
+    "#........###BB.................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..P...........................#",
+    "####BB.........................#",
+    "#..............................#"
+  ],
+  "zones": [],
+  "route": [
+    [
+      11,
+      10
+    ],
+    [
+      20,
+      5
+    ],
+    [
+      28,
+      7
+    ]
+  ],
+  "tombs": 2,
+  "schemaVersion": 1,
+  "noTombCells": [
+    [
+      5,
+      15
+    ],
+    [
+      4,
+      15
+    ],
+    [
+      9,
+      10
+    ],
+    [
+      10,
+      10
+    ],
+    [
+      13,
+      10
+    ],
+    [
+      12,
+      10
+    ],
+    [
+      18,
+      5
+    ],
+    [
+      19,
+      5
+    ],
+    [
+      22,
+      5
+    ],
+    [
+      21,
+      5
+    ]
+  ],
+  "design": {
+    "structure": "spring-tower",
+    "chapter": 5,
+    "lesson": "develop",
+    "spatialProfile": "wide-landings",
+    "decision": "Chain vertical launches then release lateral speed.",
+    "signature": {
+      "route": "spring-tower",
+      "primaryMechanic": "spring",
+      "secondaryMechanics": [
+        "spikes"
+      ],
+      "trick": "Automatic full-height launch",
+      "decision": "Chain vertical launches then release lateral speed. Steer the arc onto the landing",
+      "retryChange": "Release horizontal input before landing; Chain vertical launches then release lateral speed."
+    }
+  }
+}

@@ -50,7 +50,10 @@ function tile(scene: Phaser.Scene, key: string, edge: string, opts: { cracks?: b
       block(c, 0, 14, 4, 2, '#675577'); block(c, 35, 28, 5, 2, '#675577');
       block(c, 10, 24, 16, 1, '#645574');
     }
-    if (opts.cracks) path(c, [[20, 2], [16, 12], [22, 19], [17, 29], [20, 38]], '#ffc98d', 2);
+    if (opts.cracks) {
+      block(c,0,0,40,4,'#ffbd7f');block(c,9,0,4,4,INK);block(c,27,0,4,4,INK);
+      path(c, [[20, 2], [16, 12], [22, 19], [17, 29], [20, 38]], '#ffd4a2', 3);
+    }
     if (opts.seam) block(c, 6, 20, 28, 2, '#161d33');
     if (opts.warn) for (let x = 6; x < 36; x += 10) {
       block(c, x, 34, 4, 2, '#ffad79'); block(c, x + 2, 32, 2, 2, '#ffad79');

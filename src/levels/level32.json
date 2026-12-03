@@ -1,0 +1,188 @@
+{
+  "id": 32,
+  "name": {
+    "en": "Folded Sky",
+    "ko": "접힌 하늘",
+    "ja": "空への階段 2",
+    "zh": "天空阶梯 2",
+    "zh-TW": "天空階梯 2",
+    "id": "Menuju Langit 2",
+    "ms": "Menuju Langit 2",
+    "cs": "Vzhůru k nebi 2",
+    "de": "Himmelwärts 2",
+    "es": "Hacia el cielo 2",
+    "fr": "Vers le ciel 2",
+    "it": "Verso il cielo 2",
+    "pl": "Ku niebu 2",
+    "pt": "Rumo ao céu 2",
+    "vi": "Lên trời cao 2",
+    "tr": "Gökyüzüne 2",
+    "ru": "Ввысь 2",
+    "th": "สู่ท้องฟ้า 2",
+    "hi": "आकाश की ओर 2"
+  },
+  "rows": [
+    "################################",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#.....E........................#",
+    "#...####.......................#",
+    "#..........###.................#",
+    "#.................####.........#",
+    "#.......................K......#",
+    "#.....................#####....#",
+    "#.................^............#",
+    "#..............####............#",
+    "#..............................#",
+    "#.......###....................#",
+    "#..P...........................#",
+    "######.........................#",
+    "#..............................#"
+  ],
+  "zones": [],
+  "route": [
+    [
+      9,
+      13
+    ],
+    [
+      17,
+      11
+    ],
+    [
+      24,
+      9
+    ],
+    [
+      20,
+      7
+    ],
+    [
+      12,
+      6
+    ],
+    [
+      6,
+      5
+    ]
+  ],
+  "tombs": 2,
+  "schemaVersion": 1,
+  "noTombCells": [
+    [
+      5,
+      15
+    ],
+    [
+      4,
+      15
+    ],
+    [
+      8,
+      13
+    ],
+    [
+      9,
+      13
+    ],
+    [
+      10,
+      13
+    ],
+    [
+      9,
+      13
+    ],
+    [
+      15,
+      11
+    ],
+    [
+      16,
+      11
+    ],
+    [
+      18,
+      11
+    ],
+    [
+      17,
+      11
+    ],
+    [
+      22,
+      9
+    ],
+    [
+      23,
+      9
+    ],
+    [
+      22,
+      9
+    ],
+    [
+      23,
+      9
+    ],
+    [
+      21,
+      7
+    ],
+    [
+      20,
+      7
+    ],
+    [
+      18,
+      7
+    ],
+    [
+      19,
+      7
+    ],
+    [
+      13,
+      6
+    ],
+    [
+      12,
+      6
+    ],
+    [
+      11,
+      6
+    ],
+    [
+      12,
+      6
+    ],
+    [
+      7,
+      5
+    ],
+    [
+      6,
+      5
+    ]
+  ],
+  "design": {
+    "structure": "switchback",
+    "chapter": 7,
+    "lesson": "develop",
+    "spatialProfile": "offset-ledges",
+    "decision": "Turn back across the upper route instead of running off the right edge.",
+    "signature": {
+      "route": "switchback",
+      "primaryMechanic": "vertical-route",
+      "secondaryMechanics": [
+        "spikes"
+      ],
+      "trick": "The route changes elevation and direction",
+      "decision": "Turn back across the upper route instead of running off the right edge. Choose takeoff and landing height",
+      "retryChange": "Turn before the last platform ends; Turn back across the upper route instead of running off the right edge."
+    }
+  }
+}

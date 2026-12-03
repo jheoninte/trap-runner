@@ -1,5 +1,64 @@
 # Mac에서 이어 시작하기
 
+## GitHub 인계본으로 이어가기 · 2026-12-03
+
+Windows의 전체 게임 변경을 `ios-casual` 브랜치로 인계한다. 활성 캠페인 100개,
+분리된 업데이트 후보 101~110, 19개 언어와 내장 폰트/라이선스, UI·녹화·게임
+런타임 보완 및 최신 전면/앱 오픈 광고를 포함한다. Mac의 로컬 수정과 Firebase
+설정·서명 파일을 먼저 보존한 뒤 아래 순서로 진행한다.
+
+```sh
+git switch ios-casual
+git pull --ff-only origin ios-casual
+npm ci
+npm run check:release
+npx cap copy ios
+npm run ios:prepare
+bundle exec pod install --project-directory=ios/App
+npm run mac:check
+npm run ios:open
+```
+
+`--ff-only`가 실패하면 로컬 커밋과 원격 변경을 확인해 보존하며 통합한다. 로컬
+작업을 지우는 reset을 사용하지 않는다. 개발 도구와 산출물은 GitHub에 포함하지
+않으므로 `node_modules`와 `dist`는 위 명령으로 재생성한다. 정상 빌드에는 Python이
+필요하지 않다. 전체 자동 검사에 필요한 레벨 해답/회귀 fixture는 저장소에 포함한다.
+
+**다음 Mac 작업:** 새 네이티브 빌드에서 AppDelegate의 Google 광고 비개인화
+설정을 컴파일하고, 실제 iPhone에서 광고·구매 및 터치를 확인한다. 게임은 60FPS
+목표 설정과 이펙트 제한이 있으나 **실기기 지속 60FPS는 아직 미검증**이다. 후반
+레이저/파티클 집중, 녹화 활성, 광고 복귀 및 장시간 플레이의 프레임 시간·발열·메모리를
+측정한다. 상세 남은 항목은 [campaign/RELEASE_STATUS.md](campaign/RELEASE_STATUS.md).
+
+TestFlight는 이번 GitHub 인계로 갱신되지 않는다. 다음 업로드는 기존 2보다 높은
+빌드 번호로 만들고, `AGENTS.md`대로 기존 내부 테스터 한 명만 유지해 Apple 처리
+완료·Internal 그룹 포함·초대/테스트 가능 상태까지 확인한다.
+
+## 광고 노출 구조 변경 · 2026-12-03
+
+6스테이지 클리어 후 ‘다음’에서 인터스테셜 후보로 바꾸고, 모든 전면 형식에 광고
+종료 후 90초 공통 간격을 저장한다. 앱 오픈 광고는 6스테이지 이상을 해금한 이용자의
+콜드 실행 중 타이틀 로딩에서 한 번만 시도한다. AdMob `ios_app_open` 생성과 운영 ID
+연결을 완료했다. 규칙·테스트/운영 ID·Mac 실기기 검수는 [AD_POLICY.md](AD_POLICY.md)를 따른다.
+AppDelegate에 Google 광고 비개인화 전역 설정이 추가되어 새 네이티브 빌드가 필요하다.
+이 변경은 Windows 소스 작업이며 TestFlight에 업로드하지 않았다.
+
+## 100개 캠페인 출시 후보 · 2026-12-03
+
+Windows 작업에는 활성 1~100, 비활성 업데이트 후보 101~110, 공유 오버레이
+런타임·묘비/레이저/리셋 보완, 메뉴 페이지와 녹화 경쟁 수정이 포함된다.
+19개 언어의 새 문구를 포함한 서체는 1,437,020 bytes다. 상세 자동 증거와
+미완료 항목은 [campaign/RELEASE_STATUS.md](campaign/RELEASE_STATUS.md),
+팩 활성화는 [campaign/UPDATE_WORKFLOW.md](campaign/UPDATE_WORKFLOW.md)를 따른다.
+
+이 Windows 변경은 위 GitHub 인계본에 포함한다. Mac에서 `ios-casual`을 pull한 뒤
+활성 100개 캠페인과 최신 광고 소스가 반영됐는지 확인한다.
+이후 `npm ci` → `npm run check:release` → `npx cap copy ios` →
+`npm run ios:prepare` → 아래 Pod/mac:check/Xcode 절차를 사용한다.
+현재 버전은 웹 후보이며 iPhone 실기기·사람 난이도 검수는 남아 있다.
+TestFlight 업로드 뒤 처리 완료, Internal 빌드 포함, 기존 한 명의 테스트 가능
+상태를 반드시 확인한다. 기존 2보다 높은 빌드 번호를 사용한다.
+
 ## 채팅 작업 통합 · 2026-12-03
 
 타이틀·언어별 로고, 네온 동굴 아트, 전체 화면 배경·구매 팝업과 기존 iOS 작업에

@@ -1,0 +1,124 @@
+{
+  "id": 85,
+  "name": {
+    "en": "Crossed Fall",
+    "ko": "엇갈린 낙하",
+    "ja": "鏡の工場 5",
+    "zh": "镜像工厂 5",
+    "zh-TW": "鏡像工廠 5",
+    "id": "Pabrik Cermin 5",
+    "ms": "Kilang Cermin 5",
+    "cs": "Továrna zrcadel 5",
+    "de": "Spiegelfabrik 5",
+    "es": "Fábrica de espejos 5",
+    "fr": "Fabrique des miroirs 5",
+    "it": "Fabbrica di specchi 5",
+    "pl": "Fabryka luster 5",
+    "pt": "Fábrica de espelhos 5",
+    "vi": "Nhà máy gương 5",
+    "tr": "Ayna Fabrikası 5",
+    "ru": "Фабрика зеркал 5",
+    "th": "โรงงานกระจก 5",
+    "hi": "आईना कारखाना 5"
+  },
+  "rows": [
+    "################################",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..P...........................#",
+    "######.........................#",
+    "#..............................#",
+    "#..............................#",
+    "#.......###....................#",
+    "#..............................#",
+    "#................KS............#",
+    "#..............####............#",
+    "#.....###......................#",
+    "#..............................#",
+    "#.....................###......#",
+    "#............................E.#",
+    "#..........................#####",
+    "#..............................#"
+  ],
+  "zones": [
+    {
+      "type": "c",
+      "c0": 14,
+      "c1": 19,
+      "r0": 6,
+      "r1": 17
+    }
+  ],
+  "route": [
+    [
+      9,
+      7
+    ],
+    [
+      17,
+      10
+    ],
+    [
+      23,
+      13
+    ],
+    [
+      29,
+      15
+    ]
+  ],
+  "tombs": 2,
+  "schemaVersion": 1,
+  "noTombCells": [
+    [
+      5,
+      4
+    ],
+    [
+      4,
+      4
+    ],
+    [
+      10,
+      7
+    ],
+    [
+      9,
+      7
+    ],
+    [
+      18,
+      10
+    ],
+    [
+      17,
+      10
+    ],
+    [
+      24,
+      13
+    ],
+    [
+      23,
+      13
+    ]
+  ],
+  "design": {
+    "structure": "waterfall",
+    "chapter": 17,
+    "lesson": "master",
+    "spatialProfile": "offset-ledges",
+    "decision": "Delay lateral movement while falling past upper ledges.",
+    "signature": {
+      "route": "waterfall",
+      "primaryMechanic": "input-invert",
+      "secondaryMechanics": [
+        "gaps"
+      ],
+      "trick": "The same held key changes world direction",
+      "decision": "Delay lateral movement while falling past upper ledges. Read zone boundaries before steering",
+      "retryChange": "Reverse the physical input at the boundary; Delay lateral movement while falling past upper ledges."
+    }
+  }
+}

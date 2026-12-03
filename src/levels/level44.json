@@ -1,0 +1,188 @@
+{
+  "id": 44,
+  "name": {
+    "en": "The Return Route",
+    "ko": "돌아가는 길",
+    "ja": "鍵の金庫 4",
+    "zh": "钥匙宝库 4",
+    "zh-TW": "鑰匙寶庫 4",
+    "id": "Brankas Kunci 4",
+    "ms": "Bilik Kebal Kunci 4",
+    "cs": "Trezor klíčů 4",
+    "de": "Der Schlüsseltresor 4",
+    "es": "La bóveda de llaves 4",
+    "fr": "Le coffre aux clés 4",
+    "it": "La cassaforte 4",
+    "pl": "Skarbiec kluczy 4",
+    "pt": "O cofre das chaves 4",
+    "vi": "Kho chìa khóa 4",
+    "tr": "Anahtar Kasası 4",
+    "ru": "Хранилище ключей 4",
+    "th": "ห้องนิรภัยกุญแจ 4",
+    "hi": "चाबी का खजाना 4"
+  },
+  "rows": [
+    "################################",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#.....E........................#",
+    "#...####.......................#",
+    "#..........####................#",
+    "#.................####.........#",
+    "#........................K.....#",
+    "#.....................######...#",
+    "#.................^............#",
+    "#..............####............#",
+    "#..............................#",
+    "#.......####...................#",
+    "#..P...........................#",
+    "######.........................#",
+    "#..............................#"
+  ],
+  "zones": [],
+  "route": [
+    [
+      10,
+      13
+    ],
+    [
+      17,
+      11
+    ],
+    [
+      25,
+      9
+    ],
+    [
+      20,
+      7
+    ],
+    [
+      13,
+      6
+    ],
+    [
+      6,
+      5
+    ]
+  ],
+  "tombs": 2,
+  "schemaVersion": 1,
+  "noTombCells": [
+    [
+      5,
+      15
+    ],
+    [
+      4,
+      15
+    ],
+    [
+      8,
+      13
+    ],
+    [
+      9,
+      13
+    ],
+    [
+      11,
+      13
+    ],
+    [
+      10,
+      13
+    ],
+    [
+      15,
+      11
+    ],
+    [
+      16,
+      11
+    ],
+    [
+      18,
+      11
+    ],
+    [
+      17,
+      11
+    ],
+    [
+      22,
+      9
+    ],
+    [
+      23,
+      9
+    ],
+    [
+      22,
+      9
+    ],
+    [
+      23,
+      9
+    ],
+    [
+      21,
+      7
+    ],
+    [
+      20,
+      7
+    ],
+    [
+      18,
+      7
+    ],
+    [
+      19,
+      7
+    ],
+    [
+      14,
+      6
+    ],
+    [
+      13,
+      6
+    ],
+    [
+      11,
+      6
+    ],
+    [
+      12,
+      6
+    ],
+    [
+      7,
+      5
+    ],
+    [
+      6,
+      5
+    ]
+  ],
+  "design": {
+    "structure": "switchback",
+    "chapter": 9,
+    "lesson": "combine",
+    "spatialProfile": "wide-landings",
+    "decision": "Turn back across the upper route instead of running off the right edge.",
+    "signature": {
+      "route": "switchback",
+      "primaryMechanic": "keys",
+      "secondaryMechanics": [
+        "gates"
+      ],
+      "trick": "The exit waits for a side objective",
+      "decision": "Turn back across the upper route instead of running off the right edge. Visit the objective before committing to the exit",
+      "retryChange": "Return for the missing key; Turn back across the upper route instead of running off the right edge."
+    }
+  }
+}

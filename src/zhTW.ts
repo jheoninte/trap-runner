@@ -1,5 +1,7 @@
 /** Traditional Chinese copy, kept separate so every Simplified row requires an explicit translation. */
 export const zhTW = {
+  controlsReversed: '操作反轉',
+  gameLanguage: '遊戲文字語言', languageDescription: '選擇此遊戲內文字所使用的語言。',
   adLoading: '正在載入廣告…', adIncomplete: '廣告未完成',
   adRetryHint: '未發放獎勵。可以重試或返回遊戲。', adAppOnly: '廣告可在 iOS App 中觀看。',
   removeAdsDescription: '一次購買，永久移除強制廣告。',
@@ -8,7 +10,7 @@ export const zhTW = {
   startHint: '按任意鍵或點擊螢幕開始', resumeHint: '按任意鍵或點擊螢幕繼續',
   controls: '方向鍵 / WASD 移動 － 上 / W / 空白鍵 跳躍 － R 重來 － Esc 暫停',
   paused: '已暫停', resume: '繼續', restart: '重新開始', menu: '選單', next: '下一關', replay: '再玩一次',
-  complete: '通關！', time: '用時', retry: '重試', skipAd: '跳過關卡（觀看廣告）', peekAd: '顯示陷阱（觀看廣告）',
+  complete: '通關！', time: '用時', retry: '重試', skipAd: '跳過關卡', peekAd: '顯示陷阱',
   clipSave: '儲存／分享片段', clipDone: '已儲存！', clipFail: '無法儲存片段',
   shareText: '我在《霓虹搗蛋鬼》的「{lv}」裡死了{n}次。你能通關嗎？',
   tauntSpike: '好痛！', tauntSaw: '被鋸成兩半！', tauntCrush: '下次記得抬頭。', tauntVoid: '墜入虛空。', tauntFake: '那扇門是騙人的！',

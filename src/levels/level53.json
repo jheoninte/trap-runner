@@ -1,0 +1,132 @@
+{
+  "id": 53,
+  "name": {
+    "en": "The Next Step",
+    "ko": "다음 발을 먼저",
+    "ja": "崩れる足跡 3",
+    "zh": "崩塌足迹 3",
+    "zh-TW": "崩塌足跡 3",
+    "id": "Langkah Runtuh 3",
+    "ms": "Jejak Runtuh 3",
+    "cs": "Křehké kroky 3",
+    "de": "Brüchige Schritte 3",
+    "es": "Pasos que caen 3",
+    "fr": "Pas fragiles 3",
+    "it": "Passi fragili 3",
+    "pl": "Kruche kroki 3",
+    "pt": "Passos frágeis 3",
+    "vi": "Bước chân sụp đổ 3",
+    "tr": "Çöken Adımlar 3",
+    "ru": "Хрупкие шаги 3",
+    "th": "รอยเท้าถล่ม 3",
+    "hi": "ढहते कदम 3"
+  },
+  "rows": [
+    "################################",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#......#FF.........#FF.........#",
+    "#..P...........K^...........E..#",
+    "######.......#FFF.........######",
+    "#..............................#"
+  ],
+  "zones": [],
+  "route": [
+    [
+      8,
+      13
+    ],
+    [
+      15,
+      15
+    ],
+    [
+      20,
+      13
+    ],
+    [
+      28,
+      15
+    ]
+  ],
+  "tombs": 2,
+  "schemaVersion": 1,
+  "noTombCells": [
+    [
+      5,
+      15
+    ],
+    [
+      4,
+      15
+    ],
+    [
+      7,
+      13
+    ],
+    [
+      8,
+      13
+    ],
+    [
+      9,
+      13
+    ],
+    [
+      8,
+      13
+    ],
+    [
+      16,
+      15
+    ],
+    [
+      15,
+      15
+    ],
+    [
+      19,
+      13
+    ],
+    [
+      20,
+      13
+    ],
+    [
+      21,
+      13
+    ],
+    [
+      20,
+      13
+    ]
+  ],
+  "design": {
+    "structure": "sawtooth",
+    "chapter": 11,
+    "lesson": "twist",
+    "spatialProfile": "offset-ledges",
+    "decision": "Alternate long high jumps and short landings.",
+    "signature": {
+      "route": "sawtooth",
+      "primaryMechanic": "crumble",
+      "secondaryMechanics": [
+        "gaps"
+      ],
+      "trick": "A touched platform will not wait",
+      "decision": "Alternate long high jumps and short landings. Continue toward a permanent corner",
+      "retryChange": "Leave the temporary platform earlier; Alternate long high jumps and short landings."
+    }
+  }
+}

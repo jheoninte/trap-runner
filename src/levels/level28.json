@@ -1,0 +1,124 @@
+{
+  "id": 28,
+  "name": {
+    "en": "Between Currents",
+    "ko": "물결 사이로",
+    "ja": "逆流 3",
+    "zh": "交错流向 3",
+    "zh-TW": "交錯流向 3",
+    "id": "Arus Silang 3",
+    "ms": "Arus Bersilang 3",
+    "cs": "Protiproudy 3",
+    "de": "Gegenströmung 3",
+    "es": "Corrientes cruzadas 3",
+    "fr": "Contre-courants 3",
+    "it": "Controcorrente 3",
+    "pl": "Przeciwprądy 3",
+    "pt": "Correntes cruzadas 3",
+    "vi": "Dòng chảy ngược 3",
+    "tr": "Ters Akıntılar 3",
+    "ru": "Встречные потоки 3",
+    "th": "กระแสสวนทาง 3",
+    "hi": "उलटी धाराएँ 3"
+  },
+  "rows": [
+    "################################",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..P...........................#",
+    "######.......................E.#",
+    "#..........................#####",
+    "#................K^............#",
+    "#.......>>>>...<<<<...>>>>.....#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#"
+  ],
+  "zones": [],
+  "route": [
+    [
+      10,
+      12
+    ],
+    [
+      17,
+      12
+    ],
+    [
+      24,
+      12
+    ],
+    [
+      29,
+      10
+    ]
+  ],
+  "tombs": 2,
+  "schemaVersion": 1,
+  "noTombCells": [
+    [
+      5,
+      9
+    ],
+    [
+      4,
+      9
+    ],
+    [
+      11,
+      12
+    ],
+    [
+      10,
+      12
+    ],
+    [
+      18,
+      12
+    ],
+    [
+      17,
+      12
+    ],
+    [
+      25,
+      12
+    ],
+    [
+      24,
+      12
+    ],
+    [
+      27,
+      10
+    ],
+    [
+      28,
+      10
+    ]
+  ],
+  "design": {
+    "structure": "sunken-causeway",
+    "chapter": 6,
+    "lesson": "twist",
+    "spatialProfile": "wide-landings",
+    "decision": "Keep a reserve of horizontal speed for the final climb.",
+    "signature": {
+      "route": "sunken-causeway",
+      "primaryMechanic": "belt",
+      "secondaryMechanics": [
+        "gaps"
+      ],
+      "trick": "The floor changes horizontal speed",
+      "decision": "Keep a reserve of horizontal speed for the final climb. Brake against the surface before a gap",
+      "retryChange": "Change input before the edge; Keep a reserve of horizontal speed for the final climb."
+    }
+  }
+}

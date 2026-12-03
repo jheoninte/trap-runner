@@ -1,15 +1,22 @@
 import Phaser from 'phaser';
-import { FONT } from './i18n';
+import { lang } from './i18n';
+import { fontStack, TYPE, type TextRole } from './typography';
 import { audio } from './audio';
 
 export function text(
   scene: Phaser.Scene, x: number, y: number, str: string, size: number,
   color = '#ffffff', glow?: string, bold = true,
+  role: TextRole = bold && size >= 40 ? 'heading' : 'info',
 ): Phaser.GameObjects.Text {
+  const display = role === 'heading' || role === 'emphasis';
   const t = scene.add.text(x, y, str, {
-    fontFamily: FONT, fontSize: `${size}px`, color, fontStyle: bold ? 'bold' : 'normal', align: 'center',
-  }).setOrigin(0.5);
-  if (glow) t.setShadow(2, 2, '#171b35', 0, true, true);
+    fontFamily: fontStack(lang, role),
+    fontSize: `${size}px`, color, fontStyle: display ? TYPE.displayWeight : TYPE.infoWeight, align: 'center',
+    padding: { x: 4, y: Math.ceil(size * 0.18) },
+    stroke: TYPE.ink, strokeThickness: glow ? TYPE.outline(size) : 0,
+  }).setOrigin(0.5).setResolution(Math.min(3, Math.max(2, window.devicePixelRatio || 1)));
+  t.setData('text-role', role);
+  if (glow) t.setShadow(0, Math.max(1, size / 24), TYPE.ink, 0, false, true);
   return t;
 }
 
@@ -31,9 +38,9 @@ export function button(
     g.fillStyle(color, 1).fillRect(-w / 2 + 10, -h / 2 + 10, 3, h - 20);
   };
   draw(false);
-  const t = text(scene, 0, 0, label, size, primary ? '#05281e' : '#f3f8ff');
+  const t = text(scene, 0, 0, label, size, primary ? '#05281e' : '#f3f8ff', undefined, true, 'emphasis');
   c.setName(label);
-  const fitLabel = () => t.setScale(Math.min(1, (w - 54) / Math.max(1, t.width)));
+  const fitLabel = () => t.setScale(Math.min(1, (w - 54) / Math.max(1, t.width), (h - 12) / Math.max(1, t.height)));
   fitLabel();
   c.add([g, t]);
   c.setSize(w, h);
@@ -79,22 +86,26 @@ export function drawLockIcon(g: Phaser.GameObjects.Graphics, color = 0xd9bce1): 
   g.fillStyle(0x302238).fillCircle(0, 4, 2.5).fillRect(-1.5, 5, 3, 6);
 }
 
-/** Center the video icon and label together as one group, with a comfortable gap. */
+/** A recorded video clip, with no advertising label. */
 export function addVideoIcon(scene: Phaser.Scene, btn: Phaser.GameObjects.Container, btnWidth: number): void {
+  addMediaIcon(scene, btn, btnWidth, 'video-clip-icon');
+}
+
+/** Only rewarded-ad actions display the ADS/play badge. */
+export function addRewardedAdIcon(scene: Phaser.Scene, btn: Phaser.GameObjects.Container, btnWidth: number): void {
+  addMediaIcon(scene, btn, btnWidth, 'rewarded-ad-icon');
+}
+
+function addMediaIcon(scene: Phaser.Scene, btn: Phaser.GameObjects.Container, btnWidth: number, texture: string): void {
+  btn.getByName('video-icon')?.destroy();
   const label = btn.list.find(child => child instanceof Phaser.GameObjects.Text) as Phaser.GameObjects.Text | undefined;
-  const gap = 16, iconWidth = 28;
+  const gap = 16, iconWidth = Math.min(48, btn.height - 16);
   if (label) {
-    label.setScale(Math.min(label.scaleX, (btnWidth - 72 - iconWidth - gap) / Math.max(1, label.width)));
+    label.setScale(Math.min(label.scaleX, (btnWidth - 64 - iconWidth - gap) / Math.max(1, label.width)));
     label.x = (iconWidth + gap) / 2;
   }
-  const g = scene.add.graphics();
-  g.setName('video-icon');
-  const x = -(label?.displayWidth ?? 0) / 2 - gap / 2;
-  g.fillStyle(0xffffff, 1);
-  g.fillRoundedRect(x - 12, -8, 17, 16, 3);
-  g.fillTriangle(x + 7, -3, x + 14, -8, x + 14, 8);
-  g.fillTriangle(x + 7, 3, x + 14, 8, x + 7, -3);
-  btn.add(g);
+  const x = -((label?.displayWidth ?? 0) + gap) / 2;
+  btn.add(scene.add.image(x, 0, texture).setDisplaySize(iconWidth, iconWidth).setName('video-icon'));
 }
 
 /** Illustrated, localized-through-accessible-label shop entry. */

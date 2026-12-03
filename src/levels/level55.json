@@ -1,0 +1,172 @@
+{
+  "id": 55,
+  "name": {
+    "en": "Erase Your Steps",
+    "ko": "발자국을 지워",
+    "ja": "崩れる足跡 5",
+    "zh": "崩塌足迹 5",
+    "zh-TW": "崩塌足跡 5",
+    "id": "Langkah Runtuh 5",
+    "ms": "Jejak Runtuh 5",
+    "cs": "Křehké kroky 5",
+    "de": "Brüchige Schritte 5",
+    "es": "Pasos que caen 5",
+    "fr": "Pas fragiles 5",
+    "it": "Passi fragili 5",
+    "pl": "Kruche kroki 5",
+    "pt": "Passos frágeis 5",
+    "vi": "Bước chân sụp đổ 5",
+    "tr": "Çöken Adımlar 5",
+    "ru": "Хрупкие шаги 5",
+    "th": "รอยเท้าถล่ม 5",
+    "hi": "ढहते कदम 5"
+  },
+  "rows": [
+    "################################",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#.....E........................#",
+    "#...####...#FF....#FFF.........#",
+    "#.......................K......#",
+    "#.....................#FFFF....#",
+    "#.................S............#",
+    "#..............#FFF............#",
+    "#..P....#FF....................#",
+    "######.........................#",
+    "#..............................#"
+  ],
+  "zones": [],
+  "route": [
+    [
+      9,
+      14
+    ],
+    [
+      17,
+      13
+    ],
+    [
+      24,
+      11
+    ],
+    [
+      20,
+      9
+    ],
+    [
+      12,
+      9
+    ],
+    [
+      6,
+      9
+    ]
+  ],
+  "tombs": 2,
+  "schemaVersion": 1,
+  "noTombCells": [
+    [
+      5,
+      15
+    ],
+    [
+      4,
+      15
+    ],
+    [
+      8,
+      14
+    ],
+    [
+      9,
+      14
+    ],
+    [
+      10,
+      14
+    ],
+    [
+      9,
+      14
+    ],
+    [
+      15,
+      13
+    ],
+    [
+      16,
+      13
+    ],
+    [
+      18,
+      13
+    ],
+    [
+      17,
+      13
+    ],
+    [
+      22,
+      11
+    ],
+    [
+      23,
+      11
+    ],
+    [
+      22,
+      11
+    ],
+    [
+      23,
+      11
+    ],
+    [
+      21,
+      9
+    ],
+    [
+      20,
+      9
+    ],
+    [
+      18,
+      9
+    ],
+    [
+      19,
+      9
+    ],
+    [
+      11,
+      9
+    ],
+    [
+      12,
+      9
+    ]
+  ],
+  "design": {
+    "structure": "long-zigzag",
+    "chapter": 11,
+    "lesson": "master",
+    "spatialProfile": "offset-ledges",
+    "decision": "A full-width lower run becomes a return journey.",
+    "signature": {
+      "route": "long-zigzag",
+      "primaryMechanic": "crumble",
+      "secondaryMechanics": [
+        "gaps"
+      ],
+      "trick": "A touched platform will not wait",
+      "decision": "A full-width lower run becomes a return journey. Continue toward a permanent corner",
+      "retryChange": "Leave the temporary platform earlier; A full-width lower run becomes a return journey."
+    }
+  }
+}

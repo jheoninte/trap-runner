@@ -1,0 +1,148 @@
+{
+  "id": 41,
+  "name": {
+    "en": "Golden Promise",
+    "ko": "금빛 약속",
+    "ja": "鍵の金庫 1",
+    "zh": "钥匙宝库 1",
+    "zh-TW": "鑰匙寶庫 1",
+    "id": "Brankas Kunci 1",
+    "ms": "Bilik Kebal Kunci 1",
+    "cs": "Trezor klíčů 1",
+    "de": "Der Schlüsseltresor 1",
+    "es": "La bóveda de llaves 1",
+    "fr": "Le coffre aux clés 1",
+    "it": "La cassaforte 1",
+    "pl": "Skarbiec kluczy 1",
+    "pt": "O cofre das chaves 1",
+    "vi": "Kho chìa khóa 1",
+    "tr": "Anahtar Kasası 1",
+    "ru": "Хранилище ключей 1",
+    "th": "ห้องนิรภัยกุญแจ 1",
+    "hi": "चाबी का खजाना 1"
+  },
+  "rows": [
+    "################################",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#.........................G.E..#",
+    "#.........................######",
+    "#..............................#",
+    "#...................####.......#",
+    "#...............K..............#",
+    "#.............####.............#",
+    "#..............................#",
+    "#.......####...................#",
+    "#..P...........................#",
+    "######.........................#",
+    "#..............................#"
+  ],
+  "zones": [],
+  "route": [
+    [
+      10,
+      13
+    ],
+    [
+      16,
+      11
+    ],
+    [
+      22,
+      9
+    ],
+    [
+      28,
+      7
+    ]
+  ],
+  "tombs": 2,
+  "schemaVersion": 1,
+  "noTombCells": [
+    [
+      5,
+      15
+    ],
+    [
+      4,
+      15
+    ],
+    [
+      8,
+      13
+    ],
+    [
+      9,
+      13
+    ],
+    [
+      11,
+      13
+    ],
+    [
+      10,
+      13
+    ],
+    [
+      14,
+      11
+    ],
+    [
+      15,
+      11
+    ],
+    [
+      17,
+      11
+    ],
+    [
+      16,
+      11
+    ],
+    [
+      20,
+      9
+    ],
+    [
+      21,
+      9
+    ],
+    [
+      23,
+      9
+    ],
+    [
+      22,
+      9
+    ],
+    [
+      26,
+      7
+    ],
+    [
+      27,
+      7
+    ]
+  ],
+  "design": {
+    "structure": "staircase",
+    "chapter": 9,
+    "lesson": "introduce",
+    "spatialProfile": "wide-landings",
+    "decision": "Launch late from each ledge to gain height.",
+    "signature": {
+      "route": "staircase",
+      "primaryMechanic": "keys",
+      "secondaryMechanics": [
+        "gates"
+      ],
+      "trick": "The exit waits for a side objective",
+      "decision": "Launch late from each ledge to gain height. Visit the objective before committing to the exit",
+      "retryChange": "Return for the missing key; Launch late from each ledge to gain height."
+    }
+  }
+}

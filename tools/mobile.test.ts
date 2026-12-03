@@ -13,6 +13,7 @@ test('earning a reward does not resume the game before the ad closes', async () 
   session.dismiss();
   assert.equal(await session.result, true);
 });
+
 test('dismissal, load/show failure and late duplicate callbacks cannot grant rewards', async () => {
   const dismissed = new AdSession();
   dismissed.dismiss(); dismissed.reward();
@@ -22,36 +23,23 @@ test('dismissal, load/show failure and late duplicate callbacks cannot grant rew
   assert.equal(await failed.result, false);
 });
 
-test('forced ads require both three cleared stages and the initial grace period', () => {
-  const policy = new AdPolicy(0);
-  assert.equal(policy.eligible(180_000, false, true), false);
-  policy.cleared(); policy.cleared(); policy.cleared();
-  assert.equal(policy.eligible(179_999, false, true), false);
-  assert.equal(policy.eligible(180_000, false, true), true);
+test('stages 1–5 stay protected even on replay; stage 6 needs no clear counter', () => {
+  const policy = new AdPolicy();
+  for (const level of [0, 1, 2, 3, 4, 5, 5, 5, 5, NaN, 6.5]) {
+    assert.equal(policy.eligible(1_000_000, level, false, true), false);
+  }
+  assert.equal(policy.eligible(0, 6, false, true), true);
+  assert.equal(policy.eligible(0, 100, false, true), true);
+  assert.equal(policy.appOpenEligible(0, 5, false, true), false);
+  assert.equal(policy.appOpenEligible(0, 6, false, true), true);
 });
-test('owned and not-yet-verified entitlements suppress forced ads', () => {
-  const policy = new AdPolicy(0);
-  policy.cleared(); policy.cleared(); policy.cleared();
-  assert.equal(policy.eligible(200_000, true, true), false);
-  assert.equal(policy.eligible(200_000, false, false), false);
-});
-test('a successful impression resets frequency; a failed load does not', () => {
-  const policy = new AdPolicy(0);
-  policy.cleared(); policy.cleared(); policy.cleared();
-  assert.equal(policy.eligible(200_000, false, true), true);
-  assert.equal(policy.eligible(200_001, false, true), true);
-  policy.shown(200_001);
-  assert.equal(policy.eligible(500_000, false, true), false);
-  policy.cleared(); policy.cleared(); policy.cleared();
-  assert.equal(policy.eligible(380_000, false, true), false);
-  assert.equal(policy.eligible(380_001, false, true), true);
-});
-test('rewarded ads prevent a forced ad from immediately following', () => {
-  const policy = new AdPolicy(0);
-  policy.cleared(); policy.cleared(); policy.cleared();
-  policy.rewarded(200_000);
-  assert.equal(policy.eligible(200_001, false, true), false);
-  policy.cleared(); policy.cleared(); policy.cleared();
-  assert.equal(policy.eligible(379_999, false, true), false);
-  assert.equal(policy.eligible(380_000, false, true), true);
+
+test('every forced placement requires verified non-owner status and a shared 90 second gap', () => {
+  const policy = new AdPolicy(() => 100_000);
+  for (const method of ['eligible', 'appOpenEligible'] as const) {
+    assert.equal(policy[method](190_000, 6, true, true), false);
+    assert.equal(policy[method](190_000, 6, false, false), false);
+    assert.equal(policy[method](189_999, 6, false, true), false);
+    assert.equal(policy[method](190_000, 6, false, true), true);
+  }
 });

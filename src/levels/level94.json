@@ -1,0 +1,237 @@
+{
+  "id": 94,
+  "name": {
+    "en": "Sealed Wall",
+    "ko": "봉인된 벽",
+    "ja": "試練の炉 4",
+    "zh": "试炼熔炉 4",
+    "zh-TW": "試煉熔爐 4",
+    "id": "Ujian Berat 4",
+    "ms": "Ujian Getir 4",
+    "cs": "Zkouška ohněm 4",
+    "de": "Feuerprobe 4",
+    "es": "El crisol 4",
+    "fr": "Le creuset 4",
+    "it": "Il crogiolo 4",
+    "pl": "Próba ognia 4",
+    "pt": "O crisol 4",
+    "vi": "Lò thử thách 4",
+    "tr": "Sınav Ocağı 4",
+    "ru": "Горнило 4",
+    "th": "บททดสอบ 4",
+    "hi": "कड़ी परीक्षा 4"
+  },
+  "rows": [
+    "################################",
+    "#...............#..............#",
+    "#...............#..............#",
+    "#...............#..............#",
+    "#...............#..............#",
+    "#...............#..............#",
+    "#...............#..............#",
+    "#...............#..............#",
+    "#...............#..............#",
+    "#...............#.....E........#",
+    "#...............#...####.####..#",
+    "#...........KaL.#..............#",
+    "#..........>>>>.#..........K.L.#",
+    "#........L......#........>>>>>.#",
+    "#......<<<......#..............#",
+    "#..P............#....bL........#",
+    "######..........#..<<<<........#",
+    "#...............#..............#"
+  ],
+  "zones": [],
+  "route": [
+    [
+      8,
+      13
+    ],
+    [
+      12,
+      11
+    ],
+    [
+      21,
+      15
+    ],
+    [
+      27,
+      12
+    ],
+    [
+      22,
+      9
+    ]
+  ],
+  "tombs": 1,
+  "schemaVersion": 1,
+  "noTombCells": [
+    [
+      5,
+      15
+    ],
+    [
+      4,
+      15
+    ],
+    [
+      7,
+      13
+    ],
+    [
+      8,
+      13
+    ],
+    [
+      9,
+      13
+    ],
+    [
+      8,
+      13
+    ],
+    [
+      11,
+      11
+    ],
+    [
+      12,
+      11
+    ],
+    [
+      14,
+      11
+    ],
+    [
+      13,
+      11
+    ],
+    [
+      22,
+      15
+    ],
+    [
+      21,
+      15
+    ],
+    [
+      25,
+      12
+    ],
+    [
+      26,
+      12
+    ],
+    [
+      25,
+      12
+    ],
+    [
+      26,
+      12
+    ],
+    [
+      23,
+      9
+    ],
+    [
+      22,
+      9
+    ]
+  ],
+  "design": {
+    "structure": "portal-lock",
+    "chapter": 19,
+    "lesson": "combine",
+    "spatialProfile": "return-spur",
+    "decision": "A portal bypasses a wall after a side objective.",
+    "signature": {
+      "route": "portal-lock",
+      "primaryMechanic": "combined-route",
+      "secondaryMechanics": [
+        "laser"
+      ],
+      "trick": "Position and timing constrain the same jump",
+      "decision": "A portal bypasses a wall after a side objective. Resolve the landing before committing to the next action",
+      "retryChange": "Separate observation from the crossing; A portal bypasses a wall after a side objective."
+    }
+  },
+  "bindings": [
+    {
+      "id": "key-0",
+      "type": "key",
+      "cell": [
+        12,
+        11
+      ]
+    },
+    {
+      "id": "key-1",
+      "type": "key",
+      "cell": [
+        27,
+        12
+      ]
+    }
+  ],
+  "lasers": [
+    {
+      "id": "beam-0",
+      "cells": [
+        [
+          14,
+          11
+        ]
+      ],
+      "periodTicks": 180,
+      "safeTicks": 110,
+      "warningTicks": 30,
+      "phaseOffsetTicks": 0,
+      "initiallyEnabled": true
+    },
+    {
+      "id": "beam-1",
+      "cells": [
+        [
+          29,
+          12
+        ]
+      ],
+      "periodTicks": 180,
+      "safeTicks": 110,
+      "warningTicks": 30,
+      "phaseOffsetTicks": 90,
+      "initiallyEnabled": true
+    },
+    {
+      "id": "beam-2",
+      "cells": [
+        [
+          9,
+          13
+        ]
+      ],
+      "periodTicks": 180,
+      "safeTicks": 110,
+      "warningTicks": 30,
+      "phaseOffsetTicks": 0,
+      "initiallyEnabled": true
+    },
+    {
+      "id": "beam-3",
+      "cells": [
+        [
+          22,
+          15
+        ]
+      ],
+      "periodTicks": 180,
+      "safeTicks": 110,
+      "warningTicks": 30,
+      "phaseOffsetTicks": 90,
+      "initiallyEnabled": true
+    }
+  ],
+  "triggers": []
+}

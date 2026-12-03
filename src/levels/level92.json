@@ -1,0 +1,263 @@
+{
+  "id": 92,
+  "name": {
+    "en": "Endless Zigzag",
+    "ko": "끝없는 지그재그",
+    "ja": "試練の炉 2",
+    "zh": "试炼熔炉 2",
+    "zh-TW": "試煉熔爐 2",
+    "id": "Ujian Berat 2",
+    "ms": "Ujian Getir 2",
+    "cs": "Zkouška ohněm 2",
+    "de": "Feuerprobe 2",
+    "es": "El crisol 2",
+    "fr": "Le creuset 2",
+    "it": "Il crogiolo 2",
+    "pl": "Próba ognia 2",
+    "pt": "O crisol 2",
+    "vi": "Lò thử thách 2",
+    "tr": "Sınav Ocağı 2",
+    "ru": "Горнило 2",
+    "th": "บททดสอบ 2",
+    "hi": "कड़ी परीक्षा 2"
+  },
+  "rows": [
+    "################################",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#.....E.....KL.......L.........#",
+    "#...####...<<<....>>>>.........#",
+    "#.......................K.L....#",
+    "#.....................<<<<<....#",
+    "#.................L............#",
+    "#.........L....>>>>............#",
+    "#..P....<<<....................#",
+    "######.........................#",
+    "#..............................#"
+  ],
+  "zones": [],
+  "route": [
+    [
+      9,
+      14
+    ],
+    [
+      17,
+      13
+    ],
+    [
+      24,
+      11
+    ],
+    [
+      20,
+      9
+    ],
+    [
+      12,
+      9
+    ],
+    [
+      6,
+      9
+    ]
+  ],
+  "tombs": 1,
+  "schemaVersion": 1,
+  "noTombCells": [
+    [
+      5,
+      15
+    ],
+    [
+      4,
+      15
+    ],
+    [
+      8,
+      14
+    ],
+    [
+      9,
+      14
+    ],
+    [
+      10,
+      14
+    ],
+    [
+      9,
+      14
+    ],
+    [
+      15,
+      13
+    ],
+    [
+      16,
+      13
+    ],
+    [
+      18,
+      13
+    ],
+    [
+      17,
+      13
+    ],
+    [
+      22,
+      11
+    ],
+    [
+      23,
+      11
+    ],
+    [
+      22,
+      11
+    ],
+    [
+      23,
+      11
+    ],
+    [
+      21,
+      9
+    ],
+    [
+      20,
+      9
+    ],
+    [
+      18,
+      9
+    ],
+    [
+      19,
+      9
+    ],
+    [
+      11,
+      9
+    ],
+    [
+      12,
+      9
+    ]
+  ],
+  "design": {
+    "structure": "long-zigzag",
+    "chapter": 19,
+    "lesson": "develop",
+    "spatialProfile": "return-spur",
+    "decision": "A full-width lower run becomes a return journey.",
+    "signature": {
+      "route": "long-zigzag",
+      "primaryMechanic": "combined-route",
+      "secondaryMechanics": [
+        "laser"
+      ],
+      "trick": "Position and timing constrain the same jump",
+      "decision": "A full-width lower run becomes a return journey. Resolve the landing before committing to the next action",
+      "retryChange": "Separate observation from the crossing; A full-width lower run becomes a return journey."
+    }
+  },
+  "bindings": [
+    {
+      "id": "key-0",
+      "type": "key",
+      "cell": [
+        12,
+        9
+      ]
+    },
+    {
+      "id": "key-1",
+      "type": "key",
+      "cell": [
+        24,
+        11
+      ]
+    }
+  ],
+  "lasers": [
+    {
+      "id": "beam-0",
+      "cells": [
+        [
+          13,
+          9
+        ]
+      ],
+      "periodTicks": 180,
+      "safeTicks": 110,
+      "warningTicks": 30,
+      "phaseOffsetTicks": 0,
+      "initiallyEnabled": true
+    },
+    {
+      "id": "beam-1",
+      "cells": [
+        [
+          21,
+          9
+        ]
+      ],
+      "periodTicks": 180,
+      "safeTicks": 110,
+      "warningTicks": 30,
+      "phaseOffsetTicks": 90,
+      "initiallyEnabled": true
+    },
+    {
+      "id": "beam-2",
+      "cells": [
+        [
+          26,
+          11
+        ]
+      ],
+      "periodTicks": 180,
+      "safeTicks": 110,
+      "warningTicks": 30,
+      "phaseOffsetTicks": 0,
+      "initiallyEnabled": true
+    },
+    {
+      "id": "beam-3",
+      "cells": [
+        [
+          18,
+          13
+        ]
+      ],
+      "periodTicks": 180,
+      "safeTicks": 110,
+      "warningTicks": 30,
+      "phaseOffsetTicks": 90,
+      "initiallyEnabled": true
+    },
+    {
+      "id": "beam-4",
+      "cells": [
+        [
+          10,
+          14
+        ]
+      ],
+      "periodTicks": 180,
+      "safeTicks": 110,
+      "warningTicks": 30,
+      "phaseOffsetTicks": 0,
+      "initiallyEnabled": true
+    }
+  ],
+  "triggers": []
+}

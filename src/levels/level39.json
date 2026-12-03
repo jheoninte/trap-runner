@@ -1,0 +1,160 @@
+{
+  "id": 39,
+  "name": {
+    "en": "Two-Room Secret",
+    "ko": "두 방의 비밀",
+    "ja": "ポータル交差点 4",
+    "zh": "传送交叉口 4",
+    "zh-TW": "傳送交叉口 4",
+    "id": "Simpang Portal 4",
+    "ms": "Simpang Portal 4",
+    "cs": "Křižovatka portálů 4",
+    "de": "Portalkreuzung 4",
+    "es": "Cruce de portales 4",
+    "fr": "Carrefour des portails 4",
+    "it": "Incrocio di portali 4",
+    "pl": "Skrzyżowanie portali 4",
+    "pt": "Encruzilhada de portais 4",
+    "vi": "Giao lộ dịch chuyển 4",
+    "tr": "Portal Kavşağı 4",
+    "ru": "Перекрёсток порталов 4",
+    "th": "ทางแยกประตูมิติ 4",
+    "hi": "पोर्टल चौराहा 4"
+  },
+  "rows": [
+    "################################",
+    "#...............#..............#",
+    "#...............#..............#",
+    "#...............#..............#",
+    "#...............#..............#",
+    "#...............#..............#",
+    "#...............#..............#",
+    "#...............#..............#",
+    "#...............#.....E........#",
+    "#...............#...####.####..#",
+    "#...............#..............#",
+    "#...........KaS.#..............#",
+    "#..........####.#........#####.#",
+    "#...............#....b.........#",
+    "#......###......#..####........#",
+    "#..P............#..............#",
+    "######..........#..............#",
+    "#...............#..............#"
+  ],
+  "zones": [],
+  "route": [
+    [
+      8,
+      13
+    ],
+    [
+      12,
+      11
+    ],
+    [
+      21,
+      13
+    ],
+    [
+      27,
+      11
+    ],
+    [
+      22,
+      8
+    ]
+  ],
+  "tombs": 2,
+  "schemaVersion": 1,
+  "noTombCells": [
+    [
+      5,
+      15
+    ],
+    [
+      4,
+      15
+    ],
+    [
+      7,
+      13
+    ],
+    [
+      8,
+      13
+    ],
+    [
+      9,
+      13
+    ],
+    [
+      8,
+      13
+    ],
+    [
+      11,
+      11
+    ],
+    [
+      12,
+      11
+    ],
+    [
+      14,
+      11
+    ],
+    [
+      13,
+      11
+    ],
+    [
+      22,
+      13
+    ],
+    [
+      21,
+      13
+    ],
+    [
+      25,
+      11
+    ],
+    [
+      26,
+      11
+    ],
+    [
+      25,
+      11
+    ],
+    [
+      26,
+      11
+    ],
+    [
+      23,
+      8
+    ],
+    [
+      22,
+      8
+    ]
+  ],
+  "design": {
+    "structure": "portal-return",
+    "chapter": 8,
+    "lesson": "combine",
+    "spatialProfile": "offset-ledges",
+    "decision": "Change elevation across a wall rather than crossing a gap.",
+    "signature": {
+      "route": "portal-return",
+      "primaryMechanic": "portal",
+      "secondaryMechanics": [
+        "walls"
+      ],
+      "trick": "An arrival keeps horizontal momentum",
+      "decision": "Change elevation across a wall rather than crossing a gap. Control entry speed to prepare the next landing",
+      "retryChange": "Slow before entering the portal; Change elevation across a wall rather than crossing a gap."
+    }
+  }
+}

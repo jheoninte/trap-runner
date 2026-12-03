@@ -20,3 +20,8 @@ native-config/GoogleService-Info.plist
 artifacts/ios-release/
 /artifacts/title-review/
 /artifacts/polish-review/
+/artifacts/font-tools/
+/artifacts/font-sources/
+/artifacts/typography-review/
+
+/artifacts/campaign/

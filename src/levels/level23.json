@@ -1,0 +1,120 @@
+{
+  "id": 23,
+  "name": {
+    "en": "Dive After Flight",
+    "ko": "높이 날아 낮게",
+    "ja": "ばねの洞窟 3",
+    "zh": "弹簧洞穴 3",
+    "zh-TW": "彈簧洞穴 3",
+    "id": "Gua Pegas 3",
+    "ms": "Gua Spring 3",
+    "cs": "Pružinové jeskyně 3",
+    "de": "Federhöhlen 3",
+    "es": "Cuevas elásticas 3",
+    "fr": "Grottes à ressorts 3",
+    "it": "Caverne a molla 3",
+    "pl": "Jaskinie sprężyn 3",
+    "pt": "Cavernas de molas 3",
+    "vi": "Hang lò xo 3",
+    "tr": "Yaylı Mağaralar 3",
+    "ru": "Пружинные пещеры 3",
+    "th": "ถ้ำสปริง 3",
+    "hi": "स्प्रिंग गुफाएँ 3"
+  },
+  "rows": [
+    "################################",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#...................^..........#",
+    "#...............#####..........#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#.........K................E...#",
+    "#.......##BB............######.#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..P...........................#",
+    "####BB.........................#",
+    "#..............................#",
+    "#..............................#"
+  ],
+  "zones": [],
+  "route": [
+    [
+      9,
+      9
+    ],
+    [
+      18,
+      4
+    ],
+    [
+      27,
+      9
+    ]
+  ],
+  "tombs": 2,
+  "schemaVersion": 1,
+  "noTombCells": [
+    [
+      5,
+      14
+    ],
+    [
+      4,
+      14
+    ],
+    [
+      8,
+      9
+    ],
+    [
+      9,
+      9
+    ],
+    [
+      11,
+      9
+    ],
+    [
+      10,
+      9
+    ],
+    [
+      16,
+      4
+    ],
+    [
+      17,
+      4
+    ],
+    [
+      20,
+      4
+    ],
+    [
+      19,
+      4
+    ]
+  ],
+  "design": {
+    "structure": "spring-dive",
+    "chapter": 5,
+    "lesson": "twist",
+    "spatialProfile": "wide-landings",
+    "decision": "Transition from assisted ascent to an unassisted dive.",
+    "signature": {
+      "route": "spring-dive",
+      "primaryMechanic": "spring",
+      "secondaryMechanics": [
+        "spikes"
+      ],
+      "trick": "Automatic full-height launch",
+      "decision": "Transition from assisted ascent to an unassisted dive. Steer the arc onto the landing",
+      "retryChange": "Release horizontal input before landing; Transition from assisted ascent to an unassisted dive."
+    }
+  }
+}

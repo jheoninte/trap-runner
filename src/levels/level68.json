@@ -1,0 +1,147 @@
+{
+  "id": 68,
+  "name": {
+    "en": "Neon Dive",
+    "ko": "빛 속으로 급강하",
+    "ja": "ネオン飛行 3",
+    "zh": "霓虹飞行 3",
+    "zh-TW": "霓虹飛行 3",
+    "id": "Terbang Neon 3",
+    "ms": "Penerbangan Neon 3",
+    "cs": "Neonový let 3",
+    "de": "Neonflug 3",
+    "es": "Vuelo neón 3",
+    "fr": "Vol néon 3",
+    "it": "Volo al neon 3",
+    "pl": "Neonowy lot 3",
+    "pt": "Voo neon 3",
+    "vi": "Chuyến bay neon 3",
+    "tr": "Neon Uçuş 3",
+    "ru": "Неоновый полёт 3",
+    "th": "บินนีออน 3",
+    "hi": "नियॉन उड़ान 3"
+  },
+  "rows": [
+    "################################",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#...................^..........#",
+    "#...............#####..........#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#.......L.K...............E....#",
+    "#.......##BB............#####..#",
+    "#..............................#",
+    "#..............................#",
+    "#.....###......................#",
+    "#..P...........................#",
+    "####BB.........................#",
+    "#..............................#",
+    "#..............................#"
+  ],
+  "zones": [],
+  "route": [
+    [
+      9,
+      9
+    ],
+    [
+      18,
+      4
+    ],
+    [
+      26,
+      9
+    ]
+  ],
+  "tombs": 2,
+  "schemaVersion": 1,
+  "noTombCells": [
+    [
+      5,
+      14
+    ],
+    [
+      4,
+      14
+    ],
+    [
+      8,
+      9
+    ],
+    [
+      9,
+      9
+    ],
+    [
+      11,
+      9
+    ],
+    [
+      10,
+      9
+    ],
+    [
+      16,
+      4
+    ],
+    [
+      17,
+      4
+    ],
+    [
+      20,
+      4
+    ],
+    [
+      19,
+      4
+    ]
+  ],
+  "design": {
+    "structure": "spring-dive",
+    "chapter": 14,
+    "lesson": "twist",
+    "spatialProfile": "split-level",
+    "decision": "Transition from assisted ascent to an unassisted dive.",
+    "signature": {
+      "route": "spring-dive",
+      "primaryMechanic": "spring",
+      "secondaryMechanics": [
+        "laser"
+      ],
+      "trick": "A safe launch also needs a safe arrival phase",
+      "decision": "Transition from assisted ascent to an unassisted dive. Read the landing before using the spring",
+      "retryChange": "Choose a later launch moment; Transition from assisted ascent to an unassisted dive."
+    }
+  },
+  "bindings": [
+    {
+      "id": "key-0",
+      "type": "key",
+      "cell": [
+        10,
+        9
+      ]
+    }
+  ],
+  "lasers": [
+    {
+      "id": "beam-0",
+      "cells": [
+        [
+          8,
+          9
+        ]
+      ],
+      "periodTicks": 180,
+      "safeTicks": 110,
+      "warningTicks": 30,
+      "phaseOffsetTicks": 0,
+      "initiallyEnabled": true
+    }
+  ],
+  "triggers": []
+}

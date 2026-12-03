@@ -1,0 +1,120 @@
+{
+  "id": 79,
+  "name": {
+    "en": "Inverted Corridor",
+    "ko": "뒤집힌 복도",
+    "ja": "重力の庭 4",
+    "zh": "重力花园 4",
+    "zh-TW": "重力花園 4",
+    "id": "Taman Gravitasi 4",
+    "ms": "Taman Graviti 4",
+    "cs": "Zahrada gravitace 4",
+    "de": "Schwerkraftgarten 4",
+    "es": "Jardín de gravedad 4",
+    "fr": "Jardin de gravité 4",
+    "it": "Giardino gravitazionale 4",
+    "pl": "Ogród grawitacji 4",
+    "pt": "Jardim da gravidade 4",
+    "vi": "Vườn trọng lực 4",
+    "tr": "Yerçekimi Bahçesi 4",
+    "ru": "Сад гравитации 4",
+    "th": "สวนแรงโน้มถ่วง 4",
+    "hi": "गुरुत्व का बगीचा 4"
+  },
+  "rows": [
+    "################################",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#......##################......#",
+    "#.........K.........K..........#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............#...............#",
+    "#..............#...............#",
+    "#..............#...............#",
+    "#.P............#.........S..E..#",
+    "################################",
+    "#..............................#",
+    "#..............................#"
+  ],
+  "zones": [
+    {
+      "type": "g",
+      "c0": 8,
+      "r0": 5,
+      "r1": 16,
+      "c1": 22
+    }
+  ],
+  "route": [
+    [
+      6,
+      14
+    ],
+    [
+      10,
+      6
+    ],
+    [
+      20,
+      6
+    ],
+    [
+      24,
+      12
+    ],
+    [
+      28,
+      14
+    ]
+  ],
+  "tombs": 2,
+  "schemaVersion": 1,
+  "noTombCells": [
+    [
+      6,
+      14
+    ],
+    [
+      5,
+      14
+    ],
+    [
+      8,
+      4
+    ],
+    [
+      9,
+      4
+    ],
+    [
+      22,
+      4
+    ],
+    [
+      21,
+      4
+    ]
+  ],
+  "design": {
+    "structure": "gravity-corridor",
+    "chapter": 16,
+    "lesson": "combine",
+    "spatialProfile": "split-level",
+    "decision": "Brake before leaving an inverted corridor.",
+    "signature": {
+      "route": "gravity-corridor",
+      "primaryMechanic": "gravity",
+      "secondaryMechanics": [
+        "keys"
+      ],
+      "trick": "The ceiling becomes the route",
+      "decision": "Brake before leaving an inverted corridor. Collect both ceiling objectives before leaving the field",
+      "retryChange": "Move back for the near ceiling key; Brake before leaving an inverted corridor."
+    }
+  }
+}

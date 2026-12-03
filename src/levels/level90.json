@@ -1,0 +1,164 @@
+{
+  "id": 90,
+  "name": {
+    "en": "Inside the Lie",
+    "ko": "거짓말의 안쪽",
+    "ja": "偽りの地平線 5",
+    "zh": "虚假地平线 5",
+    "zh-TW": "虛假地平線 5",
+    "id": "Cakrawala Palsu 5",
+    "ms": "Ufuk Palsu 5",
+    "cs": "Falešné obzory 5",
+    "de": "Falsche Horizonte 5",
+    "es": "Falsos horizontes 5",
+    "fr": "Faux horizons 5",
+    "it": "Falsi orizzonti 5",
+    "pl": "Fałszywe horyzonty 5",
+    "pt": "Falsos horizontes 5",
+    "vi": "Chân trời giả 5",
+    "tr": "Sahte Ufuklar 5",
+    "ru": "Ложные горизонты 5",
+    "th": "ขอบฟ้าลวง 5",
+    "hi": "झूठे क्षितिज 5"
+  },
+  "rows": [
+    "################################",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..P...........................#",
+    "######.........................#",
+    "#............E.................#",
+    "#...........###................#",
+    "#.......##N........S.K.........#",
+    "#..................###H........#",
+    "#................K.............#",
+    "#..............###H............#",
+    "#.....###......................#",
+    "#......................BB###N..#",
+    "#..............................#",
+    "#..............................#"
+  ],
+  "zones": [],
+  "route": [
+    [
+      9,
+      9
+    ],
+    [
+      17,
+      12
+    ],
+    [
+      25,
+      14
+    ],
+    [
+      21,
+      10
+    ],
+    [
+      13,
+      8
+    ]
+  ],
+  "tombs": 2,
+  "schemaVersion": 1,
+  "noTombCells": [
+    [
+      5,
+      6
+    ],
+    [
+      4,
+      6
+    ],
+    [
+      10,
+      9
+    ],
+    [
+      9,
+      9
+    ],
+    [
+      18,
+      12
+    ],
+    [
+      17,
+      12
+    ],
+    [
+      23,
+      14
+    ],
+    [
+      24,
+      14
+    ],
+    [
+      22,
+      10
+    ],
+    [
+      21,
+      10
+    ],
+    [
+      19,
+      10
+    ],
+    [
+      20,
+      10
+    ],
+    [
+      14,
+      8
+    ],
+    [
+      13,
+      8
+    ]
+  ],
+  "design": {
+    "structure": "horseshoe",
+    "chapter": 18,
+    "lesson": "master",
+    "spatialProfile": "return-spur",
+    "decision": "Climb out on the inside of the horseshoe.",
+    "signature": {
+      "route": "horseshoe",
+      "primaryMechanic": "ghost-floor",
+      "secondaryMechanics": [
+        "hidden-spikes"
+      ],
+      "trick": "An apparent edge does not support weight",
+      "decision": "Climb out on the inside of the horseshoe. Use revealed geometry rather than the silhouette",
+      "retryChange": "Take off before the false edge; Climb out on the inside of the horseshoe."
+    }
+  },
+  "bindings": [
+    {
+      "id": "key-0",
+      "type": "key",
+      "cell": [
+        21,
+        10
+      ]
+    },
+    {
+      "id": "key-1",
+      "type": "key",
+      "cell": [
+        17,
+        12
+      ]
+    }
+  ],
+  "lasers": [],
+  "triggers": []
+}

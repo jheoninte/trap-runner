@@ -1,0 +1,140 @@
+{
+  "id": 45,
+  "name": {
+    "en": "Twin Summits",
+    "ko": "두 봉우리",
+    "ja": "鍵の金庫 5",
+    "zh": "钥匙宝库 5",
+    "zh-TW": "鑰匙寶庫 5",
+    "id": "Brankas Kunci 5",
+    "ms": "Bilik Kebal Kunci 5",
+    "cs": "Trezor klíčů 5",
+    "de": "Der Schlüsseltresor 5",
+    "es": "La bóveda de llaves 5",
+    "fr": "Le coffre aux clés 5",
+    "it": "La cassaforte 5",
+    "pl": "Skarbiec kluczy 5",
+    "pt": "O cofre das chaves 5",
+    "vi": "Kho chìa khóa 5",
+    "tr": "Anahtar Kasası 5",
+    "ru": "Хранилище ключей 5",
+    "th": "ห้องนิรภัยกุญแจ 5",
+    "hi": "चाबी का खजाना 5"
+  },
+  "rows": [
+    "################################",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............K^..............#",
+    "#............####..........E...#",
+    "#.......................######.#",
+    "#......####....................#",
+    "#..P..............####.........#",
+    "######.........................#",
+    "#..............................#"
+  ],
+  "zones": [],
+  "route": [
+    [
+      9,
+      13
+    ],
+    [
+      15,
+      11
+    ],
+    [
+      20,
+      14
+    ],
+    [
+      27,
+      12
+    ]
+  ],
+  "tombs": 2,
+  "schemaVersion": 1,
+  "noTombCells": [
+    [
+      5,
+      15
+    ],
+    [
+      4,
+      15
+    ],
+    [
+      7,
+      13
+    ],
+    [
+      8,
+      13
+    ],
+    [
+      10,
+      13
+    ],
+    [
+      9,
+      13
+    ],
+    [
+      13,
+      11
+    ],
+    [
+      14,
+      11
+    ],
+    [
+      16,
+      11
+    ],
+    [
+      15,
+      11
+    ],
+    [
+      21,
+      14
+    ],
+    [
+      20,
+      14
+    ],
+    [
+      24,
+      12
+    ],
+    [
+      25,
+      12
+    ]
+  ],
+  "design": {
+    "structure": "twin-peaks",
+    "chapter": 9,
+    "lesson": "master",
+    "spatialProfile": "wide-landings",
+    "decision": "Land in the basin with enough room for a second ascent.",
+    "signature": {
+      "route": "twin-peaks",
+      "primaryMechanic": "keys",
+      "secondaryMechanics": [
+        "gates"
+      ],
+      "trick": "The exit waits for a side objective",
+      "decision": "Land in the basin with enough room for a second ascent. Visit the objective before committing to the exit",
+      "retryChange": "Return for the missing key; Land in the basin with enough room for a second ascent."
+    }
+  }
+}

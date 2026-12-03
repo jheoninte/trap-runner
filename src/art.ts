@@ -16,6 +16,7 @@ function canvasTex(scene: Phaser.Scene, key: string, w: number, h: number, draw:
   if (!tex) return;
   draw(tex.getContext());
   tex.refresh();
+  tex.setFilter(Phaser.Textures.FilterMode.NEAREST);
 }
 
 function hex(n: number, a = 1): string {

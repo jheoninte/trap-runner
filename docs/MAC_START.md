@@ -1,5 +1,52 @@
 # Mac에서 이어 시작하기
 
+## 최신 GitHub 인계 · 2026-12-04
+
+이번 `ios-casual` 인계에는 `launch-100.2` 진행 막힘 수정과 재발 방지 검사,
+Game Center 업적 12개/네이티브 플러그인, 입력·오디오 복귀·화면 전환 보완이
+포함된다. 아래 개별 작업의 '커밋/푸시하지 않음' 문구는 작업 당시 기록이다.
+현재 인계 후에는 다음 순서로 이어간다. Mac의 로컬 수정·Firebase plist·서명은 보존한다.
+
+```sh
+git switch ios-casual
+git pull --ff-only origin ios-casual
+npm ci
+npm run check:release
+npx cap sync ios
+npm run ios:prepare
+bundle exec pod install --project-directory=ios/App
+npm run mac:check
+npm run ios:open
+```
+
+새 Game Center 플러그인이 있으므로 이번에는 `cap copy`만 하지 않고 `cap sync ios`로
+네이티브 의존성도 갱신한다. Game Center 권한이 포함된 프로비저닝 프로파일로
+서명하고, 실제 최신 빌드 번호보다 높은 번호를 사용한다(마지막 확인된 연결 빌드 4).
+실기기에서 32·34번 이동, Game Center 로그인/업적, 터치·오디오 복귀를 우선 확인한다.
+이 GitHub 인계는 TestFlight 업로드를 포함하지 않는다. 업로드 후에는 `AGENTS.md`의
+기존 내부 테스터 한 명/`Internal` 그룹 기준으로 처리 완료와 테스트 가능 상태를 확인한다.
+
+## 진행 막힘 수정 · 2026-12-04
+
+현재 콘텐츠 `launch-100.2`는 32·34번의 끝 가시/낮은 귀환 천장과 관련 원형,
+68번의 스프링 위 열쇠를 수정했다. 기존 물리와 1~20 JSON은 유지했다.
+실제 누름/해제 입력으로 전체 110개를 재검증했으며 빌드에 보호 공간/입력 여유
+검사가 추가됐다. [campaign/TRAVERSAL_REPAIR.md](campaign/TRAVERSAL_REPAIR.md) 참고.
+같은 소스를 Mac에 반영해 `npm ci` → `npm run check:release` →
+`npx cap copy ios`와 기존 Game Center/Pod/서명 절차를 진행한다.
+기존 TestFlight 빌드는 자동으로 바뀌지 않으며 이 수정의 업로드는 하지 않았다.
+
+## Game Center 업적 추가 · 2026-12-04
+
+12개 업적(총 170점), iOS 전용 설정 진입, 로컬 판정/오프라인 재동기화,
+GameKit Capacitor 플러그인과 Game Center 서명 권한을 추가했다.
+App Store Connect에는 한국어·영어 설명/배지를 등록하고 버전의 Game Center를 켰다.
+업적은 제출 준비 중이며 새 native 빌드·실기기 로그인/전송은 아직 검증하지 않았다.
+이번 변경은 커밋/푸시하지 않았다. Mac에 같은 소스를 반영한 뒤 `npm ci`와
+`npx cap sync ios`, `npm run ios:prepare`, Bundler Pod 설치가 필요하다.
+기존 TestFlight에는 자동 반영되지 않는다. 확인한 연결 빌드는 4였으므로 실제
+최신 빌드보다 높은 번호를 사용한다. 상세 구현/기기 검수는 [GAME_CENTER.md](GAME_CENTER.md).
+
 ## GitHub 인계본으로 이어가기 · 2026-12-03
 
 Windows의 전체 게임 변경을 `ios-casual` 브랜치로 인계한다. 활성 캠페인 100개,

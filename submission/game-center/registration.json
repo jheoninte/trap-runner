@@ -1,0 +1,24 @@
+{
+  "appId": "6842249260",
+  "registeredOn": "2026-12-04",
+  "status": "PREPARE_FOR_SUBMISSION",
+  "versionGameCenterEnabled": true,
+  "localizations": ["en-US", "ko"],
+  "repeatable": false,
+  "hidden": false,
+  "totalPoints": 170,
+  "achievements": {
+    "first_clear": "f02aa541-01e1-404b-86de-ce0534e11ce3",
+    "clear_20": "2b443fae-a271-42c3-9b47-f2fc8122decf",
+    "clear_50": "0487691a-020d-4d8f-a481-e6f2c0a78883",
+    "clear_100": "ea452e96-d20d-46ca-9868-783055e2fb98",
+    "spring_clear": "007eba5f-2120-445b-b705-4b720dc98aad",
+    "key_clear": "71394e00-7dfb-443c-8810-f53aa119e9e8",
+    "laser_clear": "c122a68a-3d7d-4667-8daf-f68053eccf78",
+    "gravity_clear": "22eddffb-3ae8-474c-9dbe-18b8daea205b",
+    "portal_clear": "06817b92-6102-48ae-bf77-81707492c2d7",
+    "clean_10": "85478779-f609-4bf0-976a-e0d93ac38c00",
+    "clean_25": "f0ac4392-a97b-4fad-9a96-c3d807737eca",
+    "clean_100": "1d08033a-04fb-4b85-a59d-d4b1f2380196"
+  }
+}

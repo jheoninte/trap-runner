@@ -94,7 +94,7 @@ export class TitleScene extends Phaser.Scene {
         void startup.ready.then(async () => {
           if (!this.scene.isActive()) return;
           await platform.appOpenBreak(() => audio.setSuspended(true),
-            () => audio.setSuspended(document.hidden || !platform.appActive), () => this.scene.isActive());
+            () => audio.setSuspended(false), () => this.scene.isActive());
           if (!this.scene.isActive()) return;
           this.tweens.add({ targets: progress, value: 1, duration: reducedMotion ? 80 : 220,
             onUpdate: () => { fill.width = 380 * progress.value; percent.setText(`${Math.round(progress.value * 100)}%`); },

@@ -3,7 +3,21 @@ import { mkdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { LEVELS } from '../src/levels';
 import { Level, World } from '../src/sim';
-import { applyAct, type Act } from './solver';
+import type { Act } from './solver';
+// Historical fixtures record raw input pulses, including the former solver's
+// repeated jumpDown while held. Preserve that old tape to test unchanged physics;
+// new solvability witnesses use replayInput's real press/release contract.
+function applyAct(w:World,a:Act,held:boolean):boolean{
+  for(let frame=0;frame<5;frame++){
+    let down=false;
+    if(a.mode==='f'){down=frame===0;held=true;}
+    else if(a.mode==='p'&&frame===0){down=true;held=true;}
+    else if(a.mode==='h')held=true;
+    else if(a.mode==='t'){if(frame===0){down=true;held=true;}else if(frame>=2)held=false;}
+    else held=false;
+    w.step({left:a.l,right:a.r,jumpDown:down,jumpHeld:held});if(w.dead||w.won)break;
+  }return held;
+}
 const dir='artifacts/campaign/baseline'; mkdirSync(dir,{recursive:true});
 const cache:Record<string,Act[]>=JSON.parse(readFileSync('tools/level-solutions.json','utf8'));
 const fingerprint=(w:World)=>createHash('sha256').update(JSON.stringify([

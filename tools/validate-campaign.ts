@@ -19,8 +19,10 @@ for(const meta of [...LEVELS,...UPCOMING_LEVELS].filter(l=>l.id>=from && l.id<=t
   if(solved.ok) {
     const replay=replaySolution(meta.def,solved.actions);
     if(!replay.won || replay.dead || replay.keyMask!==replay.lv.allKeys) throw Error(`Invalid witness ${meta.id}`);
-    cache[meta.id]=solved.actions;
-    writeFileSync(cacheFile,JSON.stringify(cache)+'\n');
+    if(JSON.stringify(cache[meta.id])!==JSON.stringify(solved.actions)){
+      cache[meta.id]=solved.actions;
+      writeFileSync(cacheFile,JSON.stringify(cache)+'\n');
+    }
   } else failed++;
   const policies: Record<string,Input | ((t:number)=>Input)>={
     idle:{left:false,right:false,jumpDown:false,jumpHeld:false},

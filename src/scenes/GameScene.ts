@@ -1,4 +1,6 @@
 import Phaser from 'phaser';
+import { recordClear } from '../gameCenter/achievements';
+import { gameCenter } from '../mobile/gameCenter';
 import { LEVELS, UPCOMING_LEVELS, CONTENT_VERSION, LevelMeta } from '../levels';
 import {
   World, Level, TILE, W, H, PW, PH, COLS, EV, KIND, DT, moverX, DISAP_PERIOD, DISAP_VISIBLE, Input, Zone, HS_ARM, RUN_FRAMES, Z_WARN, zX, qDelay, laserPhase, laserActive, LASER_SAFE, LASER_WARN,
@@ -33,6 +35,7 @@ const TOUCH_HEIGHT = 132;
 const VIEW_HEIGHT = H + TOUCH_HEIGHT;
 
 export class GameScene extends Phaser.Scene {
+  private achievementAttempt = { spring: false, key: false, gravity: false, portal: false };
   private idx = 0;
   private previewContent=false;
   private meta!: LevelMeta;
@@ -163,7 +166,7 @@ export class GameScene extends Phaser.Scene {
     if (this.enterTransition) {
       this.entering = true;
       const veil = this.add.rectangle(W / 2, VIEW_HEIGHT / 2, W, VIEW_HEIGHT, 0x0b0e2e).setDepth(100).setName('stage-transition');
-      this.tweens.add({ targets: veil, alpha: 0, duration: this.reducedMotion ? 100 : 380, ease: 'Sine.easeOut',
+      this.tweens.add({ targets: veil, alpha: 0, delay: this.reducedMotion ? 0 : 100, duration: this.reducedMotion ? 100 : 620, ease: 'Sine.easeInOut',
         onComplete: () => { veil.destroy(); this.entering = false; } });
     }
 
@@ -171,7 +174,8 @@ export class GameScene extends Phaser.Scene {
     this.setHint(t('startHint'), true);
 
     const onHide = () => { if (document.hidden) this.pause(); };
-    const onBlur = () => this.pause();
+    // Native app state/visibility are authoritative. WKWebView focus may flicker during multi-touch.
+    const onBlur = () => { if (!platform.native) this.pause(); };
     const onResize = () => { if (window.innerHeight > window.innerWidth * 1.1) this.pause(); };
     const clearInput = () => {
       this.resetTouch();
@@ -182,7 +186,6 @@ export class GameScene extends Phaser.Scene {
       const active = (event as CustomEvent<{ isActive: boolean }>).detail.isActive;
       clearInput();
       if (!active) this.pause();
-      audio.setSuspended(!active || platform.adActive);
     };
     window.addEventListener('neon:app-state', onAppState);
     this.input.on('gameout', clearInput);
@@ -198,7 +201,7 @@ export class GameScene extends Phaser.Scene {
       window.removeEventListener('resize', onResize);
       window.removeEventListener('neon:app-state', onAppState);
       platform.gameplayStop();
-      this.scale.setGameSize(W, H);
+      // A stage restart keeps the same canvas size; resizing twice causes a visible layout flash.
     });
     // Browser-only layout review; purchases and native entitlements remain unavailable on web.
     if (import.meta.env.DEV && new URLSearchParams(location.search).has('reviewShop')) this.showShop();
@@ -225,9 +228,10 @@ export class GameScene extends Phaser.Scene {
 
   private transitionToStage(index: number): void {
     this.state = 'break'; this.resetTouch(); this.jumpQueued = false;
+    this.input.keyboard?.resetKeys();
     const veil = this.add.rectangle(W / 2, VIEW_HEIGHT / 2, W, VIEW_HEIGHT, 0x0b0e2e)
       .setDepth(100).setAlpha(0).setName('stage-transition');
-    this.tweens.add({ targets: veil, alpha: 1, duration: this.reducedMotion ? 100 : 260, ease: 'Sine.easeIn',
+    this.tweens.add({ targets: veil, alpha: 1, duration: this.reducedMotion ? 100 : 420, ease: 'Sine.easeInOut',
       onComplete: () => { if (this.alive) this.scene.restart({ index, transition: true }); } });
   }
 
@@ -468,6 +472,9 @@ export class GameScene extends Phaser.Scene {
 
     // close button: hides both ad offers for the rest of this level
     this.offerClose = button(this, W / 2 + 310, 204, 104, 104, 'X', () => {
+      if (this.state !== 'ready') return;
+      this.resetTouch(); this.jumpQueued = false; this.jumpPrev = false;
+      this.input.keyboard?.resetKeys();
       this.offersDismissed = true;
     }, COL.red, 22).setDepth(30);
 
@@ -540,7 +547,7 @@ export class GameScene extends Phaser.Scene {
         const held = this.touchPointers[flag];
         const press = (pointer: Phaser.Input.Pointer) => {
           if (this.state !== 'ready' && this.state !== 'play') return;
-          if (this.entering) return;
+          if (this.entering || this.offersShown()) return;
           this.dismissControlGuide();
           held.add(pointer.id); this.touch[flag] = true;
           paintPad(true);
@@ -598,6 +605,10 @@ export class GameScene extends Phaser.Scene {
 
   // ------------------------------------------------------------------ flow
   private readInput(): { inp: Input; any: boolean } {
+    if (this.offersShown()) {
+      this.jumpQueued = false; this.jumpPrev = false;
+      return { inp: { left: false, right: false, jumpDown: false, jumpHeld: false }, any: false };
+    }
     const k = this.keys;
     const left = k.left.isDown || k.a.isDown || this.touch.left;
     const right = k.right.isDown || k.d.isDown || this.touch.right;
@@ -615,6 +626,7 @@ export class GameScene extends Phaser.Scene {
 
   /** R: instantly restart the attempt (no ad, no death counted) and start running right away. */
   private quickRestart(): void {
+    if (this.entering || this.offersShown()) return;
     if (this.state !== 'play' && this.state !== 'ready') return;
     if (this.state === 'play') platform.gameplayStop();
     void clip.stop();
@@ -627,7 +639,8 @@ export class GameScene extends Phaser.Scene {
   }
 
   private beginPlay(): void {
-    if (this.state !== 'ready') return;
+    if (this.state !== 'ready' || this.entering || this.offersShown()) return;
+    if (!this.resumeMode) this.achievementAttempt = { spring: false, key: false, gravity: false, portal: false };
     this.state = 'play';
     if (!this.resumeMode) analytics.event('level_start', { content_version: CONTENT_VERSION, level_id: this.idx + 1 });
     if (this.resumeMode) clip.resume(); else clip.start(this.game.canvas);
@@ -648,6 +661,7 @@ export class GameScene extends Phaser.Scene {
     this.peekBtn.setVisible(offers && !this.peeked);
     this.skipBtn.setVisible(offers && this.deaths >= SKIP_AFTER_DEATHS);
     this.offerClose.setVisible(this.offersShown());
+    this.hintText.setVisible(!this.offersShown());
     // after a few deaths the trap-vision button bounces to catch the eye
     this.peekBtn.setScale(this.deaths >= SKIP_AFTER_DEATHS ? 1 + 0.05 * Math.abs(Math.sin(this.time.now / 220)) : 1);
 
@@ -677,6 +691,10 @@ export class GameScene extends Phaser.Scene {
     const ev = w.ev;
     for (let i = 0; i < ev.length; i += 2) {
       const code = ev[i], d = ev[i + 1];
+      if (code === EV.SPRING) this.achievementAttempt.spring = true;
+      if (code === EV.KEY) this.achievementAttempt.key = true;
+      if (code === EV.FLIP && d === -1) this.achievementAttempt.gravity = true;
+      if (code === EV.TELEPORT && this.lv.portals.some(p => p.row * COLS + p.col === d)) this.achievementAttempt.portal = true;
       const cellX = (c: number) => (c % COLS) * TILE + TILE / 2;
       const cellY = (c: number) => Math.floor(c / COLS) * TILE + TILE / 2;
       switch (code) {
@@ -1182,12 +1200,16 @@ export class GameScene extends Phaser.Scene {
     }
     const secs = this.frames / 60;
     if(!this.previewContent){
+    save.gameCenter ??= {};
+    recordClear(save.gameCenter, { stageId: this.idx + 1, previewContent: false, deaths: this.deaths, previewUsed: this.peeked,
+      ...this.achievementAttempt, laserStage: this.lv.lasers.length > 0 });
     const best = save.bestDeaths[this.idx];
     if (best === undefined || this.deaths < best) save.bestDeaths[this.idx] = this.deaths;
     const bt = save.bestTime[this.idx];
     if (bt === undefined || secs < bt) save.bestTime[this.idx] = secs;
     save.unlocked = Math.max(save.unlocked, Math.min(this.idx + 1, LEVELS.length - 1));
     persist();
+    void gameCenter.sync();
     }
 
     const last = this.idx >= LEVELS.length + (this.previewContent?UPCOMING_LEVELS.length:0) - 1;
@@ -1431,7 +1453,7 @@ export class GameScene extends Phaser.Scene {
     this.resetTouch();
     this.jumpQueued = false; this.jumpPrev = false;
     this.input.keyboard?.resetKeys();
-    audio.setSuspended(document.hidden || !platform.appActive);
+    audio.setSuspended(false);
   }
 
   private showShop(): void {

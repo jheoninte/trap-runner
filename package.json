@@ -7,7 +7,7 @@
     "dev": "vite",
     "typecheck": "tsc --noEmit",
     "solve": "tsx tools/solve.ts",
-    "build": "tsc --noEmit && vite build",
+    "build": "tsc --noEmit && tsx tools/content-check.ts && tsx tools/audit-traversal.ts release --check && vite build",
     "preview": "vite preview",
     "ios:sync": "npm run build && cap sync ios && npm run ios:prepare",
     "ios:open": "cap open ios",
@@ -23,7 +23,10 @@
     "content:replays": "tsx tools/export-replays.ts",
     "review:release": "node tools/review-release.mjs",
     "review:campaign-ui": "node tools/review-campaign-ui.mjs",
-    "check:release": "npm run typecheck && npm run test:stages && npm run test:clips && npm run test:mobile && npm run test:languages && npm run test:legacy && npm run solve && npm run test:content && npm run test:retry && npm run build",
+    "check:release": "npm run typecheck && npm run test:stages && npm run test:clips && npm run test:mobile && npm run test:languages && npm run test:game-center && npm run test:traversal && npm run test:legacy && npm run solve && npm run test:content && npm run test:retry && npm run build",
+    "test:game-center": "tsx --test tools/gameCenter.test.ts",
+    "test:traversal": "tsx --test tools/traversal.test.ts",
+    "review:game-center": "node tools/review-game-center.mjs",
     "test:clips": "tsx --test tools/clip.test.ts",
     "review:audio": "node tools/review-audio.mjs"
   },
@@ -37,6 +40,7 @@
     "@capacitor/ios": "^8.6.3",
     "@capacitor/preferences": "^8.0.1",
     "@neon-trickster/purchases": "file:native/neon-purchases",
+    "@neon-trickster/game-center": "file:native/neon-game-center",
     "@webview-native-ui/engine": "^1.2.0",
     "firebase": "^12.19.0",
     "phaser": "^3.90.0"

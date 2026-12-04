@@ -1,18 +1,19 @@
 /** Authored platform grammar, not random live generation. Writes reviewable JSON only. */
-import { mkdirSync, writeFileSync, readFileSync } from 'node:fs';
+import { mkdirSync, writeFileSync, readFileSync, existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { Level, type Zone } from '../src/sim';
 import { LANGS } from '../src/langs';
 import chapterNames from '../src/locales/campaign.json';
 import { SPATIAL_PROFILES, ENCOUNTER_PACKS, CAMPAIGN_ORDER } from '../src/campaign';
 import type { StageDefinitionV1, EntityBinding, TriggerDef } from '../src/stages/contracts';
+import { reserveUphillPads, reservedPadSet } from './traversal-safety';
 
 type Platform = [number, number, number]; // left column, top row, width
 export const STRUCTURES: { id: string; path: Platform[]; decision: string }[] = [
   { id:'staircase', path:[[1,16,5],[8,14,4],[14,12,4],[20,10,4],[26,8,5]], decision:'Launch late from each ledge to gain height.' },
   { id:'ravine', path:[[1,7,5],[8,10,4],[14,13,4],[20,15,4],[26,13,5]], decision:'Brake on descent before the climb out.' },
   { id:'ridge', path:[[1,16,5],[7,14,4],[13,12,5],[20,14,4],[26,16,5]], decision:'Switch from climbing to controlled falling at the summit.' },
-  { id:'switchback', path:[[1,16,5],[8,14,4],[15,12,4],[22,10,6],[18,8,4],[11,7,4],[4,6,4]], decision:'Turn back across the upper route instead of running off the right edge.' },
+  { id:'switchback', path:[[1,16,5],[8,14,4],[15,12,4],[22,10,6],[14,8,4],[11,7,4],[4,6,4]], decision:'Turn back across the upper route instead of running off the right edge.' },
   { id:'twin-peaks', path:[[1,16,5],[7,14,4],[13,12,4],[18,15,4],[24,13,6]], decision:'Land in the basin with enough room for a second ascent.' },
   { id:'stepping-stones', path:[[1,14,5],[8,14,4],[15,14,4],[22,14,4],[28,14,3]], decision:'Choose takeoff points rather than holding jump.' },
   { id:'sawtooth', path:[[1,16,5],[7,14,4],[13,16,4],[19,14,4],[26,16,5]], decision:'Alternate long high jumps and short landings.' },
@@ -21,16 +22,16 @@ export const STRUCTURES: { id: string; path: Platform[]; decision: string }[] = 
   { id:'broken-bridge', path:[[1,13,5],[8,15,4],[15,13,4],[22,15,4],[27,13,4]], decision:'Change jump height at every gap.' },
   { id:'terraces', path:[[1,16,6],[9,14,6],[17,12,6],[25,10,6]], decision:'Use the flat terraces to stop and read the next obstacle.' },
   { id:'waterfall', path:[[1,5,5],[8,8,4],[15,11,4],[22,14,4],[27,16,4]], decision:'Delay lateral movement while falling past upper ledges.' },
-  { id:'return-balcony', path:[[1,16,5],[8,14,5],[16,12,5],[24,10,5],[20,8,4],[12,7,5],[4,8,5]], decision:'Retrieve the upper branch before returning toward the entrance.' },
+  { id:'return-balcony', path:[[1,16,5],[8,14,5],[16,12,5],[24,10,5],[16,8,4],[12,7,5],[4,8,5]], decision:'Retrieve the upper branch before returning toward the entrance.' },
   { id:'horseshoe', path:[[1,7,5],[8,10,4],[15,13,4],[23,15,6],[19,11,4],[12,9,4]], decision:'Climb out on the inside of the horseshoe.' },
   { id:'crown', path:[[1,16,5],[7,13,4],[13,10,5],[20,13,4],[26,10,5]], decision:'Three summits demand a different landing angle.' },
-  { id:'long-zigzag', path:[[1,16,5],[8,15,4],[15,14,4],[22,12,6],[18,10,4],[11,10,4],[4,10,4]], decision:'A full-width lower run becomes a return journey.' },
+  { id:'long-zigzag', path:[[1,16,5],[8,15,4],[15,14,4],[22,12,6],[14,10,4],[11,10,4],[4,10,4]], decision:'A full-width lower run becomes a return journey.' },
   { id:'spring-viaduct', path:[[1,16,5],[8,11,5],[17,11,5],[25,6,5]], decision:'Steer an automatic spring arc onto the next landing.' },
   { id:'spring-tower', path:[[1,16,5],[9,11,5],[18,6,5],[26,8,5]], decision:'Chain vertical launches then release lateral speed.' },
   { id:'spring-dive', path:[[1,15,5],[8,10,4],[16,5,5],[24,10,6]], decision:'Transition from assisted ascent to an unassisted dive.' },
   { id:'spring-return', path:[[2,16,5],[11,11,5],[21,6,7],[14,4,4],[6,5,5]], decision:'Turn in the air after the second launch.' },
   { id:'spring-loop', path:[[1,16,5],[8,11,5],[17,6,5],[25,11,5],[19,15,5]], decision:'Collect the high objective before dropping to the lower exit.' },
-  { id:'double-back', path:[[1,16,5],[8,14,5],[17,12,5],[25,10,5],[20,8,4],[12,6,5],[4,4,5]], decision:'Reverse direction while keeping height over the lower path.' },
+  { id:'double-back', path:[[1,16,5],[8,14,5],[17,12,5],[25,10,5],[17,8,4],[12,6,5],[4,4,5]], decision:'Reverse direction while keeping height over the lower path.' },
   { id:'portal-lock', path:[[1,16,5],[7,14,4],[11,12,4],[19,16,5],[25,13,5],[25,10,5]], decision:'A portal bypasses a wall after a side objective.' },
   { id:'portal-rooftop', path:[[1,15,5],[7,13,4],[11,11,4],[19,16,5],[25,14,5],[25,11,5]], decision:'Drop through a portal then climb the far tower.' },
   { id:'portal-basin', path:[[1,11,5],[7,13,4],[11,15,4],[19,15,5],[25,12,5],[25,9,5]], decision:'The lower portal leads into an uphill second room.' },
@@ -112,6 +113,19 @@ export function buildStage(group: number, slot: number, id=21+group*5+slot) {
   const set = (c: number,r: number,ch: string) => { if(c>0 && c<31 && r>0 && r<18) rows[r][c]=ch; };
   const zones: Zone[] = [];
   let path = shape.path.map(([c,r,w],i) => [c,r,Math.max(3,w - (version > 0 && i % 2 === 1 && r-(shape.path[i+1]?.[1]??r)<=3 ? 1 : 0))] as Platform);
+  // Temporary-floor encounters need a middle tile between two safe edge pads.
+  // Otherwise four-wide uphill ledges either become impossible or lose the whole encounter.
+  if(group===6||group===10||group===12||(group>=14&&slot%2===0)) {
+    path=path.map(([c,r,w],i)=>[c,r,i>0&&i<path.length-1?Math.min(31-c,Math.max(5,w)):w]);
+  }
+  // Ordinary uphill gaps reserve a generous running-jump window instead of
+  // depending on a last-frame coyote jump. Extending support never widens another gap.
+  for(let i=0;i<path.length-1;i++){
+    const p=path[i],next=path[i+1],rise=p[1]-next[1];
+    if(rise<1||rise>2)continue;
+    if(next[0]>=p[0]+p[2])p[2]+=Math.max(0,next[0]-(p[0]+p[2])-3);
+    else if(next[0]+next[2]<=p[0]){const extra=Math.max(0,p[0]-(next[0]+next[2])-3);p[0]-=extra;p[2]+=extra;}
+  }
   const putPlatform = ([c,r,w]: Platform, tile='#') => { for(let x=c;x<c+w;x++) set(x,r,tile); };
   const center = ([c,r,w]: Platform): [number,number] => [c + Math.floor(w/2),r-1];
   let route: [number,number][] = [];
@@ -143,10 +157,16 @@ export function buildStage(group: number, slot: number, id=21+group*5+slot) {
 
     for(let i=0;i<path.length-1;i++) {
       const [c,r,w]=path[i], next=path[i+1];
-      if(r-next[1]>3) {
+      if(r-next[1]>2) {
         // A two-cell spring pad sits at the departure edge, with a clear arc above it.
         const edge = next[0]>c ? c+w-2 : c+1;
         set(edge,r,'B'); set(edge+(next[0]>c?1:-1),r,'B');
+        // A mandatory key belongs on the stable approach, not on an automatic
+        // launch tile that can fling the player past its pickup radius.
+        const direction=next[0]>c?1:-1,approach=edge-direction;
+        for(const spring of [edge,edge+direction])if(rows[r-1][spring]==='K'){
+          set(spring,r-1,'.');set(approach,r-1,'K');
+        }
         const pointIndex = i-1;
         if(pointIndex>=0) route[pointIndex]=[edge-(next[0]>c?1:-1),r-1];
       }
@@ -175,7 +195,7 @@ export function buildStage(group: number, slot: number, id=21+group*5+slot) {
       path.slice(1,-1).forEach(([c,r,w],i)=>{
         for(let x=c;x<c+w;x++) if(rows[r][x]==='#') set(x,r,group===12 && i%2===1?'D':'F');
         // Keep a permanent recovery corner for observation; the crossing still crumbles.
-        set(c,r,'#');
+        if(rows[r][c]!=='B')set(c,r,'#');
       });
     }
     if(group===3 || group===9 || group===12 || group>=14) {
@@ -191,7 +211,7 @@ export function buildStage(group: number, slot: number, id=21+group*5+slot) {
     }
     if(group===13) {
       path.slice(1,-1).forEach(([c,r,w],i)=>{
-        set(c+w-1,r,i%2?'H':'N');
+        if(rows[r][c+w-1]!=='B')set(c+w-1,r,i%2?'H':'N');
         if(slot>1 && i>=3 && rows[r-1][c]==='.') set(c,r-1,'S');
       });
     }
@@ -199,7 +219,7 @@ export function buildStage(group: number, slot: number, id=21+group*5+slot) {
     if(slot>0 && group!==8 && group!==13) {
       const [c,r,w]=path[Math.min(path.length-2,2)];
       const col=c+w-1;
-      if(rows[r-1][col]==='.') set(col,r-1,group>=4 && slot>2?'S':'^');
+      if(rows[r-1][col]==='.'&&rows[r][col]!=='B') set(col,r-1,group>=4 && slot>2?'S':'^');
     }
     if(group===11) {
       const previous=center(path[path.length-2]);
@@ -225,7 +245,21 @@ export function buildStage(group: number, slot: number, id=21+group*5+slot) {
       for(const x of [arrival,arrival+(next[0]>c?1:-1)])noTombCells.push([x,next[1]-1]);
     }
   }
-  const result={id,name,rows:rows.map(r=>r.join('')),zones,route,tombs:group>=14?1:2,schemaVersion:1 as const,noTombCells,
+  let safeRows=reserveUphillPads({rows:rows.map(r=>r.join('')),zones},route);
+  if(group===3&&!safeRows.some(row=>row.includes('L'))){
+    // Keep the laser lesson when its former edge emitter was unsafe: relocate
+    // it to a stable interior with room to observe, never back onto either pad.
+    const protectedPads=reservedPadSet({rows:safeRows,zones},route),map=safeRows.map(row=>row.split(''));
+    let placed=false;
+    for(const [c,r,w] of path.slice(1,-1)){
+      for(let x=c+1;x<c+w-1;x++)if(!placed&&!protectedPads.has(r*32+x)&&map[r-1][x]==='.'&&map[r][x]==='#'){
+        map[r-1][x]='L';placed=true;
+      }
+    }
+    if(!placed)throw Error('Laser lesson needs a stable observation platform');
+    safeRows=map.map(row=>row.join(''));
+  }
+  const result={id,name,rows:safeRows,zones,route,tombs:group>=14?1:2,schemaVersion:1 as const,noTombCells,
     design:{structure:shape.id,chapter:Math.floor((id-1)/5)+1,lesson:['introduce','develop','twist','combine','master'][slot],spatialProfile:SPATIAL_PROFILES[version],decision:shape.decision,
       signature:{route:shape.id,primaryMechanic:DECISIONS[group][0],secondaryMechanics:[DECISIONS[group][1]],trick:DECISIONS[group][2],decision:shape.decision+' '+DECISIONS[group][3],retryChange:DECISIONS[group][4]+'; '+shape.decision}}};
   new Level({rows:result.rows,zones,schemaVersion:1,noTombCells});
@@ -234,7 +268,9 @@ export function buildStage(group: number, slot: number, id=21+group*5+slot) {
 
 /** Explicitly authored overlays; the compiler resolves every ID before gameplay. */
 export function withOverlays(base:ReturnType<typeof buildStage>, timed=false):ReturnType<typeof buildStage>&StageDefinitionV1 {
+  base={...base,rows:reserveUphillPads(base,base.route)};
   const rows=base.rows.map(r=>r.split(''));const bindings:EntityBinding[]=[];const triggers:TriggerDef[]=[];
+  const protectedPads=reservedPadSet(base,base.route);
   const keys:[number,number][]=[];
   rows.forEach((r,y)=>r.forEach((ch,x)=>{if(ch==='K')keys.push([x,y]);}));
   keys.forEach((cell,i)=>bindings.push({id:`key-${i}`,type:'key',cell}));
@@ -248,7 +284,7 @@ export function withOverlays(base:ReturnType<typeof buildStage>, timed=false):Re
     const key=keys[keys.length-1],floorRow=key[1]+1;
     const cells:[number,number][]=[];
     // A permanent edge remains usable after the reaction; collapse is a route change, never a hard lock.
-    for(let c=Math.max(1,key[0]-1);c<=Math.min(30,key[0]+1);c++)if(rows[floorRow]?.[c]==='#'||rows[floorRow]?.[c]==='F'){rows[floorRow][c]='F';cells.push([c,floorRow]);}
+    for(let c=Math.max(1,key[0]-1);c<=Math.min(30,key[0]+1);c++)if(!protectedPads.has(floorRow*32+c)&&(rows[floorRow]?.[c]==='#'||rows[floorRow]?.[c]==='F')){rows[floorRow][c]='F';cells.push([c,floorRow]);}
     if(cells.length){bindings.push({id:'reaction-floor',type:'crumble',cells,activation:'trigger'});triggers.push({id:'key-reaction',condition:{event:'collectKey',key:`key-${keys.length-1}`},priority:0,maxFires:1,cooldownTicks:0,actions:[{cmd:'startCrumble',target:'reaction-floor',delayTicks:24}]});}
   }
   const result={...base,rows:rows.map(r=>r.join('')),schemaVersion:1 as const,bindings,lasers,triggers};
@@ -289,10 +325,13 @@ if(process.argv[1]?.replace(/\\/g,'/').endsWith('/generate-campaign.ts')) {
     decision:structure.decision,
   }))));
   if(write) {
-    for(const level of levels) writeFileSync(`src/levels/level${level.id}.json`,JSON.stringify(level,null,2)+'\n');
+    for(const level of levels) {
+      const file=`src/levels/level${level.id}.json`,content=JSON.stringify(level,null,2)+'\n';
+      if(!existsSync(file)||readFileSync(file,'utf8')!==content)writeFileSync(file,content);
+    }
     writeFileSync('docs/campaign/structure-catalogue.json',JSON.stringify({version:1,status:'design-capacity-not-playable-levels',count:catalogue.length,slots:catalogue},null,2)+'\n');
     mkdirSync('src/updates',{recursive:true});
-    writeFileSync('src/updates/afterhours.json',JSON.stringify({id:'afterhours',contentVersion:1,status:'preview',levels:updates},null,2)+'\n');
+    writeFileSync('src/updates/afterhours.json',JSON.stringify({id:'afterhours',contentVersion:2,status:'preview',levels:updates},null,2)+'\n');
   }
   console.log(`${levels.length} authored launch layouts, ${hashes.size} unique maps, ${catalogue.length} planned expansion slots. ${write?'Wrote JSON.':'Dry run only.'}`);
 }

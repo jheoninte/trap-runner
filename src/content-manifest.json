@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "contentVersion": "launch-100.1",
+  "contentVersion": "launch-100.2",
   "expectedActiveLevels": 100,
   "activePacks": ["launch"],
   "packs": [
-    { "id": "launch", "version": 1, "status": "ready" },
-    { "id": "afterhours", "version": 1, "status": "preview" }
+    { "id": "launch", "version": 2, "status": "ready" },
+    { "id": "afterhours", "version": 2, "status": "preview" }
   ],
   "chapterThemes": [0, 2, 4, 5, 1, 3, 6, 12, 10, 9, 11, 8, 7, 13, 14, 15, 10, 6]
 }

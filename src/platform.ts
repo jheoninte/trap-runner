@@ -4,6 +4,7 @@ import { nativeAds } from './mobile/ads';
 import { purchases } from './mobile/purchases';
 import { analytics } from './mobile/analytics';
 import { hydrateSave } from './save';
+import { gameCenter } from './mobile/gameCenter';
 import type { RewardPlacement } from './mobile/config';
 
 export const platform = {
@@ -21,6 +22,7 @@ export const platform = {
           platform.appActive = isActive;
           window.dispatchEvent(new CustomEvent('neon:app-state', { detail: { isActive } }));
           if (isActive) void purchases.refresh();
+          if (isActive) void gameCenter.sync();
         });
       } catch { /* Browser visibility handling remains available if the native listener fails. */ }
     }

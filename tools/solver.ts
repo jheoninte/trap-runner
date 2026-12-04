@@ -1,10 +1,11 @@
 // Offline solver: proves every level is beatable by searching input sequences on the real physics core.
 import type { LevelMeta } from '../src/levels';
 import { Level, World, TILE, PW, PH, Input } from '../src/sim';
+import { replayInput, type ReplayAction } from '../src/stages/replay-input';
 
 const K = 5; // frames per macro action
 // n = nothing, p = tap (short hop), h = keep holding, t = tiny tap, f = press and hold (full-height jump)
-export type Act = { l: boolean; r: boolean; mode: 'n' | 'p' | 'h' | 't' | 'f' };
+export type Act = ReplayAction;
 const ACTS: Act[] = [];
 for (const [l, r] of [[false, false], [true, false], [false, true]] as const)
   for (const mode of ['n', 'p', 'h', 't', 'f'] as const) ACTS.push({ l, r, mode });
@@ -12,13 +13,7 @@ for (const [l, r] of [[false, false], [true, false], [false, true]] as const)
 export function applyAct(w: World, a: Act, heldBefore: boolean, observe?:()=>void): boolean {
   let held = heldBefore;
   for (let f = 0; f < K; f++) {
-    let down = false;
-    if (a.mode === 'f') { if (f === 0) down = true; held = true; }
-    else if (a.mode === 'p' && f === 0) { down = true; held = true; }
-    else if (a.mode === 'h') { held = true; }
-    else if (a.mode === 't') { if (f === 0) { down = true; held = true; } else if (f >= 2) held = false; }
-    else held = false;
-    const inp: Input = { left: a.l, right: a.r, jumpDown: down, jumpHeld: held };
+    const inp = replayInput(a,f,held);held=inp.jumpHeld;
     w.step(inp);
     observe?.();
     if (w.dead || w.won) break;

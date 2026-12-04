@@ -18,6 +18,7 @@ def capacitor_pods
   pod 'CapacitorHaptics', :path => '../../node_modules/@capacitor/haptics'
   pod 'CapacitorPreferences', :path => '../../node_modules/@capacitor/preferences'
   pod 'NeonTricksterPurchases', :path => '../../native/neon-purchases'
+  pod 'NeonTricksterGameCenter', :path => '../../native/neon-game-center'
 end
 
 target 'App' do

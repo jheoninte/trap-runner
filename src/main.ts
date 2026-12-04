@@ -10,8 +10,14 @@ import { platform } from './platform';
 
 window.addEventListener('neon:app-state', (event: Event) => {
   const { isActive } = (event as CustomEvent<{ isActive: boolean }>).detail;
-  audio.setSuspended(!isActive || platform.adActive);
+  audio.setBackground(!isActive || document.hidden);
 });
+
+document.addEventListener('visibilitychange', () => audio.setBackground(document.hidden || !platform.appActive));
+window.addEventListener('pageshow', () => audio.setBackground(document.hidden || !platform.appActive));
+// Capture gestures even when a UI control stops propagation inside Phaser.
+window.addEventListener('pointerdown', () => audio.unlock(), { capture: true });
+window.addEventListener('touchstart', () => audio.unlock(), { capture: true, passive: true });
 
 // `?thumb=1` renders store thumbnails frame by frame (see submission/): keep the WebGL buffer readable and expose the game.
 const THUMB = new URLSearchParams(window.location.search).has('thumb');

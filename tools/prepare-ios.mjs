@@ -44,6 +44,15 @@ if (!group) {
 // "undefined", causing Xcode to look in App/undefined for these resources.
 project.pbxGroupByName('Resources').path = '"."';
 const targetUUID = project.getFirstTarget().uuid;
+// Preserve other entitlements; Game Center is required by the GameKit adapter.
+const entitlementPath = path.join(app, 'App.entitlements');
+const entitlements = fs.existsSync(entitlementPath) ? plist.parse(fs.readFileSync(entitlementPath, 'utf8')) : {};
+entitlements['com.apple.developer.game-center'] = true;
+fs.writeFileSync(entitlementPath, plist.build(entitlements));
+for (const [key, configuration] of Object.entries(project.pbxXCBuildConfigurationSection())) {
+  if (key.endsWith('_comment') || !configuration.buildSettings?.PRODUCT_BUNDLE_IDENTIFIER) continue;
+  configuration.buildSettings.CODE_SIGN_ENTITLEMENTS = 'App/App.entitlements';
+}
 for (const name of ['PrivacyInfo.xcprivacy', ...(firebaseReady ? ['GoogleService-Info.plist'] : [])]) {
   if (!project.hasFile(name)) project.addResourceFile(name, { target: targetUUID }, group);
 }

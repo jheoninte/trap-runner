@@ -29,6 +29,9 @@ try {
   await page.evaluate(() => window.__game.scene.getScene('Boot').scene.start('Game', {index:20}));
   await page.waitForFunction(() => window.__game.scene.isActive('Game'));
   await page.waitForTimeout(350);
+  // Thumbnail diagnostics hide HUD objects, including the offer close button.
+  // Dismiss that hidden gate before exercising the real keyboard input path.
+  await page.evaluate(() => { window.__game.scene.getScene('Game').offersDismissed = true; });
   await page.keyboard.down('ArrowRight'); await page.waitForTimeout(400); await page.keyboard.up('ArrowRight');
   assert(await page.evaluate(() => window.__game.scene.getScene('Game').world.t > 0), 'Real production input did not advance gameplay');
   phases.push('production-boundary');

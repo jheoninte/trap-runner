@@ -29,16 +29,11 @@ try{
    s.hintText.setAlpha(0);s.controlGuide?.setVisible(false);
    const before=localStorage.getItem('neon-trickster.v1');
    const {traceWorld}=await import('/src/stages/trace.ts');
+   const {replayInput}=await import('/src/stages/replay-input.ts');
    let tick=0,held=false;
    for(const a of replay.actions){
     for(let f=0;f<5;f++){
-     let down=false;
-     if(a.mode==='f'){if(f===0)down=true;held=true;}
-     else if(a.mode==='p'&&f===0){down=true;held=true;}
-     else if(a.mode==='h')held=true;
-     else if(a.mode==='t'){if(f===0){down=true;held=true;}else if(f>=2)held=false;}
-     else held=false;
-     const inp={left:a.l,right:a.r,jumpDown:down,jumpHeld:held};
+     const inp=replayInput(a,f,held);held=inp.jumpHeld;
      s.readInput=()=>({inp,any:a.l||a.r||held});s.acc=0;s.update(0,1000/60+0.000001);
      const actual=traceWorld(s.world),expected=replay.trace[tick];
      if(actual!==expected){delete s.readInput;return{id:replay.id,ok:false,tick:tick+1,actual,expected,cause:s.world.deathCause};}

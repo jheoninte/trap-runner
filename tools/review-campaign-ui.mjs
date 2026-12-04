@@ -53,6 +53,7 @@ try{
   await page.waitForFunction(()=>window.__game.scene.isActive('Game')&&window.__game.scene.getScene('Game').idx===60);
   await page.screenshot({path:`${out}/stage-61-ready-${width}.png`});
   // The actual touch deck must release immediately; both opposite buttons can be held independently.
+  await tap('Game','X'); // Gameplay input is available only after explicitly closing offers.
   const deck=await page.evaluate(()=>{const s=window.__game.scene.getScene('Game'),r=s.game.canvas.getBoundingClientRect();return{x:r.x+128*r.width/1280,y:r.y+786*r.height/852};});
   const cdp=await page.context().newCDPSession(page);
   await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:deck.x,y:deck.y,id:1}]});

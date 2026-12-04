@@ -7,7 +7,7 @@ const corpus=Object.fromEntries(LANGS.map(locale=>[locale,[
   ...TEXT_KEYS.map(key=>t(key,locale)),
   ...[...LEVELS,...UPCOMING_LEVELS].flatMap(l=>[l.name[locale],l.hint[locale]]),
   ...Array.from({length:16},(_,i)=>expansionChapterName(i+4,locale)),
-  '0123456789 + / …',
+  '0123456789 + / … Game Center',
 ].join('\n')]));
 mkdirSync('artifacts/typography-review',{recursive:true});
 writeFileSync('artifacts/typography-review/corpus.json',JSON.stringify(corpus,null,2));

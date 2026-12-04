@@ -66,8 +66,22 @@ export function iconButton(
   c.setSize(64, 64);
   c.setInteractive({ useHandCursor: true });
   c.on('pointerover', () => bg.setTint(0xbceeff));
-  c.on('pointerout', () => bg.clearTint());
-  c.on('pointerdown', () => { audio.unlock(); audio.sfx('click'); onClick(); });
+  let pressed: number | null = null;
+  c.on('pointerout', (p: Phaser.Input.Pointer) => { if (pressed === p.id) pressed = null; bg.clearTint(); });
+  c.on('pointerdown', (p: Phaser.Input.Pointer, _x: number, _y: number, event: Phaser.Types.Input.EventData) => {
+    event.stopPropagation();
+    if (pressed === null) pressed = p.id;
+    audio.unlock();
+  });
+  c.on('pointerup', (p: Phaser.Input.Pointer, _x: number, _y: number, event: Phaser.Types.Input.EventData) => {
+    event.stopPropagation();
+    if (pressed !== p.id) return;
+    pressed = null; bg.clearTint();
+    // A slide from the movement deck or a cancelled gesture cannot activate a HUD action.
+    if (p.getDistance() > 18 || p.getDuration() > 1000) return;
+    audio.unlock(); audio.sfx('click'); onClick();
+  });
+  c.on('pointerupoutside', (p: Phaser.Input.Pointer) => { if (pressed === p.id) pressed = null; bg.clearTint(); });
   return c;
 }
 

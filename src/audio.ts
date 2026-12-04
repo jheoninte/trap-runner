@@ -26,6 +26,9 @@ class AudioEngine {
   private nextTime = 0;
   private step = 0;
   private suspended = false;
+  private background = false;
+  private recovering = false;
+  private recoveryPending = false;
   muted = save.muted;
   private effects=new Set<AudioScheduledSourceNode>();
   stopEffects():void {for(const source of this.effects){try{source.stop();}catch{/* already ended */}}this.effects.clear();}
@@ -62,12 +65,33 @@ class AudioEngine {
       this.startMusic();
       if (this.wanted) void this.startTrack(this.wanted);
     }
-    if (this.ctx.state === 'suspended' && !this.suspended) void this.ctx.resume();
+    this.recover();
+  }
+
+  /** WebKit can report `interrupted` after an audio-session interruption. Retry on gestures too. */
+  private recover(): void {
+    if (!this.ctx || this.suspended || this.background) return;
+    if (this.recovering) { this.recoveryPending = true; return; }
+    if (this.ctx.state === 'running' || this.ctx.state === 'closed') return;
+    this.recovering = true;
+    void this.ctx.resume().then(() => {
+      // Never replay notes missed while JS timers were throttled in the background.
+      if (this.ctx && this.nextTime < this.ctx.currentTime) this.nextTime = this.ctx.currentTime + 0.04;
+    }).catch(() => { /* A later foreground gesture retries WebKit's autoplay restriction. */ })
+      .finally(() => {
+        this.recovering = false;
+        if (this.recoveryPending) { this.recoveryPending = false; this.recover(); }
+      });
+  }
+
+  setBackground(background: boolean): void {
+    this.background = background;
+    this.syncSuspension();
   }
 
   private applyMute(): void {
     if (!this.ctx) return;
-    this.master.gain.value = this.muted || this.suspended ? 0 : 1;
+    this.master.gain.value = this.muted || this.suspended || this.background ? 0 : 1;
   }
 
   setMuted(m: boolean): void {
@@ -80,10 +104,15 @@ class AudioEngine {
   /** Used while an ad is playing. */
   setSuspended(s: boolean): void {
     this.suspended = s;
+    this.syncSuspension();
+  }
+
+  private syncSuspension(): void {
     this.applyMute();
     if (this.ctx) {
-      if (s) void this.ctx.suspend();
-      else void this.ctx.resume();
+      if (this.suspended || this.background) {
+        void this.ctx.suspend().catch(() => {}).then(() => this.recover());
+      } else this.recover();
     }
   }
 
@@ -105,7 +134,7 @@ class AudioEngine {
     o.stop(t0 + dur + 0.02);
   }
 
-  private burst(dur: number, vol: number, freq: number, when = 0): void {
+  private burst(dur: number, vol: number, freq: number, when = 0, bus?: GainNode): void {
     if (!this.ctx) return;
     const t0 = this.ctx.currentTime + when;
     const s = this.ctx.createBufferSource();
@@ -117,8 +146,8 @@ class AudioEngine {
     const g = this.ctx.createGain();
     g.gain.setValueAtTime(vol, t0);
     g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
-    s.connect(f); f.connect(g); g.connect(this.sfxBus);
-    this.effect(s);
+    s.connect(f); f.connect(g); g.connect(bus ?? this.sfxBus);
+    if (!bus) this.effect(s);
     s.start(t0);
     s.stop(t0 + dur + 0.02);
   }
@@ -216,7 +245,8 @@ class AudioEngine {
   }
 
   private schedule(): void {
-    if (!this.ctx || this.suspended || !this.synthActive) return;
+    if (!this.ctx || this.suspended || this.background || !this.synthActive) return;
+    if (this.nextTime < this.ctx.currentTime - 0.25) this.nextTime = this.ctx.currentTime + 0.04;
     const spb = 60 / 112 / 2; // eighth note
     while (this.nextTime < this.ctx.currentTime + 0.25) {
       const bar = Math.floor(this.step / 8) % 4;
@@ -231,7 +261,7 @@ class AudioEngine {
       this.tone(midi(root + 12 + chord[arp]), spb * 0.9, 'triangle', 0.5, when, undefined, this.musicBus);
       if (i % 4 === 0) this.tone(midi(root - 12), spb * 3.6, 'sine', 0.9, when, undefined, this.musicBus);
       if (i === 0 || i === 4) this.tone(60, 0.12, 'sine', 0.8, when, 38, this.musicBus);
-      if (i % 2 === 1) this.burst(0.03, 0.05, 7000, when);
+      if (i % 2 === 1) this.burst(0.03, 0.05, 7000, when, this.musicBus);
       this.nextTime += spb;
       this.step++;
     }

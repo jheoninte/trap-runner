@@ -13,6 +13,10 @@ check('Landscape only', info.UISupportedInterfaceOrientations.every(value => val
 check('Analytics opt-in default', info.FIREBASE_ANALYTICS_COLLECTION_ENABLED === false);
 check('No Analytics IDFA collection', info.GOOGLE_ANALYTICS_IDFA_COLLECTION_ENABLED === false);
 check('StoreKit plugin', read('native/neon-purchases/ios/Sources/NeonPurchasesPlugin.swift').includes('Transaction.currentEntitlements'));
+check('Game Center entitlement', plist.parse(read('ios/App/App/App.entitlements'))['com.apple.developer.game-center'] === true);
+check('Game Center signed target', read('ios/App/App.xcodeproj/project.pbxproj').includes('CODE_SIGN_ENTITLEMENTS = App/App.entitlements'));
+check('Game Center native adapter', read('native/neon-game-center/ios/Sources/NeonGameCenterPlugin.swift').includes('GKAchievement.report'));
+check('Game Center pod', read('ios/App/Podfile').includes("pod 'NeonTricksterGameCenter'"));
 check('Firebase Analytics native dependency', read('ios/App/Podfile').includes('AnalyticsWithoutAdIdSupport'));
 check('Signing team', read('ios/App/App.xcodeproj/project.pbxproj').includes('79978S7426'));
 const firebasePath = path.join(root, 'ios/App/App/GoogleService-Info.plist');

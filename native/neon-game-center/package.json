@@ -1,0 +1,9 @@
+{
+  "name": "@neon-trickster/game-center",
+  "version": "1.0.0",
+  "description": "Optional GameKit achievements for Neon Trickster",
+  "private": true,
+  "license": "UNLICENSED",
+  "capacitor": { "ios": { "src": "ios" } },
+  "peerDependencies": { "@capacitor/core": ">=8.0.0" }
+}

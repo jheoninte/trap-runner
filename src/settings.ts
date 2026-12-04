@@ -7,6 +7,7 @@ import { audio } from './audio';
 import { haptics } from './haptics';
 import { purchases } from './mobile/purchases';
 import { platform } from './platform';
+import { gameCenter } from './mobile/gameCenter';
 
 const paths = {
   check: '<path d="m5 12 4 4L19 6"/>',
@@ -122,6 +123,20 @@ export function showSettings(scene: Phaser.Scene, changed: () => void = () => {}
     languageButton.append(languageLabel, languageValue);
     languageButton.onclick = () => { audio.sfx('click'); close(); showLanguages(scene, languageApplied); };
     body.append(languageButton);
+    if (gameCenter.supported) {
+      const achievements = document.createElement('button');
+      achievements.type = 'button'; achievements.className = 'settings-language';
+      achievements.dataset.action = 'game-center'; achievements.textContent = 'Game Center';
+      const status = document.createElement('p'); status.setAttribute('role', 'status');
+      achievements.onclick = () => {
+        achievements.disabled = true; audio.sfx('click');
+        void gameCenter.open().then(ok => {
+          if (!achievements.isConnected) return;
+          achievements.disabled = false; status.textContent = ok ? '' : t('storeUnavailable');
+        });
+      };
+      body.append(achievements, status);
+    }
     body.closest('dialog')?.classList.add('settings-dialog');
     const links = document.createElement('nav'); links.className = 'settings-links';
     for (const [key, url] of [
@@ -198,7 +213,7 @@ export function showRemoveAds(scene: Phaser.Scene, changed: () => void = () => {
           : result === 'pending' ? 'purchasePending' : result === 'not_owned' ? 'noPurchase' : 'storeUnavailable');
       } finally {
         loading = false;
-        audio.setSuspended(document.hidden || !platform.appActive || platform.adActive);
+        audio.setSuspended(platform.adActive);
         if (body.isConnected) paint(); else changed();
       }
     };

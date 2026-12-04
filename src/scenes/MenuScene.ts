@@ -14,6 +14,7 @@ import { COL } from '../art';
 import { fullBleed } from '../fullBleed';
 import { purchases } from '../mobile/purchases';
 import { CAMPAIGN_PAGE_SIZE, expansionChapterName } from '../campaign';
+import { gameCenter } from '../mobile/gameCenter';
 
 export class MenuScene extends Phaser.Scene {
   private sel = 0;
@@ -29,11 +30,13 @@ export class MenuScene extends Phaser.Scene {
   constructor() { super('Menu'); }
 
   create(): void {
+    this.scale.setGameSize(W, H);
     this.starting = false;
     this.cards = [];
     this.chapterLabels = [];
     this.renderedPage=-1;
     if(reconcileProgress(save,LEVELS.length))persist();
+    void gameCenter.sync();
     this.sel = Math.min(save.unlocked, LEVELS.length - 1);
     this.page = Math.floor(this.sel / CAMPAIGN_PAGE_SIZE);
     platform.gameplayStop();

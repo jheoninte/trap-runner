@@ -12,6 +12,7 @@ export interface SaveData {
   lang?: Lang;
   analyticsConsent?: boolean;
   lastAdExposureAt?: number;        // persisted at presentation and close; all fullscreen formats
+  gameCenter?: { earned?: string[] }; // local achievement facts; no Apple account identifiers
 }
 
 const KEY = 'neon-trickster.v1';

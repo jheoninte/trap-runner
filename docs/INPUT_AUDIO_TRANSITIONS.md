@@ -8,7 +8,7 @@ Windows source changes following TestFlight build 4 feedback. Not uploaded to Te
 - Foreground gestures retry suspended/interrupted Web Audio contexts. Scheduler gaps discard missed notes rather than scheduling a backlog.
 - Stage changes retain the gameplay canvas dimensions and music clock, using a 420ms fade out, 100ms covered arrival and 620ms fade in (shortened for reduced motion). Returning to the menu restores its dimensions.
 - Synth percussion uses the music bus and survives gameplay effect cleanup.
-- Visible reward offers block all gameplay starts (screen, deck, keyboard and R retry). X dismisses them and clears held input without starting play. The start hint stays hidden until the offers close.
+- Visible reward offers block incidental screen taps, keyboard and R retry. Pressing a movement/jump deck button dismisses these optional offers and starts play immediately. X dismisses them and clears held input without starting play. The start hint stays hidden until the offers close.
 
 Validation: build/typecheck; 17 mobile/ad tests; existing two-width campaign UI regression; audio mix review; load/idle/input smoke using installed Edge; `tools/review-lifecycle.mjs` covers two-finger cycles, HUD slide/tap, native blur vs background, interrupted context recovery, stale scheduling, suspension overlap and stage/music continuity. Artifacts are local under `artifacts/lifecycle`.
 

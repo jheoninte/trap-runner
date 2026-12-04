@@ -27,3 +27,5 @@ artifacts/ios-release/
 /artifacts/campaign/
 /artifacts/game-center/
 /artifacts/traversal/
+
+/artifacts/lifecycle/

@@ -84,6 +84,8 @@ PODS:
     - nanopb/encode (= 3.30910.0)
   - nanopb/decode (3.30910.0)
   - nanopb/encode (3.30910.0)
+  - NeonTricksterGameCenter (1.0.0):
+    - Capacitor
   - NeonTricksterPurchases (1.0.0):
     - Capacitor
   - PromisesObjC (2.4.1)
@@ -99,6 +101,7 @@ DEPENDENCIES:
   - "CapacitorFirebaseAnalytics/AnalyticsWithoutAdIdSupport (from `../../node_modules/@capacitor-firebase/analytics`)"
   - "CapacitorHaptics (from `../../node_modules/@capacitor/haptics`)"
   - "CapacitorPreferences (from `../../node_modules/@capacitor/preferences`)"
+  - NeonTricksterGameCenter (from `../../native/neon-game-center`)
   - NeonTricksterPurchases (from `../../native/neon-purchases`)
   - "WebViewNativeUIEngine (from `../../node_modules/@webview-native-ui/engine`)"
 
@@ -132,6 +135,8 @@ EXTERNAL SOURCES:
     :path: "../../node_modules/@capacitor/haptics"
   CapacitorPreferences:
     :path: "../../node_modules/@capacitor/preferences"
+  NeonTricksterGameCenter:
+    :path: "../../native/neon-game-center"
   NeonTricksterPurchases:
     :path: "../../native/neon-purchases"
   WebViewNativeUIEngine:
@@ -155,10 +160,11 @@ SPEC CHECKSUMS:
   GoogleUserMessagingPlatform: befe603da6501006420c206222acd449bba45a9c
   GoogleUtilities: 7dc09b3fa9ecb5c2298b952313d14628b61b9da3
   nanopb: fad817b59e0457d11a5dfbde799381cd727c1275
+  NeonTricksterGameCenter: 045276b66c55598e9179390ab4b8b7eb6ebc7fc5
   NeonTricksterPurchases: 7db7e1c6cf8aaaa9ba502d5efa0128dc997fbfbc
   PromisesObjC: 752c3227f599e3467650e47ea36f433eeb10c273
   WebViewNativeUIEngine: f96ac442da644bd2f7d968e8f892a8be41a68a3c
 
-PODFILE CHECKSUM: c8922feed9ed12cff2b141378d634addfa655706
+PODFILE CHECKSUM: 655fef76b31ba08f35a8cc372e0660f9aa19e082
 
 COCOAPODS: 1.17.0

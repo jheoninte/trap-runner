@@ -547,7 +547,10 @@ export class GameScene extends Phaser.Scene {
         const held = this.touchPointers[flag];
         const press = (pointer: Phaser.Input.Pointer) => {
           if (this.state !== 'ready' && this.state !== 'play') return;
-          if (this.entering || this.offersShown()) return;
+          if (this.entering) return;
+          // Movement is an explicit choice to play instead of taking an optional ad.
+          // Dismiss the offers before readInput/beginPlay check their modal guard.
+          if (this.state === 'ready') this.offersDismissed = true;
           this.dismissControlGuide();
           held.add(pointer.id); this.touch[flag] = true;
           paintPad(true);

@@ -2,7 +2,7 @@ import { createRequire } from 'node:module';
 import assert from 'node:assert/strict';
 import { mkdir, writeFile } from 'node:fs/promises';
 const { chromium } = createRequire(import.meta.url)(process.env.PLAYWRIGHT_MODULE || 'playwright');
-const browser = await chromium.launch({ headless: true, channel: 'msedge' });
+const browser = await chromium.launch({ headless: true, channel: process.env.PLAYWRIGHT_CHANNEL || 'msedge' });
 const errors = [], checks = [];
 try {
   const page = await browser.newPage({ viewport: { width: 844, height: 390 }, isMobile: true, hasTouch: true });
@@ -36,8 +36,6 @@ try {
       s.world.reset(); s.acc = 0; s.resetTouch();
     }, deaths);
     for (const key of ['ArrowLeft', 'ArrowRight', 'Space', 'KeyA', 'KeyD', 'KeyW', 'KeyR', 'Enter']) await page.keyboard.press(key);
-    await page.touchscreen.tap(points.left.x, points.left.y);
-    await page.touchscreen.tap(points.jump.x, points.jump.y);
     await page.touchscreen.tap(420, 270);
     await page.waitForTimeout(80);
     assert(await page.evaluate(() => {
@@ -48,18 +46,15 @@ try {
       const s = window.__game.scene.getScene('Game'), r = s.game.canvas.getBoundingClientRect();
       return { x: r.x + s.offerClose.x * r.width / 1280, y: r.y + s.offerClose.y * r.height / 852 };
     });
-    await touch('touchStart', [{ ...points.left, id: 1 }, { ...points.jump, id: 2 }]);
-    await touch('touchStart', [{ ...points.left, id: 1 }, { ...points.jump, id: 2 }, { ...close, id: 3 }]);
-    await touch('touchEnd', [{ ...points.left, id: 1 }, { ...points.jump, id: 2 }]);
+    await page.touchscreen.tap(close.x, close.y);
     await page.waitForTimeout(70);
     assert(await page.evaluate(() => { const s = window.__game.scene.getScene('Game'); return s.offersDismissed && s.state === 'ready' && s.world.t === 0; }));
-    await touch('touchEnd', []);
     await touch('touchStart', [{ ...points.left, id: 1 }]);
     await page.waitForTimeout(100);
     assert.equal(await page.evaluate(() => window.__game.scene.getScene('Game').state), 'play');
     await touch('touchEnd', []);
   }
-  checks.push('offers at 0/4 deaths block screen, deck, keyboard and retry; X clears held input and fresh touch starts');
+  checks.push('offers at 0/4 deaths block incidental screen/keyboard input; X dismisses without starting; deck starts play');
   for (let i = 0; i < 12; i++) {
     await setup();
     await touch('touchStart', [{ ...points.left, id: 1 }, { ...points.jump, id: 2 }]);

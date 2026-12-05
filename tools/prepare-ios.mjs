@@ -8,6 +8,9 @@ const root = fileURLToPath(new URL('../', import.meta.url));
 const app = path.join(root, 'ios/App/App');
 const infoPath = path.join(app, 'Info.plist');
 const info = plist.parse(fs.readFileSync(infoPath, 'utf8'));
+// Translations live in the web bundle, so declare them explicitly for iOS/App Store.
+info.CFBundleDevelopmentRegion = 'en';
+info.CFBundleLocalizations = Object.values(JSON.parse(fs.readFileSync(path.join(root, 'native-config/ios-localizations.json'), 'utf8')));
 info.SKAdNetworkItems = JSON.parse(fs.readFileSync(path.join(root, 'native-config/skadnetworks.json'), 'utf8'))
   .map(SKAdNetworkIdentifier => ({ SKAdNetworkIdentifier }));
 fs.writeFileSync(infoPath, plist.build(info));

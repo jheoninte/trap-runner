@@ -1,8 +1,25 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import { createRequire } from 'node:module';
+import iosLocalizations from '../native-config/ios-localizations.json';
 import { LANGS, LANG_NAME, LANG_LABEL, langFromTag } from '../src/langs';
 import { t, TEXT_KEYS } from '../src/i18n';
 import { LEVELS } from '../src/levels';
+
+test('iOS declares every translated language exactly once using Apple locale codes', () => {
+  assert.deepEqual(Object.keys(iosLocalizations).sort(), [...LANGS].sort());
+  const locales = Object.values(iosLocalizations);
+  assert.equal(new Set(locales).size, LANGS.length);
+  assert.equal(iosLocalizations.zh, 'zh-Hans');
+  assert.equal(iosLocalizations['zh-TW'], 'zh-Hant');
+  assert.equal(iosLocalizations.pt, 'pt-BR');
+  for (const locale of locales) assert.equal(Intl.getCanonicalLocales(locale)[0], locale);
+  const plist = createRequire(import.meta.url)('plist');
+  const info = plist.parse(fs.readFileSync(new URL('../ios/App/App/Info.plist', import.meta.url), 'utf8'));
+  assert.equal(info.CFBundleDevelopmentRegion, 'en');
+  assert.deepEqual(info.CFBundleLocalizations, locales);
+});
 
 test('all 19 requested languages have complete copy, placeholders and stage names', () => {
   assert.equal(LANGS.length, 19);

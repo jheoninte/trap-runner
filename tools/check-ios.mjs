@@ -8,6 +8,13 @@ const read = file => fs.readFileSync(path.join(root, file), 'utf8');
 const info = plist.parse(read('ios/App/App/Info.plist'));
 const results = [];
 const check = (name, ok) => { results.push(ok); console.log(`${ok ? 'OK' : 'PENDING'}: ${name}`); };
+const localizations = Object.values(JSON.parse(read('native-config/ios-localizations.json')));
+check(`App Store supported languages (${localizations.length})`,
+  info.CFBundleDevelopmentRegion === 'en'
+  && Array.isArray(info.CFBundleLocalizations)
+  && info.CFBundleLocalizations.length === localizations.length
+  && new Set(info.CFBundleLocalizations).size === localizations.length
+  && localizations.every(locale => info.CFBundleLocalizations.includes(locale)));
 check('AdMob app ID', info.GADApplicationIdentifier === 'ca-app-pub-6762072012517736~6973380996');
 check('Landscape only', info.UISupportedInterfaceOrientations.every(value => value.includes('Landscape')));
 check('Analytics opt-in default', info.FIREBASE_ANALYTICS_COLLECTION_ENABLED === false);

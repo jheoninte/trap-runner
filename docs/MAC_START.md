@@ -1,5 +1,37 @@
 # Mac에서 이어 시작하기
 
+## 스테이지 BGM 재점검·오래된 iOS 웹 번들 방지 · 2026-12-06
+
+현재 소스의 곡 선택은 정상이다. 실제 9개 스테이지 진입에서 네 곡 셔플·연속 중복 방지·
+재시도 연속 재생을 확인했다. 그러나 Windows 작업 폴더의 `ios/App/App/public`은
+한국시간 12월 4일 오전 8시경 생성된 오래된 파일이었고, 스테이지 4곡 선택 코드가 없었다.
+이 폴더는 생성물이므로 Git pull만으로 갱신되지 않는다. 사용자의 설치된 iPhone 빌드가
+같은 상태인지는 Windows에서 확인하지 못했다. 이전 검증은 최신 개발 소스만 확인해
+실제 네이티브 복사본의 갱신 여부를 보장하지 못했다.
+
+이제 `npm run ios:open`은 **웹 빌드 → iOS 복사 → 네이티브 설정 → 복사본 검사 → Xcode 열기**를
+실행한다. Xcode를 열기 전에 파일만 준비하려면 `npm run ios:build`를 쓴다.
+빌드에 소스·음원 지문을 기록하고, `mac:check`에서도 현재 소스/`dist`/iOS 복사본을 대조한다.
+이전 JS·누락된 음원·소스 변경 후 남은 이전 `dist`를 감지하면 재빌드를 요구한다.
+
+```sh
+git switch ios-casual
+git pull --ff-only origin ios-casual
+npm ci
+npm run ios:open
+```
+
+Firebase plist와 서명 설정은 기존 Mac 파일을 유지한다. 이후 큰 빌드 번호로 Archive·업로드하고,
+TestFlight에서 그 빌드를 설치한 뒤 **다른 스테이지로 진행할 때 곡이 바뀌는지** 확인한다.
+같은 스테이지의 사망·재도전은 현재 곡과 재생 위치를 유지하는 것이 의도한 동작이다.
+`npm run test:ios-web`은 오래된/누락된 파일 검출을 검증한다.
+복사된 프로덕션 번들의 브라우저 검증은 `node tools/review-ios-music.mjs`로 실행한다
+(기본 주소 `http://127.0.0.1:4175/`, 해당 복사본을 서빙하고 Playwright/Chromium 준비 필요).
+Windows에서 재빌드·복사 후 이 검증을 통과했다. 실제 Next 처리와 전환을 거친 5개 스테이지에서
+서로 다른 디코딩 음원 4개, 이전 소스 종료, 같은 스테이지 재도전의 연속 재생,
+로딩·3초 대기·6초 실제 입력 중 브라우저 오류 없음을 확인했다.
+실제 iOS 빌드·기기 스피커·TestFlight 설치 버전은 Mac/iPhone에서 확인해야 한다.
+
 ## App Store 지원 언어 표시 · 2026-12-06
 
 iOS `Info.plist`의 `CFBundleLocalizations`에 실제 게임 번역 19개를 선언했다.

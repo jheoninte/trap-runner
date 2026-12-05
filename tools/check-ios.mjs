@@ -2,12 +2,16 @@ import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import plist from 'plist';
+import { inspectIOSWebBundle } from './ios-web-bundle.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const read = file => fs.readFileSync(path.join(root, file), 'utf8');
 const info = plist.parse(read('ios/App/App/Info.plist'));
 const results = [];
 const check = (name, ok) => { results.push(ok); console.log(`${ok ? 'OK' : 'PENDING'}: ${name}`); };
+const webProblems = inspectIOSWebBundle(root);
+check('iOS web bundle/audio match current source and build', webProblems.length === 0);
+for (const problem of webProblems.slice(0, 6)) console.log(`  ${problem}`);
 const localizations = Object.values(JSON.parse(read('native-config/ios-localizations.json')));
 check(`App Store supported languages (${localizations.length})`,
   info.CFBundleDevelopmentRegion === 'en'

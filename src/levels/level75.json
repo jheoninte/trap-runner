@@ -26,17 +26,17 @@
     "#..............................#",
     "#..............................#",
     "#.....r........................#",
-    "#...#####......................#",
+    "#...#HH##......................#",
     "#.............R................#",
-    "#...........>>>>...............#",
+    "#..........##>>##..............#",
     "#..............................#",
-    "#................<<<<..........#",
+    "#...............##<<##.........#",
     "#.........................K....#",
-    "#.......................>>>>>..#",
+    "#.......................##>>>..#",
     "#..............................#",
-    "#................<<<<<.........#",
+    "#...............##<##<.........#",
     "#..............................#",
-    "#.......>>>>>>.................#",
+    "#.......##>>##.................#",
     "#..P...........................#",
     "######.........................#",
     "#..............................#"
@@ -72,16 +72,88 @@
   "schemaVersion": 1,
   "noTombCells": [
     [
-      5,
-      15
+      8,
+      13
     ],
     [
-      4,
+      9,
+      13
+    ],
+    [
+      12,
+      13
+    ],
+    [
+      13,
+      13
+    ],
+    [
+      16,
+      11
+    ],
+    [
+      17,
+      11
+    ],
+    [
+      19,
+      11
+    ],
+    [
+      20,
+      11
+    ],
+    [
+      24,
+      9
+    ],
+    [
+      25,
+      9
+    ],
+    [
+      16,
+      7
+    ],
+    [
+      17,
+      7
+    ],
+    [
+      20,
+      7
+    ],
+    [
+      21,
+      7
+    ],
+    [
+      11,
+      5
+    ],
+    [
+      12,
+      5
+    ],
+    [
+      15,
+      5
+    ],
+    [
+      16,
+      5
+    ],
+    [
+      5,
       15
     ],
     [
       8,
       13
+    ],
+    [
+      4,
+      15
     ],
     [
       9,
@@ -92,6 +164,10 @@
       13
     ],
     [
+      16,
+      11
+    ],
+    [
       12,
       13
     ],
@@ -100,63 +176,31 @@
       11
     ],
     [
-      18,
-      11
-    ],
-    [
       21,
       11
     ],
     [
+      24,
+      9
+    ],
+    [
       20,
       11
     ],
     [
-      24,
-      9
-    ],
-    [
       25,
       9
     ],
     [
-      24,
-      9
-    ],
-    [
-      25,
-      9
+      21,
+      7
     ],
     [
       20,
       7
     ],
     [
-      19,
-      7
-    ],
-    [
-      17,
-      7
-    ],
-    [
-      18,
-      7
-    ],
-    [
-      15,
-      5
-    ],
-    [
-      14,
-      5
-    ],
-    [
-      12,
-      5
-    ],
-    [
-      13,
+      11,
       5
     ],
     [
@@ -164,37 +208,79 @@
       3
     ],
     [
+      12,
+      5
+    ],
+    [
       7,
       3
+    ],
+    [
+      6,
+      2
     ]
   ],
   "design": {
-    "structure": "double-back",
+    "structure": "double-back-revealed-roof-finish",
     "chapter": 15,
     "lesson": "master",
     "spatialProfile": "split-level",
-    "decision": "Reverse direction while keeping height over the lower path.",
+    "decision": "Separate each direction change on a permanent corner, then use the far key to read and reach the high return landing",
     "signature": {
-      "route": "double-back",
+      "route": "double-back-revealed-roof-finish",
       "primaryMechanic": "fleeing-exit",
       "secondaryMechanics": [
-        "belt"
+        "belt",
+        "hidden-block",
+        "keys"
       ],
-      "trick": "The goal moves to a new platform",
-      "decision": "Reverse direction while keeping height over the lower path. Follow the destination rather than the old doorway",
-      "retryChange": "Turn toward the final settling point; Reverse direction while keeping height over the lower path."
+      "trick": "The far pickup reveals the middle of the high home landing before the final door flees there",
+      "decision": "Separate each direction change on a permanent corner, then use the far key to read and reach the high return landing",
+      "retryChange": "Brake on a permanent two-cell corner between currents, read the revealed roof, then choose the next jump"
     }
   },
   "bindings": [
     {
-      "id": "key-0",
+      "id": "turning-key",
       "type": "key",
       "cell": [
         26,
         9
       ]
+    },
+    {
+      "id": "home-roof",
+      "type": "hiddenBlock",
+      "cells": [
+        [
+          5,
+          4
+        ],
+        [
+          6,
+          4
+        ]
+      ],
+      "activation": "trigger"
     }
   ],
-  "lasers": [],
-  "triggers": []
+  "triggers": [
+    {
+      "id": "show-the-last-landing",
+      "condition": {
+        "event": "collectKey",
+        "key": "turning-key"
+      },
+      "priority": 0,
+      "maxFires": 1,
+      "cooldownTicks": 0,
+      "actions": [
+        {
+          "cmd": "reveal",
+          "target": "home-roof",
+          "delayTicks": 1
+        }
+      ]
+    }
+  ]
 }

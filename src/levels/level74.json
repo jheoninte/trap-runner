@@ -31,13 +31,13 @@
     "#..............................#",
     "#..............................#",
     "#..............................#",
-    "#.....r.....R..................#",
-    "#...####...<<<>>>>.............#",
-    "#.......................K......#",
-    "#....................<<<<<<....#",
+    "#.....r.....u..................#",
+    "#...####...##<>>>>.............#",
+    "#.......................R..K...#",
+    "#....................##<<<<....#",
     "#..............................#",
-    "#..............>>>>............#",
-    "#..P....<<<<...................#",
+    "#..............##>>............#",
+    "#..P....##<<...................#",
     "######.........................#",
     "#..............................#"
   ],
@@ -56,15 +56,19 @@
       11
     ],
     [
+      27,
+      11
+    ],
+    [
       16,
       9
     ],
     [
-      12,
+      6,
       9
     ],
     [
-      6,
+      12,
       9
     ]
   ],
@@ -72,16 +76,28 @@
   "schemaVersion": 1,
   "noTombCells": [
     [
-      5,
-      15
+      11,
+      9
     ],
     [
-      4,
+      12,
+      9
+    ],
+    [
+      13,
+      9
+    ],
+    [
+      5,
       15
     ],
     [
       8,
       14
+    ],
+    [
+      4,
+      15
     ],
     [
       9,
@@ -92,12 +108,12 @@
       14
     ],
     [
-      10,
-      14
-    ],
-    [
       15,
       13
+    ],
+    [
+      10,
+      14
     ],
     [
       16,
@@ -108,77 +124,36 @@
       13
     ],
     [
+      21,
+      11
+    ],
+    [
       17,
       13
     ],
     [
-      21,
-      11
-    ],
-    [
       22,
       11
-    ],
-    [
-      21,
-      11
-    ],
-    [
-      22,
-      11
-    ],
-    [
-      17,
-      9
-    ],
-    [
-      16,
-      9
-    ],
-    [
-      14,
-      9
-    ],
-    [
-      15,
-      9
-    ],
-    [
-      11,
-      9
-    ],
-    [
-      12,
-      9
     ]
   ],
   "design": {
-    "structure": "long-zigzag",
+    "structure": "zigzag-chase-past-the-middle-stop",
     "chapter": 15,
     "lesson": "combine",
     "spatialProfile": "split-level",
-    "decision": "A full-width lower run becomes a return journey.",
+    "decision": "Resolve the far pickup, climb west past the eventual finish, then return one short ledge to the settled door",
     "signature": {
-      "route": "long-zigzag",
+      "route": "zigzag-chase-past-the-middle-stop",
       "primaryMechanic": "fleeing-exit",
       "secondaryMechanics": [
-        "belt"
+        "belt",
+        "keys"
       ],
-      "trick": "The goal moves to a new platform",
-      "decision": "A full-width lower run becomes a return journey. Follow the destination rather than the old doorway",
-      "retryChange": "Turn toward the final settling point; A full-width lower run becomes a return journey."
+      "trick": "The far door first flees to the west summit and only then settles on the middle return balcony",
+      "decision": "Resolve the far pickup, climb west past the eventual finish, then return one short ledge to the settled door",
+      "retryChange": "Brake on the stone corners and follow the visible destination instead of waiting at the middle marker"
     }
   },
-  "bindings": [
-    {
-      "id": "key-0",
-      "type": "key",
-      "cell": [
-        24,
-        11
-      ]
-    }
-  ],
-  "lasers": [],
+  "bindings": [],
   "triggers": []
 }

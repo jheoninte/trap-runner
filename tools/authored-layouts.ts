@@ -22,6 +22,7 @@ interface Encounter {
   triggers?:TriggerDef[];
   lasers?:LaserGroupDef[];
   zones?:Zone[];
+  noTombCells?:Cell[];
   signature:{route:string;primaryMechanic:string;secondaryMechanics:string[];trick:string;decision:string;retryChange:string};
 }
 
@@ -38,7 +39,7 @@ export function authoredLayout(id:number) {
   for(const [c,r,tile]of encounter.tiles)put(c,r,tile);
   const rows=map.map(row=>row.join('')),zones:Zone[]=encounter.zones??[];
   const pads=reservedPadSet({rows,zones},encounter.route);
-  const noTombCells:Cell[]=[];
+  const noTombCells:Cell[]=[...(encounter.noTombCells??[])];
   // An emitter is an interaction cell: a retained grave must not cover its cue
   // or turn a timed walking crossing into an unannounced physical wall.
   for(let r=1;r<18;r++)for(let c=1;c<31;c++)if(map[r][c]==='L')noTombCells.push([c,r]);

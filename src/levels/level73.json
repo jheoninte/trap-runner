@@ -31,7 +31,7 @@
     "#..............................#",
     "#..............................#",
     "#..............................#",
-    "#..............K^....R......r..#",
+    "#.............uK.....R......Kr.#",
     "#............<<<<...>>>...######",
     "#..............................#",
     "#..............................#",
@@ -58,87 +58,101 @@
     [
       28,
       9
+    ],
+    [
+      14,
+      9
     ]
   ],
   "tombs": 2,
   "schemaVersion": 1,
   "noTombCells": [
     [
-      5,
-      15
-    ],
-    [
-      4,
-      15
-    ],
-    [
       7,
-      12
-    ],
-    [
-      8,
-      12
-    ],
-    [
-      9,
-      12
-    ],
-    [
-      8,
-      12
-    ],
-    [
-      13,
-      9
-    ],
-    [
-      14,
-      9
-    ],
-    [
-      16,
-      9
-    ],
-    [
-      15,
-      9
-    ],
-    [
-      22,
-      9
-    ],
-    [
-      21,
-      9
+      15
     ]
   ],
   "design": {
-    "structure": "high-road",
+    "structure": "spring-summit-door-double-back",
     "chapter": 15,
     "lesson": "twist",
     "spatialProfile": "split-level",
-    "decision": "Precision ascent opens into a fast elevated crossing.",
+    "decision": "Land for the first key, follow the far stop, then brake and cross back to the middle door",
     "signature": {
-      "route": "high-road",
+      "route": "spring-summit-door-double-back",
       "primaryMechanic": "fleeing-exit",
       "secondaryMechanics": [
-        "belt"
+        "spring",
+        "belt",
+        "keys"
       ],
-      "trick": "The goal moves to a new platform",
-      "decision": "Precision ascent opens into a fast elevated crossing. Follow the destination rather than the old doorway",
-      "retryChange": "Turn toward the final settling point; Precision ascent opens into a fast elevated crossing."
+      "trick": "The summit door escapes east before returning across the high ledges as their arrows turn west",
+      "decision": "Land for the first key, follow the far stop, then brake and cross back to the middle door",
+      "retryChange": "Use the far stone bank to release the spring-flight input before the westward return"
     }
   },
   "bindings": [
     {
-      "id": "key-0",
+      "id": "far-summit",
       "type": "key",
       "cell": [
-        15,
+        28,
         9
+      ]
+    },
+    {
+      "id": "home-current",
+      "type": "belt",
+      "cells": [
+        [
+          13,
+          10
+        ],
+        [
+          14,
+          10
+        ],
+        [
+          15,
+          10
+        ],
+        [
+          16,
+          10
+        ],
+        [
+          20,
+          10
+        ],
+        [
+          21,
+          10
+        ],
+        [
+          22,
+          10
+        ]
       ]
     }
   ],
-  "lasers": [],
-  "triggers": []
+  "triggers": [
+    {
+      "id": "far-turn",
+      "condition": {
+        "event": "collectKey",
+        "key": "far-summit"
+      },
+      "priority": 0,
+      "maxFires": 1,
+      "cooldownTicks": 0,
+      "actions": [
+        {
+          "cmd": "setBeltDirection",
+          "target": "home-current",
+          "direction": -1,
+          "delayTicks": 1
+        }
+      ]
+    }
+  ]
 }

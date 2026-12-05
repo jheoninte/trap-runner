@@ -36,8 +36,8 @@
     "#...............#.......L......#",
     "#...............#.......L......#",
     "#...............#.......L......#",
-    "#..E........2...#...1...L..K...#",
-    "###############.#.##############",
+    "#..E........2...#..1....L..K...#",
+    "###############.#.##FF##########",
     "#...............#..............#",
     "#...............#..............#"
   ],
@@ -68,7 +68,11 @@
       14
     ],
     [
-      20,
+      23,
+      14
+    ],
+    [
+      19,
       14
     ],
     [
@@ -113,26 +117,69 @@
     ]
   ],
   "design": {
-    "structure": "two-room-high-out-low-home",
+    "structure": "portal-return-seam-after-beam",
     "chapter": 20,
     "lesson": "twist",
     "spatialProfile": "return-spur",
-    "decision": "Choose where to leave the high room, retrieve the lower key and cross back to the return portal",
+    "decision": "Cross the beam, settle on the surviving bank, and jump the portal approach instead of holding left",
     "signature": {
-      "route": "two-room-high-out-low-home",
+      "route": "portal-return-seam-after-beam",
       "primaryMechanic": "portal",
       "secondaryMechanics": [
         "laser",
         "belt",
-        "keys"
+        "keys",
+        "triggered-crumble"
       ],
-      "trick": "The arrival balcony hides a low return portal; the second key is below the outer edge",
-      "decision": "Choose where to leave the high room, retrieve the lower key and cross back to the return portal",
-      "retryChange": "Observe the lower divider from a permanent bank instead of carrying the upper current into the descent"
+      "trick": "The lower key opens the return-portal seam after the tall beam; a permanent two-cell bank survives",
+      "decision": "Cross the beam, settle on the surviving bank, and jump the portal approach instead of holding left",
+      "retryChange": "The return portal is still usable; choose a jump from the bank instead of following the missing floor"
     }
   },
-  "bindings": [],
-  "triggers": [],
+  "bindings": [
+    {
+      "id": "lower-key",
+      "type": "key",
+      "cell": [
+        27,
+        14
+      ]
+    },
+    {
+      "id": "portal-seam",
+      "type": "crumble",
+      "cells": [
+        [
+          20,
+          15
+        ],
+        [
+          21,
+          15
+        ]
+      ],
+      "activation": "trigger"
+    }
+  ],
+  "triggers": [
+    {
+      "id": "portal-approach-opens",
+      "condition": {
+        "event": "collectKey",
+        "key": "lower-key"
+      },
+      "priority": 0,
+      "maxFires": 1,
+      "cooldownTicks": 0,
+      "actions": [
+        {
+          "cmd": "startCrumble",
+          "target": "portal-seam",
+          "delayTicks": 36
+        }
+      ]
+    }
+  ],
   "lasers": [
     {
       "id": "lower-loop",

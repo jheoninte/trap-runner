@@ -31,12 +31,12 @@
     "#...............#..............#",
     "#...............#..............#",
     "#...............#..............#",
-    "#...............#..............#",
-    "#...............#..............#",
-    "#...............#..............#",
-    "#...............#..............#",
-    "#...............#..............#",
-    "#.EG.P.......a..#...b.......K..#",
+    "#...............#.....L........#",
+    "#...............#.....L........#",
+    "#...............#.....L........#",
+    "#...............#.....L........#",
+    "#...............#.....L........#",
+    "#.EG.P.......a..#...b.L.....K..#",
     "###############.#.##############",
     "#...............#..............#",
     "#...............#..............#"
@@ -86,25 +86,131 @@
   ],
   "tombs": 2,
   "schemaVersion": 1,
-  "noTombCells": [],
+  "noTombCells": [
+    [
+      23,
+      14
+    ],
+    [
+      24,
+      14
+    ],
+    [
+      20,
+      14
+    ],
+    [
+      21,
+      14
+    ],
+    [
+      22,
+      9
+    ],
+    [
+      22,
+      10
+    ],
+    [
+      22,
+      11
+    ],
+    [
+      22,
+      12
+    ],
+    [
+      22,
+      13
+    ],
+    [
+      22,
+      14
+    ]
+  ],
   "design": {
-    "structure": "portal-mirror-room-roundtrip",
+    "structure": "portal-mirror-key-wakes-return-clock",
     "chapter": 17,
     "lesson": "combine",
     "spatialProfile": "offset-ledges",
-    "decision": "Step clear of the arrival portal, retrieve the far key with reversed controls, then reset steering at home",
+    "decision": "Learn the room direction outward, stop on the far stone bank after the pickup, then time the return before resetting controls at home",
     "signature": {
-      "route": "portal-mirror-room-roundtrip",
+      "route": "portal-mirror-key-wakes-return-clock",
       "primaryMechanic": "input-invert",
       "secondaryMechanics": [
         "portal",
-        "keys"
+        "keys",
+        "laser"
       ],
-      "trick": "The portal arrives inside a reversed room, and its return leaves that rule behind",
-      "decision": "Step clear of the arrival portal, retrieve the far key with reversed controls, then reset steering at home",
-      "retryChange": "Treat each arrival as a new control boundary rather than holding the previous physical key"
+      "trick": "The arrival corridor is open outward, but the far key wakes a return column inside reversed controls",
+      "decision": "Learn the room direction outward, stop on the far stone bank after the pickup, then time the return before resetting controls at home",
+      "retryChange": "Brake before the visible column instead of replaying the outward walk in reverse"
     }
   },
-  "bindings": [],
-  "triggers": []
+  "bindings": [
+    {
+      "id": "far-mirror",
+      "type": "key",
+      "cell": [
+        28,
+        14
+      ]
+    }
+  ],
+  "triggers": [
+    {
+      "id": "far-mirror-wakes-return",
+      "condition": {
+        "event": "collectKey",
+        "key": "far-mirror"
+      },
+      "priority": 0,
+      "maxFires": 1,
+      "cooldownTicks": 0,
+      "actions": [
+        {
+          "cmd": "setLaserEnabled",
+          "target": "mirror-return-clock",
+          "enabled": true,
+          "delayTicks": 1
+        }
+      ]
+    }
+  ],
+  "lasers": [
+    {
+      "id": "mirror-return-clock",
+      "cells": [
+        [
+          22,
+          9
+        ],
+        [
+          22,
+          10
+        ],
+        [
+          22,
+          11
+        ],
+        [
+          22,
+          12
+        ],
+        [
+          22,
+          13
+        ],
+        [
+          22,
+          14
+        ]
+      ],
+      "periodTicks": 150,
+      "safeTicks": 36,
+      "warningTicks": 30,
+      "phaseOffsetTicks": 0,
+      "initiallyEnabled": false
+    }
+  ]
 }

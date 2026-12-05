@@ -26,10 +26,10 @@
     "#..............................#",
     "#..............................#",
     "#....................###########",
-    "#......................E.L..K..#",
-    "#........................L.....#",
-    "#........................L.....#",
-    "#........................L.....#",
+    "#....................E.s..L.K..#",
+    "#.........................L....#",
+    "#.........................L....#",
+    "#.........................L....#",
     "#..............................#",
     "#..............................#",
     "#..............................#",
@@ -64,7 +64,7 @@
       11
     ],
     [
-      23,
+      24,
       4
     ],
     [
@@ -72,7 +72,11 @@
       4
     ],
     [
-      23,
+      25,
+      4
+    ],
+    [
+      21,
       4
     ]
   ],
@@ -80,19 +84,19 @@
   "schemaVersion": 1,
   "noTombCells": [
     [
-      25,
+      26,
       4
     ],
     [
-      25,
+      26,
       5
     ],
     [
-      25,
+      26,
       6
     ],
     [
-      25,
+      26,
       7
     ],
     [
@@ -137,44 +141,81 @@
     ]
   ],
   "design": {
-    "structure": "spring-catches-inverted-crown",
+    "structure": "spring-ceiling-return-jump",
     "chapter": 20,
     "lesson": "develop",
     "spatialProfile": "return-spur",
-    "decision": "Separate the ordinary first landing from the inverted ceiling traverse and far-key return",
+    "decision": "Keep the automatic launches separate from an intentional inverted return jump",
     "signature": {
-      "route": "spring-catches-inverted-crown",
+      "route": "spring-ceiling-return-jump",
       "primaryMechanic": "spring",
       "secondaryMechanics": [
         "gravity",
         "laser",
-        "keys"
+        "keys",
+        "hidden-spike"
       ],
-      "trick": "The second launch is caught by a ceiling vault with a timed roundtrip beyond the nearby exit",
-      "decision": "Separate the ordinary first landing from the inverted ceiling traverse and far-key return",
-      "retryChange": "Settle under the permanent ceiling before crossing the beam"
+      "trick": "The ceiling objective wakes downward teeth between the beam and the western exit",
+      "decision": "Keep the automatic launches separate from an intentional inverted return jump",
+      "retryChange": "Use the two ceiling cells after the beam to prepare the reversed jump, rather than simply walking home"
     }
   },
-  "bindings": [],
-  "triggers": [],
+  "bindings": [
+    {
+      "id": "ceiling-key",
+      "type": "key",
+      "cell": [
+        28,
+        4
+      ]
+    },
+    {
+      "id": "ceiling-teeth",
+      "type": "hiddenSpike",
+      "cell": [
+        23,
+        4
+      ],
+      "activation": "trigger"
+    }
+  ],
+  "triggers": [
+    {
+      "id": "ceiling-return-wakes",
+      "condition": {
+        "event": "collectKey",
+        "key": "ceiling-key"
+      },
+      "priority": 0,
+      "maxFires": 1,
+      "cooldownTicks": 0,
+      "actions": [
+        {
+          "cmd": "reveal",
+          "target": "ceiling-teeth",
+          "delayTicks": 18
+        }
+      ]
+    }
+  ],
   "lasers": [
     {
       "id": "ceiling-roundtrip",
       "cells": [
         [
-          25,
+          26,
           4
         ],
         [
-          25,
+          26,
           5
         ],
         [
-          25,
+          26,
           6
         ],
         [
-          25,
+          26,
           7
         ]
       ],

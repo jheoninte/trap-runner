@@ -8,7 +8,7 @@ const STAGE_TRACKS = ['stage1', 'stage2', 'stage3', 'stage4'] as const;
 type StageTrack = typeof STAGE_TRACKS[number];
 export type TrackName = 'menu' | StageTrack;
 const TRACK_FILE: Record<TrackName, string> = { menu: 'bgm_menu.mp3', stage1: 'bgm_stage_1.mp3', stage2: 'bgm_stage_2.mp3', stage3: 'bgm_stage_3.mp3', stage4: 'bgm_stage_4.mp3' };
-// A single audio transport survives scene restarts; only returning to the menu changes mode.
+// A single audio transport survives retries; each different stage draws a new song.
 const TRACK_GAIN_MENU = 0.3;
 const TRACK_LOWPASS_HZ = 1800;
 const FADE = 0.9;
@@ -27,9 +27,8 @@ class AudioEngine {
   private buffers = new Map<string, AudioBuffer>();
   private loading = new Map<TrackName, Promise<AudioBuffer | undefined>>();
   private gameplay = false;
+  private stageIndex: number | null = null;
   private bag: StageTrack[] = [];
-  private nextStage: StageTrack | null = null;
-  private switchAt = Infinity;
   private wanted: TrackName | null = null;
   private current: { name: TrackName; src: AudioBufferSourceNode; gain: GainNode; started: number; duration: number } | null = null;
   private synthActive = true;
@@ -210,22 +209,19 @@ class AudioEngine {
   playTrack(name: TrackName): void {
     if (name === 'menu') {
       this.gameplay = false;
-      this.nextStage = null;
-      this.switchAt = Infinity;
+      this.stageIndex = null;
       for (const key of this.buffers.keys()) if (key !== 'menu' && key !== this.current?.name) this.buffers.delete(key);
     }
     this.wanted = name;
     if (this.ctx) void this.startTrack(name);
   }
 
-  /** Idempotent across death/retry/next-stage scene creation. */
-  playGameplay(): void {
-    if (this.gameplay) return;
+  /** Keep retries seamless; draw once when entering a different stage. */
+  playGameplay(stageIndex: number): void {
+    if (this.gameplay && this.stageIndex === stageIndex) return;
     this.gameplay = true;
-    if (this.current && this.current.name !== 'menu') {
-      this.wanted = this.current.name;
-      this.prepareNextStage();
-    } else this.playTrack(this.drawStage());
+    this.stageIndex = stageIndex;
+    this.playTrack(this.drawStage());
   }
 
   private drawStage(): StageTrack {
@@ -235,7 +231,8 @@ class AudioEngine {
         const j = Math.floor(Math.random() * (i + 1));
         [this.bag[i], this.bag[j]] = [this.bag[j], this.bag[i]];
       }
-      if (this.bag[this.bag.length - 1] === this.wanted) {
+      const previous = this.wanted !== 'menu' ? this.wanted : this.current?.name;
+      if (this.bag[this.bag.length - 1] === previous) {
         [this.bag[0], this.bag[this.bag.length - 1]] = [this.bag[this.bag.length - 1], this.bag[0]];
       }
     }
@@ -255,7 +252,7 @@ class AudioEngine {
         if (!res.ok) throw new Error(String(res.status));
         const buffer = await context.decodeAudioData(await res.arrayBuffer());
         // A completed request from a departed mode must not retain a large unused buffer.
-        if (this.wanted === name || this.nextStage === name) this.buffers.set(name, buffer);
+        if (this.wanted === name) this.buffers.set(name, buffer);
         return buffer;
       } catch { return undefined; }
       finally { this.loading.delete(name); }
@@ -278,7 +275,7 @@ class AudioEngine {
     }
     const src = this.ctx.createBufferSource();
     src.buffer = buf;
-    // If the next download is slow/offline, the current song loops without a gap.
+    // Keep this stage's song looping; a stage change crossfades once its song is ready.
     src.loop = true;
     const gain = this.ctx.createGain();
     gain.gain.setValueAtTime(0, now);
@@ -286,36 +283,13 @@ class AudioEngine {
     src.connect(gain); gain.connect(this.trackBus);
     src.onended = () => {
       src.disconnect(); gain.disconnect();
-      if (this.current?.name !== name && this.nextStage !== name) this.buffers.delete(name);
+      if (this.current?.name !== name && this.wanted !== name) this.buffers.delete(name);
     };
     src.start(now);
     this.current = { name, src, gain, started: now, duration: buf.duration };
+    for (const key of this.buffers.keys()) if (key !== 'menu' && key !== name) this.buffers.delete(key);
     this.synthActive = false;
     this.trackFilter?.frequency.setTargetAtTime(this.gameplay ? 12000 : TRACK_LOWPASS_HZ, now, 0.3);
-    if (this.gameplay) this.prepareNextStage();
-  }
-
-  private prepareNextStage(): void {
-    if (!this.current || !this.ctx) return;
-    this.switchAt = this.current.started + Math.max(FADE * 2, this.current.duration - FADE);
-    while (this.switchAt < this.ctx.currentTime + FADE) this.switchAt += this.current.duration;
-    this.nextStage = this.drawStage();
-    void this.loadTrack(this.nextStage);
-  }
-
-  private schedulePlaylist(): void {
-    if (!this.ctx || !this.gameplay || !this.current || !this.nextStage) return;
-    if (this.ctx.currentTime + 0.25 < this.switchAt) return;
-    const name = this.nextStage;
-    if (!this.buffers.has(name)) {
-      // Retry only at the following loop boundary, preserving the playing song.
-      void this.loadTrack(name);
-      this.switchAt += this.current.duration;
-      return;
-    }
-    this.nextStage = null;
-    this.wanted = name;
-    void this.startTrack(name, this.switchAt);
   }
 
   // ---- fallback music: Am - F - C - G arpeggio loop
@@ -327,7 +301,6 @@ class AudioEngine {
 
   private schedule(): void {
     if (!this.ctx || this.suspended || this.background) return;
-    this.schedulePlaylist();
     if (!this.synthActive) return;
     if (this.nextTime < this.ctx.currentTime - 0.25) this.nextTime = this.ctx.currentTime + 0.04;
     const spb = 60 / 112 / 2; // eighth note

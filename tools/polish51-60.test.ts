@@ -5,7 +5,7 @@ import {LEVELS} from '../src/levels';
 import {World,Level,EV,PH,TILE,DISAP_PERIOD,DISAP_VISIBLE,type LevelDef} from '../src/sim';
 import {saveEncounterEvidence} from './encounter-evidence';
 import {applyAct,solveLevel,replaySolution,type Act} from './solver';
-import {driveGround,waitBlinkWindow} from './ground-witness';
+import {driveGround,waitBlinkWindow,crossGroundWindow} from './ground-witness';
 const idle={left:false,right:false,jumpDown:false,jumpHeld:false};
 
 test('51-60 use their temporary floors and defeat 90 constant-input policies',()=>{
@@ -61,8 +61,9 @@ test('lower catch routes recover missed crossings in 51/54',()=>{
 test('56 lower catch portal returns a missed crossing to a solvable upper route',()=>{
  const w=new World(new Level(LEVELS[55].def)),actions:Act[]=[];w.x=12*TILE+7;w.y=17*TILE-PH;w.t=80;w.emit=false;
  driveGround(w,actions,11,w=>w.x<200&&w.y<550);
- driveGround(w,actions,8,w=>w.onGround&&w.y>550&&w.x>284);waitBlinkWindow(w,actions,15*32+9);
- driveGround(w,actions,27,w=>w.keyMask===w.lv.allKeys);driveGround(w,actions,20,w=>w.x<810);waitBlinkWindow(w,actions,15*32+9);
+ driveGround(w,actions,8,w=>w.onGround&&w.y>550&&w.x>284);
+ crossGroundWindow(w,actions,13);crossGroundWindow(w,actions,20);driveGround(w,actions,23,w=>w.keyMask===w.lv.allKeys);
+ crossGroundWindow(w,actions,14);crossGroundWindow(w,actions,7);
  driveGround(w,actions,2,w=>w.won);assert(w.won&&!w.dead);
 });
 

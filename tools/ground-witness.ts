@@ -43,3 +43,25 @@ export function driveGround(w:World, actions:Act[], targetColumn:number, stop:(w
   }
   if(w.dead||!stop(w))throw Error(`Ground witness stopped at ${w.x/TILE}, tick ${w.t}: ${w.deathCause||'budget'}`);
 }
+
+/** Offline precise authoring only: test a complete crossing on a clone before
+ * committing, and wait on the current permanent bank when clocks disagree.
+ * This is an oracle witness builder, never a human difficulty estimate. */
+export function crossGroundWindow(w:World,actions:Act[],targetColumn:number,maxWaitMacros=120){
+  const target=(targetColumn+.5)*TILE,direction=Math.sign(target-(w.x+PW/2));
+  const arrived=(q:World)=>q.onGround&&(direction>0?q.x+PW/2>=target:q.x+PW/2<=target);
+  if(arrived(w))return;
+  for(let wait=0;wait<=maxWaitMacros;wait++){
+    const trial=w.clone(),crossing:Act[]=[];
+    for(let n=0;n<100&&!trial.dead&&!trial.won&&!arrived(trial);n++){
+      const a:Act={l:direction<0,r:direction>0,mode:'n'};crossing.push(a);applyAct(trial,a,false);
+    }
+    if(!trial.dead&&(arrived(trial)||trial.won)){
+      for(const a of crossing){actions.push(a);applyAct(w,a,false);if(w.dead||w.won)break;}
+      if(w.dead)throw Error('Window replay diverged');return;
+    }
+    const idle:Act={l:false,r:false,mode:'n'};actions.push(idle);applyAct(w,idle,false);
+    if(w.dead)throw Error('Observation bank is not safe');
+  }
+  throw Error('No complete ground crossing in bounded observation window');
+}

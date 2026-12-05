@@ -37,7 +37,7 @@
     "#............L........L........#",
     "#............L........L........#",
     "#.EG..P......L........L.....K..#",
-    "################################",
+    "#################FF#############",
     "#..............................#",
     "#..............................#"
   ],
@@ -69,6 +69,10 @@
     ],
     [
       20,
+      14
+    ],
+    [
+      16,
       14
     ],
     [
@@ -129,24 +133,67 @@
     ]
   ],
   "design": {
-    "structure": "opposed-beam-airlock",
+    "structure": "opposed-clocks-split-refuge",
     "chapter": 10,
     "lesson": "twist",
     "spatialProfile": "wide-landings",
-    "decision": "Cross one beam, observe from the middle, then choose the next departure window",
+    "decision": "Separate the far beam, seam jump and near beam instead of treating the middle as one safe corridor",
     "signature": {
-      "route": "opposed-beam-airlock",
+      "route": "opposed-clocks-split-refuge",
       "primaryMechanic": "laser",
       "secondaryMechanics": [
-        "keys"
+        "keys",
+        "triggered-crumble"
       ],
-      "trick": "Opposite-phase beams require two separate decisions around a permanent central waiting pocket",
-      "decision": "Cross one beam, observe from the middle, then choose the next departure window",
-      "retryChange": "Wait on permanent floor between the columns instead of following the first green interval blindly"
+      "trick": "The central refuge splits into two permanent observation banks after the far pickup",
+      "decision": "Separate the far beam, seam jump and near beam instead of treating the middle as one safe corridor",
+      "retryChange": "Stop on either surviving bank and choose the next clock after landing"
     }
   },
-  "bindings": [],
-  "triggers": [],
+  "bindings": [
+    {
+      "id": "airlock-key",
+      "type": "key",
+      "cell": [
+        28,
+        14
+      ]
+    },
+    {
+      "id": "airlock-seam",
+      "type": "crumble",
+      "cells": [
+        [
+          17,
+          15
+        ],
+        [
+          18,
+          15
+        ]
+      ],
+      "activation": "trigger"
+    }
+  ],
+  "triggers": [
+    {
+      "id": "airlock-seam-opens",
+      "condition": {
+        "event": "collectKey",
+        "key": "airlock-key"
+      },
+      "priority": 0,
+      "maxFires": 1,
+      "cooldownTicks": 0,
+      "actions": [
+        {
+          "cmd": "startCrumble",
+          "target": "airlock-seam",
+          "delayTicks": 36
+        }
+      ]
+    }
+  ],
   "lasers": [
     {
       "id": "near",

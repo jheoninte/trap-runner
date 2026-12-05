@@ -28,7 +28,7 @@
     "#..............................#",
     "#..............................#",
     "#......##################......#",
-    "#.........K.........K..........#",
+    "#.........K....................#",
     "#..............................#",
     "#..............................#",
     "#..............................#",
@@ -37,7 +37,7 @@
     "#..............#...............#",
     "#..............#...............#",
     "#..............#...............#",
-    "#.P............#............E..#",
+    "#.P............#...........KE..#",
     "################################",
     "#..............................#"
   ],
@@ -68,53 +68,35 @@
       13
     ],
     [
+      27,
+      15
+    ],
+    [
       28,
       15
     ]
   ],
   "tombs": 2,
   "schemaVersion": 1,
-  "noTombCells": [
-    [
-      6,
-      15
-    ],
-    [
-      5,
-      15
-    ],
-    [
-      8,
-      4
-    ],
-    [
-      9,
-      4
-    ],
-    [
-      22,
-      4
-    ],
-    [
-      21,
-      4
-    ]
-  ],
+  "noTombCells": [],
   "design": {
-    "structure": "gravity-arch",
+    "structure": "gravity-arch-grounded-second-objective",
     "chapter": 16,
     "lesson": "introduce",
     "spatialProfile": "split-level",
-    "decision": "Walk the ceiling to collect the key, then leave the gravity field.",
+    "decision": "Collect the near ceiling key, cross the arch and release east into the grounded final pickup",
     "signature": {
-      "route": "gravity-arch",
+      "route": "gravity-arch-grounded-second-objective",
       "primaryMechanic": "gravity",
       "secondaryMechanics": [
-        "keys"
+        "keys",
+        "descent"
       ],
-      "trick": "The ceiling becomes the route",
-      "decision": "Walk the ceiling to collect the key, then leave the gravity field. Collect both ceiling objectives before leaving the field",
-      "retryChange": "Move back for the near ceiling key; Walk the ceiling to collect the key, then leave the gravity field."
+      "trick": "The first objective is on the ceiling but the second waits after leaving the field",
+      "decision": "Collect the near ceiling key, cross the arch and release east into the grounded final pickup",
+      "retryChange": "Treat leaving the field as the start of a landing rather than searching the far ceiling for another key"
     }
-  }
+  },
+  "bindings": [],
+  "triggers": []
 }

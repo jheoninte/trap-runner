@@ -36,8 +36,8 @@
     "#.............L................#",
     "#.............L................#",
     "#.............L................#",
-    "#.EG.P........L............K...#",
-    "################################",
+    "#.EG.P...S....L............K...#",
+    "####################FF##########",
     "#..............................#",
     "#..............................#"
   ],
@@ -56,11 +56,23 @@
       14
     ],
     [
+      23,
+      14
+    ],
+    [
+      19,
+      14
+    ],
+    [
       15,
       14
     ],
     [
-      12,
+      11,
+      14
+    ],
+    [
+      7,
       14
     ],
     [
@@ -93,24 +105,82 @@
     ]
   ],
   "design": {
-    "structure": "single-beam-return-phase",
+    "structure": "first-beam-changed-return",
     "chapter": 10,
     "lesson": "introduce",
     "spatialProfile": "wide-landings",
-    "decision": "Read the tall beam from permanent floor before crossing in either direction",
+    "decision": "Read the first beam, then jump the changed return seam and the revealed home hazard",
     "signature": {
-      "route": "single-beam-return-phase",
+      "route": "first-beam-changed-return",
       "primaryMechanic": "laser",
       "secondaryMechanics": [
-        "keys"
+        "keys",
+        "triggered-crumble",
+        "hidden-spike"
       ],
-      "trick": "The same beam has a different phase on the return journey",
-      "decision": "Read the tall beam from permanent floor before crossing in either direction",
-      "retryChange": "Stop on the permanent approach instead of jumping into the active column"
+      "trick": "The far key wakes the cracked return seam and the previously quiet home teeth",
+      "decision": "Read the first beam, then jump the changed return seam and the revealed home hazard",
+      "retryChange": "The key changes what was safe; use the permanent banks instead of walking the same line home"
     }
   },
-  "bindings": [],
-  "triggers": [],
+  "bindings": [
+    {
+      "id": "far-key",
+      "type": "key",
+      "cell": [
+        27,
+        14
+      ]
+    },
+    {
+      "id": "return-seam",
+      "type": "crumble",
+      "cells": [
+        [
+          20,
+          15
+        ],
+        [
+          21,
+          15
+        ]
+      ],
+      "activation": "trigger"
+    },
+    {
+      "id": "home-teeth",
+      "type": "hiddenSpike",
+      "cell": [
+        9,
+        14
+      ],
+      "activation": "trigger"
+    }
+  ],
+  "triggers": [
+    {
+      "id": "return-is-not-the-outbound",
+      "condition": {
+        "event": "collectKey",
+        "key": "far-key"
+      },
+      "priority": 0,
+      "maxFires": 1,
+      "cooldownTicks": 0,
+      "actions": [
+        {
+          "cmd": "startCrumble",
+          "target": "return-seam",
+          "delayTicks": 36
+        },
+        {
+          "cmd": "reveal",
+          "target": "home-teeth",
+          "delayTicks": 18
+        }
+      ]
+    }
+  ],
   "lasers": [
     {
       "id": "crossing",
@@ -138,7 +208,7 @@
       ],
       "periodTicks": 180,
       "safeTicks": 110,
-      "warningTicks": 20,
+      "warningTicks": 30,
       "phaseOffsetTicks": 0,
       "initiallyEnabled": true
     }

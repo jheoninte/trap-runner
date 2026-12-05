@@ -32,11 +32,11 @@
     "#...............L..............#",
     "#...............L..............#",
     "#...............L...K..........#",
-    "#..........###########.........#",
-    "#..............................#",
-    "#..............................#",
-    "#..............................#",
-    "#..E........................a..#",
+    "#.........L#####FF####.........#",
+    "#.........L....................#",
+    "#.........L....................#",
+    "#.........L....................#",
+    "#..E...S..L.................a..#",
     "#########################B######",
     "#..............................#",
     "#..............................#"
@@ -54,6 +54,22 @@
     [
       20,
       9
+    ],
+    [
+      23,
+      14
+    ],
+    [
+      12,
+      14
+    ],
+    [
+      9,
+      14
+    ],
+    [
+      5,
+      14
     ],
     [
       3,
@@ -94,28 +110,144 @@
     [
       16,
       9
+    ],
+    [
+      10,
+      10
+    ],
+    [
+      10,
+      11
+    ],
+    [
+      10,
+      12
+    ],
+    [
+      10,
+      13
+    ],
+    [
+      10,
+      14
     ]
   ],
   "design": {
-    "structure": "laser-waterfall-recovery-loop",
+    "structure": "waterfall-danger-changes-floor",
     "chapter": 10,
     "lesson": "develop",
     "spatialProfile": "wide-landings",
-    "decision": "Read each landing separately, then descend and turn toward the lower exit",
+    "decision": "Read the new floor after each descent; recover missed objectives through the portal or time the basin return",
     "signature": {
-      "route": "laser-waterfall-recovery-loop",
+      "route": "waterfall-danger-changes-floor",
       "primaryMechanic": "laser",
       "secondaryMechanics": [
         "keys",
-        "portal"
+        "portal",
+        "triggered-crumble",
+        "hidden-spike"
       ],
-      "trick": "Two descending key terraces use different beam phases; a lower portal recovers a missed terrace",
-      "decision": "Read each landing separately, then descend and turn toward the lower exit",
-      "retryChange": "Use the bottom return portal if an upper key was missed"
+      "trick": "Collected terraces go quiet while a lower return clock wakes and the old middle seam opens",
+      "decision": "Read the new floor after each descent; recover missed objectives through the portal or time the basin return",
+      "retryChange": "Look down before leaving a cleared terrace, and jump the revealed home teeth after the lower crossing"
     }
   },
-  "bindings": [],
-  "triggers": [],
+  "bindings": [
+    {
+      "id": "upper-key",
+      "type": "key",
+      "cell": [
+        8,
+        5
+      ]
+    },
+    {
+      "id": "middle-key",
+      "type": "key",
+      "cell": [
+        20,
+        9
+      ]
+    },
+    {
+      "id": "middle-seam",
+      "type": "crumble",
+      "cells": [
+        [
+          16,
+          10
+        ],
+        [
+          17,
+          10
+        ]
+      ],
+      "activation": "trigger"
+    },
+    {
+      "id": "basin-teeth",
+      "type": "hiddenSpike",
+      "cell": [
+        7,
+        14
+      ],
+      "activation": "trigger"
+    }
+  ],
+  "triggers": [
+    {
+      "id": "upper-key-quiets-its-floor",
+      "condition": {
+        "event": "collectKey",
+        "key": "upper-key"
+      },
+      "priority": 0,
+      "maxFires": 1,
+      "cooldownTicks": 0,
+      "actions": [
+        {
+          "cmd": "setLaserEnabled",
+          "target": "upper",
+          "enabled": false,
+          "delayTicks": 1
+        }
+      ]
+    },
+    {
+      "id": "middle-key-moves-danger-down",
+      "condition": {
+        "event": "collectKey",
+        "key": "middle-key"
+      },
+      "priority": 0,
+      "maxFires": 1,
+      "cooldownTicks": 0,
+      "actions": [
+        {
+          "cmd": "setLaserEnabled",
+          "target": "lower",
+          "enabled": false,
+          "delayTicks": 1
+        },
+        {
+          "cmd": "setLaserEnabled",
+          "target": "basin-return",
+          "enabled": true,
+          "delayTicks": 18
+        },
+        {
+          "cmd": "startCrumble",
+          "target": "middle-seam",
+          "delayTicks": 36
+        },
+        {
+          "cmd": "reveal",
+          "target": "basin-teeth",
+          "delayTicks": 18
+        }
+      ]
+    }
+  ],
   "lasers": [
     {
       "id": "upper",
@@ -168,6 +300,36 @@
       "warningTicks": 20,
       "phaseOffsetTicks": 90,
       "initiallyEnabled": true
+    },
+    {
+      "id": "basin-return",
+      "cells": [
+        [
+          10,
+          10
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          10,
+          12
+        ],
+        [
+          10,
+          13
+        ],
+        [
+          10,
+          14
+        ]
+      ],
+      "periodTicks": 180,
+      "safeTicks": 120,
+      "warningTicks": 30,
+      "phaseOffsetTicks": 0,
+      "initiallyEnabled": false
     }
   ]
 }

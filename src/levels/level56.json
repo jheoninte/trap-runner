@@ -33,11 +33,11 @@
     "#..............................#",
     "#..............................#",
     "#..............................#",
-    "#..............................#",
-    "#..b...........................#",
-    "#.###..........................#",
-    "#.EGP..................K.......#",
-    "#########DDDDDDDDDD#############",
+    "#...............L..............#",
+    "#..b............L..............#",
+    "#.###...........L..............#",
+    "#.EGP...........L......K.......#",
+    "#########DDDD##DDDD#############",
     "#..........a...................#",
     "#############..................#"
   ],
@@ -45,6 +45,10 @@
   "route": [
     [
       7,
+      14
+    ],
+    [
+      13,
       14
     ],
     [
@@ -64,6 +68,10 @@
       14
     ],
     [
+      13,
+      14
+    ],
+    [
       7,
       14
     ],
@@ -75,6 +83,22 @@
   "tombs": 2,
   "schemaVersion": 1,
   "noTombCells": [
+    [
+      16,
+      11
+    ],
+    [
+      16,
+      12
+    ],
+    [
+      16,
+      13
+    ],
+    [
+      16,
+      14
+    ],
     [
       2,
       16
@@ -89,23 +113,52 @@
     ]
   ],
   "design": {
-    "structure": "long-blinking-bridge-return",
+    "structure": "blink-bridge-mid-island-clock",
     "chapter": 12,
     "lesson": "introduce",
     "spatialProfile": "return-spur",
-    "decision": "Wait on a permanent bank, cross the full interval, then read the return phase again",
+    "decision": "Settle on the island before choosing a joint floor-and-beam window in each direction",
     "signature": {
-      "route": "long-blinking-bridge-return",
+      "route": "blink-bridge-mid-island-clock",
       "primaryMechanic": "blinking-floor",
       "secondaryMechanics": [
         "keys",
-        "recovery-portal"
+        "recovery-portal",
+        "laser"
       ],
-      "trick": "A long bridge cannot be crossed by treating its first visible frame as a permanent promise",
-      "decision": "Wait on a permanent bank, cross the full interval, then read the return phase again",
-      "retryChange": "Use the lower recovery portal after an early fall; wait for a fresh full bridge interval"
+      "trick": "The permanent middle island separates two floor phases and the second span has a visible beam clock",
+      "decision": "Settle on the island before choosing a joint floor-and-beam window in each direction",
+      "retryChange": "A newly visible first span is not a promise about the second span; use the island and recovery portal"
     }
   },
   "bindings": [],
-  "triggers": []
+  "triggers": [],
+  "lasers": [
+    {
+      "id": "second-span-clock",
+      "cells": [
+        [
+          16,
+          11
+        ],
+        [
+          16,
+          12
+        ],
+        [
+          16,
+          13
+        ],
+        [
+          16,
+          14
+        ]
+      ],
+      "periodTicks": 180,
+      "safeTicks": 120,
+      "warningTicks": 30,
+      "phaseOffsetTicks": 90,
+      "initiallyEnabled": true
+    }
+  ]
 }

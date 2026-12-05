@@ -4,7 +4,7 @@ import {LEVELS,UPCOMING_LEVELS,CONTENT_SOURCES,CONTENT_VERSION} from '../src/lev
 import {Level,World,EV} from '../src/sim';
 import {replayInput} from '../src/stages/replay-input';
 import type {Act} from './solver';
-const tag=process.argv[2]??'before',out='artifacts/balance-pass';mkdirSync(`${out}/${tag}`,{recursive:true});
+const tag=process.argv[2]??'before',out=process.argv[3]??'artifacts/balance-pass';mkdirSync(`${out}/${tag}`,{recursive:true});
 if(tag==='before'&&existsSync(`${out}/before/metrics.json`))throw Error('Preserve original baseline');
 const tapes:Record<number,Act[]>=JSON.parse(readFileSync('tools/level-solutions.json','utf8'));
 const results=[];

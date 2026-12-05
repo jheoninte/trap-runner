@@ -1,6 +1,6 @@
 {
   "id": "encore",
-  "contentVersion": 2,
+  "contentVersion": 3,
   "status": "preview",
   "levels": [
     {
@@ -1344,7 +1344,7 @@
         "#.......G......................#",
         "#.......G......................#",
         "#.EG....G..................K...#",
-        "##############>>>>##############",
+        "##############>>>>####FFF#######",
         "#..............................#",
         "#..............................#"
       ],
@@ -1375,6 +1375,14 @@
           14
         ],
         [
+          26,
+          14
+        ],
+        [
+          21,
+          14
+        ],
+        [
           15,
           14
         ],
@@ -1384,6 +1392,22 @@
         ]
       ],
       "noTombCells": [
+        [
+          25,
+          14
+        ],
+        [
+          26,
+          14
+        ],
+        [
+          20,
+          14
+        ],
+        [
+          21,
+          14
+        ],
         [
           2,
           13
@@ -1497,6 +1521,25 @@
           "requiredKeys": [
             "entry"
           ]
+        },
+        {
+          "id": "outside-return-seam",
+          "type": "crumble",
+          "cells": [
+            [
+              22,
+              15
+            ],
+            [
+              23,
+              15
+            ],
+            [
+              24,
+              15
+            ]
+          ],
+          "activation": "trigger"
         }
       ],
       "triggers": [
@@ -1517,26 +1560,44 @@
               "delayTicks": 1
             }
           ]
+        },
+        {
+          "id": "far-key-breaks-learned-walk",
+          "condition": {
+            "event": "collectKey",
+            "key": "far"
+          },
+          "priority": 0,
+          "maxFires": 1,
+          "cooldownTicks": 0,
+          "actions": [
+            {
+              "cmd": "startCrumble",
+              "target": "outside-return-seam",
+              "delayTicks": 12
+            }
+          ]
         }
       ],
       "tombs": 2,
       "design": {
-        "structure": "encore-115-mirror-current-out-and-back",
+        "structure": "mirror-return-jump-before-control-border",
         "chapter": 23,
         "lesson": "master",
         "spatialProfile": "authored-encore",
-        "decision": "Resolve the starting ledge before descending, then change physical steering at both borders",
+        "decision": "Resolve the high entry, cross outward, then jump from the far stone bank and change physical steering only on entering the field",
         "signature": {
-          "route": "encore-115-mirror-current-out-and-back",
+          "route": "mirror-return-jump-before-control-border",
           "primaryMechanic": "input-invert",
           "secondaryMechanics": [
             "belt",
             "keys",
+            "triggered-crumble",
             "route-revisit"
           ],
-          "trick": "The first high key opens the drop into a reversed roundtrip",
-          "decision": "Resolve the starting ledge before descending, then change physical steering at both borders",
-          "retryChange": "Read the field from the permanent bank after the entry gate opens"
+          "trick": "The far pickup breaks a three-cell seam just outside the mirror field before the learned walking return",
+          "decision": "Resolve the high entry, cross outward, then jump from the far stone bank and change physical steering only on entering the field",
+          "retryChange": "Separate the return jump from the control-border correction; permanent takeoff and landing pairs survive the reaction"
         }
       }
     },

@@ -1,21 +1,4325 @@
 [
-  {"id":92,"platforms":[[1,16,5,"#"],[8,14,5,"#"],[16,12,5,"#"],[23,10,7,"#"],[4,8,16,"#"]],"tiles":[[3,15,"P"],[26,9,"K"],[14,7,"K"],[6,7,"E"],[9,14,">"],[10,14,">"],[17,12,">"],[18,12,">"],[25,10,"<"],[26,10,"<"],[27,10,"<"],[15,8,">"],[16,8,">"],[17,8,">"]],"route":[[10,13],[18,11],[26,9],[18,7],[14,7],[6,7]],"walls":[[21,7,11,"L"]],"lasers":[{"id":"summit-window","cells":[[21,7],[21,8],[21,9],[21,10],[21,11]],"periodTicks":180,"safeTicks":120,"warningTicks":30,"phaseOffsetTicks":90,"initiallyEnabled":true}],"bindings":[{"id":"summit","type":"key","cell":[26,9]},{"id":"return-current","type":"belt","cells":[[15,8],[16,8],[17,8]]}],"triggers":[{"id":"turn-current","condition":{"event":"collectKey","key":"summit"},"priority":0,"maxFires":1,"cooldownTicks":0,"actions":[{"cmd":"setBeltDirection","target":"return-current","delayTicks":1,"direction":-1}]}],"signature":{"route":"belt-zigzag-high-return","primaryMechanic":"belt","secondaryMechanics":["laser","keys"],"trick":"The outward climb accelerates then resists; the summit reverses the high home current","decision":"Brake on the last terrace, cross its beam and turn onto the upper return","retryChange":"Use the permanent terrace corners before each jump and read the upper arrows after the pickup"}},
-  {"id":93,"platforms":[[1,16,9,"#"],[11,12,8,"#"],[22,8,9,"#"],[20,16,11,"#"]],"tiles":[[3,15,"P"],[6,16,"B"],[13,11,"K"],[17,12,"B"],[26,7,"K"],[29,15,"E"],[24,8,">"],[25,8,">"],[26,8,">"]],"route":[[5,15],[13,11],[16,11],[26,7],[21,10],[21,15],[29,15]],"walls":[[24,9,15,"L"]],"lasers":[{"id":"descent-divider","cells":[[24,9],[24,10],[24,11],[24,12],[24,13],[24,14],[24,15]],"periodTicks":180,"safeTicks":120,"warningTicks":30,"phaseOffsetTicks":45,"initiallyEnabled":true}],"signature":{"route":"summit-current-dive-under-beam","primaryMechanic":"spring","secondaryMechanics":["belt","laser","keys"],"trick":"The lower divider is harmless on the high ascent but blocks the final ground return","decision":"Link two flights, brake against the summit current and read the beam before the low return","retryChange":"Use the high bank to choose when to descend rather than dropping into an active divider"}},
-  {"id":94,"platforms":[[1,15,14,"#"],[9,13,6,"#"],[18,15,13,"#"],[26,10,5,"#"],[1,9,8,"#"]],"tiles":[[3,14,"P"],[10,12,"K"],[12,12,"G"],[13,12,"a"],[20,14,"b"],[23,15,"B"],[27,9,"K"],[29,9,"1"],[6,8,"2"],[2,8,"E"]],"route":[[10,12],[13,12],[20,14],[22,14],[27,9],[29,9],[6,8],[2,8]],"walls":[[16,1,17,"#"],[25,7,14,"L"]],"lasers":[{"id":"far-flight","cells":[[25,7],[25,8],[25,9],[25,10],[25,11],[25,12],[25,13],[25,14]],"periodTicks":150,"safeTicks":100,"warningTicks":30,"phaseOffsetTicks":60,"initiallyEnabled":true}],"bindings":[{"id":"stair-key","type":"key","cell":[10,12]},{"id":"portal-lock","type":"gate","cells":[[12,12]],"requiredKeys":["stair-key"]}],"signature":{"route":"sealed-wall-key-and-launch-loop","primaryMechanic":"portal","secondaryMechanics":["keys","gate","spring","laser"],"trick":"The first stair unlocks a portal; the other room returns to a high starting-room exit","decision":"Collect the stair objective before entering the portal, then time the far flight separately","retryChange":"Stop on the far arrival bank before contacting its spring"}},
-  {"id":95,"platforms":[[1,16,14,"#"],[7,4,8,"#"],[18,15,13,"#"],[25,13,6,"#"],[18,11,6,"#"]],"tiles":[[3,15,"P"],[11,5,"K"],[13,5,"a"],[20,14,"b"],[28,12,"K"],[19,10,"E"]],"route":[[6,15],[11,5],[13,5],[20,14],[28,12],[26,12],[19,10]],"walls":[[16,1,17,"#"],[24,8,12,"L"]],"zones":[{"type":"g","c0":8,"c1":14,"r0":4,"r1":16}],"lasers":[{"id":"normal-world-return","cells":[[24,8],[24,9],[24,10],[24,11],[24,12]],"periodTicks":180,"safeTicks":120,"warningTicks":30,"phaseOffsetTicks":90,"initiallyEnabled":true}],"signature":{"route":"ceiling-portal-normal-return-stair","primaryMechanic":"gravity","secondaryMechanics":["portal","keys","laser"],"trick":"The portal ends the ceiling rule; the new room asks for a normal uphill return","decision":"Retrieve the inverted key, reset the idea of floor at arrival, then read the high divider","retryChange":"Wait on the far permanent stair before jumping back toward the upper exit"}},
-  {"id":96,"platforms":[[1,15,30,"#"],[14,13,5,"#"],[23,11,8,"#"]],"tiles":[[4,14,"P"],[10,14,"K"],[26,10,"K"],[29,10,"R"],[2,14,"r"],[12,15,">"],[13,15,">"],[14,15,">"],[15,15,">"],[16,15,">"],[17,15,">"],[18,15,">"],[19,15,">"],[20,15,">"],[21,15,">"],[22,15,">"],[25,11,"F"],[26,11,"F"],[27,11,"F"]],"route":[[10,14],[16,12],[26,10],[28,10],[21,14],[2,14]],"walls":[[20,8,12,"L"]],"lasers":[{"id":"ridge-entry","cells":[[20,8],[20,9],[20,10],[20,11],[20,12]],"periodTicks":180,"safeTicks":120,"warningTicks":30,"phaseOffsetTicks":45,"initiallyEnabled":true}],"bindings":[{"id":"far","type":"key","cell":[26,10]},{"id":"lower-home","type":"belt","cells":[[12,15],[13,15],[14,15],[15,15],[16,15],[17,15],[18,15],[19,15],[20,15],[21,15],[22,15]]},{"id":"summit-middle","type":"crumble","cells":[[25,11],[26,11],[27,11]],"activation":"trigger"}],"triggers":[{"id":"home-opens","condition":{"event":"collectKey","key":"far"},"priority":0,"maxFires":1,"cooldownTicks":0,"actions":[{"cmd":"setBeltDirection","target":"lower-home","delayTicks":1,"direction":-1},{"cmd":"startCrumble","target":"summit-middle","delayTicks":12}]}],"signature":{"route":"summit-door-lower-express-return","primaryMechanic":"fleeing-exit","secondaryMechanics":["belt","laser","crumble","keys"],"trick":"The door returns to the start while the low arrows become the express route home","decision":"Climb through the high beam, then choose the lower return instead of repeating the climb","retryChange":"Turn after the door flees and land below the beam on the changed current"}},
-  {"id":97,"platforms":[[1,16,9,"#"],[11,12,8,"#"],[21,3,10,"#"]],"tiles":[[3,15,"P"],[6,16,"B"],[13,11,"K"],[17,12,"B"],[28,4,"K"],[23,4,"E"]],"route":[[5,15],[13,11],[16,11],[23,4],[28,4],[23,4]],"walls":[[25,4,7,"L"]],"zones":[{"type":"g","c0":21,"c1":30,"r0":3,"r1":12}],"lasers":[{"id":"ceiling-roundtrip","cells":[[25,4],[25,5],[25,6],[25,7]],"periodTicks":180,"safeTicks":120,"warningTicks":30,"phaseOffsetTicks":90,"initiallyEnabled":true}],"signature":{"route":"spring-catches-inverted-crown","primaryMechanic":"spring","secondaryMechanics":["gravity","laser","keys"],"trick":"The second launch is caught by a ceiling vault with a timed roundtrip beyond the nearby exit","decision":"Separate the ordinary first landing from the inverted ceiling traverse and far-key return","retryChange":"Settle under the permanent ceiling before crossing the beam"}},
-  {"id":98,"platforms":[[1,7,14,"#"],[18,7,10,"#"],[1,15,14,"#"],[18,15,13,"#"]],"tiles":[[3,6,"P"],[11,6,"K"],[13,6,"a"],[19,6,"b"],[27,14,"K"],[20,14,"1"],[12,14,"2"],[3,14,"E"],[22,7,">"],[23,7,">"],[24,7,">"],[25,7,">"],[26,7,">"]],"route":[[11,6],[13,6],[19,6],[29,6],[30,10],[27,14],[20,14],[12,14],[3,14]],"walls":[[16,1,17,"#"],[24,8,14,"L"]],"lasers":[{"id":"lower-loop","cells":[[24,8],[24,9],[24,10],[24,11],[24,12],[24,13],[24,14]],"periodTicks":180,"safeTicks":120,"warningTicks":30,"phaseOffsetTicks":30,"initiallyEnabled":true}],"signature":{"route":"two-room-high-out-low-home","primaryMechanic":"portal","secondaryMechanics":["laser","belt","keys"],"trick":"The arrival balcony hides a low return portal; the second key is below the outer edge","decision":"Choose where to leave the high room, retrieve the lower key and cross back to the return portal","retryChange":"Observe the lower divider from a permanent bank instead of carrying the upper current into the descent"}},
-  {"id":99,"platforms":[[1,15,14,"#"],[8,13,7,"#"],[18,15,13,"#"],[24,13,7,"#"],[1,7,14,"#"]],"tiles":[[5,14,"P"],[10,12,"K"],[12,12,"G"],[13,12,"a"],[19,14,"b"],[25,12,"K"],[27,12,"G"],[29,12,"1"],[5,6,"2"],[11,6,"K"],[3,14,"E"],[6,7,"F"],[7,7,"F"],[8,7,"F"],[9,7,"F"]],"route":[[10,12],[13,12],[25,12],[29,12],[5,6],[11,6],[14,9],[3,14]],"walls":[[16,1,17,"#"]],"bindings":[{"id":"near","type":"key","cell":[10,12]},{"id":"far","type":"key","cell":[25,12]},{"id":"roof","type":"key","cell":[11,6]},{"id":"first-lock","type":"gate","cells":[[12,12]],"requiredKeys":["near"]},{"id":"second-lock","type":"gate","cells":[[27,12]],"requiredKeys":["far"]},{"id":"roof-middle","type":"crumble","cells":[[6,7],[7,7],[8,7],[9,7]],"activation":"trigger"}],"triggers":[{"id":"roof-release","condition":{"event":"collectKey","key":"roof"},"priority":0,"maxFires":1,"cooldownTicks":0,"actions":[{"cmd":"startCrumble","target":"roof-middle","delayTicks":12}]}],"signature":{"route":"three-key-folded-roof-return","primaryMechanic":"portal","secondaryMechanics":["keys","gates","crumble"],"trick":"Two locked room transfers reach the starting roof; its last key opens a drop back home","decision":"Resolve each room key before transferring, then descend after the roof objective","retryChange":"The lower starting floor remains a complete return route after the roof changes"}},
-  {"id":100,"platforms":[[1,15,14,"#"],[10,10,5,"#"],[18,15,13,"#"],[26,10,5,"#"],[10,6,5,"#"],[1,6,7,"#"]],"tiles":[[3,14,"P"],[5,14,"K"],[7,15,"B"],[12,9,"K"],[13,9,"a"],[20,14,"b"],[23,15,"B"],[27,9,"K"],[28,9,"R"],[3,5,"r"],[30,9,"1"],[12,5,"2"],[4,6,"F"],[5,6,"F"]],"route":[[5,14],[6,14],[12,9],[13,9],[20,14],[22,14],[27,9],[28,9],[30,9],[12,5],[7,5],[3,5]],"walls":[[16,1,17,"#"],[9,7,14,"L"],[25,7,14,"L"]],"lasers":[{"id":"near-flight","cells":[[9,7],[9,8],[9,9],[9,10],[9,11],[9,12],[9,13],[9,14]],"periodTicks":180,"safeTicks":120,"warningTicks":30,"phaseOffsetTicks":90,"initiallyEnabled":true},{"id":"far-flight","cells":[[25,7],[25,8],[25,9],[25,10],[25,11],[25,12],[25,13],[25,14]],"periodTicks":150,"safeTicks":100,"warningTicks":30,"phaseOffsetTicks":60,"initiallyEnabled":true}],"bindings":[{"id":"last-home-gap","type":"crumble","cells":[[4,6],[5,6]],"activation":"trigger"}],"triggers":[{"id":"last-arrival","condition":{"event":"enterZone","region":{"c0":10,"c1":14,"r0":4,"r1":5}},"priority":0,"maxFires":1,"cooldownTicks":0,"actions":[{"cmd":"startCrumble","target":"last-home-gap","delayTicks":18}]}],"signature":{"route":"hundredth-trick-three-key-fleeing-loop","primaryMechanic":"combined-route","secondaryMechanics":["spring","portal","laser","fleeing-exit","crumble","keys"],"trick":"The apparent final door flees home; the last portal reaches a reacting high finish bridge","decision":"Read two launch clocks, follow the moved goal and choose a permanent final landing","retryChange":"Pause on room banks and aim beyond the final cracked middle rather than rushing the last portal"}},
-  {"id":101,"platforms":[[1,16,30,"#"],[1,14,7,"#"],[11,12,8,"#"],[22,10,9,"#"]],"tiles":[[12,15,"P"],[3,13,"K"],[14,11,"K"],[27,9,"K"],[29,9,"a"],[15,15,"b"],[10,15,"E"],[25,10,"F"],[26,10,"F"],[27,10,"F"]],"route":[[8,15],[3,13],[14,11],[27,9],[29,9],[15,15],[10,15]],"walls":[[20,1,15,"G"]],"bindings":[{"id":"side","type":"key","cell":[3,13]},{"id":"last","type":"key","cell":[27,9]},{"id":"branch-divider","type":"gate","cells":[[20,1],[20,2],[20,3],[20,4],[20,5],[20,6],[20,7],[20,8],[20,9],[20,10],[20,11],[20,12],[20,13],[20,14],[20,15]],"requiredKeys":["side"]},{"id":"last-balcony","type":"crumble","cells":[[25,10],[26,10],[27,10]],"activation":"trigger"}],"triggers":[{"id":"last-warning","condition":{"event":"collectKey","key":"last"},"priority":0,"maxFires":1,"cooldownTicks":0,"actions":[{"cmd":"startCrumble","target":"last-balcony","delayTicks":12}]}],"signature":{"route":"side-first-three-key-hub-loop","primaryMechanic":"keys","secondaryMechanics":["gate","portal","crumble"],"trick":"A key behind the start opens the far half; the summit portal returns beneath the whole climb","decision":"Visit the side balcony first, climb through the middle key and take the permanent summit portal bank","retryChange":"The divider explains a missed side objective before the long climb"}},
-  {"id":102,"platforms":[[1,15,30,"#"],[8,17,9,"#"],[22,13,4,"#"],[24,11,7,"#"],[10,11,12,"#"],[1,9,7,"#"]],"tiles":[[4,14,"P"],[11,14,"K"],[28,10,"K"],[3,8,"E"],[10,15,"F"],[11,15,"F"],[12,15,"F"],[13,11,"H"],[14,11,"H"],[15,11,"H"],[16,11,"H"],[17,11,"H"]],"route":[[11,14],[23,12],[28,10],[20,10],[11,10],[3,8]],"walls":[[18,8,10,"L"]],"lasers":[{"id":"home-balcony-window","cells":[[18,8],[18,9],[18,10]],"periodTicks":180,"safeTicks":120,"warningTicks":30,"phaseOffsetTicks":90,"initiallyEnabled":true}],"bindings":[{"id":"near","type":"key","cell":[11,14]},{"id":"near-floor","type":"crumble","cells":[[10,15],[11,15],[12,15]],"activation":"trigger"},{"id":"home-bridge","type":"hiddenBlock","cells":[[13,11],[14,11],[15,11],[16,11],[17,11]],"activation":"trigger"}],"triggers":[{"id":"unfold-and-warn","condition":{"event":"collectKey","key":"near"},"priority":0,"maxFires":1,"cooldownTicks":0,"actions":[{"cmd":"reveal","target":"home-bridge","delayTicks":1},{"cmd":"startCrumble","target":"near-floor","delayTicks":18}]}],"signature":{"route":"revealed-homeway-final-uphill-balcony","primaryMechanic":"keys","secondaryMechanics":["hidden-block","crumble","laser"],"trick":"The first pickup unfolds a high return but the final goal is one more climb above it","decision":"Leave the reacting pickup floor, climb the far stairs and time the return before the last uphill jump","retryChange":"Use the permanent bridge banks to observe instead of stopping on the pickup floor"}},
-  {"id":103,"platforms":[[1,6,8,"#"],[11,9,7,"#"],[23,12,8,"#"],[1,15,30,"#"],[11,13,8,"#"]],"tiles":[[3,5,"P"],[13,8,"K"],[26,11,"K"],[4,14,"K"],[28,11,"R"],[14,12,"r"],[10,15,">"],[11,15,">"],[12,15,">"],[13,15,">"],[14,15,">"],[15,15,">"],[16,15,">"],[17,15,">"],[18,15,">"],[19,15,">"],[20,15,">"],[21,15,">"]],"route":[[13,8],[26,11],[28,11],[23,14],[4,14],[14,12]],"bindings":[{"id":"low","type":"key","cell":[4,14]},{"id":"basin-flow","type":"belt","cells":[[10,15],[11,15],[12,15],[13,15],[14,15],[15,15],[16,15],[17,15],[18,15],[19,15],[20,15],[21,15]]}],"triggers":[{"id":"basin-return","condition":{"event":"collectKey","key":"low"},"priority":0,"maxFires":1,"cooldownTicks":0,"actions":[{"cmd":"setBeltDirection","target":"basin-flow","delayTicks":1,"direction":-1}]}],"signature":{"route":"horseshoe-low-key-central-finish","primaryMechanic":"fleeing-exit","secondaryMechanics":["keys","belt"],"trick":"The far door moves into the middle while the last objective waits below the start","decision":"Descend through two pickups, recover the low western key and climb only to the moved middle goal","retryChange":"Use the lower corridor; repeating the high horseshoe is unnecessary"}},
-  {"id":104,"platforms":[[1,15,30,"#"],[2,13,7,"#"],[24,13,7,"#"],[15,10,8,"#"]],"tiles":[[16,14,"P"],[4,12,"K"],[28,12,"K"],[11,15,"B"],[17,9,"K"],[20,9,"E"]],"route":[[4,12],[28,12],[10,14],[17,9],[20,9]],"signature":{"route":"three-objective-open-order-launch-hub","primaryMechanic":"keys","secondaryMechanics":["spring","route-choice"],"trick":"The high exit is nearby but the two low side peaks must both be resolved","decision":"Choose the side-objective order and return to the central launch with both branches complete","retryChange":"Use the full lower hub to recover an early high launch or missed side objective"}},
-  {"id":105,"platforms":[[1,15,30,"#"],[7,13,7,"#"],[15,11,7,"#"],[24,11,7,"#"]],"tiles":[[4,14,"P"],[2,14,"E"],[3,14,"G"],[10,12,"K"],[27,10,"K"],[10,15,">"],[11,15,">"],[12,15,">"],[13,15,">"],[14,15,">"],[15,15,">"],[16,15,">"],[17,15,">"],[18,15,">"],[19,15,">"],[20,15,">"],[21,15,">"],[22,15,">"],[23,15,">"]],"route":[[10,12],[17,10],[27,10],[20,10],[10,12],[2,14]],"walls":[[19,8,10,"L"],[18,13,14,"L"]],"lasers":[{"id":"high-path","cells":[[19,8],[19,9],[19,10]],"periodTicks":180,"safeTicks":120,"warningTicks":30,"phaseOffsetTicks":0,"initiallyEnabled":true},{"id":"low-path","cells":[[18,13],[18,14]],"periodTicks":150,"safeTicks":100,"warningTicks":30,"phaseOffsetTicks":75,"initiallyEnabled":true}],"bindings":[{"id":"near","type":"key","cell":[10,12]},{"id":"far","type":"key","cell":[27,10]},{"id":"lower-current","type":"belt","cells":[[10,15],[11,15],[12,15],[13,15],[14,15],[15,15],[16,15],[17,15],[18,15],[19,15],[20,15],[21,15],[22,15],[23,15]]}],"triggers":[{"id":"outward-against","condition":{"event":"collectKey","key":"near"},"priority":0,"maxFires":1,"cooldownTicks":0,"actions":[{"cmd":"setBeltDirection","target":"lower-current","delayTicks":1,"direction":-1}]},{"id":"return-against","condition":{"event":"collectKey","key":"far"},"priority":0,"maxFires":1,"cooldownTicks":0,"actions":[{"cmd":"setBeltDirection","target":"lower-current","delayTicks":1,"direction":1}]}],"signature":{"route":"two-clock-high-and-low-return-choice","primaryMechanic":"belt","secondaryMechanics":["laser","keys"],"trick":"The lower current opposes each new journey while high and low crossings use different clocks","decision":"Choose raised jumps or the lower timed corridor on each leg after reading the changed arrows","retryChange":"Observe from a permanent high island rather than wrestling the current beside an active beam"}},
-  {"id":106,"platforms":[[1,15,30,"#"],[1,13,7,"#"],[24,13,7,"#"],[11,11,10,"#"]],"tiles":[[3,14,"P"],[4,12,"K"],[27,12,"K"],[14,10,"E"],[10,15,"F"],[11,15,"F"],[12,15,"F"],[13,15,"F"],[14,15,"F"],[15,15,"F"],[16,15,"F"],[17,15,"F"]],"route":[[8,14],[4,12],[20,14],[27,12],[14,10]],"signature":{"route":"side-key-crumbling-middle-crossing","primaryMechanic":"crumble","secondaryMechanics":["keys","return-balcony"],"trick":"The start-side key requires a short turn back before crossing the long reacting middle","decision":"Step clear of the low ceiling, retrieve the side key and keep moving toward the far permanent bank","retryChange":"Wait on the permanent banks and preserve speed across the temporary middle"}},
-  {"id":107,"platforms":[[1,16,7,"#"],[10,14,7,"#"],[19,12,7,"#"],[24,10,7,"#"]],"tiles":[[3,15,"P"],[13,13,"K"],[27,9,"K"],[29,9,"a"],[5,15,"b"],[2,15,"E"],[12,14,"F"],[13,14,"F"],[14,14,"F"],[21,12,"F"],[22,12,"F"],[23,12,"F"],[26,10,"F"],[27,10,"F"],[28,10,"F"]],"route":[[13,13],[21,11],[27,9],[29,9],[5,15],[2,15]],"bindings":[{"id":"near","type":"key","cell":[13,13]},{"id":"far","type":"key","cell":[27,9]},{"id":"near-middle","type":"crumble","cells":[[12,14],[13,14],[14,14]],"activation":"trigger"},{"id":"far-middle","type":"crumble","cells":[[26,10],[27,10],[28,10]],"activation":"trigger"}],"triggers":[{"id":"first-crack","condition":{"event":"collectKey","key":"near"},"priority":0,"maxFires":1,"cooldownTicks":0,"actions":[{"cmd":"startCrumble","target":"near-middle","delayTicks":1}]},{"id":"last-crack","condition":{"event":"collectKey","key":"far"},"priority":0,"maxFires":1,"cooldownTicks":0,"actions":[{"cmd":"startCrumble","target":"far-middle","delayTicks":12}]}],"signature":{"route":"crumbling-corners-portal-home","primaryMechanic":"crumble","secondaryMechanics":["keys","portal"],"trick":"Each summit loses its middle while its permanent corners still support the next decision","decision":"Collect from the middle, move to a permanent corner and take the far portal home","retryChange":"Landing and departure pairs remain permanent after each summit reaction"}},
-  {"id":108,"platforms":[[1,14,6,"#"],[8,14,6,"#"],[16,14,6,"#"],[24,14,7,"#"],[1,17,30,"#"]],"tiles":[[3,13,"P"],[11,13,"K"],[19,13,"K"],[28,13,"R"],[3,13,"P"],[4,13,"r"],[10,14,"F"],[11,14,"F"],[18,14,"D"],[19,14,"D"],[24,14,"H"],[25,14,"H"],[26,14,"H"],[15,17,"B"]],"route":[[11,13],[19,13],[28,13],[20,13],[12,13],[4,13]],"bindings":[{"id":"near","type":"key","cell":[11,13]},{"id":"far-landing","type":"hiddenBlock","cells":[[24,14],[25,14],[26,14]],"activation":"trigger"}],"triggers":[{"id":"show-last-bank","condition":{"event":"collectKey","key":"near"},"priority":0,"maxFires":1,"cooldownTicks":0,"actions":[{"cmd":"reveal","target":"far-landing","delayTicks":1}]}],"signature":{"route":"vanishing-middle-fleeing-roundtrip","primaryMechanic":"blinking-floor","secondaryMechanics":["crumble","fleeing-exit","keys","spring"],"trick":"The goal returns across islands whose middle tiles do not all survive or share the same timing","decision":"Use the permanent island corners twice, then re-read the blinking middle on the return","retryChange":"A lower spring can recover a missed gap toward the near island"}},
-  {"id":109,"platforms":[[1,15,30,"#"]],"tiles":[[7,14,"P"],[5,14,"K"],[17,14,"K"],[28,14,"E"],[9,15,"D"],[10,15,"D"],[11,15,"D"],[12,15,"D"],[13,15,"D"],[14,15,"D"],[21,15,"D"],[22,15,"D"],[23,15,"D"],[24,15,"D"],[25,15,"D"],[26,15,"D"]],"route":[[5,14],[17,14],[20,14],[28,14]],"walls":[[23,11,14,"L"]],"lasers":[{"id":"wake-up-beam","cells":[[23,11],[23,12],[23,13],[23,14]],"periodTicks":180,"safeTicks":120,"warningTicks":30,"phaseOffsetTicks":90,"initiallyEnabled":false}],"bindings":[{"id":"entry","type":"key","cell":[5,14]}],"triggers":[{"id":"wake-entry","condition":{"event":"collectKey","key":"entry"},"priority":0,"maxFires":1,"cooldownTicks":0,"actions":[{"cmd":"setLaserEnabled","target":"wake-up-beam","delayTicks":1,"enabled":true}]}],"signature":{"route":"middle-refuge-wakes-second-clock","primaryMechanic":"blinking-floor","secondaryMechanics":["laser","keys"],"trick":"The first objective wakes a distant clock; the middle refuge separates two disappearing spans","decision":"Collect the key behind the start, cross to the permanent middle and align the final floor window with the distant beam","retryChange":"Wait in the middle refuge rather than carrying the first crossing straight into the distant beam"}},
-  {"id":110,"platforms":[[1,15,30,"#"],[8,17,8,"#"],[23,13,8,"#"],[11,11,11,"#"],[1,11,7,"#"]],"tiles":[[3,14,"P"],[11,14,"K"],[27,12,"K"],[29,12,"a"],[20,10,"b"],[3,10,"E"],[10,15,"F"],[11,15,"F"],[12,15,"F"],[14,11,"H"],[15,11,"H"],[16,11,"H"],[17,11,">"],[18,11,">"],[19,11,">"],[11,17,"B"]],"route":[[11,14],[27,12],[29,12],[20,10],[12,10],[6,10],[3,10]],"walls":[[9,7,10,"L"]],"zones":[{"type":"c","c0":11,"c1":21,"r0":6,"r1":11}],"lasers":[{"id":"last-home-jump","cells":[[9,7],[9,8],[9,9],[9,10]],"periodTicks":180,"safeTicks":120,"warningTicks":30,"phaseOffsetTicks":90,"initiallyEnabled":true}],"bindings":[{"id":"near","type":"key","cell":[11,14]},{"id":"pickup-floor","type":"crumble","cells":[[10,15],[11,15],[12,15]],"activation":"trigger"},{"id":"return-bridge","type":"hiddenBlock","cells":[[14,11],[15,11],[16,11]],"activation":"trigger"}],"triggers":[{"id":"erase-and-unfold","condition":{"event":"collectKey","key":"near"},"priority":0,"maxFires":1,"cooldownTicks":0,"actions":[{"cmd":"startCrumble","target":"pickup-floor","delayTicks":18},{"cmd":"reveal","target":"return-bridge","delayTicks":1}]}],"signature":{"route":"erased-footsteps-inverted-portal-home","primaryMechanic":"combined-route","secondaryMechanics":["keys","crumble","portal","input-invert","laser","belt"],"trick":"The floor behind vanishes while the portal returns to a reversed high route and its last beam","decision":"Leave the reacting pickup, collect the far key and change physical steering before the timed home jump","retryChange":"The lower catch spring recovers a missed pickup; the high permanent bank is the last observation point"}}
+  {
+    "id": 92,
+    "platforms": [
+      [
+        1,
+        16,
+        5,
+        "#"
+      ],
+      [
+        8,
+        14,
+        5,
+        "#"
+      ],
+      [
+        16,
+        12,
+        5,
+        "#"
+      ],
+      [
+        23,
+        10,
+        7,
+        "#"
+      ],
+      [
+        4,
+        8,
+        16,
+        "#"
+      ]
+    ],
+    "tiles": [
+      [
+        3,
+        15,
+        "P"
+      ],
+      [
+        26,
+        9,
+        "K"
+      ],
+      [
+        14,
+        7,
+        "K"
+      ],
+      [
+        6,
+        7,
+        "E"
+      ],
+      [
+        9,
+        14,
+        ">"
+      ],
+      [
+        10,
+        14,
+        ">"
+      ],
+      [
+        17,
+        12,
+        ">"
+      ],
+      [
+        18,
+        12,
+        ">"
+      ],
+      [
+        25,
+        10,
+        "<"
+      ],
+      [
+        26,
+        10,
+        "<"
+      ],
+      [
+        27,
+        10,
+        "<"
+      ],
+      [
+        15,
+        8,
+        ">"
+      ],
+      [
+        16,
+        8,
+        ">"
+      ],
+      [
+        17,
+        8,
+        ">"
+      ]
+    ],
+    "route": [
+      [
+        10,
+        13
+      ],
+      [
+        18,
+        11
+      ],
+      [
+        26,
+        9
+      ],
+      [
+        18,
+        7
+      ],
+      [
+        14,
+        7
+      ],
+      [
+        6,
+        7
+      ]
+    ],
+    "walls": [
+      [
+        21,
+        7,
+        11,
+        "L"
+      ]
+    ],
+    "lasers": [
+      {
+        "id": "summit-window",
+        "cells": [
+          [
+            21,
+            7
+          ],
+          [
+            21,
+            8
+          ],
+          [
+            21,
+            9
+          ],
+          [
+            21,
+            10
+          ],
+          [
+            21,
+            11
+          ]
+        ],
+        "periodTicks": 180,
+        "safeTicks": 120,
+        "warningTicks": 30,
+        "phaseOffsetTicks": 90,
+        "initiallyEnabled": true
+      }
+    ],
+    "bindings": [
+      {
+        "id": "summit",
+        "type": "key",
+        "cell": [
+          26,
+          9
+        ]
+      },
+      {
+        "id": "return-current",
+        "type": "belt",
+        "cells": [
+          [
+            15,
+            8
+          ],
+          [
+            16,
+            8
+          ],
+          [
+            17,
+            8
+          ]
+        ]
+      }
+    ],
+    "triggers": [
+      {
+        "id": "turn-current",
+        "condition": {
+          "event": "collectKey",
+          "key": "summit"
+        },
+        "priority": 0,
+        "maxFires": 1,
+        "cooldownTicks": 0,
+        "actions": [
+          {
+            "cmd": "setBeltDirection",
+            "target": "return-current",
+            "delayTicks": 1,
+            "direction": -1
+          }
+        ]
+      }
+    ],
+    "signature": {
+      "route": "belt-zigzag-high-return",
+      "primaryMechanic": "belt",
+      "secondaryMechanics": [
+        "laser",
+        "keys"
+      ],
+      "trick": "The outward climb accelerates then resists; the summit reverses the high home current",
+      "decision": "Brake on the last terrace, cross its beam and turn onto the upper return",
+      "retryChange": "Use the permanent terrace corners before each jump and read the upper arrows after the pickup"
+    }
+  },
+  {
+    "id": 93,
+    "platforms": [
+      [
+        1,
+        16,
+        9,
+        "#"
+      ],
+      [
+        11,
+        12,
+        8,
+        "#"
+      ],
+      [
+        22,
+        8,
+        9,
+        "#"
+      ],
+      [
+        20,
+        16,
+        11,
+        "#"
+      ]
+    ],
+    "tiles": [
+      [
+        3,
+        15,
+        "P"
+      ],
+      [
+        6,
+        16,
+        "B"
+      ],
+      [
+        13,
+        11,
+        "K"
+      ],
+      [
+        17,
+        12,
+        "B"
+      ],
+      [
+        26,
+        7,
+        "K"
+      ],
+      [
+        29,
+        15,
+        "E"
+      ],
+      [
+        24,
+        8,
+        ">"
+      ],
+      [
+        25,
+        8,
+        ">"
+      ],
+      [
+        26,
+        8,
+        ">"
+      ]
+    ],
+    "route": [
+      [
+        5,
+        15
+      ],
+      [
+        13,
+        11
+      ],
+      [
+        16,
+        11
+      ],
+      [
+        26,
+        7
+      ],
+      [
+        21,
+        10
+      ],
+      [
+        21,
+        15
+      ],
+      [
+        29,
+        15
+      ]
+    ],
+    "walls": [
+      [
+        24,
+        9,
+        15,
+        "L"
+      ]
+    ],
+    "lasers": [
+      {
+        "id": "descent-divider",
+        "cells": [
+          [
+            24,
+            9
+          ],
+          [
+            24,
+            10
+          ],
+          [
+            24,
+            11
+          ],
+          [
+            24,
+            12
+          ],
+          [
+            24,
+            13
+          ],
+          [
+            24,
+            14
+          ],
+          [
+            24,
+            15
+          ]
+        ],
+        "periodTicks": 180,
+        "safeTicks": 120,
+        "warningTicks": 30,
+        "phaseOffsetTicks": 45,
+        "initiallyEnabled": true
+      }
+    ],
+    "signature": {
+      "route": "summit-current-dive-under-beam",
+      "primaryMechanic": "spring",
+      "secondaryMechanics": [
+        "belt",
+        "laser",
+        "keys"
+      ],
+      "trick": "The lower divider is harmless on the high ascent but blocks the final ground return",
+      "decision": "Link two flights, brake against the summit current and read the beam before the low return",
+      "retryChange": "Use the high bank to choose when to descend rather than dropping into an active divider"
+    }
+  },
+  {
+    "id": 94,
+    "platforms": [
+      [
+        1,
+        15,
+        14,
+        "#"
+      ],
+      [
+        9,
+        13,
+        6,
+        "#"
+      ],
+      [
+        18,
+        15,
+        13,
+        "#"
+      ],
+      [
+        26,
+        10,
+        5,
+        "#"
+      ],
+      [
+        1,
+        9,
+        8,
+        "#"
+      ]
+    ],
+    "tiles": [
+      [
+        3,
+        14,
+        "P"
+      ],
+      [
+        10,
+        12,
+        "K"
+      ],
+      [
+        12,
+        12,
+        "G"
+      ],
+      [
+        13,
+        12,
+        "a"
+      ],
+      [
+        20,
+        14,
+        "b"
+      ],
+      [
+        23,
+        15,
+        "B"
+      ],
+      [
+        27,
+        9,
+        "K"
+      ],
+      [
+        29,
+        9,
+        "1"
+      ],
+      [
+        6,
+        8,
+        "2"
+      ],
+      [
+        2,
+        8,
+        "E"
+      ]
+    ],
+    "route": [
+      [
+        10,
+        12
+      ],
+      [
+        13,
+        12
+      ],
+      [
+        20,
+        14
+      ],
+      [
+        22,
+        14
+      ],
+      [
+        27,
+        9
+      ],
+      [
+        29,
+        9
+      ],
+      [
+        6,
+        8
+      ],
+      [
+        2,
+        8
+      ]
+    ],
+    "walls": [
+      [
+        16,
+        1,
+        17,
+        "#"
+      ],
+      [
+        25,
+        7,
+        14,
+        "L"
+      ]
+    ],
+    "lasers": [
+      {
+        "id": "far-flight",
+        "cells": [
+          [
+            25,
+            7
+          ],
+          [
+            25,
+            8
+          ],
+          [
+            25,
+            9
+          ],
+          [
+            25,
+            10
+          ],
+          [
+            25,
+            11
+          ],
+          [
+            25,
+            12
+          ],
+          [
+            25,
+            13
+          ],
+          [
+            25,
+            14
+          ]
+        ],
+        "periodTicks": 150,
+        "safeTicks": 100,
+        "warningTicks": 30,
+        "phaseOffsetTicks": 60,
+        "initiallyEnabled": true
+      }
+    ],
+    "bindings": [
+      {
+        "id": "stair-key",
+        "type": "key",
+        "cell": [
+          10,
+          12
+        ]
+      },
+      {
+        "id": "portal-lock",
+        "type": "gate",
+        "cells": [
+          [
+            12,
+            12
+          ]
+        ],
+        "requiredKeys": [
+          "stair-key"
+        ]
+      }
+    ],
+    "signature": {
+      "route": "sealed-wall-key-and-launch-loop",
+      "primaryMechanic": "portal",
+      "secondaryMechanics": [
+        "keys",
+        "gate",
+        "spring",
+        "laser"
+      ],
+      "trick": "The first stair unlocks a portal; the other room returns to a high starting-room exit",
+      "decision": "Collect the stair objective before entering the portal, then time the far flight separately",
+      "retryChange": "Stop on the far arrival bank before contacting its spring"
+    }
+  },
+  {
+    "id": 95,
+    "platforms": [
+      [
+        1,
+        16,
+        14,
+        "#"
+      ],
+      [
+        7,
+        4,
+        8,
+        "#"
+      ],
+      [
+        18,
+        15,
+        13,
+        "#"
+      ],
+      [
+        25,
+        13,
+        6,
+        "#"
+      ],
+      [
+        18,
+        11,
+        6,
+        "#"
+      ]
+    ],
+    "tiles": [
+      [
+        3,
+        15,
+        "P"
+      ],
+      [
+        11,
+        5,
+        "K"
+      ],
+      [
+        13,
+        5,
+        "a"
+      ],
+      [
+        20,
+        14,
+        "b"
+      ],
+      [
+        28,
+        12,
+        "K"
+      ],
+      [
+        19,
+        10,
+        "E"
+      ]
+    ],
+    "route": [
+      [
+        6,
+        15
+      ],
+      [
+        11,
+        5
+      ],
+      [
+        13,
+        5
+      ],
+      [
+        20,
+        14
+      ],
+      [
+        28,
+        12
+      ],
+      [
+        26,
+        12
+      ],
+      [
+        19,
+        10
+      ]
+    ],
+    "walls": [
+      [
+        16,
+        1,
+        17,
+        "#"
+      ],
+      [
+        24,
+        8,
+        12,
+        "L"
+      ]
+    ],
+    "zones": [
+      {
+        "type": "g",
+        "c0": 8,
+        "c1": 14,
+        "r0": 4,
+        "r1": 16
+      }
+    ],
+    "lasers": [
+      {
+        "id": "normal-world-return",
+        "cells": [
+          [
+            24,
+            8
+          ],
+          [
+            24,
+            9
+          ],
+          [
+            24,
+            10
+          ],
+          [
+            24,
+            11
+          ],
+          [
+            24,
+            12
+          ]
+        ],
+        "periodTicks": 180,
+        "safeTicks": 120,
+        "warningTicks": 30,
+        "phaseOffsetTicks": 90,
+        "initiallyEnabled": true
+      }
+    ],
+    "signature": {
+      "route": "ceiling-portal-normal-return-stair",
+      "primaryMechanic": "gravity",
+      "secondaryMechanics": [
+        "portal",
+        "keys",
+        "laser"
+      ],
+      "trick": "The portal ends the ceiling rule; the new room asks for a normal uphill return",
+      "decision": "Retrieve the inverted key, reset the idea of floor at arrival, then read the high divider",
+      "retryChange": "Wait on the far permanent stair before jumping back toward the upper exit"
+    }
+  },
+  {
+    "id": 96,
+    "platforms": [
+      [
+        1,
+        15,
+        30,
+        "#"
+      ],
+      [
+        14,
+        13,
+        5,
+        "#"
+      ],
+      [
+        23,
+        11,
+        8,
+        "#"
+      ]
+    ],
+    "tiles": [
+      [
+        4,
+        14,
+        "P"
+      ],
+      [
+        10,
+        14,
+        "K"
+      ],
+      [
+        26,
+        10,
+        "K"
+      ],
+      [
+        29,
+        10,
+        "R"
+      ],
+      [
+        2,
+        14,
+        "r"
+      ],
+      [
+        12,
+        15,
+        ">"
+      ],
+      [
+        13,
+        15,
+        ">"
+      ],
+      [
+        14,
+        15,
+        ">"
+      ],
+      [
+        15,
+        15,
+        ">"
+      ],
+      [
+        16,
+        15,
+        ">"
+      ],
+      [
+        17,
+        15,
+        ">"
+      ],
+      [
+        18,
+        15,
+        ">"
+      ],
+      [
+        19,
+        15,
+        ">"
+      ],
+      [
+        20,
+        15,
+        ">"
+      ],
+      [
+        21,
+        15,
+        ">"
+      ],
+      [
+        22,
+        15,
+        ">"
+      ],
+      [
+        25,
+        11,
+        "F"
+      ],
+      [
+        26,
+        11,
+        "F"
+      ],
+      [
+        27,
+        11,
+        "F"
+      ]
+    ],
+    "route": [
+      [
+        10,
+        14
+      ],
+      [
+        16,
+        12
+      ],
+      [
+        26,
+        10
+      ],
+      [
+        28,
+        10
+      ],
+      [
+        21,
+        14
+      ],
+      [
+        2,
+        14
+      ]
+    ],
+    "walls": [
+      [
+        20,
+        8,
+        12,
+        "L"
+      ]
+    ],
+    "lasers": [
+      {
+        "id": "ridge-entry",
+        "cells": [
+          [
+            20,
+            8
+          ],
+          [
+            20,
+            9
+          ],
+          [
+            20,
+            10
+          ],
+          [
+            20,
+            11
+          ],
+          [
+            20,
+            12
+          ]
+        ],
+        "periodTicks": 180,
+        "safeTicks": 120,
+        "warningTicks": 30,
+        "phaseOffsetTicks": 45,
+        "initiallyEnabled": true
+      }
+    ],
+    "bindings": [
+      {
+        "id": "far",
+        "type": "key",
+        "cell": [
+          26,
+          10
+        ]
+      },
+      {
+        "id": "lower-home",
+        "type": "belt",
+        "cells": [
+          [
+            12,
+            15
+          ],
+          [
+            13,
+            15
+          ],
+          [
+            14,
+            15
+          ],
+          [
+            15,
+            15
+          ],
+          [
+            16,
+            15
+          ],
+          [
+            17,
+            15
+          ],
+          [
+            18,
+            15
+          ],
+          [
+            19,
+            15
+          ],
+          [
+            20,
+            15
+          ],
+          [
+            21,
+            15
+          ],
+          [
+            22,
+            15
+          ]
+        ]
+      },
+      {
+        "id": "summit-middle",
+        "type": "crumble",
+        "cells": [
+          [
+            25,
+            11
+          ],
+          [
+            26,
+            11
+          ],
+          [
+            27,
+            11
+          ]
+        ],
+        "activation": "trigger"
+      }
+    ],
+    "triggers": [
+      {
+        "id": "home-opens",
+        "condition": {
+          "event": "collectKey",
+          "key": "far"
+        },
+        "priority": 0,
+        "maxFires": 1,
+        "cooldownTicks": 0,
+        "actions": [
+          {
+            "cmd": "setBeltDirection",
+            "target": "lower-home",
+            "delayTicks": 1,
+            "direction": -1
+          },
+          {
+            "cmd": "startCrumble",
+            "target": "summit-middle",
+            "delayTicks": 12
+          }
+        ]
+      }
+    ],
+    "signature": {
+      "route": "summit-door-lower-express-return",
+      "primaryMechanic": "fleeing-exit",
+      "secondaryMechanics": [
+        "belt",
+        "laser",
+        "crumble",
+        "keys"
+      ],
+      "trick": "The door returns to the start while the low arrows become the express route home",
+      "decision": "Climb through the high beam, then choose the lower return instead of repeating the climb",
+      "retryChange": "Turn after the door flees and land below the beam on the changed current"
+    }
+  },
+  {
+    "id": 97,
+    "platforms": [
+      [
+        1,
+        16,
+        9,
+        "#"
+      ],
+      [
+        11,
+        12,
+        8,
+        "#"
+      ],
+      [
+        21,
+        3,
+        10,
+        "#"
+      ]
+    ],
+    "tiles": [
+      [
+        3,
+        15,
+        "P"
+      ],
+      [
+        6,
+        16,
+        "B"
+      ],
+      [
+        13,
+        11,
+        "K"
+      ],
+      [
+        17,
+        12,
+        "B"
+      ],
+      [
+        28,
+        4,
+        "K"
+      ],
+      [
+        21,
+        4,
+        "E"
+      ],
+      [
+        23,
+        4,
+        "s"
+      ]
+    ],
+    "route": [
+      [
+        5,
+        15
+      ],
+      [
+        13,
+        11
+      ],
+      [
+        16,
+        11
+      ],
+      [
+        24,
+        4
+      ],
+      [
+        28,
+        4
+      ],
+      [
+        25,
+        4
+      ],
+      [
+        21,
+        4
+      ]
+    ],
+    "walls": [
+      [
+        26,
+        4,
+        7,
+        "L"
+      ]
+    ],
+    "zones": [
+      {
+        "type": "g",
+        "c0": 21,
+        "c1": 30,
+        "r0": 3,
+        "r1": 12
+      }
+    ],
+    "lasers": [
+      {
+        "id": "ceiling-roundtrip",
+        "cells": [
+          [
+            26,
+            4
+          ],
+          [
+            26,
+            5
+          ],
+          [
+            26,
+            6
+          ],
+          [
+            26,
+            7
+          ]
+        ],
+        "periodTicks": 180,
+        "safeTicks": 120,
+        "warningTicks": 30,
+        "phaseOffsetTicks": 90,
+        "initiallyEnabled": true
+      }
+    ],
+    "signature": {
+      "route": "spring-ceiling-return-jump",
+      "primaryMechanic": "spring",
+      "secondaryMechanics": [
+        "gravity",
+        "laser",
+        "keys",
+        "hidden-spike"
+      ],
+      "trick": "The ceiling objective wakes downward teeth between the beam and the western exit",
+      "decision": "Keep the automatic launches separate from an intentional inverted return jump",
+      "retryChange": "Use the two ceiling cells after the beam to prepare the reversed jump, rather than simply walking home"
+    },
+    "bindings": [
+      {
+        "id": "ceiling-key",
+        "type": "key",
+        "cell": [
+          28,
+          4
+        ]
+      },
+      {
+        "id": "ceiling-teeth",
+        "type": "hiddenSpike",
+        "cell": [
+          23,
+          4
+        ],
+        "activation": "trigger"
+      }
+    ],
+    "triggers": [
+      {
+        "id": "ceiling-return-wakes",
+        "condition": {
+          "event": "collectKey",
+          "key": "ceiling-key"
+        },
+        "priority": 0,
+        "maxFires": 1,
+        "cooldownTicks": 0,
+        "actions": [
+          {
+            "cmd": "reveal",
+            "target": "ceiling-teeth",
+            "delayTicks": 18
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 98,
+    "platforms": [
+      [
+        1,
+        7,
+        14,
+        "#"
+      ],
+      [
+        18,
+        7,
+        10,
+        "#"
+      ],
+      [
+        1,
+        15,
+        14,
+        "#"
+      ],
+      [
+        18,
+        15,
+        13,
+        "#"
+      ]
+    ],
+    "tiles": [
+      [
+        3,
+        6,
+        "P"
+      ],
+      [
+        11,
+        6,
+        "K"
+      ],
+      [
+        13,
+        6,
+        "a"
+      ],
+      [
+        19,
+        6,
+        "b"
+      ],
+      [
+        27,
+        14,
+        "K"
+      ],
+      [
+        12,
+        14,
+        "2"
+      ],
+      [
+        3,
+        14,
+        "E"
+      ],
+      [
+        22,
+        7,
+        ">"
+      ],
+      [
+        23,
+        7,
+        ">"
+      ],
+      [
+        24,
+        7,
+        ">"
+      ],
+      [
+        25,
+        7,
+        ">"
+      ],
+      [
+        26,
+        7,
+        ">"
+      ],
+      [
+        20,
+        14,
+        "."
+      ],
+      [
+        19,
+        14,
+        "1"
+      ],
+      [
+        20,
+        15,
+        "F"
+      ],
+      [
+        21,
+        15,
+        "F"
+      ]
+    ],
+    "route": [
+      [
+        11,
+        6
+      ],
+      [
+        13,
+        6
+      ],
+      [
+        19,
+        6
+      ],
+      [
+        29,
+        6
+      ],
+      [
+        30,
+        10
+      ],
+      [
+        27,
+        14
+      ],
+      [
+        23,
+        14
+      ],
+      [
+        19,
+        14
+      ],
+      [
+        12,
+        14
+      ],
+      [
+        3,
+        14
+      ]
+    ],
+    "walls": [
+      [
+        16,
+        1,
+        17,
+        "#"
+      ],
+      [
+        24,
+        8,
+        14,
+        "L"
+      ]
+    ],
+    "lasers": [
+      {
+        "id": "lower-loop",
+        "cells": [
+          [
+            24,
+            8
+          ],
+          [
+            24,
+            9
+          ],
+          [
+            24,
+            10
+          ],
+          [
+            24,
+            11
+          ],
+          [
+            24,
+            12
+          ],
+          [
+            24,
+            13
+          ],
+          [
+            24,
+            14
+          ]
+        ],
+        "periodTicks": 180,
+        "safeTicks": 120,
+        "warningTicks": 30,
+        "phaseOffsetTicks": 30,
+        "initiallyEnabled": true
+      }
+    ],
+    "signature": {
+      "route": "portal-return-seam-after-beam",
+      "primaryMechanic": "portal",
+      "secondaryMechanics": [
+        "laser",
+        "belt",
+        "keys",
+        "triggered-crumble"
+      ],
+      "trick": "The lower key opens the return-portal seam after the tall beam; a permanent two-cell bank survives",
+      "decision": "Cross the beam, settle on the surviving bank, and jump the portal approach instead of holding left",
+      "retryChange": "The return portal is still usable; choose a jump from the bank instead of following the missing floor"
+    },
+    "bindings": [
+      {
+        "id": "lower-key",
+        "type": "key",
+        "cell": [
+          27,
+          14
+        ]
+      },
+      {
+        "id": "portal-seam",
+        "type": "crumble",
+        "cells": [
+          [
+            20,
+            15
+          ],
+          [
+            21,
+            15
+          ]
+        ],
+        "activation": "trigger"
+      }
+    ],
+    "triggers": [
+      {
+        "id": "portal-approach-opens",
+        "condition": {
+          "event": "collectKey",
+          "key": "lower-key"
+        },
+        "priority": 0,
+        "maxFires": 1,
+        "cooldownTicks": 0,
+        "actions": [
+          {
+            "cmd": "startCrumble",
+            "target": "portal-seam",
+            "delayTicks": 36
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 99,
+    "platforms": [
+      [
+        1,
+        15,
+        14,
+        "#"
+      ],
+      [
+        8,
+        13,
+        7,
+        "#"
+      ],
+      [
+        18,
+        15,
+        13,
+        "#"
+      ],
+      [
+        24,
+        13,
+        7,
+        "#"
+      ],
+      [
+        1,
+        7,
+        14,
+        "#"
+      ]
+    ],
+    "tiles": [
+      [
+        5,
+        14,
+        "P"
+      ],
+      [
+        10,
+        12,
+        "K"
+      ],
+      [
+        12,
+        12,
+        "G"
+      ],
+      [
+        13,
+        12,
+        "a"
+      ],
+      [
+        19,
+        14,
+        "b"
+      ],
+      [
+        25,
+        12,
+        "K"
+      ],
+      [
+        27,
+        12,
+        "G"
+      ],
+      [
+        29,
+        12,
+        "1"
+      ],
+      [
+        5,
+        6,
+        "2"
+      ],
+      [
+        11,
+        6,
+        "K"
+      ],
+      [
+        3,
+        14,
+        "E"
+      ],
+      [
+        6,
+        7,
+        "F"
+      ],
+      [
+        7,
+        7,
+        "F"
+      ],
+      [
+        8,
+        7,
+        "F"
+      ],
+      [
+        9,
+        7,
+        "F"
+      ]
+    ],
+    "route": [
+      [
+        10,
+        12
+      ],
+      [
+        13,
+        12
+      ],
+      [
+        25,
+        12
+      ],
+      [
+        29,
+        12
+      ],
+      [
+        5,
+        6
+      ],
+      [
+        11,
+        6
+      ],
+      [
+        14,
+        9
+      ],
+      [
+        3,
+        14
+      ]
+    ],
+    "walls": [
+      [
+        16,
+        1,
+        17,
+        "#"
+      ]
+    ],
+    "bindings": [
+      {
+        "id": "near",
+        "type": "key",
+        "cell": [
+          10,
+          12
+        ]
+      },
+      {
+        "id": "far",
+        "type": "key",
+        "cell": [
+          25,
+          12
+        ]
+      },
+      {
+        "id": "roof",
+        "type": "key",
+        "cell": [
+          11,
+          6
+        ]
+      },
+      {
+        "id": "first-lock",
+        "type": "gate",
+        "cells": [
+          [
+            12,
+            12
+          ]
+        ],
+        "requiredKeys": [
+          "near"
+        ]
+      },
+      {
+        "id": "second-lock",
+        "type": "gate",
+        "cells": [
+          [
+            27,
+            12
+          ]
+        ],
+        "requiredKeys": [
+          "far"
+        ]
+      },
+      {
+        "id": "roof-middle",
+        "type": "crumble",
+        "cells": [
+          [
+            6,
+            7
+          ],
+          [
+            7,
+            7
+          ],
+          [
+            8,
+            7
+          ],
+          [
+            9,
+            7
+          ]
+        ],
+        "activation": "trigger"
+      }
+    ],
+    "triggers": [
+      {
+        "id": "roof-release",
+        "condition": {
+          "event": "collectKey",
+          "key": "roof"
+        },
+        "priority": 0,
+        "maxFires": 1,
+        "cooldownTicks": 0,
+        "actions": [
+          {
+            "cmd": "startCrumble",
+            "target": "roof-middle",
+            "delayTicks": 12
+          }
+        ]
+      }
+    ],
+    "signature": {
+      "route": "three-key-folded-roof-return",
+      "primaryMechanic": "portal",
+      "secondaryMechanics": [
+        "keys",
+        "gates",
+        "crumble"
+      ],
+      "trick": "Two locked room transfers reach the starting roof; its last key opens a drop back home",
+      "decision": "Resolve each room key before transferring, then descend after the roof objective",
+      "retryChange": "The lower starting floor remains a complete return route after the roof changes"
+    }
+  },
+  {
+    "id": 100,
+    "platforms": [
+      [
+        1,
+        15,
+        14,
+        "#"
+      ],
+      [
+        10,
+        10,
+        5,
+        "#"
+      ],
+      [
+        18,
+        15,
+        13,
+        "#"
+      ],
+      [
+        26,
+        10,
+        5,
+        "#"
+      ],
+      [
+        10,
+        6,
+        5,
+        "#"
+      ],
+      [
+        1,
+        6,
+        7,
+        "#"
+      ]
+    ],
+    "tiles": [
+      [
+        3,
+        14,
+        "P"
+      ],
+      [
+        5,
+        14,
+        "K"
+      ],
+      [
+        7,
+        15,
+        "B"
+      ],
+      [
+        12,
+        9,
+        "K"
+      ],
+      [
+        13,
+        9,
+        "a"
+      ],
+      [
+        20,
+        14,
+        "b"
+      ],
+      [
+        23,
+        15,
+        "B"
+      ],
+      [
+        27,
+        9,
+        "K"
+      ],
+      [
+        28,
+        9,
+        "R"
+      ],
+      [
+        3,
+        5,
+        "r"
+      ],
+      [
+        30,
+        9,
+        "1"
+      ],
+      [
+        12,
+        5,
+        "2"
+      ],
+      [
+        4,
+        6,
+        "F"
+      ],
+      [
+        5,
+        6,
+        "F"
+      ]
+    ],
+    "route": [
+      [
+        5,
+        14
+      ],
+      [
+        6,
+        14
+      ],
+      [
+        12,
+        9
+      ],
+      [
+        13,
+        9
+      ],
+      [
+        20,
+        14
+      ],
+      [
+        22,
+        14
+      ],
+      [
+        27,
+        9
+      ],
+      [
+        28,
+        9
+      ],
+      [
+        30,
+        9
+      ],
+      [
+        12,
+        5
+      ],
+      [
+        7,
+        5
+      ],
+      [
+        3,
+        5
+      ]
+    ],
+    "walls": [
+      [
+        16,
+        1,
+        17,
+        "#"
+      ],
+      [
+        9,
+        7,
+        14,
+        "L"
+      ],
+      [
+        25,
+        7,
+        14,
+        "L"
+      ]
+    ],
+    "lasers": [
+      {
+        "id": "near-flight",
+        "cells": [
+          [
+            9,
+            7
+          ],
+          [
+            9,
+            8
+          ],
+          [
+            9,
+            9
+          ],
+          [
+            9,
+            10
+          ],
+          [
+            9,
+            11
+          ],
+          [
+            9,
+            12
+          ],
+          [
+            9,
+            13
+          ],
+          [
+            9,
+            14
+          ]
+        ],
+        "periodTicks": 180,
+        "safeTicks": 120,
+        "warningTicks": 30,
+        "phaseOffsetTicks": 90,
+        "initiallyEnabled": true
+      },
+      {
+        "id": "far-flight",
+        "cells": [
+          [
+            25,
+            7
+          ],
+          [
+            25,
+            8
+          ],
+          [
+            25,
+            9
+          ],
+          [
+            25,
+            10
+          ],
+          [
+            25,
+            11
+          ],
+          [
+            25,
+            12
+          ],
+          [
+            25,
+            13
+          ],
+          [
+            25,
+            14
+          ]
+        ],
+        "periodTicks": 150,
+        "safeTicks": 100,
+        "warningTicks": 30,
+        "phaseOffsetTicks": 60,
+        "initiallyEnabled": true
+      }
+    ],
+    "bindings": [
+      {
+        "id": "last-home-gap",
+        "type": "crumble",
+        "cells": [
+          [
+            4,
+            6
+          ],
+          [
+            5,
+            6
+          ]
+        ],
+        "activation": "trigger"
+      }
+    ],
+    "triggers": [
+      {
+        "id": "last-arrival",
+        "condition": {
+          "event": "enterZone",
+          "region": {
+            "c0": 10,
+            "c1": 14,
+            "r0": 4,
+            "r1": 5
+          }
+        },
+        "priority": 0,
+        "maxFires": 1,
+        "cooldownTicks": 0,
+        "actions": [
+          {
+            "cmd": "startCrumble",
+            "target": "last-home-gap",
+            "delayTicks": 18
+          }
+        ]
+      }
+    ],
+    "signature": {
+      "route": "hundredth-trick-three-key-fleeing-loop",
+      "primaryMechanic": "combined-route",
+      "secondaryMechanics": [
+        "spring",
+        "portal",
+        "laser",
+        "fleeing-exit",
+        "crumble",
+        "keys"
+      ],
+      "trick": "The apparent final door flees home; the last portal reaches a reacting high finish bridge",
+      "decision": "Read two launch clocks, follow the moved goal and choose a permanent final landing",
+      "retryChange": "Pause on room banks and aim beyond the final cracked middle rather than rushing the last portal"
+    }
+  },
+  {
+    "id": 101,
+    "platforms": [
+      [
+        1,
+        16,
+        30,
+        "#"
+      ],
+      [
+        1,
+        14,
+        7,
+        "#"
+      ],
+      [
+        11,
+        12,
+        8,
+        "#"
+      ],
+      [
+        22,
+        10,
+        9,
+        "#"
+      ]
+    ],
+    "tiles": [
+      [
+        12,
+        15,
+        "P"
+      ],
+      [
+        3,
+        13,
+        "K"
+      ],
+      [
+        14,
+        11,
+        "K"
+      ],
+      [
+        27,
+        9,
+        "K"
+      ],
+      [
+        29,
+        9,
+        "a"
+      ],
+      [
+        15,
+        15,
+        "b"
+      ],
+      [
+        10,
+        15,
+        "E"
+      ],
+      [
+        25,
+        10,
+        "F"
+      ],
+      [
+        26,
+        10,
+        "F"
+      ],
+      [
+        27,
+        10,
+        "F"
+      ]
+    ],
+    "route": [
+      [
+        8,
+        15
+      ],
+      [
+        3,
+        13
+      ],
+      [
+        14,
+        11
+      ],
+      [
+        27,
+        9
+      ],
+      [
+        29,
+        9
+      ],
+      [
+        15,
+        15
+      ],
+      [
+        10,
+        15
+      ]
+    ],
+    "walls": [
+      [
+        20,
+        1,
+        15,
+        "G"
+      ]
+    ],
+    "bindings": [
+      {
+        "id": "side",
+        "type": "key",
+        "cell": [
+          3,
+          13
+        ]
+      },
+      {
+        "id": "last",
+        "type": "key",
+        "cell": [
+          27,
+          9
+        ]
+      },
+      {
+        "id": "branch-divider",
+        "type": "gate",
+        "cells": [
+          [
+            20,
+            1
+          ],
+          [
+            20,
+            2
+          ],
+          [
+            20,
+            3
+          ],
+          [
+            20,
+            4
+          ],
+          [
+            20,
+            5
+          ],
+          [
+            20,
+            6
+          ],
+          [
+            20,
+            7
+          ],
+          [
+            20,
+            8
+          ],
+          [
+            20,
+            9
+          ],
+          [
+            20,
+            10
+          ],
+          [
+            20,
+            11
+          ],
+          [
+            20,
+            12
+          ],
+          [
+            20,
+            13
+          ],
+          [
+            20,
+            14
+          ],
+          [
+            20,
+            15
+          ]
+        ],
+        "requiredKeys": [
+          "side"
+        ]
+      },
+      {
+        "id": "last-balcony",
+        "type": "crumble",
+        "cells": [
+          [
+            25,
+            10
+          ],
+          [
+            26,
+            10
+          ],
+          [
+            27,
+            10
+          ]
+        ],
+        "activation": "trigger"
+      }
+    ],
+    "triggers": [
+      {
+        "id": "last-warning",
+        "condition": {
+          "event": "collectKey",
+          "key": "last"
+        },
+        "priority": 0,
+        "maxFires": 1,
+        "cooldownTicks": 0,
+        "actions": [
+          {
+            "cmd": "startCrumble",
+            "target": "last-balcony",
+            "delayTicks": 12
+          }
+        ]
+      }
+    ],
+    "signature": {
+      "route": "side-first-three-key-hub-loop",
+      "primaryMechanic": "keys",
+      "secondaryMechanics": [
+        "gate",
+        "portal",
+        "crumble"
+      ],
+      "trick": "A key behind the start opens the far half; the summit portal returns beneath the whole climb",
+      "decision": "Visit the side balcony first, climb through the middle key and take the permanent summit portal bank",
+      "retryChange": "The divider explains a missed side objective before the long climb"
+    }
+  },
+  {
+    "id": 102,
+    "platforms": [
+      [
+        1,
+        15,
+        30,
+        "#"
+      ],
+      [
+        8,
+        17,
+        9,
+        "#"
+      ],
+      [
+        22,
+        13,
+        4,
+        "#"
+      ],
+      [
+        24,
+        11,
+        7,
+        "#"
+      ],
+      [
+        10,
+        11,
+        12,
+        "#"
+      ],
+      [
+        1,
+        9,
+        7,
+        "#"
+      ]
+    ],
+    "tiles": [
+      [
+        4,
+        14,
+        "P"
+      ],
+      [
+        11,
+        14,
+        "K"
+      ],
+      [
+        28,
+        10,
+        "K"
+      ],
+      [
+        3,
+        8,
+        "E"
+      ],
+      [
+        10,
+        15,
+        "F"
+      ],
+      [
+        11,
+        15,
+        "F"
+      ],
+      [
+        12,
+        15,
+        "F"
+      ],
+      [
+        13,
+        11,
+        "H"
+      ],
+      [
+        14,
+        11,
+        "H"
+      ],
+      [
+        15,
+        11,
+        "H"
+      ],
+      [
+        16,
+        11,
+        "H"
+      ],
+      [
+        17,
+        11,
+        "H"
+      ]
+    ],
+    "route": [
+      [
+        11,
+        14
+      ],
+      [
+        23,
+        12
+      ],
+      [
+        28,
+        10
+      ],
+      [
+        20,
+        10
+      ],
+      [
+        11,
+        10
+      ],
+      [
+        3,
+        8
+      ]
+    ],
+    "walls": [
+      [
+        18,
+        8,
+        10,
+        "L"
+      ]
+    ],
+    "lasers": [
+      {
+        "id": "home-balcony-window",
+        "cells": [
+          [
+            18,
+            8
+          ],
+          [
+            18,
+            9
+          ],
+          [
+            18,
+            10
+          ]
+        ],
+        "periodTicks": 180,
+        "safeTicks": 120,
+        "warningTicks": 30,
+        "phaseOffsetTicks": 90,
+        "initiallyEnabled": true
+      }
+    ],
+    "bindings": [
+      {
+        "id": "near",
+        "type": "key",
+        "cell": [
+          11,
+          14
+        ]
+      },
+      {
+        "id": "near-floor",
+        "type": "crumble",
+        "cells": [
+          [
+            10,
+            15
+          ],
+          [
+            11,
+            15
+          ],
+          [
+            12,
+            15
+          ]
+        ],
+        "activation": "trigger"
+      },
+      {
+        "id": "home-bridge",
+        "type": "hiddenBlock",
+        "cells": [
+          [
+            13,
+            11
+          ],
+          [
+            14,
+            11
+          ],
+          [
+            15,
+            11
+          ],
+          [
+            16,
+            11
+          ],
+          [
+            17,
+            11
+          ]
+        ],
+        "activation": "trigger"
+      }
+    ],
+    "triggers": [
+      {
+        "id": "unfold-and-warn",
+        "condition": {
+          "event": "collectKey",
+          "key": "near"
+        },
+        "priority": 0,
+        "maxFires": 1,
+        "cooldownTicks": 0,
+        "actions": [
+          {
+            "cmd": "reveal",
+            "target": "home-bridge",
+            "delayTicks": 1
+          },
+          {
+            "cmd": "startCrumble",
+            "target": "near-floor",
+            "delayTicks": 18
+          }
+        ]
+      }
+    ],
+    "signature": {
+      "route": "revealed-homeway-final-uphill-balcony",
+      "primaryMechanic": "keys",
+      "secondaryMechanics": [
+        "hidden-block",
+        "crumble",
+        "laser"
+      ],
+      "trick": "The first pickup unfolds a high return but the final goal is one more climb above it",
+      "decision": "Leave the reacting pickup floor, climb the far stairs and time the return before the last uphill jump",
+      "retryChange": "Use the permanent bridge banks to observe instead of stopping on the pickup floor"
+    }
+  },
+  {
+    "id": 103,
+    "platforms": [
+      [
+        1,
+        6,
+        8,
+        "#"
+      ],
+      [
+        11,
+        9,
+        7,
+        "#"
+      ],
+      [
+        23,
+        12,
+        8,
+        "#"
+      ],
+      [
+        1,
+        15,
+        30,
+        "#"
+      ],
+      [
+        11,
+        13,
+        8,
+        "#"
+      ]
+    ],
+    "tiles": [
+      [
+        3,
+        5,
+        "P"
+      ],
+      [
+        13,
+        8,
+        "K"
+      ],
+      [
+        26,
+        11,
+        "K"
+      ],
+      [
+        4,
+        14,
+        "K"
+      ],
+      [
+        28,
+        11,
+        "R"
+      ],
+      [
+        14,
+        12,
+        "r"
+      ],
+      [
+        10,
+        15,
+        ">"
+      ],
+      [
+        11,
+        15,
+        ">"
+      ],
+      [
+        12,
+        15,
+        ">"
+      ],
+      [
+        13,
+        15,
+        ">"
+      ],
+      [
+        14,
+        15,
+        ">"
+      ],
+      [
+        15,
+        15,
+        ">"
+      ],
+      [
+        16,
+        15,
+        ">"
+      ],
+      [
+        17,
+        15,
+        ">"
+      ],
+      [
+        18,
+        15,
+        ">"
+      ],
+      [
+        19,
+        15,
+        ">"
+      ],
+      [
+        20,
+        15,
+        ">"
+      ],
+      [
+        21,
+        15,
+        ">"
+      ]
+    ],
+    "route": [
+      [
+        13,
+        8
+      ],
+      [
+        26,
+        11
+      ],
+      [
+        28,
+        11
+      ],
+      [
+        23,
+        14
+      ],
+      [
+        4,
+        14
+      ],
+      [
+        14,
+        12
+      ]
+    ],
+    "bindings": [
+      {
+        "id": "low",
+        "type": "key",
+        "cell": [
+          4,
+          14
+        ]
+      },
+      {
+        "id": "basin-flow",
+        "type": "belt",
+        "cells": [
+          [
+            10,
+            15
+          ],
+          [
+            11,
+            15
+          ],
+          [
+            12,
+            15
+          ],
+          [
+            13,
+            15
+          ],
+          [
+            14,
+            15
+          ],
+          [
+            15,
+            15
+          ],
+          [
+            16,
+            15
+          ],
+          [
+            17,
+            15
+          ],
+          [
+            18,
+            15
+          ],
+          [
+            19,
+            15
+          ],
+          [
+            20,
+            15
+          ],
+          [
+            21,
+            15
+          ]
+        ]
+      }
+    ],
+    "triggers": [
+      {
+        "id": "basin-return",
+        "condition": {
+          "event": "collectKey",
+          "key": "low"
+        },
+        "priority": 0,
+        "maxFires": 1,
+        "cooldownTicks": 0,
+        "actions": [
+          {
+            "cmd": "setBeltDirection",
+            "target": "basin-flow",
+            "delayTicks": 1,
+            "direction": -1
+          }
+        ]
+      }
+    ],
+    "signature": {
+      "route": "horseshoe-low-key-central-finish",
+      "primaryMechanic": "fleeing-exit",
+      "secondaryMechanics": [
+        "keys",
+        "belt"
+      ],
+      "trick": "The far door moves into the middle while the last objective waits below the start",
+      "decision": "Descend through two pickups, recover the low western key and climb only to the moved middle goal",
+      "retryChange": "Use the lower corridor; repeating the high horseshoe is unnecessary"
+    }
+  },
+  {
+    "id": 104,
+    "platforms": [
+      [
+        1,
+        15,
+        30,
+        "#"
+      ],
+      [
+        2,
+        13,
+        7,
+        "#"
+      ],
+      [
+        24,
+        13,
+        7,
+        "#"
+      ],
+      [
+        15,
+        10,
+        8,
+        "#"
+      ]
+    ],
+    "tiles": [
+      [
+        16,
+        14,
+        "P"
+      ],
+      [
+        4,
+        12,
+        "K"
+      ],
+      [
+        28,
+        12,
+        "K"
+      ],
+      [
+        11,
+        15,
+        "B"
+      ],
+      [
+        17,
+        9,
+        "K"
+      ],
+      [
+        20,
+        9,
+        "E"
+      ]
+    ],
+    "route": [
+      [
+        4,
+        12
+      ],
+      [
+        28,
+        12
+      ],
+      [
+        10,
+        14
+      ],
+      [
+        17,
+        9
+      ],
+      [
+        20,
+        9
+      ]
+    ],
+    "signature": {
+      "route": "three-objective-open-order-launch-hub",
+      "primaryMechanic": "keys",
+      "secondaryMechanics": [
+        "spring",
+        "route-choice"
+      ],
+      "trick": "The high exit is nearby but the two low side peaks must both be resolved",
+      "decision": "Choose the side-objective order and return to the central launch with both branches complete",
+      "retryChange": "Use the full lower hub to recover an early high launch or missed side objective"
+    }
+  },
+  {
+    "id": 105,
+    "platforms": [
+      [
+        1,
+        15,
+        30,
+        "#"
+      ],
+      [
+        7,
+        13,
+        7,
+        "#"
+      ],
+      [
+        15,
+        11,
+        7,
+        "#"
+      ],
+      [
+        24,
+        11,
+        7,
+        "#"
+      ]
+    ],
+    "tiles": [
+      [
+        4,
+        14,
+        "P"
+      ],
+      [
+        2,
+        14,
+        "E"
+      ],
+      [
+        3,
+        14,
+        "G"
+      ],
+      [
+        10,
+        12,
+        "K"
+      ],
+      [
+        27,
+        10,
+        "K"
+      ],
+      [
+        10,
+        15,
+        ">"
+      ],
+      [
+        11,
+        15,
+        ">"
+      ],
+      [
+        12,
+        15,
+        ">"
+      ],
+      [
+        13,
+        15,
+        ">"
+      ],
+      [
+        14,
+        15,
+        ">"
+      ],
+      [
+        15,
+        15,
+        ">"
+      ],
+      [
+        16,
+        15,
+        ">"
+      ],
+      [
+        17,
+        15,
+        ">"
+      ],
+      [
+        18,
+        15,
+        ">"
+      ],
+      [
+        19,
+        15,
+        ">"
+      ],
+      [
+        20,
+        15,
+        ">"
+      ],
+      [
+        21,
+        15,
+        ">"
+      ],
+      [
+        22,
+        15,
+        ">"
+      ],
+      [
+        23,
+        15,
+        ">"
+      ]
+    ],
+    "route": [
+      [
+        10,
+        12
+      ],
+      [
+        17,
+        10
+      ],
+      [
+        27,
+        10
+      ],
+      [
+        20,
+        10
+      ],
+      [
+        10,
+        12
+      ],
+      [
+        2,
+        14
+      ]
+    ],
+    "walls": [
+      [
+        19,
+        8,
+        10,
+        "L"
+      ],
+      [
+        18,
+        13,
+        14,
+        "L"
+      ]
+    ],
+    "lasers": [
+      {
+        "id": "high-path",
+        "cells": [
+          [
+            19,
+            8
+          ],
+          [
+            19,
+            9
+          ],
+          [
+            19,
+            10
+          ]
+        ],
+        "periodTicks": 180,
+        "safeTicks": 120,
+        "warningTicks": 30,
+        "phaseOffsetTicks": 0,
+        "initiallyEnabled": true
+      },
+      {
+        "id": "low-path",
+        "cells": [
+          [
+            18,
+            13
+          ],
+          [
+            18,
+            14
+          ]
+        ],
+        "periodTicks": 150,
+        "safeTicks": 100,
+        "warningTicks": 30,
+        "phaseOffsetTicks": 75,
+        "initiallyEnabled": true
+      }
+    ],
+    "bindings": [
+      {
+        "id": "near",
+        "type": "key",
+        "cell": [
+          10,
+          12
+        ]
+      },
+      {
+        "id": "far",
+        "type": "key",
+        "cell": [
+          27,
+          10
+        ]
+      },
+      {
+        "id": "lower-current",
+        "type": "belt",
+        "cells": [
+          [
+            10,
+            15
+          ],
+          [
+            11,
+            15
+          ],
+          [
+            12,
+            15
+          ],
+          [
+            13,
+            15
+          ],
+          [
+            14,
+            15
+          ],
+          [
+            15,
+            15
+          ],
+          [
+            16,
+            15
+          ],
+          [
+            17,
+            15
+          ],
+          [
+            18,
+            15
+          ],
+          [
+            19,
+            15
+          ],
+          [
+            20,
+            15
+          ],
+          [
+            21,
+            15
+          ],
+          [
+            22,
+            15
+          ],
+          [
+            23,
+            15
+          ]
+        ]
+      }
+    ],
+    "triggers": [
+      {
+        "id": "outward-against",
+        "condition": {
+          "event": "collectKey",
+          "key": "near"
+        },
+        "priority": 0,
+        "maxFires": 1,
+        "cooldownTicks": 0,
+        "actions": [
+          {
+            "cmd": "setBeltDirection",
+            "target": "lower-current",
+            "delayTicks": 1,
+            "direction": -1
+          }
+        ]
+      },
+      {
+        "id": "return-against",
+        "condition": {
+          "event": "collectKey",
+          "key": "far"
+        },
+        "priority": 0,
+        "maxFires": 1,
+        "cooldownTicks": 0,
+        "actions": [
+          {
+            "cmd": "setBeltDirection",
+            "target": "lower-current",
+            "delayTicks": 1,
+            "direction": 1
+          }
+        ]
+      }
+    ],
+    "signature": {
+      "route": "two-clock-high-and-low-return-choice",
+      "primaryMechanic": "belt",
+      "secondaryMechanics": [
+        "laser",
+        "keys"
+      ],
+      "trick": "The lower current opposes each new journey while high and low crossings use different clocks",
+      "decision": "Choose raised jumps or the lower timed corridor on each leg after reading the changed arrows",
+      "retryChange": "Observe from a permanent high island rather than wrestling the current beside an active beam"
+    }
+  },
+  {
+    "id": 106,
+    "platforms": [
+      [
+        1,
+        15,
+        30,
+        "#"
+      ],
+      [
+        1,
+        13,
+        7,
+        "#"
+      ],
+      [
+        24,
+        13,
+        7,
+        "#"
+      ],
+      [
+        11,
+        11,
+        10,
+        "#"
+      ]
+    ],
+    "tiles": [
+      [
+        3,
+        14,
+        "P"
+      ],
+      [
+        4,
+        12,
+        "K"
+      ],
+      [
+        27,
+        12,
+        "K"
+      ],
+      [
+        14,
+        10,
+        "E"
+      ],
+      [
+        10,
+        15,
+        "F"
+      ],
+      [
+        11,
+        15,
+        "F"
+      ],
+      [
+        12,
+        15,
+        "F"
+      ],
+      [
+        13,
+        15,
+        "F"
+      ],
+      [
+        14,
+        15,
+        "F"
+      ],
+      [
+        15,
+        15,
+        "F"
+      ],
+      [
+        16,
+        15,
+        "F"
+      ],
+      [
+        17,
+        15,
+        "F"
+      ]
+    ],
+    "route": [
+      [
+        8,
+        14
+      ],
+      [
+        4,
+        12
+      ],
+      [
+        20,
+        14
+      ],
+      [
+        27,
+        12
+      ],
+      [
+        14,
+        10
+      ]
+    ],
+    "signature": {
+      "route": "side-key-crumbling-middle-crossing",
+      "primaryMechanic": "crumble",
+      "secondaryMechanics": [
+        "keys",
+        "return-balcony"
+      ],
+      "trick": "The start-side key requires a short turn back before crossing the long reacting middle",
+      "decision": "Step clear of the low ceiling, retrieve the side key and keep moving toward the far permanent bank",
+      "retryChange": "Wait on the permanent banks and preserve speed across the temporary middle"
+    }
+  },
+  {
+    "id": 107,
+    "platforms": [
+      [
+        1,
+        16,
+        7,
+        "#"
+      ],
+      [
+        10,
+        14,
+        7,
+        "#"
+      ],
+      [
+        19,
+        12,
+        7,
+        "#"
+      ],
+      [
+        24,
+        10,
+        7,
+        "#"
+      ]
+    ],
+    "tiles": [
+      [
+        3,
+        15,
+        "P"
+      ],
+      [
+        13,
+        13,
+        "K"
+      ],
+      [
+        27,
+        9,
+        "K"
+      ],
+      [
+        29,
+        9,
+        "a"
+      ],
+      [
+        5,
+        15,
+        "b"
+      ],
+      [
+        2,
+        15,
+        "E"
+      ],
+      [
+        12,
+        14,
+        "F"
+      ],
+      [
+        13,
+        14,
+        "F"
+      ],
+      [
+        14,
+        14,
+        "F"
+      ],
+      [
+        21,
+        12,
+        "F"
+      ],
+      [
+        22,
+        12,
+        "F"
+      ],
+      [
+        23,
+        12,
+        "F"
+      ],
+      [
+        26,
+        10,
+        "F"
+      ],
+      [
+        27,
+        10,
+        "F"
+      ],
+      [
+        28,
+        10,
+        "F"
+      ]
+    ],
+    "route": [
+      [
+        13,
+        13
+      ],
+      [
+        21,
+        11
+      ],
+      [
+        27,
+        9
+      ],
+      [
+        29,
+        9
+      ],
+      [
+        5,
+        15
+      ],
+      [
+        2,
+        15
+      ]
+    ],
+    "bindings": [
+      {
+        "id": "near",
+        "type": "key",
+        "cell": [
+          13,
+          13
+        ]
+      },
+      {
+        "id": "far",
+        "type": "key",
+        "cell": [
+          27,
+          9
+        ]
+      },
+      {
+        "id": "near-middle",
+        "type": "crumble",
+        "cells": [
+          [
+            12,
+            14
+          ],
+          [
+            13,
+            14
+          ],
+          [
+            14,
+            14
+          ]
+        ],
+        "activation": "trigger"
+      },
+      {
+        "id": "far-middle",
+        "type": "crumble",
+        "cells": [
+          [
+            26,
+            10
+          ],
+          [
+            27,
+            10
+          ],
+          [
+            28,
+            10
+          ]
+        ],
+        "activation": "trigger"
+      }
+    ],
+    "triggers": [
+      {
+        "id": "first-crack",
+        "condition": {
+          "event": "collectKey",
+          "key": "near"
+        },
+        "priority": 0,
+        "maxFires": 1,
+        "cooldownTicks": 0,
+        "actions": [
+          {
+            "cmd": "startCrumble",
+            "target": "near-middle",
+            "delayTicks": 1
+          }
+        ]
+      },
+      {
+        "id": "last-crack",
+        "condition": {
+          "event": "collectKey",
+          "key": "far"
+        },
+        "priority": 0,
+        "maxFires": 1,
+        "cooldownTicks": 0,
+        "actions": [
+          {
+            "cmd": "startCrumble",
+            "target": "far-middle",
+            "delayTicks": 12
+          }
+        ]
+      }
+    ],
+    "signature": {
+      "route": "crumbling-corners-portal-home",
+      "primaryMechanic": "crumble",
+      "secondaryMechanics": [
+        "keys",
+        "portal"
+      ],
+      "trick": "Each summit loses its middle while its permanent corners still support the next decision",
+      "decision": "Collect from the middle, move to a permanent corner and take the far portal home",
+      "retryChange": "Landing and departure pairs remain permanent after each summit reaction"
+    }
+  },
+  {
+    "id": 108,
+    "platforms": [
+      [
+        1,
+        14,
+        6,
+        "#"
+      ],
+      [
+        8,
+        14,
+        6,
+        "#"
+      ],
+      [
+        16,
+        14,
+        6,
+        "#"
+      ],
+      [
+        24,
+        14,
+        7,
+        "#"
+      ],
+      [
+        1,
+        17,
+        30,
+        "#"
+      ]
+    ],
+    "tiles": [
+      [
+        3,
+        13,
+        "P"
+      ],
+      [
+        11,
+        13,
+        "K"
+      ],
+      [
+        19,
+        13,
+        "K"
+      ],
+      [
+        28,
+        13,
+        "R"
+      ],
+      [
+        3,
+        13,
+        "P"
+      ],
+      [
+        4,
+        13,
+        "r"
+      ],
+      [
+        10,
+        14,
+        "F"
+      ],
+      [
+        11,
+        14,
+        "F"
+      ],
+      [
+        18,
+        14,
+        "D"
+      ],
+      [
+        19,
+        14,
+        "D"
+      ],
+      [
+        24,
+        14,
+        "H"
+      ],
+      [
+        25,
+        14,
+        "H"
+      ],
+      [
+        26,
+        14,
+        "H"
+      ],
+      [
+        15,
+        17,
+        "B"
+      ]
+    ],
+    "route": [
+      [
+        11,
+        13
+      ],
+      [
+        19,
+        13
+      ],
+      [
+        28,
+        13
+      ],
+      [
+        20,
+        13
+      ],
+      [
+        12,
+        13
+      ],
+      [
+        4,
+        13
+      ]
+    ],
+    "bindings": [
+      {
+        "id": "near",
+        "type": "key",
+        "cell": [
+          11,
+          13
+        ]
+      },
+      {
+        "id": "far-landing",
+        "type": "hiddenBlock",
+        "cells": [
+          [
+            24,
+            14
+          ],
+          [
+            25,
+            14
+          ],
+          [
+            26,
+            14
+          ]
+        ],
+        "activation": "trigger"
+      }
+    ],
+    "triggers": [
+      {
+        "id": "show-last-bank",
+        "condition": {
+          "event": "collectKey",
+          "key": "near"
+        },
+        "priority": 0,
+        "maxFires": 1,
+        "cooldownTicks": 0,
+        "actions": [
+          {
+            "cmd": "reveal",
+            "target": "far-landing",
+            "delayTicks": 1
+          }
+        ]
+      }
+    ],
+    "signature": {
+      "route": "vanishing-middle-fleeing-roundtrip",
+      "primaryMechanic": "blinking-floor",
+      "secondaryMechanics": [
+        "crumble",
+        "fleeing-exit",
+        "keys",
+        "spring"
+      ],
+      "trick": "The goal returns across islands whose middle tiles do not all survive or share the same timing",
+      "decision": "Use the permanent island corners twice, then re-read the blinking middle on the return",
+      "retryChange": "A lower spring can recover a missed gap toward the near island"
+    }
+  },
+  {
+    "id": 109,
+    "platforms": [
+      [
+        1,
+        15,
+        30,
+        "#"
+      ]
+    ],
+    "tiles": [
+      [
+        7,
+        14,
+        "P"
+      ],
+      [
+        5,
+        14,
+        "K"
+      ],
+      [
+        17,
+        14,
+        "K"
+      ],
+      [
+        28,
+        14,
+        "E"
+      ],
+      [
+        9,
+        15,
+        "D"
+      ],
+      [
+        10,
+        15,
+        "D"
+      ],
+      [
+        11,
+        15,
+        "D"
+      ],
+      [
+        12,
+        15,
+        "D"
+      ],
+      [
+        13,
+        15,
+        "D"
+      ],
+      [
+        14,
+        15,
+        "D"
+      ],
+      [
+        21,
+        15,
+        "D"
+      ],
+      [
+        22,
+        15,
+        "D"
+      ],
+      [
+        23,
+        15,
+        "D"
+      ],
+      [
+        24,
+        15,
+        "D"
+      ],
+      [
+        25,
+        15,
+        "D"
+      ],
+      [
+        26,
+        15,
+        "D"
+      ]
+    ],
+    "route": [
+      [
+        5,
+        14
+      ],
+      [
+        17,
+        14
+      ],
+      [
+        20,
+        14
+      ],
+      [
+        28,
+        14
+      ]
+    ],
+    "walls": [
+      [
+        23,
+        11,
+        14,
+        "L"
+      ]
+    ],
+    "lasers": [
+      {
+        "id": "wake-up-beam",
+        "cells": [
+          [
+            23,
+            11
+          ],
+          [
+            23,
+            12
+          ],
+          [
+            23,
+            13
+          ],
+          [
+            23,
+            14
+          ]
+        ],
+        "periodTicks": 180,
+        "safeTicks": 120,
+        "warningTicks": 30,
+        "phaseOffsetTicks": 90,
+        "initiallyEnabled": false
+      }
+    ],
+    "bindings": [
+      {
+        "id": "entry",
+        "type": "key",
+        "cell": [
+          5,
+          14
+        ]
+      }
+    ],
+    "triggers": [
+      {
+        "id": "wake-entry",
+        "condition": {
+          "event": "collectKey",
+          "key": "entry"
+        },
+        "priority": 0,
+        "maxFires": 1,
+        "cooldownTicks": 0,
+        "actions": [
+          {
+            "cmd": "setLaserEnabled",
+            "target": "wake-up-beam",
+            "delayTicks": 1,
+            "enabled": true
+          }
+        ]
+      }
+    ],
+    "signature": {
+      "route": "middle-refuge-wakes-second-clock",
+      "primaryMechanic": "blinking-floor",
+      "secondaryMechanics": [
+        "laser",
+        "keys"
+      ],
+      "trick": "The first objective wakes a distant clock; the middle refuge separates two disappearing spans",
+      "decision": "Collect the key behind the start, cross to the permanent middle and align the final floor window with the distant beam",
+      "retryChange": "Wait in the middle refuge rather than carrying the first crossing straight into the distant beam"
+    }
+  },
+  {
+    "id": 110,
+    "platforms": [
+      [
+        1,
+        15,
+        30,
+        "#"
+      ],
+      [
+        8,
+        17,
+        8,
+        "#"
+      ],
+      [
+        23,
+        13,
+        8,
+        "#"
+      ],
+      [
+        11,
+        11,
+        11,
+        "#"
+      ],
+      [
+        1,
+        11,
+        7,
+        "#"
+      ]
+    ],
+    "tiles": [
+      [
+        3,
+        14,
+        "P"
+      ],
+      [
+        11,
+        14,
+        "K"
+      ],
+      [
+        27,
+        12,
+        "K"
+      ],
+      [
+        29,
+        12,
+        "a"
+      ],
+      [
+        20,
+        10,
+        "b"
+      ],
+      [
+        3,
+        10,
+        "E"
+      ],
+      [
+        10,
+        15,
+        "F"
+      ],
+      [
+        11,
+        15,
+        "F"
+      ],
+      [
+        12,
+        15,
+        "F"
+      ],
+      [
+        14,
+        11,
+        "H"
+      ],
+      [
+        15,
+        11,
+        "H"
+      ],
+      [
+        16,
+        11,
+        "H"
+      ],
+      [
+        17,
+        11,
+        ">"
+      ],
+      [
+        18,
+        11,
+        ">"
+      ],
+      [
+        19,
+        11,
+        ">"
+      ],
+      [
+        11,
+        17,
+        "B"
+      ]
+    ],
+    "route": [
+      [
+        11,
+        14
+      ],
+      [
+        27,
+        12
+      ],
+      [
+        29,
+        12
+      ],
+      [
+        20,
+        10
+      ],
+      [
+        12,
+        10
+      ],
+      [
+        6,
+        10
+      ],
+      [
+        3,
+        10
+      ]
+    ],
+    "walls": [
+      [
+        9,
+        7,
+        10,
+        "L"
+      ]
+    ],
+    "zones": [
+      {
+        "type": "c",
+        "c0": 11,
+        "c1": 21,
+        "r0": 6,
+        "r1": 11
+      }
+    ],
+    "lasers": [
+      {
+        "id": "last-home-jump",
+        "cells": [
+          [
+            9,
+            7
+          ],
+          [
+            9,
+            8
+          ],
+          [
+            9,
+            9
+          ],
+          [
+            9,
+            10
+          ]
+        ],
+        "periodTicks": 180,
+        "safeTicks": 120,
+        "warningTicks": 30,
+        "phaseOffsetTicks": 90,
+        "initiallyEnabled": true
+      }
+    ],
+    "bindings": [
+      {
+        "id": "near",
+        "type": "key",
+        "cell": [
+          11,
+          14
+        ]
+      },
+      {
+        "id": "pickup-floor",
+        "type": "crumble",
+        "cells": [
+          [
+            10,
+            15
+          ],
+          [
+            11,
+            15
+          ],
+          [
+            12,
+            15
+          ]
+        ],
+        "activation": "trigger"
+      },
+      {
+        "id": "return-bridge",
+        "type": "hiddenBlock",
+        "cells": [
+          [
+            14,
+            11
+          ],
+          [
+            15,
+            11
+          ],
+          [
+            16,
+            11
+          ]
+        ],
+        "activation": "trigger"
+      }
+    ],
+    "triggers": [
+      {
+        "id": "erase-and-unfold",
+        "condition": {
+          "event": "collectKey",
+          "key": "near"
+        },
+        "priority": 0,
+        "maxFires": 1,
+        "cooldownTicks": 0,
+        "actions": [
+          {
+            "cmd": "startCrumble",
+            "target": "pickup-floor",
+            "delayTicks": 18
+          },
+          {
+            "cmd": "reveal",
+            "target": "return-bridge",
+            "delayTicks": 1
+          }
+        ]
+      }
+    ],
+    "signature": {
+      "route": "erased-footsteps-inverted-portal-home",
+      "primaryMechanic": "combined-route",
+      "secondaryMechanics": [
+        "keys",
+        "crumble",
+        "portal",
+        "input-invert",
+        "laser",
+        "belt"
+      ],
+      "trick": "The floor behind vanishes while the portal returns to a reversed high route and its last beam",
+      "decision": "Leave the reacting pickup, collect the far key and change physical steering before the timed home jump",
+      "retryChange": "The lower catch spring recovers a missed pickup; the high permanent bank is the last observation point"
+    }
+  }
 ]

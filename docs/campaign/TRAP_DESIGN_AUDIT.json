@@ -1,0 +1,3650 @@
+{
+  "contentVersion": "launch-100.12-encore.3",
+  "scope": [
+    41,
+    150
+  ],
+  "active": 100,
+  "preview": 50,
+  "changed": [
+    73,
+    74,
+    75,
+    76,
+    77,
+    78,
+    79,
+    84,
+    115
+  ],
+  "calibration": "uncalibrated; exact witnesses and conditional perturbation diagnostics, not human win rates or fun scores",
+  "sourceHashes": {
+    "src/sim.ts": "d0b9025b67fc3a170f5f9eef8ecdca111ad658641ae2d299fbcb0bbc74ba47ea",
+    "src/stages/runtime.ts": "d1a4491ffcb66c48d1a6a1f744130436033a5ad964f7319693e1d0e300809853",
+    "tools/solver.ts": "f624c591d67916e596a3bf27f3419a2159c5bf18189856a51a0455154b5faf79",
+    "tools/trap-difficulty.ts": "dd9ba51949748973c5c2c84ab0f7f96ebc42b60eb3885f019c7cd709195acc26",
+    "tools/audit-trap-stages.ts": "24dba56a0393b6b3cafecb056daca103ecbfdd0e3e97b133252f4ded8bb630db"
+  },
+  "exactDuplicateCandidates": [],
+  "familyCandidates": [],
+  "results": [
+    {
+      "id": 41,
+      "name": {
+        "ko": "금빛 약속",
+        "en": "Golden Promise",
+        "ja": "鍵の金庫 1"
+      },
+      "changed": false,
+      "beforeTicks": 284,
+      "clearTicks": 284,
+      "jumps": 4,
+      "turns": 2,
+      "conditionalStartCount": 1,
+      "flags": [
+        "CONDITIONAL_TIMING_REVIEW",
+        "NO_CLOSE_CALL_ON_WITNESS",
+        "BELOW_DURATION_TARGET"
+      ],
+      "tombSamples": 0,
+      "tombSolved": 0,
+      "definitionHash": "ecd3cd06cd36af4e1ceb0f3faf1fa662dac0877837a11a24c9fac8c7d2bdfca7",
+      "signature": {
+        "route": "sequential-key-turnback",
+        "primaryMechanic": "keys",
+        "secondaryMechanics": [
+          "gates",
+          "vertical-route"
+        ],
+        "trick": "The second key is above and behind the route opened by the first",
+        "decision": "Pass the first divider, turn back up the side stairs, then open the final divider",
+        "retryChange": "Turn left from the middle stair instead of pushing into the second gate"
+      }
+    },
+    {
+      "id": 42,
+      "name": {
+        "ko": "계곡의 열쇠",
+        "en": "Ravine Key",
+        "ja": "鍵の金庫 2"
+      },
+      "changed": false,
+      "beforeTicks": 300,
+      "clearTicks": 300,
+      "jumps": 5,
+      "turns": 5,
+      "conditionalStartCount": 1,
+      "flags": [
+        "CONDITIONAL_TIMING_REVIEW",
+        "NO_CLOSE_CALL_ON_WITNESS",
+        "BELOW_DURATION_TARGET"
+      ],
+      "tombSamples": 0,
+      "tombSolved": 0,
+      "definitionHash": "318f0170552303a90d2664b4bae53da92a781b2abcd1a552bc0c25d47ae2a249",
+      "signature": {
+        "route": "ravine-under-spawn-detour",
+        "primaryMechanic": "keys",
+        "secondaryMechanics": [
+          "vertical-route"
+        ],
+        "trick": "The first key waits below the starting balcony rather than ahead",
+        "decision": "Steer back under the starting ledge during the descent before climbing the far bank",
+        "retryChange": "Use the broad basin floor to retrieve the missed near key before the far climb"
+      }
+    },
+    {
+      "id": 43,
+      "name": {
+        "ko": "능선을 넘어",
+        "en": "Over the Ridge",
+        "ja": "鍵の金庫 3"
+      },
+      "changed": false,
+      "beforeTicks": 360,
+      "clearTicks": 360,
+      "jumps": 15,
+      "turns": 6,
+      "conditionalStartCount": 1,
+      "flags": [
+        "CONDITIONAL_TIMING_REVIEW",
+        "NO_CLOSE_CALL_ON_WITNESS"
+      ],
+      "tombSamples": 0,
+      "tombSolved": 0,
+      "definitionHash": "d51d696970c2ef08cbc94496a9a5ee4414c176904e33393e7c70f32ac0683f8d",
+      "signature": {
+        "route": "two-arm-current-hub",
+        "primaryMechanic": "keys",
+        "secondaryMechanics": [
+          "belt",
+          "gaps"
+        ],
+        "trick": "The exit overlooks two separate key arms and each pickup helps the next crossing",
+        "decision": "Choose an arm, traverse the hub for the other key, then climb to the central exit",
+        "retryChange": "Read the changed belt arrows before the next crossing"
+      }
+    },
+    {
+      "id": 44,
+      "name": {
+        "ko": "돌아가는 길",
+        "en": "The Return Route",
+        "ja": "鍵の金庫 4"
+      },
+      "changed": false,
+      "beforeTicks": 244,
+      "clearTicks": 244,
+      "jumps": 5,
+      "turns": 1,
+      "conditionalStartCount": 7,
+      "flags": [
+        "NO_CLOSE_CALL_ON_WITNESS",
+        "BELOW_DURATION_TARGET"
+      ],
+      "tombSamples": 0,
+      "tombSolved": 0,
+      "definitionHash": "433b9e630eba9ba433860d350a544d0b62d4a5f899c2a0d16c847c427312cdd0",
+      "signature": {
+        "route": "key-balcony-portal-shortcut",
+        "primaryMechanic": "keys",
+        "secondaryMechanics": [
+          "portal",
+          "vertical-route"
+        ],
+        "trick": "The portal beyond the key folds the long outward climb into a short home drop",
+        "decision": "Climb to the key before using the far portal to return above the entrance",
+        "retryChange": "Land on the key balcony before committing to the return portal"
+      }
+    },
+    {
+      "id": 45,
+      "name": {
+        "ko": "두 봉우리",
+        "en": "Twin Summits",
+        "ja": "鍵の金庫 5"
+      },
+      "changed": false,
+      "beforeTicks": 421,
+      "clearTicks": 421,
+      "jumps": 8,
+      "turns": 4,
+      "conditionalStartCount": 1,
+      "flags": [
+        "CONDITIONAL_TIMING_REVIEW",
+        "NO_CLOSE_CALL_ON_WITNESS"
+      ],
+      "tombSamples": 0,
+      "tombSolved": 0,
+      "definitionHash": "54a3c9d30fc8b1f927dae90df56106a7f96c1f2f929b3d9babb0218c7e5ffa6d",
+      "signature": {
+        "route": "twin-summit-key-bridge",
+        "primaryMechanic": "keys",
+        "secondaryMechanics": [
+          "hidden-block",
+          "gates"
+        ],
+        "trick": "The left summit key reveals the cross-route and opens the right summit",
+        "decision": "Resolve the left peak before crossing the revealed high bridge to the right peak",
+        "retryChange": "Return via the middle stair instead of dropping immediately to the floor"
+      }
+    },
+    {
+      "id": 46,
+      "name": {
+        "ko": "초록불을 기다려",
+        "en": "Wait for Green",
+        "ja": "レーザーのリズム 1"
+      },
+      "changed": false,
+      "beforeTicks": 376,
+      "clearTicks": 376,
+      "jumps": 2,
+      "turns": 1,
+      "conditionalStartCount": 19,
+      "flags": [
+        "LATE_FIRST_EVENT"
+      ],
+      "tombSamples": 2,
+      "tombSolved": 2,
+      "definitionHash": "dd5e7d5c8e03b6488d1b4ee90990881b95dca26711c4d21cf009605cd5860ca0",
+      "signature": {
+        "route": "first-beam-changed-return",
+        "primaryMechanic": "laser",
+        "secondaryMechanics": [
+          "keys",
+          "triggered-crumble",
+          "hidden-spike"
+        ],
+        "trick": "The far key wakes the cracked return seam and the previously quiet home teeth",
+        "decision": "Read the first beam, then jump the changed return seam and the revealed home hazard",
+        "retryChange": "The key changes what was safe; use the permanent banks instead of walking the same line home"
+      }
+    },
+    {
+      "id": 47,
+      "name": {
+        "ko": "빛의 폭포",
+        "en": "Lightfall",
+        "ja": "レーザーのリズム 2"
+      },
+      "changed": false,
+      "beforeTicks": 407,
+      "clearTicks": 407,
+      "jumps": 1,
+      "turns": 1,
+      "conditionalStartCount": 23,
+      "flags": [],
+      "tombSamples": 2,
+      "tombSolved": 2,
+      "definitionHash": "9416b4bcd5f85ca7b0ddb853e8803c3afa04c4bd5216508bf8b6d1513a86af24",
+      "signature": {
+        "route": "waterfall-danger-changes-floor",
+        "primaryMechanic": "laser",
+        "secondaryMechanics": [
+          "keys",
+          "portal",
+          "triggered-crumble",
+          "hidden-spike"
+        ],
+        "trick": "Collected terraces go quiet while a lower return clock wakes and the old middle seam opens",
+        "decision": "Read the new floor after each descent; recover missed objectives through the portal or time the basin return",
+        "retryChange": "Look down before leaving a cleared terrace, and jump the revealed home teeth after the lower crossing"
+      }
+    },
+    {
+      "id": 48,
+      "name": {
+        "ko": "한 박자 쉬고",
+        "en": "One Beat Later",
+        "ja": "レーザーのリズム 3"
+      },
+      "changed": false,
+      "beforeTicks": 446,
+      "clearTicks": 446,
+      "jumps": 2,
+      "turns": 11,
+      "conditionalStartCount": 1,
+      "flags": [
+        "CONDITIONAL_TIMING_REVIEW",
+        "LATE_FIRST_EVENT"
+      ],
+      "tombSamples": 0,
+      "tombSolved": 0,
+      "definitionHash": "cd1ce10edc098058b6a74c3d5448a636a0320ef7959f0fc7b3979006931d52e7",
+      "signature": {
+        "route": "opposed-clocks-split-refuge",
+        "primaryMechanic": "laser",
+        "secondaryMechanics": [
+          "keys",
+          "triggered-crumble"
+        ],
+        "trick": "The central refuge splits into two permanent observation banks after the far pickup",
+        "decision": "Separate the far beam, seam jump and near beam instead of treating the middle as one safe corridor",
+        "retryChange": "Stop on either surviving bank and choose the next clock after landing"
+      }
+    },
+    {
+      "id": 49,
+      "name": {
+        "ko": "돌아오는 광선",
+        "en": "Returning Beam",
+        "ja": "レーザーのリズム 4"
+      },
+      "changed": false,
+      "beforeTicks": 439,
+      "clearTicks": 439,
+      "jumps": 6,
+      "turns": 1,
+      "conditionalStartCount": 5,
+      "flags": [
+        "NO_CLOSE_CALL_ON_WITNESS"
+      ],
+      "tombSamples": 0,
+      "tombSolved": 0,
+      "definitionHash": "4a3ed5bdbbabe497ff094f5cb7a7ee5e941b1f70ef01b44d53566cd4906c6d37",
+      "signature": {
+        "route": "extinguished-beam-return-gap",
+        "primaryMechanic": "laser",
+        "secondaryMechanics": [
+          "keys",
+          "vertical-route",
+          "triggered-crumble"
+        ],
+        "trick": "The key still extinguishes the home beam but opens a visibly cracked seam on the lower return",
+        "decision": "Use the cleared beam as landing space after jumping the changed lower seam",
+        "retryChange": "The extinguished column is a reward; the missing floor is the new decision"
+      }
+    },
+    {
+      "id": 50,
+      "name": {
+        "ko": "빛나는 왕관",
+        "en": "Luminous Crown",
+        "ja": "レーザーのリズム 5"
+      },
+      "changed": false,
+      "beforeTicks": 430,
+      "clearTicks": 430,
+      "jumps": 6,
+      "turns": 12,
+      "conditionalStartCount": 2,
+      "flags": [
+        "CONDITIONAL_TIMING_REVIEW"
+      ],
+      "tombSamples": 0,
+      "tombSolved": 0,
+      "definitionHash": "0403a1564ffe5ca0d65874b812ab9986586142be822ea8d34c2340fd55bd40a4",
+      "signature": {
+        "route": "two-rooms-two-return-surprises",
+        "primaryMechanic": "laser",
+        "secondaryMechanics": [
+          "keys",
+          "portal",
+          "vertical-route",
+          "hidden-spike",
+          "triggered-crumble"
+        ],
+        "trick": "The far objective wakes portal-approach teeth and opens a different seam in the home room",
+        "decision": "Read the two-cell bank after the far beam, jump toward the portal, then inspect the changed home floor",
+        "retryChange": "Each arrival needs a fresh look; the earlier safe route changed when the far key was taken"
+      }
+    },
+    {
+      "id": 51,
+      "name": {
+        "ko": "멈추면 무너져",
+        "en": "Keep Moving",
+        "ja": "崩れる足跡 1"
+      },
+      "changed": false,
+      "beforeTicks": 350,
+      "clearTicks": 350,
+      "jumps": 1,
+      "turns": 3,
+      "conditionalStartCount": 17,
+      "flags": [
+        "NO_CLOSE_CALL_ON_WITNESS",
+        "BELOW_DURATION_TARGET"
+      ],
+      "tombSamples": 0,
+      "tombSolved": 0,
+      "definitionHash": "a901f90e2300bb4ebf7c0dc44391d73dc31815dc80b620133639f0ff02b864c3",
+      "signature": {
+        "route": "crumble-outward-lower-home",
+        "primaryMechanic": "crumble",
+        "secondaryMechanics": [
+          "keys",
+          "recovery-floor"
+        ],
+        "trick": "The outward bridge falls away while the lower route becomes the return",
+        "decision": "Keep moving across the upper bridge, retrieve the key, then drop to the lower exit",
+        "retryChange": "If the bridge drops early, recover through the middle stair instead of restarting a long climb"
+      }
+    },
+    {
+      "id": 52,
+      "name": {
+        "ko": "무너지는 봉우리",
+        "en": "Crumbling Summits",
+        "ja": "崩れる足跡 2"
+      },
+      "changed": false,
+      "beforeTicks": 391,
+      "clearTicks": 391,
+      "jumps": 5,
+      "turns": 3,
+      "conditionalStartCount": 2,
+      "flags": [
+        "CONDITIONAL_TIMING_REVIEW",
+        "NO_CLOSE_CALL_ON_WITNESS"
+      ],
+      "tombSamples": 0,
+      "tombSolved": 0,
+      "definitionHash": "5ad356bf14da1d129bcd4aa2ba5fd21ca58a6d1f012865b9c886bcdcb489acfa",
+      "signature": {
+        "route": "two-crumbling-peaks-home",
+        "primaryMechanic": "crumble",
+        "secondaryMechanics": [
+          "keys",
+          "spring"
+        ],
+        "trick": "The first summit key starts its central floor while the second summit still waits",
+        "decision": "Link the first pickup to the far peak, then use the basin spring to return",
+        "retryChange": "Leave the shaking summit center and use the permanent edges on the return"
+      }
+    },
+    {
+      "id": 53,
+      "name": {
+        "ko": "다음 발을 먼저",
+        "en": "The Next Step",
+        "ja": "崩れる足跡 3"
+      },
+      "changed": false,
+      "beforeTicks": 335,
+      "clearTicks": 335,
+      "jumps": 8,
+      "turns": 3,
+      "conditionalStartCount": 1,
+      "flags": [
+        "CONDITIONAL_TIMING_REVIEW",
+        "NO_CLOSE_CALL_ON_WITNESS",
+        "BELOW_DURATION_TARGET"
+      ],
+      "tombSamples": 0,
+      "tombSolved": 0,
+      "definitionHash": "a9cd87e9ef7d6ad8485e25ec1f34fd7b854bce99cd160e385fcb004c358c761f",
+      "signature": {
+        "route": "next-step-spring-return",
+        "primaryMechanic": "crumble",
+        "secondaryMechanics": [
+          "spring",
+          "keys"
+        ],
+        "trick": "The lower pickup commits the next landing; the return uses a higher temporary bridge",
+        "decision": "Choose the next landing before the current floor gives way, then steer the spring left",
+        "retryChange": "Land on the permanent bridge ends before deciding the next jump"
+      }
+    },
+    {
+      "id": 54,
+      "name": {
+        "ko": "잠깐의 안식",
+        "en": "Brief Refuge",
+        "ja": "崩れる足跡 4"
+      },
+      "changed": false,
+      "beforeTicks": 407,
+      "clearTicks": 407,
+      "jumps": 15,
+      "turns": 2,
+      "conditionalStartCount": 4,
+      "flags": [
+        "NO_CLOSE_CALL_ON_WITNESS"
+      ],
+      "tombSamples": 0,
+      "tombSolved": 0,
+      "definitionHash": "ade6145a7627cc3b636311ebf342da403a4fcdaf2e2e20ffe07eb0b3df897d40",
+      "signature": {
+        "route": "permanent-observation-refuge",
+        "primaryMechanic": "crumble",
+        "secondaryMechanics": [
+          "laser",
+          "keys"
+        ],
+        "trick": "Only the middle permanent island is a sensible place to wait for the beam",
+        "decision": "Cross temporary floors without pausing, wait on stone, and use the lower return after the bridge falls",
+        "retryChange": "Stop before the beam on permanent floor rather than on the cracking approach"
+      }
+    },
+    {
+      "id": 55,
+      "name": {
+        "ko": "발자국을 지워",
+        "en": "Erase Your Steps",
+        "ja": "崩れる足跡 5"
+      },
+      "changed": false,
+      "beforeTicks": 469,
+      "clearTicks": 469,
+      "jumps": 12,
+      "turns": 2,
+      "conditionalStartCount": 1,
+      "flags": [
+        "CONDITIONAL_TIMING_REVIEW"
+      ],
+      "tombSamples": 0,
+      "tombSolved": 0,
+      "definitionHash": "b2d11d6f7f224114ddca84481732bea99b0b18706bbdba1f9ae660e5d116ad29",
+      "signature": {
+        "route": "erased-footprints-fleeing-goal",
+        "primaryMechanic": "crumble",
+        "secondaryMechanics": [
+          "fleeing-exit",
+          "trigger-wave"
+        ],
+        "trick": "A warned wave erases the upper footprints before the goal asks for a second crossing",
+        "decision": "Reach the left goal, then reinterpret the vanished middle as a jump on the way back",
+        "retryChange": "Use the permanent islands on both sides of the erased strip"
+      }
+    },
+    {
+      "id": 56,
+      "name": {
+        "ko": "서두르지 마",
+        "en": "No Need to Rush",
+        "ja": "時計仕掛け 1"
+      },
+      "changed": false,
+      "beforeTicks": 413,
+      "clearTicks": 413,
+      "jumps": 0,
+      "turns": 1,
+      "conditionalStartCount": null,
+      "flags": [
+        "NO_CLOSE_CALL_ON_WITNESS",
+        "LATE_FIRST_EVENT"
+      ],
+      "tombSamples": 0,
+      "tombSolved": 0,
+      "definitionHash": "ab4bd2a0ee35dc40f7cc0c5082d4dd11886794cf499f74445802b61e9016abf9",
+      "signature": {
+        "route": "blink-bridge-mid-island-clock",
+        "primaryMechanic": "blinking-floor",
+        "secondaryMechanics": [
+          "keys",
+          "recovery-portal",
+          "laser"
+        ],
+        "trick": "The permanent middle island separates two floor phases and the second span has a visible beam clock",
+        "decision": "Settle on the island before choosing a joint floor-and-beam window in each direction",
+        "retryChange": "A newly visible first span is not a promise about the second span; use the island and recovery portal"
+      }
+    },
+    {
+      "id": 57,
+      "name": {
+        "ko": "빈틈의 박자",
+        "en": "Gap Rhythm",
+        "ja": "時計仕掛け 2"
+      },
+      "changed": false,
+      "beforeTicks": 399,
+      "clearTicks": 399,
+      "jumps": 4,
+      "turns": 1,
+      "conditionalStartCount": 4,
+      "flags": [
+        "NO_CLOSE_CALL_ON_WITNESS",
+        "LATE_FIRST_EVENT"
+      ],
+      "tombSamples": 0,
+      "tombSolved": 0,
+      "definitionHash": "8497ead15852c294edb91d29844b8daef1754859357a01012839d6e160d98176",
+      "signature": {
+        "route": "two-phase-stepping-refuge",
+        "primaryMechanic": "blinking-floor",
+        "secondaryMechanics": [
+          "keys",
+          "permanent-refuge"
+        ],
+        "trick": "The two bridge groups have different phases around a permanent center",
+        "decision": "Treat the center as a fresh observation point, not a continuation of the first crossing",
+        "retryChange": "Wait in the center instead of following the first bridge phase blindly"
+      }
+    },
+    {
+      "id": 58,
+      "name": {
+        "ko": "시계 다리",
+        "en": "Clockwork Bridge",
+        "ja": "時計仕掛け 3"
+      },
+      "changed": false,
+      "beforeTicks": 354,
+      "clearTicks": 354,
+      "jumps": 5,
+      "turns": 1,
+      "conditionalStartCount": 1,
+      "flags": [
+        "CONDITIONAL_TIMING_REVIEW",
+        "NO_CLOSE_CALL_ON_WITNESS",
+        "BELOW_DURATION_TARGET"
+      ],
+      "tombSamples": 0,
+      "tombSolved": 0,
+      "definitionHash": "048d0ea10de8d283bed6521bf49e7573f51dc1f5b0707cf99283bfa2d6f7a580",
+      "signature": {
+        "route": "clock-bridge-portal-loop",
+        "primaryMechanic": "blinking-floor",
+        "secondaryMechanics": [
+          "portal",
+          "keys"
+        ],
+        "trick": "The portal leads to a second bridge whose phase differs from the lower outward route",
+        "decision": "Retrieve the lower key, then observe the upper return bridge from its permanent bank",
+        "retryChange": "If the upper crossing is missed, loop through the lower portal instead of chasing a vanished landing"
+      }
+    },
+    {
+      "id": 59,
+      "name": {
+        "ko": "기다림의 계단",
+        "en": "Patient Staircase",
+        "ja": "時計仕掛け 4"
+      },
+      "changed": false,
+      "beforeTicks": 245,
+      "clearTicks": 245,
+      "jumps": 5,
+      "turns": 1,
+      "conditionalStartCount": 1,
+      "flags": [
+        "CONDITIONAL_TIMING_REVIEW",
+        "NO_CLOSE_CALL_ON_WITNESS",
+        "BELOW_DURATION_TARGET"
+      ],
+      "tombSamples": 0,
+      "tombSolved": 0,
+      "definitionHash": "047031241b1cfe4ea83cb3d31d76a3a281ecaa9354bf464c8b319cb28c52d3e4",
+      "signature": {
+        "route": "patient-staircase-key-detour",
+        "primaryMechanic": "blinking-floor",
+        "secondaryMechanics": [
+          "keys",
+          "vertical-route"
+        ],
+        "trick": "The first key is behind the start; the higher bridge needs a new departure from permanent pads",
+        "decision": "Resolve the near detour before climbing and brake on permanent stair corners",
+        "retryChange": "Wait at the two-cell observation pads before committing to the next blinking span"
+      }
+    },
+    {
+      "id": 60,
+      "name": {
+        "ko": "시간의 폭포",
+        "en": "Timefall",
+        "ja": "時計仕掛け 5"
+      },
+      "changed": false,
+      "beforeTicks": 522,
+      "clearTicks": 522,
+      "jumps": 0,
+      "turns": 5,
+      "conditionalStartCount": null,
+      "flags": [
+        "NO_CLOSE_CALL_ON_WITNESS",
+        "LATE_FIRST_EVENT"
+      ],
+      "tombSamples": 0,
+      "tombSolved": 0,
+      "definitionHash": "e421e2ab0fa775d40a28e036c855f8991317812b03c310429d580ecbe8218011",
+      "signature": {
+        "route": "timed-waterfall-recovery-loop",
+        "primaryMechanic": "blinking-floor",
+        "secondaryMechanics": [
+          "laser",
+          "portal",
+          "keys"
+        ],
+        "trick": "A descending route combines two floor phases with one tall beam and a recovery loop",
+        "decision": "Collect the middle key, read the beam from stone, then choose the lower pickup and return loop",
+        "retryChange": "Use the lower portal to recover a missed upper objective; never wait on the blinking strip"
+      }
+    },
+    {
+      "id": 61,
+      "name": {
+        "ko": "되돌아갈 용기",
+        "en": "Courage to Return",
+        "ja": "遠い帰り道 1"
+      },
+      "changed": false,
+      "beforeTicks": 405,
+      "clearTicks": 405,
+      "jumps": 11,
+      "turns": 2,
+      "conditionalStartCount": 3,
+      "flags": [
+        "CONDITIONAL_TIMING_REVIEW",
+        "NO_CLOSE_CALL_ON_WITNESS"
+      ],
+      "tombSamples": 0,
+      "tombSolved": 0,
+      "definitionHash": "a8524720df2afedb651d36055ddc4e1aedc10d1eae0d5d00f7ec54b995d64a63",
+      "signature": {
+        "route": "reactive-key-hub-return",
+        "primaryMechanic": "keys",
+        "secondaryMechanics": [
+          "triggered-crumble",
+          "hidden-block",
+          "gates"
+        ],
+        "trick": "The far pickup reveals the central finish while warning on the only raised return stair",
+        "decision": "Retrieve the left key, commit to the right branch, then climb the permanent corners of the reacting stair",
+        "retryChange": "Prepare the raised return before picking up the far key"
+      }
+    },
+    {
+      "id": 62,
+      "name": {
+        "ko": "발코니의 약속",
+        "en": "Balcony Promise",
+        "ja": "遠い帰り道 2"
+      },
+      "changed": false,
+      "beforeTicks": 407,
+      "clearTicks": 407,
+      "jumps": 8,
+      "turns": 3,
+      "conditionalStartCount": 1,
+      "flags": [
+        "CONDITIONAL_TIMING_REVIEW",
+        "NO_CLOSE_CALL_ON_WITNESS"
+      ],
+      "tombSamples": 0,
+      "tombSolved": 0,
+      "definitionHash": "fde03663e27a5f82d8629f4d0b1e02c31210bf8ab7829a4f60ef4f532b27ea91",
+      "signature": {
+        "route": "balcony-unfolded-homeway",
+        "primaryMechanic": "keys",
+        "secondaryMechanics": [
+          "triggered-crumble",
+          "hidden-block"
+        ],
+        "trick": "The near pickup shakes its floor and reveals the long high return before the far climb",
+        "decision": "Remember the unfolded balcony while escaping the lower pickup, then return high from the far key",
+        "retryChange": "Use the lower catch to regain the permanent approach if the first reaction is missed"
+      }
+    },
+    {
+      "id": 63,
+      "name": {
+        "ko": "말굽의 비밀",
+        "en": "Horseshoe Secret",
+        "ja": "遠い帰り道 3"
+      },
+      "changed": false,
+      "beforeTicks": 425,
+      "clearTicks": 425,
+      "jumps": 6,
+      "turns": 9,
+      "conditionalStartCount": 7,
+      "flags": [
+        "NO_CLOSE_CALL_ON_WITNESS"
+      ],
+      "tombSamples": 0,
+      "tombSolved": 0,
+      "definitionHash": "80b0c0f779e9c0f7305c5b13faa1336bfa2b4cb898a81dddb4a08fb2972a8d1f",
+      "signature": {
+        "route": "horseshoe-basin-unlock",
+        "primaryMechanic": "keys",
+        "secondaryMechanics": [
+          "spring",
+          "gates",
+          "triggered-crumble"
+        ],
+        "trick": "The low key opens the upper horseshoe; the spring is the way out rather than the next forward step",
+        "decision": "Descend for the basin key, turn back to launch, then traverse the opened high horseshoe",
+        "retryChange": "Leave the shaking basin tiles and launch from the permanent left approach"
+      }
+    },
+    {
+      "id": 64,
+      "name": {
+        "ko": "세 봉우리의 열쇠",
+        "en": "Three Summit Keys",
+        "ja": "遠い帰り道 4"
+      },
+      "changed": false,
+      "beforeTicks": 227,
+      "clearTicks": 227,
+      "jumps": 6,
+      "turns": 1,
+      "conditionalStartCount": 3,
+      "flags": [
+        "CONDITIONAL_TIMING_REVIEW",
+        "NO_CLOSE_CALL_ON_WITNESS",
+        "BELOW_DURATION_TARGET"
+      ],
+      "tombSamples": 0,
+      "tombSolved": 0,
+      "definitionHash": "90edd23cbeba43f30dfda64923184bd3113c77ee86f7123a0cb141ee99de6df5",
+      "signature": {
+        "route": "three-summit-key-relay",
+        "primaryMechanic": "keys",
+        "secondaryMechanics": [
+          "gates",
+          "portal",
+          "triggered-crumble"
+        ],
+        "trick": "Each summit opens the next, and the third pickup warns before the home shortcut",
+        "decision": "Resolve three key dependencies, then use the portal beyond the reacting third summit",
+        "retryChange": "Collect the third key before committing to the portal; the permanent edge remains available"
+      }
+    },
+    {
+      "id": 65,
+      "name": {
+        "ko": "긴 귀갓길",
+        "en": "Long Way Home",
+        "ja": "遠い帰り道 5"
+      },
+      "changed": false,
+      "beforeTicks": 388,
+      "clearTicks": 388,
+      "jumps": 7,
+      "turns": 1,
+      "conditionalStartCount": 2,
+      "flags": [
+        "CONDITIONAL_TIMING_REVIEW",
+        "NO_CLOSE_CALL_ON_WITNESS"
+      ],
+      "tombSamples": 0,
+      "tombSolved": 0,
+      "definitionHash": "6556a183b4f895503e13d0dab5f073d674c907916fb317eaf2482b401c7dfa05",
+      "signature": {
+        "route": "hostile-current-express-return",
+        "primaryMechanic": "keys",
+        "secondaryMechanics": [
+          "belt",
+          "crumble"
+        ],
+        "trick": "Both pickups turn the current against the next journey, while raised islands offer an express route",
+        "decision": "Use the raised islands to avoid fighting the changed floor current on both legs",
+        "retryChange": "Take off before the belt-side ledge and use permanent island edges after their centers crumble"
+      }
+    },
+    {
+      "id": 66,
+      "name": {
+        "ko": "빛을 넘는 도약",
+        "en": "Leap over Light",
+        "ja": "ネオン飛行 1"
+      },
+      "changed": false,
+      "beforeTicks": 216,
+      "clearTicks": 216,
+      "jumps": 3,
+      "turns": 2,
+      "conditionalStartCount": 3,
+      "flags": [
+        "CONDITIONAL_TIMING_REVIEW",
+        "BELOW_DURATION_TARGET"
+      ],
+      "tombSamples": 0,
+      "tombSolved": 0,
+      "definitionHash": "012441b23cdc39cf10b89889d956ed801b802086df7f5b34814c63710078d5b9",
+      "signature": {
+        "route": "timed-spring-viaduct",
+        "primaryMechanic": "spring",
+        "secondaryMechanics": [
+          "laser",
+          "keys"
+        ],
+        "trick": "The tall column cannot be avoided by jumping higher; the launch needs a clear flight interval",
+        "decision": "Read the column from the permanent spring approach, then steer onto the wide key balcony",
+        "retryChange": "Wait before contacting the spring instead of trying to brake inside the beam"
+      }
+    },
+    {
+      "id": 67,
+      "name": {
+        "ko": "레이저 탑",
+        "en": "Laser Tower",
+        "ja": "ネオン飛行 2"
+      },
+      "changed": false,
+      "beforeTicks": 266,
+      "clearTicks": 266,
+      "jumps": 0,
+      "turns": 0,
+      "conditionalStartCount": null,
+      "flags": [
+        "NO_CLOSE_CALL_ON_WITNESS",
+        "BELOW_DURATION_TARGET"
+      ],
+      "tombSamples": 0,
+      "tombSolved": 0,
+      "definitionHash": "41a88dd0822cfb73acfc2d2eb1514e845ec3ad2b92bdf672dc1052c31424bcbf",
+      "signature": {
+        "route": "laser-tower-observation-stop",
+        "primaryMechanic": "spring",
+        "secondaryMechanics": [
+          "laser",
+          "keys"
+        ],
+        "trick": "The first launch reaches a permanent observation balcony, not an automatic second commitment",
+        "decision": "Brake after the first spring, read the high beam, then choose the second launch",
+        "retryChange": "Stop before the second spring while the upper column is active"
+      }
+    },
+    {
+      "id": 68,
+      "name": {
+        "ko": "빛 속으로 급강하",
+        "en": "Neon Dive",
+        "ja": "ネオン飛行 3"
+      },
+      "changed": false,
+      "beforeTicks": 301,
+      "clearTicks": 301,
+      "jumps": 2,
+      "turns": 1,
+      "conditionalStartCount": 2,
+      "flags": [
+        "CONDITIONAL_TIMING_REVIEW",
+        "NO_CLOSE_CALL_ON_WITNESS",
+        "BELOW_DURATION_TARGET"
+      ],
+      "tombSamples": 0,
+      "tombSolved": 0,
+      "definitionHash": "3ca119a936121011d8780f3075a6943e76ed14cfceba35f649182d276cafeff0",
+      "signature": {
+        "route": "curtain-ascent-and-dive",
+        "primaryMechanic": "spring",
+        "secondaryMechanics": [
+          "laser",
+          "keys"
+        ],
+        "trick": "The same horizontal curtain is crossed upward and later downward after the summit pickup",
+        "decision": "Launch through a clear curtain, collect both high objectives, then predict the descent interval",
+        "retryChange": "Watch the curtain from the high plateau before stepping off toward the lower exit"
+      }
+    },
+    {
+      "id": 69,
+      "name": {
+        "ko": "네온 유턴",
+        "en": "Neon U-Turn",
+        "ja": "ネオン飛行 4"
+      },
+      "changed": false,
+      "beforeTicks": 332,
+      "clearTicks": 332,
+      "jumps": 6,
+      "turns": 5,
+      "conditionalStartCount": 3,
+      "flags": [
+        "CONDITIONAL_TIMING_REVIEW",
+        "BELOW_DURATION_TARGET"
+      ],
+      "tombSamples": 0,
+      "tombSolved": 0,
+      "definitionHash": "f0991961e19cd1118b4c48b97ec9feb61e51c9cd27aba01e164d475d2102f772",
+      "signature": {
+        "route": "neon-u-turn-fleeing-summit",
+        "primaryMechanic": "spring",
+        "secondaryMechanics": [
+          "laser",
+          "keys",
+          "fleeing-exit"
+        ],
+        "trick": "The summit door flees left, but the higher return bridge has its own timed column",
+        "decision": "Link two launches, turn toward the moved goal, and observe from the permanent right end of the return bridge",
+        "retryChange": "Brake on the summit before committing to the upward-left return jump"
+      }
+    },
+    {
+      "id": 70,
+      "name": {
+        "ko": "고리의 끝",
+        "en": "End of the Loop",
+        "ja": "ネオン飛行 5"
+      },
+      "changed": false,
+      "beforeTicks": 364,
+      "clearTicks": 364,
+      "jumps": 4,
+      "turns": 1,
+      "conditionalStartCount": 4,
+      "flags": [
+        "NO_CLOSE_CALL_ON_WITNESS"
+      ],
+      "tombSamples": 0,
+      "tombSolved": 0,
+      "definitionHash": "534ebef812bd20a3e33e59dc41ab4ac1a4f2773f2a50a08975c11e2fb793cd92",
+      "signature": {
+        "route": "two-room-spring-flight-crown",
+        "primaryMechanic": "spring",
+        "secondaryMechanics": [
+          "laser",
+          "portal",
+          "keys",
+          "triggered-crumble"
+        ],
+        "trick": "The far room has a faster clock; the final arrival warns before a small home-bridge gap opens",
+        "decision": "Read each launch window separately, then choose a deep final landing or jump between permanent home islands",
+        "retryChange": "Wait off the spring for a fresh far-room window and aim at the permanent final landing pads"
+      }
+    },
+    {
+      "id": 71,
+      "name": {
+        "ko": "능선 위 추격",
+        "en": "Ridge Chase",
+        "ja": "逃げる線路 1"
+      },
+      "changed": false,
+      "beforeTicks": 366,
+      "clearTicks": 366,
+      "jumps": 8,
+      "turns": 1,
+      "conditionalStartCount": 1,
+      "flags": [
+        "CONDITIONAL_TIMING_REVIEW",
+        "NO_CLOSE_CALL_ON_WITNESS"
+      ],
+      "tombSamples": 0,
+      "tombSolved": 0,
+      "definitionHash": "021d490fba12a8bb0500ec3db3affecf4dd181f9c23955bae7ba4768f86b26b6",
+      "signature": {
+        "route": "ridge-chase-two-turns",
+        "primaryMechanic": "fleeing-exit",
+        "secondaryMechanics": [
+          "belt",
+          "keys"
+        ],
+        "trick": "The goal first escapes toward the far bank, then returns home as the floor arrows turn left",
+        "decision": "Chase up to the ridge, brake and turn on the far bank, then read the lower return route instead of reclimbing",
+        "retryChange": "Follow the second destination and its changed arrows; permanent pads protect the uphill jumps"
+      }
+    },
+    {
+      "id": 72,
+      "name": {
+        "ko": "문을 따라 점프",
+        "en": "Follow That Door",
+        "ja": "逃げる線路 2"
+      },
+      "changed": false,
+      "beforeTicks": 320,
+      "clearTicks": 320,
+      "jumps": 4,
+      "turns": 1,
+      "conditionalStartCount": 1,
+      "flags": [
+        "CONDITIONAL_TIMING_REVIEW",
+        "NO_CLOSE_CALL_ON_WITNESS",
+        "BELOW_DURATION_TARGET"
+      ],
+      "tombSamples": 0,
+      "tombSolved": 0,
+      "definitionHash": "7443707be6360ead7a0a072bb41d903c072757a638fc8b2ed0b7f8f7bcd3c4bf",
+      "signature": {
+        "route": "chase-high-outbound-low-braking-return",
+        "primaryMechanic": "fleeing-exit",
+        "secondaryMechanics": [
+          "belt",
+          "keys",
+          "laser"
+        ],
+        "trick": "The door drops to the lower return instead of asking for the same climb; the far key turns the return belt toward a timed beam",
+        "decision": "Ascend with the outgoing current, drop onto the far key, then brake before the lower beam and finish at the middle stop",
+        "retryChange": "Use the permanent far landing to read the lower route before allowing the return current to carry you"
+      }
+    },
+    {
+      "id": 73,
+      "name": {
+        "ko": "하늘로 도망",
+        "en": "Escape Skyward",
+        "ja": "逃げる線路 3"
+      },
+      "changed": true,
+      "beforeTicks": 215,
+      "clearTicks": 331,
+      "jumps": 4,
+      "turns": 3,
+      "conditionalStartCount": 6,
+      "flags": [
+        "NO_CLOSE_CALL_ON_WITNESS",
+        "BELOW_DURATION_TARGET"
+      ],
+      "tombSamples": 0,
+      "tombSolved": 0,
+      "definitionHash": "a066a75348717b5336b20da8bcf49d9b05319801bce6dab670ea9b4ad40fabc4",
+      "signature": {
+        "route": "spring-summit-door-double-back",
+        "primaryMechanic": "fleeing-exit",
+        "secondaryMechanics": [
+          "spring",
+          "belt",
+          "keys"
+        ],
+        "trick": "The summit door escapes east before returning across the high ledges as their arrows turn west",
+        "decision": "Land for the first key, follow the far stop, then brake and cross back to the middle door",
+        "retryChange": "Use the far stone bank to release the spring-flight input before the westward return"
+      }
+    },
+    {
+      "id": 74,
+      "name": {
+        "ko": "되돌아온 문",
+        "en": "The Returning Door",
+        "ja": "逃げる線路 4"
+      },
+      "changed": true,
+      "beforeTicks": 319,
+      "clearTicks": 456,
+      "jumps": 9,
+      "turns": 2,
+      "conditionalStartCount": 2,
+      "flags": [
+        "CONDITIONAL_TIMING_REVIEW",
+        "NO_CLOSE_CALL_ON_WITNESS"
+      ],
+      "tombSamples": 0,
+      "tombSolved": 0,
+      "definitionHash": "663b6a6f2507230d2a9d01fa4c63f84a2311dddfe9299af45c4e64137c6fd427",
+      "signature": {
+        "route": "zigzag-chase-past-the-middle-stop",
+        "primaryMechanic": "fleeing-exit",
+        "secondaryMechanics": [
+          "belt",
+          "keys"
+        ],
+        "trick": "The far door first flees to the west summit and only then settles on the middle return balcony",
+        "decision": "Resolve the far pickup, climb west past the eventual finish, then return one short ledge to the settled door",
+        "retryChange": "Brake on the stone corners and follow the visible destination instead of waiting at the middle marker"
+      }
+    },
+    {
+      "id": 75,
+      "name": {
+        "ko": "마지막 유턴",
+        "en": "Last U-Turn",
+        "ja": "逃げる線路 5"
+      },
+      "changed": true,
+      "beforeTicks": 365,
+      "clearTicks": 365,
+      "jumps": 12,
+      "turns": 11,
+      "conditionalStartCount": 1,
+      "flags": [
+        "CONDITIONAL_TIMING_REVIEW",
+        "NO_CLOSE_CALL_ON_WITNESS"
+      ],
+      "tombSamples": 0,
+      "tombSolved": 0,
+      "definitionHash": "29daa3ffa5347f6364036f3f6ca819e895647f9fa137254b46d7f1f144b6d20b",
+      "signature": {
+        "route": "double-back-revealed-roof-finish",
+        "primaryMechanic": "fleeing-exit",
+        "secondaryMechanics": [
+          "belt",
+          "hidden-block",
+          "keys"
+        ],
+        "trick": "The far pickup reveals the middle of the high home landing before the final door flees there",
+        "decision": "Read the new roof silhouette while reversing on the upper ledges, then aim the final short climb",
+        "retryChange": "Use the permanent upper approach and the revealed wide landing rather than chasing the old door position"
+      }
+    },
+    {
+      "id": 76,
+      "name": {
+        "ko": "천장을 걷다",
+        "en": "Walk the Ceiling",
+        "ja": "重力の庭 1"
+      },
+      "changed": true,
+      "beforeTicks": 223,
+      "clearTicks": 223,
+      "jumps": 2,
+      "turns": 4,
+      "conditionalStartCount": 22,
+      "flags": [
+        "NO_CLOSE_CALL_ON_WITNESS",
+        "BELOW_DURATION_TARGET"
+      ],
+      "tombSamples": 0,
+      "tombSolved": 0,
+      "definitionHash": "ee0d84dddf3ff84611757d2929cffc966666fbf883b04c2608090270171e3096",
+      "signature": {
+        "route": "gravity-arch-grounded-second-objective",
+        "primaryMechanic": "gravity",
+        "secondaryMechanics": [
+          "keys",
+          "descent"
+        ],
+        "trick": "The first objective is on the ceiling but the second waits after leaving the field",
+        "decision": "Collect the near ceiling key, cross the arch and release east into the grounded final pickup",
+        "retryChange": "Treat leaving the field as the start of a landing rather than searching the far ceiling for another key"
+      }
+    },
+    {
+      "id": 77,
+      "name": {
+        "ko": "거꾸로 된 금고",
+        "en": "Inverted Vault",
+        "ja": "重力の庭 2"
+      },
+      "changed": true,
+      "beforeTicks": 235,
+      "clearTicks": 234,
+      "jumps": 3,
+      "turns": 4,
+      "conditionalStartCount": 7,
+      "flags": [
+        "BELOW_DURATION_TARGET"
+      ],
+      "tombSamples": 3,
+      "tombSolved": 3,
+      "definitionHash": "e91c9d38a2c67421644ba63d4d1598ca89922d4508ea3b659e508faab6426c6c",
+      "signature": {
+        "route": "gravity-vault-ceiling-observation-clock",
+        "primaryMechanic": "gravity",
+        "secondaryMechanics": [
+          "laser",
+          "keys",
+          "spikes"
+        ],
+        "trick": "A tall column divides the inverted vault, so a higher jump cannot replace observing its phase",
+        "decision": "Settle on the near ceiling bank, read the column, then cross to the far ceiling key before choosing the descent",
+        "retryChange": "Wait while attached to the permanent ceiling instead of committing to the column during the first upward flight"
+      }
+    },
+    {
+      "id": 78,
+      "name": {
+        "ko": "잎사귀 아래",
+        "en": "Under the Canopy",
+        "ja": "重力の庭 3"
+      },
+      "changed": true,
+      "beforeTicks": 229,
+      "clearTicks": 406,
+      "jumps": 4,
+      "turns": 7,
+      "conditionalStartCount": 5,
+      "flags": [],
+      "tombSamples": 2,
+      "tombSolved": 2,
+      "definitionHash": "e189db79038e3ee29682bd0b5ee05ee231e6ed9e14f79738222c75b7d0b5b0de",
+      "signature": {
+        "route": "spring-canopy-opens-low-home-corridor",
+        "primaryMechanic": "gravity",
+        "secondaryMechanics": [
+          "spring",
+          "keys",
+          "gates"
+        ],
+        "trick": "The far ground pickup opens the lower wall after a spring has carried the outward route into the canopy",
+        "decision": "Use one assisted launch for both ceiling objectives, leave the field east, then return below its lower boundary",
+        "retryChange": "The unlocked floor corridor replaces another ceiling journey; stay grounded on the homeward leg"
+      }
+    },
+    {
+      "id": 79,
+      "name": {
+        "ko": "뒤집힌 복도",
+        "en": "Inverted Corridor",
+        "ja": "重力の庭 4"
+      },
+      "changed": true,
+      "beforeTicks": 230,
+      "clearTicks": 204,
+      "jumps": 2,
+      "turns": 1,
+      "conditionalStartCount": 8,
+      "flags": [
+        "NO_CLOSE_CALL_ON_WITNESS",
+        "BELOW_DURATION_TARGET"
+      ],
+      "tombSamples": 0,
+      "tombSolved": 0,
+      "definitionHash": "557b9ce66f2e35331f26ee4eb6d39ce368d2bdc09abf40a239a4a19241f15e73",
+      "signature": {
+        "route": "inverted-current-return-to-near-door",
+        "primaryMechanic": "gravity",
+        "secondaryMechanics": [
+          "belt",
+          "keys"
+        ],
+        "trick": "The finish is back on the near ceiling while the world-space current still points east",
+        "decision": "Read the ceiling arrows as world direction, collect the far objective, then counter-steer back to the near goal",
+        "retryChange": "Brake at the far stone ceiling before turning against the current; leaving the field east is a recoverable detour"
+      }
+    },
+    {
+      "id": 80,
+      "name": {
+        "ko": "중력의 왕관",
+        "en": "Gravity Crown",
+        "ja": "重力の庭 5"
+      },
+      "changed": false,
+      "beforeTicks": 236,
+      "clearTicks": 236,
+      "jumps": 3,
+      "turns": 4,
+      "conditionalStartCount": 5,
+      "flags": [
+        "BELOW_DURATION_TARGET"
+      ],
+      "tombSamples": 2,
+      "tombSolved": 2,
+      "definitionHash": "77943084b6377147b72043d970242833b53572cf4ba46836b875cb6268692d5b",
+      "signature": {
+        "route": "gravity-crown-key-divider",
+        "primaryMechanic": "gravity",
+        "secondaryMechanics": [
+          "keys",
+          "gates",
+          "spikes"
+        ],
+        "trick": "The near ceiling objective opens the divider before the far ceiling traverse",
+        "decision": "Turn toward the near inverted key before committing east, then choose the visible descent lane",
+        "retryChange": "Retrieve the near key when the divider stops the ceiling route"
+      }
+    },
+    {
+      "id": 81,
+      "name": {
+        "ko": "반대로 내려가기",
+        "en": "Reverse Descent",
+        "ja": "鏡の工場 1"
+      },
+      "changed": false,
+      "beforeTicks": 359,
+      "clearTicks": 359,
+      "jumps": 1,
+      "turns": 5,
+      "conditionalStartCount": 17,
+      "flags": [
+        "NO_CLOSE_CALL_ON_WITNESS",
+        "BELOW_DURATION_TARGET"
+      ],
+      "tombSamples": 0,
+      "tombSolved": 0,
+      "definitionHash": "4e9ad38cddd5a6dac39b66ae523b0a06b3ea10fef5f0a3617bb7c5f4468c5534",
+      "signature": {
+        "route": "mirror-current-out-and-back",
+        "primaryMechanic": "input-invert",
+        "secondaryMechanics": [
+          "belt",
+          "keys"
+        ],
+        "trick": "Physical input reverses in the field while conveyor arrows retain world direction",
+        "decision": "Switch the physical direction at each border and read the changed current on the return",
+        "retryChange": "Brake on the permanent bank before switching input"
+      }
+    },
+    {
+      "id": 82,
+      "name": {
+        "ko": "거울 징검다리",
+        "en": "Mirror Stones",
+        "ja": "鏡の工場 2"
+      },
+      "changed": false,
+      "beforeTicks": 379,
+      "clearTicks": 379,
+      "jumps": 4,
+      "turns": 5,
+      "conditionalStartCount": 6,
+      "flags": [
+        "NO_CLOSE_CALL_ON_WITNESS"
+      ],
+      "tombSamples": 0,
+      "tombSolved": 0,
+      "definitionHash": "d595368de0fd6263870cf7e8b7ce7c56b3ca3cc950cad19472d2347b5fcab90c",
+      "signature": {
+        "route": "mirror-gap-border-landings",
+        "primaryMechanic": "input-invert",
+        "secondaryMechanics": [
+          "gaps",
+          "keys",
+          "recovery-floor"
+        ],
+        "trick": "The field borders occur at the long central landing, not at the start of the jump",
+        "decision": "Change physical steering in the air while keeping a wide permanent landing in view",
+        "retryChange": "Use the lower catch and permanent banks if a border landing is missed"
+      }
+    },
+    {
+      "id": 83,
+      "name": {
+        "ko": "뒤집힌 귀갓길",
+        "en": "Backwards Home",
+        "ja": "鏡の工場 3"
+      },
+      "changed": false,
+      "beforeTicks": 397,
+      "clearTicks": 397,
+      "jumps": 7,
+      "turns": 5,
+      "conditionalStartCount": 2,
+      "flags": [
+        "CONDITIONAL_TIMING_REVIEW",
+        "NO_CLOSE_CALL_ON_WITNESS"
+      ],
+      "tombSamples": 0,
+      "tombSolved": 0,
+      "definitionHash": "18902ed1348183310c605fc088df992e3d5701e94ba673a1698e583e1c391880",
+      "signature": {
+        "route": "inverted-unfolded-home-balcony",
+        "primaryMechanic": "input-invert",
+        "secondaryMechanics": [
+          "keys",
+          "hidden-block"
+        ],
+        "trick": "The outward lower route is normal but the unfolded high return reverses the same input",
+        "decision": "Remember the high bridge and change steering when returning through its field",
+        "retryChange": "Read the upper boundary instead of carrying the outward controls through the return"
+      }
+    },
+    {
+      "id": 84,
+      "name": {
+        "ko": "반대편 발판",
+        "en": "Opposite Ledge",
+        "ja": "鏡の工場 4"
+      },
+      "changed": true,
+      "beforeTicks": 268,
+      "clearTicks": 387,
+      "jumps": 0,
+      "turns": 3,
+      "conditionalStartCount": null,
+      "flags": [
+        "NO_CLOSE_CALL_ON_WITNESS"
+      ],
+      "tombSamples": 0,
+      "tombSolved": 0,
+      "definitionHash": "5f813124d0509a30d486eec2cefaecc1a0a842a87699d86f8215c8a9a3bcb71e",
+      "signature": {
+        "route": "portal-mirror-key-wakes-return-clock",
+        "primaryMechanic": "input-invert",
+        "secondaryMechanics": [
+          "portal",
+          "keys",
+          "laser"
+        ],
+        "trick": "The arrival corridor is open outward, but the far key wakes a return column inside reversed controls",
+        "decision": "Learn the room direction outward, stop on the far stone bank after the pickup, then time the return before resetting controls at home",
+        "retryChange": "Brake before the visible column instead of replaying the outward walk in reverse"
+      }
+    },
+    {
+      "id": 85,
+      "name": {
+        "ko": "엇갈린 낙하",
+        "en": "Crossed Fall",
+        "ja": "鏡の工場 5"
+      },
+      "changed": false,
+      "beforeTicks": 416,
+      "clearTicks": 416,
+      "jumps": 2,
+      "turns": 9,
+      "conditionalStartCount": 3,
+      "flags": [
+        "CONDITIONAL_TIMING_REVIEW"
+      ],
+      "tombSamples": 2,
+      "tombSolved": 2,
+      "definitionHash": "ce19a95e1c25a74b05d6bf349826f7833c12d1db97502458de4c30ad5d99d9ff",
+      "signature": {
+        "route": "crossed-fall-then-mirror-home",
+        "primaryMechanic": "input-invert",
+        "secondaryMechanics": [
+          "keys",
+          "spikes"
+        ],
+        "trick": "Descending out of the field changes steering before the far pickup; the lower return enters it again",
+        "decision": "Separate the fall correction, visible spike jump and return-border input change",
+        "retryChange": "Land on the permanent outer bank before preparing the return jump"
+      }
+    },
+    {
+      "id": 86,
+      "name": {
+        "ko": "가짜 지평선",
+        "en": "False Horizon",
+        "ja": "偽りの地平線 1"
+      },
+      "changed": false,
+      "beforeTicks": 297,
+      "clearTicks": 297,
+      "jumps": 10,
+      "turns": 2,
+      "conditionalStartCount": 6,
+      "flags": [
+        "NO_CLOSE_CALL_ON_WITNESS",
+        "BELOW_DURATION_TARGET"
+      ],
+      "tombSamples": 0,
+      "tombSolved": 0,
+      "definitionHash": "bc7a74580ee87520028e5bd0ac82215dd50c6bcae4108bec3728c974ba0e7845",
+      "signature": {
+        "route": "false-horizon-helpful-key-drop",
+        "primaryMechanic": "ghost-floor",
+        "secondaryMechanics": [
+          "hidden-block",
+          "keys"
+        ],
+        "trick": "The false upper horizon drops toward the first key, which unfolds the real lower crossing",
+        "decision": "Aim the fall at the near balcony, collect the key behind the start, then follow the revealed lower route",
+        "retryChange": "Recover the missed balcony from its open side rather than chasing the false upper horizon"
+      }
+    },
+    {
+      "id": 87,
+      "name": {
+        "ko": "진짜 능선",
+        "en": "The Real Ridge",
+        "ja": "偽りの地平線 2"
+      },
+      "changed": false,
+      "beforeTicks": 220,
+      "clearTicks": 220,
+      "jumps": 4,
+      "turns": 2,
+      "conditionalStartCount": 1,
+      "flags": [
+        "CONDITIONAL_TIMING_REVIEW",
+        "NO_CLOSE_CALL_ON_WITNESS",
+        "BELOW_DURATION_TARGET"
+      ],
+      "tombSamples": 0,
+      "tombSolved": 0,
+      "definitionHash": "aede4dab0fef4f7430313ab57438d956734fcdf937d5a5910fc237d1762585b7",
+      "signature": {
+        "route": "true-high-ridge-false-low-line",
+        "primaryMechanic": "ghost-floor",
+        "secondaryMechanics": [
+          "hidden-block",
+          "spring",
+          "keys"
+        ],
+        "trick": "The apparent low bridge is false; the first key confirms the real high ridge",
+        "decision": "Jump onto the permanent near step, reveal the high ridge, and avoid trusting the lower silhouette",
+        "retryChange": "If the low line drops away, steer the catch spring back toward the near step"
+      }
+    },
+    {
+      "id": 88,
+      "name": {
+        "ko": "사라진 길목",
+        "en": "Missing Passage",
+        "ja": "偽りの地平線 3"
+      },
+      "changed": false,
+      "beforeTicks": 439,
+      "clearTicks": 439,
+      "jumps": 1,
+      "turns": 3,
+      "conditionalStartCount": 18,
+      "flags": [
+        "NO_CLOSE_CALL_ON_WITNESS"
+      ],
+      "tombSamples": 0,
+      "tombSolved": 0,
+      "definitionHash": "c54768c540f5c26db5c6d25cde60a31f9e9f7474b174932133daca717249d3be",
+      "signature": {
+        "route": "missing-passage-opens-downward",
+        "primaryMechanic": "triggered-crumble",
+        "secondaryMechanics": [
+          "keys",
+          "hidden-route"
+        ],
+        "trick": "The final key opens the sealed lower passage instead of destroying the route ahead",
+        "decision": "Leave the upper balcony, turn into the newly opened floor passage, then follow the lower finish corridor",
+        "retryChange": "Look below the key reaction instead of trying to retrace every upper jump"
+      }
+    },
+    {
+      "id": 89,
+      "name": {
+        "ko": "돌아온 환상",
+        "en": "Returning Mirage",
+        "ja": "偽りの地平線 4"
+      },
+      "changed": false,
+      "beforeTicks": 355,
+      "clearTicks": 355,
+      "jumps": 12,
+      "turns": 5,
+      "conditionalStartCount": 1,
+      "flags": [
+        "CONDITIONAL_TIMING_REVIEW",
+        "NO_CLOSE_CALL_ON_WITNESS",
+        "BELOW_DURATION_TARGET"
+      ],
+      "tombSamples": 0,
+      "tombSolved": 0,
+      "definitionHash": "4c960ab5053e5edb1bac72fb94ba5e0759825d8fa57161af2a71b2a94284779d",
+      "signature": {
+        "route": "returning-mirage-unfolded-switchback",
+        "primaryMechanic": "hidden-route",
+        "secondaryMechanics": [
+          "ghost-floor",
+          "keys"
+        ],
+        "trick": "The far pickup reveals a continuous high return while the tempting far edge remains false",
+        "decision": "Turn toward the newly unfolded bridge and collect the return key instead of walking beyond the summit",
+        "retryChange": "Use the permanent left takeoff on the summit; the false end is a cue to turn"
+      }
+    },
+    {
+      "id": 90,
+      "name": {
+        "ko": "거짓말의 안쪽",
+        "en": "Inside the Lie",
+        "ja": "偽りの地平線 5"
+      },
+      "changed": false,
+      "beforeTicks": 233,
+      "clearTicks": 233,
+      "jumps": 1,
+      "turns": 1,
+      "conditionalStartCount": 12,
+      "flags": [
+        "NO_CLOSE_CALL_ON_WITNESS",
+        "BELOW_DURATION_TARGET"
+      ],
+      "tombSamples": 0,
+      "tombSolved": 0,
+      "definitionHash": "8e0665d83669d890dd3c062e69bd71ff0dbba1e4ec913dd59f38772cdbaeef3f",
+      "signature": {
+        "route": "inside-the-lie-basin-launch-loop",
+        "primaryMechanic": "ghost-floor",
+        "secondaryMechanics": [
+          "spring",
+          "keys",
+          "portal",
+          "gates"
+        ],
+        "trick": "The apparent upper crossing drops into the key chamber that opens the real ascent",
+        "decision": "Accept the fall, unlock the spring ascent, then use the summit portal to finish inside the starting room",
+        "retryChange": "Recover through the low permanent stair if the key chamber was missed"
+      }
+    },
+    {
+      "id": 91,
+      "name": {
+        "ko": "왕관의 시련",
+        "en": "Crown Trial",
+        "ja": "試練の炉 1"
+      },
+      "changed": false,
+      "beforeTicks": 840,
+      "clearTicks": 840,
+      "jumps": 1,
+      "turns": 1,
+      "conditionalStartCount": 6,
+      "flags": [
+        "NO_CLOSE_CALL_ON_WITNESS"
+      ],
+      "tombSamples": 0,
+      "tombSolved": 0,
+      "definitionHash": "7201f487bd2caa93d6d7342635e8c24467da35e1ba040ea3655df94176fb81ae",
+      "signature": {
+        "route": "crown-three-flight-observation-loop",
+        "primaryMechanic": "combined-route",
+        "secondaryMechanics": [
+          "spring",
+          "laser",
+          "belt",
+          "keys"
+        ],
+        "trick": "Three launches end in a high return where an opposing current and a fresh beam window guard home",
+        "decision": "Separate launch timing, airborne reversal and the final observation bank before descending home",
+        "retryChange": "Brake on each permanent bank and treat the high return as a new timing decision"
+      }
+    },
+    {
+      "id": 92,
+      "name": {
+        "ko": "끝없는 지그재그",
+        "en": "Endless Zigzag",
+        "ja": "試練の炉 2"
+      },
+      "changed": false,
+      "beforeTicks": 359,
+      "clearTicks": 359,
+      "jumps": 8,
+      "turns": 5,
+      "conditionalStartCount": 1,
+      "flags": [
+        "CONDITIONAL_TIMING_REVIEW",
+        "BELOW_DURATION_TARGET"
+      ],
+      "tombSamples": 0,
+      "tombSolved": 0,
+      "definitionHash": "1e0402e0ce4db85998f04f634c354e688029ee9c3fc4d46bb026383a17ef1f3c",
+      "signature": {
+        "route": "belt-zigzag-high-return",
+        "primaryMechanic": "belt",
+        "secondaryMechanics": [
+          "laser",
+          "keys"
+        ],
+        "trick": "The outward climb accelerates then resists; the summit reverses the high home current",
+        "decision": "Brake on the last terrace, cross its beam and turn onto the upper return",
+        "retryChange": "Use the permanent terrace corners before each jump and read the upper arrows after the pickup"
+      }
+    },
+    {
+      "id": 93,
+      "name": {
+        "ko": "용광로 다이브",
+        "en": "Furnace Dive",
+        "ja": "試練の炉 3"
+      },
+      "changed": false,
+      "beforeTicks": 353,
+      "clearTicks": 353,
+      "jumps": 6,
+      "turns": 8,
+      "conditionalStartCount": 1,
+      "flags": [
+        "CONDITIONAL_TIMING_REVIEW",
+        "BELOW_DURATION_TARGET"
+      ],
+      "tombSamples": 0,
+      "tombSolved": 0,
+      "definitionHash": "f57bf5894a7c06c19687ebbc34a31f9cf103aaf1f95747abf516fd4d4babb52f",
+      "signature": {
+        "route": "summit-current-dive-under-beam",
+        "primaryMechanic": "spring",
+        "secondaryMechanics": [
+          "belt",
+          "laser",
+          "keys"
+        ],
+        "trick": "The lower divider is harmless on the high ascent but blocks the final ground return",
+        "decision": "Link two flights, brake against the summit current and read the beam before the low return",
+        "retryChange": "Use the high bank to choose when to descend rather than dropping into an active divider"
+      }
+    },
+    {
+      "id": 94,
+      "name": {
+        "ko": "봉인된 벽",
+        "en": "Sealed Wall",
+        "ja": "試練の炉 4"
+      },
+      "changed": false,
+      "beforeTicks": 203,
+      "clearTicks": 203,
+      "jumps": 5,
+      "turns": 1,
+      "conditionalStartCount": 1,
+      "flags": [
+        "CONDITIONAL_TIMING_REVIEW",
+        "NO_CLOSE_CALL_ON_WITNESS",
+        "BELOW_DURATION_TARGET"
+      ],
+      "tombSamples": 0,
+      "tombSolved": 0,
+      "definitionHash": "ba99adbe9afa59c4738931542023153ad0785957ed0525898f43ced9521b7a63",
+      "signature": {
+        "route": "sealed-wall-key-and-launch-loop",
+        "primaryMechanic": "portal",
+        "secondaryMechanics": [
+          "keys",
+          "gate",
+          "spring",
+          "laser"
+        ],
+        "trick": "The first stair unlocks a portal; the other room returns to a high starting-room exit",
+        "decision": "Collect the stair objective before entering the portal, then time the far flight separately",
+        "retryChange": "Stop on the far arrival bank before contacting its spring"
+      }
+    },
+    {
+      "id": 95,
+      "name": {
+        "ko": "두 세계의 시험",
+        "en": "Two-World Trial",
+        "ja": "試練の炉 5"
+      },
+      "changed": false,
+      "beforeTicks": 222,
+      "clearTicks": 222,
+      "jumps": 5,
+      "turns": 1,
+      "conditionalStartCount": 4,
+      "flags": [
+        "NO_CLOSE_CALL_ON_WITNESS",
+        "BELOW_DURATION_TARGET"
+      ],
+      "tombSamples": 0,
+      "tombSolved": 0,
+      "definitionHash": "ad0e37ab26f6bcf1763861805865a6d54a5281e41dffac3a2a75f51174f94d41",
+      "signature": {
+        "route": "ceiling-portal-normal-return-stair",
+        "primaryMechanic": "gravity",
+        "secondaryMechanics": [
+          "portal",
+          "keys",
+          "laser"
+        ],
+        "trick": "The portal ends the ceiling rule; the new room asks for a normal uphill return",
+        "decision": "Retrieve the inverted key, reset the idea of floor at arrival, then read the high divider",
+        "retryChange": "Wait on the far permanent stair before jumping back toward the upper exit"
+      }
+    },
+    {
+      "id": 96,
+      "name": {
+        "ko": "처음으로 돌아가",
+        "en": "Back to the Start",
+        "ja": "トリックスターの王冠 1"
+      },
+      "changed": false,
+      "beforeTicks": 380,
+      "clearTicks": 380,
+      "jumps": 4,
+      "turns": 1,
+      "conditionalStartCount": 1,
+      "flags": [
+        "CONDITIONAL_TIMING_REVIEW"
+      ],
+      "tombSamples": 0,
+      "tombSolved": 0,
+      "definitionHash": "d710319c3b0add163678ffbab0dcf2414bf40585dbc11de370bc17864676ae6e",
+      "signature": {
+        "route": "summit-door-lower-express-return",
+        "primaryMechanic": "fleeing-exit",
+        "secondaryMechanics": [
+          "belt",
+          "laser",
+          "crumble",
+          "keys"
+        ],
+        "trick": "The door returns to the start while the low arrows become the express route home",
+        "decision": "Climb through the high beam, then choose the lower return instead of repeating the climb",
+        "retryChange": "Turn after the door flees and land below the beam on the changed current"
+      }
+    },
+    {
+      "id": 97,
+      "name": {
+        "ko": "왕관을 향한 비상",
+        "en": "Flight to the Crown",
+        "ja": "トリックスターの王冠 2"
+      },
+      "changed": false,
+      "beforeTicks": 329,
+      "clearTicks": 329,
+      "jumps": 1,
+      "turns": 1,
+      "conditionalStartCount": 6,
+      "flags": [
+        "BELOW_DURATION_TARGET"
+      ],
+      "tombSamples": 1,
+      "tombSolved": 1,
+      "definitionHash": "dab98d6cdb462f0e4e65b212b09b30c44e18ff5187a46b0f8d8b041e8e93754d",
+      "signature": {
+        "route": "spring-ceiling-return-jump",
+        "primaryMechanic": "spring",
+        "secondaryMechanics": [
+          "gravity",
+          "laser",
+          "keys",
+          "hidden-spike"
+        ],
+        "trick": "The ceiling objective wakes downward teeth between the beam and the western exit",
+        "decision": "Keep the automatic launches separate from an intentional inverted return jump",
+        "retryChange": "Use the two ceiling cells after the beam to prepare the reversed jump, rather than simply walking home"
+      }
+    },
+    {
+      "id": 98,
+      "name": {
+        "ko": "최후의 고리",
+        "en": "The Final Loop",
+        "ja": "トリックスターの王冠 3"
+      },
+      "changed": false,
+      "beforeTicks": 320,
+      "clearTicks": 320,
+      "jumps": 1,
+      "turns": 1,
+      "conditionalStartCount": 10,
+      "flags": [
+        "NO_CLOSE_CALL_ON_WITNESS",
+        "BELOW_DURATION_TARGET"
+      ],
+      "tombSamples": 0,
+      "tombSolved": 0,
+      "definitionHash": "f55ea05df831f0ff57da1b6de4364d4ab836d20f6c615ffba688f3dc8e1f6802",
+      "signature": {
+        "route": "portal-return-seam-after-beam",
+        "primaryMechanic": "portal",
+        "secondaryMechanics": [
+          "laser",
+          "belt",
+          "keys",
+          "triggered-crumble"
+        ],
+        "trick": "The lower key opens the return-portal seam after the tall beam; a permanent two-cell bank survives",
+        "decision": "Cross the beam, settle on the surviving bank, and jump the portal approach instead of holding left",
+        "retryChange": "The return portal is still usable; choose a jump from the bank instead of following the missing floor"
+      }
+    },
+    {
+      "id": 99,
+      "name": {
+        "ko": "공간을 접어",
+        "en": "Folded Space",
+        "ja": "トリックスターの王冠 4"
+      },
+      "changed": false,
+      "beforeTicks": 329,
+      "clearTicks": 329,
+      "jumps": 5,
+      "turns": 1,
+      "conditionalStartCount": 5,
+      "flags": [
+        "NO_CLOSE_CALL_ON_WITNESS",
+        "BELOW_DURATION_TARGET"
+      ],
+      "tombSamples": 0,
+      "tombSolved": 0,
+      "definitionHash": "fe290d74bae7b95bfab8edc7222d9ee245c1bd67949630b2a5a7955d3ce3f0b8",
+      "signature": {
+        "route": "three-key-folded-roof-return",
+        "primaryMechanic": "portal",
+        "secondaryMechanics": [
+          "keys",
+          "gates",
+          "crumble"
+        ],
+        "trick": "Two locked room transfers reach the starting roof; its last key opens a drop back home",
+        "decision": "Resolve each room key before transferring, then descend after the roof objective",
+        "retryChange": "The lower starting floor remains a complete return route after the roof changes"
+      }
+    },
+    {
+      "id": 100,
+      "name": {
+        "ko": "백 번째 장난",
+        "en": "The Hundredth Trick",
+        "ja": "トリックスターの王冠 5"
+      },
+      "changed": false,
+      "beforeTicks": 282,
+      "clearTicks": 282,
+      "jumps": 5,
+      "turns": 5,
+      "conditionalStartCount": 5,
+      "flags": [
+        "BELOW_DURATION_TARGET"
+      ],
+      "tombSamples": 0,
+      "tombSolved": 0,
+      "definitionHash": "d7f74b34cdb1687ac7817115c393e2c3975ceeb5fc15082f6160e1f4b3baabe4",
+      "signature": {
+        "route": "hundredth-trick-three-key-fleeing-loop",
+        "primaryMechanic": "combined-route",
+        "secondaryMechanics": [
+          "spring",
+          "portal",
+          "laser",
+          "fleeing-exit",
+          "crumble",
+          "keys"
+        ],
+        "trick": "The apparent final door flees home; the last portal reaches a reacting high finish bridge",
+        "decision": "Read two launch clocks, follow the moved goal and choose a permanent final landing",
+        "retryChange": "Pause on room banks and aim beyond the final cracked middle rather than rushing the last portal"
+      }
+    },
+    {
+      "id": 101,
+      "name": {
+        "ko": "되돌아갈 용기 +",
+        "en": "Courage to Return +",
+        "ja": "遠い帰り道 1 +"
+      },
+      "changed": false,
+      "beforeTicks": 334,
+      "clearTicks": 334,
+      "jumps": 6,
+      "turns": 6,
+      "conditionalStartCount": 3,
+      "flags": [
+        "CONDITIONAL_TIMING_REVIEW",
+        "NO_CLOSE_CALL_ON_WITNESS",
+        "BELOW_DURATION_TARGET"
+      ],
+      "tombSamples": 0,
+      "tombSolved": 0,
+      "definitionHash": "a27385c0a14c605fe3b44adc5429f420bd2a70dfdfeddfab245785bc3a5e0b69",
+      "signature": {
+        "route": "side-first-three-key-hub-loop",
+        "primaryMechanic": "keys",
+        "secondaryMechanics": [
+          "gate",
+          "portal",
+          "crumble"
+        ],
+        "trick": "A key behind the start opens the far half; the summit portal returns beneath the whole climb",
+        "decision": "Visit the side balcony first, climb through the middle key and take the permanent summit portal bank",
+        "retryChange": "The divider explains a missed side objective before the long climb"
+      }
+    },
+    {
+      "id": 102,
+      "name": {
+        "ko": "발코니의 약속 +",
+        "en": "Balcony Promise +",
+        "ja": "遠い帰り道 2 +"
+      },
+      "changed": false,
+      "beforeTicks": 396,
+      "clearTicks": 396,
+      "jumps": 7,
+      "turns": 3,
+      "conditionalStartCount": 2,
+      "flags": [
+        "CONDITIONAL_TIMING_REVIEW",
+        "NO_CLOSE_CALL_ON_WITNESS"
+      ],
+      "tombSamples": 0,
+      "tombSolved": 0,
+      "definitionHash": "70c8d5f2d1c031a62bbc3b96a7ee3e2758bbe098786e8524bf17c740070299e8",
+      "signature": {
+        "route": "revealed-homeway-final-uphill-balcony",
+        "primaryMechanic": "keys",
+        "secondaryMechanics": [
+          "hidden-block",
+          "crumble",
+          "laser"
+        ],
+        "trick": "The first pickup unfolds a high return but the final goal is one more climb above it",
+        "decision": "Leave the reacting pickup floor, climb the far stairs and time the return before the last uphill jump",
+        "retryChange": "Use the permanent bridge banks to observe instead of stopping on the pickup floor"
+      }
+    },
+    {
+      "id": 103,
+      "name": {
+        "ko": "말굽의 비밀 +",
+        "en": "Horseshoe Secret +",
+        "ja": "遠い帰り道 3 +"
+      },
+      "changed": false,
+      "beforeTicks": 518,
+      "clearTicks": 518,
+      "jumps": 18,
+      "turns": 4,
+      "conditionalStartCount": 1,
+      "flags": [
+        "CONDITIONAL_TIMING_REVIEW",
+        "NO_CLOSE_CALL_ON_WITNESS"
+      ],
+      "tombSamples": 0,
+      "tombSolved": 0,
+      "definitionHash": "f39533f765fb84d28e1f197bf4bbcb4be242cb2ef81f2eeea1f1d3c29e122cb2",
+      "signature": {
+        "route": "horseshoe-low-key-central-finish",
+        "primaryMechanic": "fleeing-exit",
+        "secondaryMechanics": [
+          "keys",
+          "belt"
+        ],
+        "trick": "The far door moves into the middle while the last objective waits below the start",
+        "decision": "Descend through two pickups, recover the low western key and climb only to the moved middle goal",
+        "retryChange": "Use the lower corridor; repeating the high horseshoe is unnecessary"
+      }
+    },
+    {
+      "id": 104,
+      "name": {
+        "ko": "세 봉우리의 열쇠 +",
+        "en": "Three Summit Keys +",
+        "ja": "遠い帰り道 4 +"
+      },
+      "changed": false,
+      "beforeTicks": 519,
+      "clearTicks": 519,
+      "jumps": 8,
+      "turns": 3,
+      "conditionalStartCount": 1,
+      "flags": [
+        "CONDITIONAL_TIMING_REVIEW",
+        "NO_CLOSE_CALL_ON_WITNESS"
+      ],
+      "tombSamples": 0,
+      "tombSolved": 0,
+      "definitionHash": "4f852e5faf8bdf29f1fa71e10f949493814b98fbaab491cc1f17a7a87a5a8cba",
+      "signature": {
+        "route": "three-objective-open-order-launch-hub",
+        "primaryMechanic": "keys",
+        "secondaryMechanics": [
+          "spring",
+          "route-choice"
+        ],
+        "trick": "The high exit is nearby but the two low side peaks must both be resolved",
+        "decision": "Choose the side-objective order and return to the central launch with both branches complete",
+        "retryChange": "Use the full lower hub to recover an early high launch or missed side objective"
+      }
+    },
+    {
+      "id": 105,
+      "name": {
+        "ko": "긴 귀갓길 +",
+        "en": "Long Way Home +",
+        "ja": "遠い帰り道 5 +"
+      },
+      "changed": false,
+      "beforeTicks": 388,
+      "clearTicks": 388,
+      "jumps": 7,
+      "turns": 1,
+      "conditionalStartCount": 1,
+      "flags": [
+        "CONDITIONAL_TIMING_REVIEW"
+      ],
+      "tombSamples": 0,
+      "tombSolved": 0,
+      "definitionHash": "976b3dd840e6681ff0ae7f70aff3166564b619a5489f754ed937c96690676b80",
+      "signature": {
+        "route": "two-clock-high-and-low-return-choice",
+        "primaryMechanic": "belt",
+        "secondaryMechanics": [
+          "laser",
+          "keys"
+        ],
+        "trick": "The lower current opposes each new journey while high and low crossings use different clocks",
+        "decision": "Choose raised jumps or the lower timed corridor on each leg after reading the changed arrows",
+        "retryChange": "Observe from a permanent high island rather than wrestling the current beside an active beam"
+      }
+    },
+    {
+      "id": 106,
+      "name": {
+        "ko": "멈추면 무너져 +",
+        "en": "Keep Moving +",
+        "ja": "崩れる足跡 1 +"
+      },
+      "changed": false,
+      "beforeTicks": 379,
+      "clearTicks": 379,
+      "jumps": 12,
+      "turns": 5,
+      "conditionalStartCount": 1,
+      "flags": [
+        "CONDITIONAL_TIMING_REVIEW",
+        "NO_CLOSE_CALL_ON_WITNESS"
+      ],
+      "tombSamples": 0,
+      "tombSolved": 0,
+      "definitionHash": "a1d2c38e4904a29f745f1a5f7ad261ccfbb67b76b988f1204746a3dc060c3680",
+      "signature": {
+        "route": "side-key-crumbling-middle-crossing",
+        "primaryMechanic": "crumble",
+        "secondaryMechanics": [
+          "keys",
+          "return-balcony"
+        ],
+        "trick": "The start-side key requires a short turn back before crossing the long reacting middle",
+        "decision": "Step clear of the low ceiling, retrieve the side key and keep moving toward the far permanent bank",
+        "retryChange": "Wait on the permanent banks and preserve speed across the temporary middle"
+      }
+    },
+    {
+      "id": 107,
+      "name": {
+        "ko": "무너지는 봉우리 +",
+        "en": "Crumbling Summits +",
+        "ja": "崩れる足跡 2 +"
+      },
+      "changed": false,
+      "beforeTicks": 232,
+      "clearTicks": 232,
+      "jumps": 5,
+      "turns": 1,
+      "conditionalStartCount": 1,
+      "flags": [
+        "CONDITIONAL_TIMING_REVIEW",
+        "NO_CLOSE_CALL_ON_WITNESS",
+        "BELOW_DURATION_TARGET"
+      ],
+      "tombSamples": 0,
+      "tombSolved": 0,
+      "definitionHash": "42a6b79f94fd25c375a51f92a49a808e5043b6ff87c11957106237659b80236c",
+      "signature": {
+        "route": "crumbling-corners-portal-home",
+        "primaryMechanic": "crumble",
+        "secondaryMechanics": [
+          "keys",
+          "portal"
+        ],
+        "trick": "Each summit loses its middle while its permanent corners still support the next decision",
+        "decision": "Collect from the middle, move to a permanent corner and take the far portal home",
+        "retryChange": "Landing and departure pairs remain permanent after each summit reaction"
+      }
+    },
+    {
+      "id": 108,
+      "name": {
+        "ko": "다음 발을 먼저 +",
+        "en": "The Next Step +",
+        "ja": "崩れる足跡 3 +"
+      },
+      "changed": false,
+      "beforeTicks": 386,
+      "clearTicks": 386,
+      "jumps": 9,
+      "turns": 1,
+      "conditionalStartCount": 15,
+      "flags": [
+        "NO_CLOSE_CALL_ON_WITNESS"
+      ],
+      "tombSamples": 0,
+      "tombSolved": 0,
+      "definitionHash": "dcd1fe19b0f538a411122394e872b83afe6c3d5cd11d37789225473640311f68",
+      "signature": {
+        "route": "vanishing-middle-fleeing-roundtrip",
+        "primaryMechanic": "blinking-floor",
+        "secondaryMechanics": [
+          "crumble",
+          "fleeing-exit",
+          "keys",
+          "spring"
+        ],
+        "trick": "The goal returns across islands whose middle tiles do not all survive or share the same timing",
+        "decision": "Use the permanent island corners twice, then re-read the blinking middle on the return",
+        "retryChange": "A lower spring can recover a missed gap toward the near island"
+      }
+    },
+    {
+      "id": 109,
+      "name": {
+        "ko": "잠깐의 안식 +",
+        "en": "Brief Refuge +",
+        "ja": "崩れる足跡 4 +"
+      },
+      "changed": false,
+      "beforeTicks": 231,
+      "clearTicks": 231,
+      "jumps": 4,
+      "turns": 7,
+      "conditionalStartCount": 3,
+      "flags": [
+        "CONDITIONAL_TIMING_REVIEW",
+        "BELOW_DURATION_TARGET"
+      ],
+      "tombSamples": 0,
+      "tombSolved": 0,
+      "definitionHash": "ebe536b4488fbe85ecb9b022ee9ef9955c23e1374db315d33b9172025a36267a",
+      "signature": {
+        "route": "middle-refuge-wakes-second-clock",
+        "primaryMechanic": "blinking-floor",
+        "secondaryMechanics": [
+          "laser",
+          "keys"
+        ],
+        "trick": "The first objective wakes a distant clock; the middle refuge separates two disappearing spans",
+        "decision": "Collect the key behind the start, cross to the permanent middle and align the final floor window with the distant beam",
+        "retryChange": "Wait in the middle refuge rather than carrying the first crossing straight into the distant beam"
+      }
+    },
+    {
+      "id": 110,
+      "name": {
+        "ko": "발자국을 지워 +",
+        "en": "Erase Your Steps +",
+        "ja": "崩れる足跡 5 +"
+      },
+      "changed": false,
+      "beforeTicks": 351,
+      "clearTicks": 351,
+      "jumps": 7,
+      "turns": 3,
+      "conditionalStartCount": 1,
+      "flags": [
+        "CONDITIONAL_TIMING_REVIEW",
+        "NO_CLOSE_CALL_ON_WITNESS",
+        "BELOW_DURATION_TARGET"
+      ],
+      "tombSamples": 0,
+      "tombSolved": 0,
+      "definitionHash": "b2f0401c23dc05d8bf24e15a0dadc5a328256735886a1a66f5a6bba503c6be83",
+      "signature": {
+        "route": "erased-footsteps-inverted-portal-home",
+        "primaryMechanic": "combined-route",
+        "secondaryMechanics": [
+          "keys",
+          "crumble",
+          "portal",
+          "input-invert",
+          "laser",
+          "belt"
+        ],
+        "trick": "The floor behind vanishes while the portal returns to a reversed high route and its last beam",
+        "decision": "Leave the reacting pickup, collect the far key and change physical steering before the timed home jump",
+        "retryChange": "The lower catch spring recovers a missed pickup; the high permanent bank is the last observation point"
+      }
+    },
+    {
+      "id": 111,
+      "name": {
+        "ko": "흐름에 올라 II",
+        "en": "Ride the Flow II",
+        "ja": "逆流 1 II"
+      },
+      "changed": false,
+      "beforeTicks": 384,
+      "clearTicks": 384,
+      "jumps": 9,
+      "turns": 5,
+      "conditionalStartCount": 1,
+      "flags": [
+        "CONDITIONAL_TIMING_REVIEW",
+        "NO_CLOSE_CALL_ON_WITNESS"
+      ],
+      "tombSamples": 0,
+      "tombSolved": 0,
+      "definitionHash": "e977249df0fa963111db94704216797a38fb05c31870f1db03a00cf2bfc9df4f",
+      "signature": {
+        "route": "encore-111-hostile-current-express-return",
+        "primaryMechanic": "keys",
+        "secondaryMechanics": [
+          "belt",
+          "crumble",
+          "route-revisit"
+        ],
+        "trick": "The hostile low current now ends at a high starting balcony",
+        "decision": "Collect from the new near stair and save a two-step climb for the return",
+        "retryChange": "Use raised permanent banks before climbing to the high home door"
+      }
+    },
+    {
+      "id": 112,
+      "name": {
+        "ko": "역류를 거슬러 II",
+        "en": "Against the Belt II",
+        "ja": "逆流 2 II"
+      },
+      "changed": false,
+      "beforeTicks": 516,
+      "clearTicks": 516,
+      "jumps": 10,
+      "turns": 8,
+      "conditionalStartCount": 1,
+      "flags": [
+        "CONDITIONAL_TIMING_REVIEW"
+      ],
+      "tombSamples": 0,
+      "tombSolved": 0,
+      "definitionHash": "cfe8b47c23dd828d8cb8d9a772696073e4dcad71a88d3f8ccf29bf450e04a42b",
+      "signature": {
+        "route": "encore-112-belt-zigzag-high-return",
+        "primaryMechanic": "belt",
+        "secondaryMechanics": [
+          "laser",
+          "keys",
+          "route-revisit"
+        ],
+        "trick": "The western return pickup turns the high current east toward a new final ascent",
+        "decision": "Finish the west branch before following the second arrow change back upward",
+        "retryChange": "Brake on the high bridge instead of mistaking the first reversal for the finish"
+      }
+    },
+    {
+      "id": 113,
+      "name": {
+        "ko": "물결 사이로 II",
+        "en": "Between Currents II",
+        "ja": "逆流 3 II"
+      },
+      "changed": false,
+      "beforeTicks": 530,
+      "clearTicks": 530,
+      "jumps": 9,
+      "turns": 5,
+      "conditionalStartCount": 2,
+      "flags": [
+        "CONDITIONAL_TIMING_REVIEW",
+        "NO_CLOSE_CALL_ON_WITNESS"
+      ],
+      "tombSamples": 0,
+      "tombSolved": 0,
+      "definitionHash": "ab746e6e12d82bfb8e8ce83e805bc21f9522cdffa4d0603d6c69867f8c51c321",
+      "signature": {
+        "route": "encore-113-chase-return-fork",
+        "primaryMechanic": "fleeing-exit",
+        "secondaryMechanics": [
+          "belt",
+          "keys",
+          "laser",
+          "triggered-crumble"
+        ],
+        "trick": "The far key wakes the lower return beam and splits the upper ridge; the west roof then restores the finishing current",
+        "decision": "Commit to the far objective, read the changed return routes from a safe bank, then climb west before riding the current to the final middle door",
+        "retryChange": "Brake before the lower beam or take the upper ledge; the roof key makes the final eastward approach easier"
+      }
+    },
+    {
+      "id": 114,
+      "name": {
+        "ko": "움직이는 능선 II",
+        "en": "Moving Ridge II",
+        "ja": "逆流 4 II"
+      },
+      "changed": false,
+      "beforeTicks": 395,
+      "clearTicks": 395,
+      "jumps": 11,
+      "turns": 5,
+      "conditionalStartCount": 1,
+      "flags": [
+        "CONDITIONAL_TIMING_REVIEW"
+      ],
+      "tombSamples": 0,
+      "tombSolved": 0,
+      "definitionHash": "3b4aa59b61e47b06e26f9f59240d5d3e48b17de1c72e0801e4e7296ad75f8f95",
+      "signature": {
+        "route": "encore-114-two-clock-high-and-low-return-choice",
+        "primaryMechanic": "belt",
+        "secondaryMechanics": [
+          "laser",
+          "keys",
+          "route-revisit"
+        ],
+        "trick": "The middle pickup opens the low alternative but the finish has moved above the start",
+        "decision": "Choose the changed low corridor or high bridge, then preserve the final west climb",
+        "retryChange": "The low beam switching off is a route option, not permission to ignore the final height"
+      }
+    },
+    {
+      "id": 115,
+      "name": {
+        "ko": "속도의 틈 II",
+        "en": "Speed Gap II",
+        "ja": "逆流 5 II"
+      },
+      "changed": true,
+      "beforeTicks": 390,
+      "clearTicks": 390,
+      "jumps": 1,
+      "turns": 7,
+      "conditionalStartCount": 23,
+      "flags": [
+        "NO_CLOSE_CALL_ON_WITNESS"
+      ],
+      "tombSamples": 0,
+      "tombSolved": 0,
+      "definitionHash": "37791fc421500a5871b11278abdf12b96a8f9500d58fdebaac677fff45e4fda4",
+      "signature": {
+        "route": "mirror-return-jump-before-control-border",
+        "primaryMechanic": "input-invert",
+        "secondaryMechanics": [
+          "belt",
+          "keys",
+          "triggered-crumble",
+          "route-revisit"
+        ],
+        "trick": "The far pickup breaks a three-cell seam just outside the mirror field before the learned walking return",
+        "decision": "Resolve the high entry, cross outward, then jump from the far stone bank and change physical steering only on entering the field",
+        "retryChange": "Separate the return jump from the control-border correction; permanent takeoff and landing pairs survive the reaction"
+      }
+    },
+    {
+      "id": 116,
+      "name": {
+        "ko": "초록불을 기다려 II",
+        "en": "Wait for Green II",
+        "ja": "レーザーのリズム 1 II"
+      },
+      "changed": false,
+      "beforeTicks": 560,
+      "clearTicks": 560,
+      "jumps": 6,
+      "turns": 4,
+      "conditionalStartCount": 1,
+      "flags": [
+        "CONDITIONAL_TIMING_REVIEW",
+        "NO_CLOSE_CALL_ON_WITNESS"
+      ],
+      "tombSamples": 0,
+      "tombSolved": 0,
+      "definitionHash": "e6f377d9f9a2e397dec36b6452986a59aa0a3f857b16263450c79ad3cdd01343",
+      "signature": {
+        "route": "encore-116-middle-refuge-wakes-second-clock",
+        "primaryMechanic": "blinking-floor",
+        "secondaryMechanics": [
+          "laser",
+          "keys",
+          "route-revisit"
+        ],
+        "trick": "The start pickup wakes a distant clock; the final door asks for both spans again",
+        "decision": "Visit the upper west branch and use the middle refuge on both journeys",
+        "retryChange": "Re-read the disappearing span after the door returns rather than carrying the outward timing home"
+      }
+    },
+    {
+      "id": 117,
+      "name": {
+        "ko": "빛의 폭포 II",
+        "en": "Lightfall II",
+        "ja": "レーザーのリズム 2 II"
+      },
+      "changed": false,
+      "beforeTicks": 556,
+      "clearTicks": 556,
+      "jumps": 0,
+      "turns": 6,
+      "conditionalStartCount": null,
+      "flags": [
+        "NO_CLOSE_CALL_ON_WITNESS"
+      ],
+      "tombSamples": 0,
+      "tombSolved": 0,
+      "definitionHash": "8c38a5174a01884ee14788dc3e00fd9aef7f183cb39bbc7f7866f147c3bda608",
+      "signature": {
+        "route": "encore-117-summit-current-dive-under-beam",
+        "primaryMechanic": "spring",
+        "secondaryMechanics": [
+          "belt",
+          "laser",
+          "keys",
+          "route-revisit"
+        ],
+        "trick": "The first spring must first serve the balcony behind it",
+        "decision": "Aim one launch west, recover the base and only then link the two eastward flights",
+        "retryChange": "The wide base permits another spring approach after the short western detour"
+      }
+    },
+    {
+      "id": 118,
+      "name": {
+        "ko": "한 박자 쉬고 II",
+        "en": "One Beat Later II",
+        "ja": "レーザーのリズム 3 II"
+      },
+      "changed": false,
+      "beforeTicks": 352,
+      "clearTicks": 352,
+      "jumps": 6,
+      "turns": 4,
+      "conditionalStartCount": 3,
+      "flags": [
+        "CONDITIONAL_TIMING_REVIEW",
+        "BELOW_DURATION_TARGET"
+      ],
+      "tombSamples": 0,
+      "tombSolved": 0,
+      "definitionHash": "64492c38e3e95406f4fcbbcba57fc7232cfda1a4566f7ac54fac1613837b48d5",
+      "signature": {
+        "route": "encore-118-timed-spring-viaduct",
+        "primaryMechanic": "spring",
+        "secondaryMechanics": [
+          "laser",
+          "keys",
+          "route-revisit"
+        ],
+        "trick": "The far low objective is below a final reverse stair and a second beam",
+        "decision": "Take the low far key before turning onto the new upper stairs",
+        "retryChange": "Observe each column from its own permanent approach"
+      }
+    },
+    {
+      "id": 119,
+      "name": {
+        "ko": "돌아오는 광선 II",
+        "en": "Returning Beam II",
+        "ja": "レーザーのリズム 4 II"
+      },
+      "changed": false,
+      "beforeTicks": 509,
+      "clearTicks": 509,
+      "jumps": 8,
+      "turns": 5,
+      "conditionalStartCount": 1,
+      "flags": [
+        "CONDITIONAL_TIMING_REVIEW"
+      ],
+      "tombSamples": 0,
+      "tombSolved": 0,
+      "definitionHash": "9c6a3ea69a141ac5d6bda06384a78345b3698182becc8c3eb17173908fb8dd3c",
+      "signature": {
+        "route": "encore-119-revealed-homeway-final-uphill-balcony",
+        "primaryMechanic": "keys",
+        "secondaryMechanics": [
+          "hidden-block",
+          "crumble",
+          "laser",
+          "route-revisit"
+        ],
+        "trick": "The old high exit is now an objective above the real low finish",
+        "decision": "Complete the high return before choosing a descent into the starting chamber",
+        "retryChange": "The lower goal cannot clear until the high western key is collected"
+      }
+    },
+    {
+      "id": 120,
+      "name": {
+        "ko": "빛나는 왕관 II",
+        "en": "Luminous Crown II",
+        "ja": "レーザーのリズム 5 II"
+      },
+      "changed": false,
+      "beforeTicks": 1039,
+      "clearTicks": 1039,
+      "jumps": 2,
+      "turns": 2,
+      "conditionalStartCount": 19,
+      "flags": [
+        "NO_CLOSE_CALL_ON_WITNESS"
+      ],
+      "tombSamples": 0,
+      "tombSolved": 0,
+      "definitionHash": "cf34fd87d2983c49f3bf7887ea6cd35bfa9abda55ea183f452bf02a886c4c249",
+      "signature": {
+        "route": "encore-120-crown-three-flight-observation-loop",
+        "primaryMechanic": "combined-route",
+        "secondaryMechanics": [
+          "spring",
+          "laser",
+          "belt",
+          "keys",
+          "route-revisit"
+        ],
+        "trick": "The high return ends in a third objective instead of the goal; the last door waits below the far side",
+        "decision": "Complete the crown, then use the first launch once more to reach the lower east finish",
+        "retryChange": "Read the last descent as a new route after all three keys"
+      }
+    },
+    {
+      "id": 121,
+      "name": {
+        "ko": "벽 너머의 약속 II",
+        "en": "Beyond the Wall II",
+        "ja": "ポータル交差点 1 II"
+      },
+      "changed": false,
+      "beforeTicks": 350,
+      "clearTicks": 350,
+      "jumps": 7,
+      "turns": 6,
+      "conditionalStartCount": 1,
+      "flags": [
+        "CONDITIONAL_TIMING_REVIEW",
+        "NO_CLOSE_CALL_ON_WITNESS",
+        "BELOW_DURATION_TARGET"
+      ],
+      "tombSamples": 0,
+      "tombSolved": 0,
+      "definitionHash": "b6306d9c2a3672057fedea73938912c79483705a9ffd6451d3f1a21d9ab059d8",
+      "signature": {
+        "route": "encore-121-sealed-wall-key-and-launch-loop",
+        "primaryMechanic": "portal",
+        "secondaryMechanics": [
+          "keys",
+          "gate",
+          "spring",
+          "laser",
+          "route-revisit"
+        ],
+        "trick": "The high home chamber contains the third key, not the finish",
+        "decision": "Return through the first portal after the high west objective and finish below the far summit",
+        "retryChange": "Prepare a fresh far-room crossing on the second visit"
+      }
+    },
+    {
+      "id": 122,
+      "name": {
+        "ko": "옥상의 문 II",
+        "en": "Rooftop Portal II",
+        "ja": "ポータル交差点 2 II"
+      },
+      "changed": false,
+      "beforeTicks": 473,
+      "clearTicks": 473,
+      "jumps": 9,
+      "turns": 7,
+      "conditionalStartCount": 1,
+      "flags": [
+        "CONDITIONAL_TIMING_REVIEW"
+      ],
+      "tombSamples": 0,
+      "tombSolved": 0,
+      "definitionHash": "76fd80a57005a338848fbaf513e1759747a4a0b4ac41ff2052f2ab0a2d712690",
+      "signature": {
+        "route": "encore-122-two-room-high-out-low-home",
+        "primaryMechanic": "portal",
+        "secondaryMechanics": [
+          "laser",
+          "belt",
+          "keys",
+          "route-revisit"
+        ],
+        "trick": "The far arrival is beyond an upper objective that lies against the current",
+        "decision": "Step west from arrival, then choose the inner drop toward the lower key loop",
+        "retryChange": "Treat the arrival direction and the lower return as separate decisions"
+      }
+    },
+    {
+      "id": 123,
+      "name": {
+        "ko": "아래로 가는 지름길 II",
+        "en": "Downward Shortcut II",
+        "ja": "ポータル交差点 3 II"
+      },
+      "changed": false,
+      "beforeTicks": 514,
+      "clearTicks": 514,
+      "jumps": 9,
+      "turns": 7,
+      "conditionalStartCount": 1,
+      "flags": [
+        "CONDITIONAL_TIMING_REVIEW",
+        "NO_CLOSE_CALL_ON_WITNESS"
+      ],
+      "tombSamples": 0,
+      "tombSolved": 0,
+      "definitionHash": "34e474eabb02086c0b14533614230fc5c37e6479b4639eab236a7cbd62b4921f",
+      "signature": {
+        "route": "encore-123-three-key-folded-roof-return",
+        "primaryMechanic": "portal",
+        "secondaryMechanics": [
+          "keys",
+          "gates",
+          "crumble",
+          "route-revisit"
+        ],
+        "trick": "The roof transfer completes the keys but the final door is above the previously visited far room",
+        "decision": "Return through the first transfer and climb the far room from the opposite side",
+        "retryChange": "Use the far stair as an observation bank on the second visit"
+      }
+    },
+    {
+      "id": 124,
+      "name": {
+        "ko": "두 방의 비밀 II",
+        "en": "Two-Room Secret II",
+        "ja": "ポータル交差点 4 II"
+      },
+      "changed": false,
+      "beforeTicks": 390,
+      "clearTicks": 390,
+      "jumps": 7,
+      "turns": 7,
+      "conditionalStartCount": 1,
+      "flags": [
+        "CONDITIONAL_TIMING_REVIEW"
+      ],
+      "tombSamples": 0,
+      "tombSolved": 0,
+      "definitionHash": "6b0f5149cbe99877282f6cf10b8bc4b11e2aa310e166442785e18cb2b9f1608f",
+      "signature": {
+        "route": "encore-124-hundredth-trick-three-key-fleeing-loop",
+        "primaryMechanic": "combined-route",
+        "secondaryMechanics": [
+          "spring",
+          "portal",
+          "laser",
+          "fleeing-exit",
+          "crumble",
+          "keys",
+          "route-revisit"
+        ],
+        "trick": "The final door returns to the far summit after the cracked home landing",
+        "decision": "Land for the west key, then reuse the last portal to finish on the summit",
+        "retryChange": "Use the permanent home corners for the return jump after the cracked middle disappears"
+      }
+    },
+    {
+      "id": 125,
+      "name": {
+        "ko": "공간의 왕관 II",
+        "en": "Spatial Crown II",
+        "ja": "ポータル交差点 5 II"
+      },
+      "changed": false,
+      "beforeTicks": 585,
+      "clearTicks": 585,
+      "jumps": 10,
+      "turns": 7,
+      "conditionalStartCount": 2,
+      "flags": [
+        "CONDITIONAL_TIMING_REVIEW",
+        "NO_CLOSE_CALL_ON_WITNESS"
+      ],
+      "tombSamples": 0,
+      "tombSolved": 0,
+      "definitionHash": "0d9797d5808c6d381106ab948d61ca60e4ca951d8e32562afc6f66e25930b230",
+      "signature": {
+        "route": "encore-125-inside-the-lie-basin-launch-loop",
+        "primaryMechanic": "ghost-floor",
+        "secondaryMechanics": [
+          "spring",
+          "keys",
+          "portal",
+          "gates",
+          "route-revisit"
+        ],
+        "trick": "The summit portal returns below the opened divider and the final key waits below the start",
+        "decision": "Complete the low west objective, then aim the launch toward the new real inner stair",
+        "retryChange": "The false upper span stays false; the smaller permanent stair is the return route"
+      }
+    },
+    {
+      "id": 126,
+      "name": {
+        "ko": "천장을 걷다 II",
+        "en": "Walk the Ceiling II",
+        "ja": "重力の庭 1 II"
+      },
+      "changed": false,
+      "beforeTicks": 454,
+      "clearTicks": 454,
+      "jumps": 7,
+      "turns": 7,
+      "conditionalStartCount": 7,
+      "flags": [],
+      "tombSamples": 2,
+      "tombSolved": 2,
+      "definitionHash": "64661e9285127f5349433d3d717b858d047b86fee490853b1b19fcea566af235",
+      "signature": {
+        "route": "encore-126-gravity-crown-key-divider",
+        "primaryMechanic": "gravity",
+        "secondaryMechanics": [
+          "keys",
+          "gates",
+          "spikes",
+          "route-revisit"
+        ],
+        "trick": "The visible descent hazard guards an eastern ground key before a second ceiling traverse",
+        "decision": "Collect the low east objective and deliberately re-enter the gravity field for home",
+        "retryChange": "Jump the visible ground spike before returning to the ceiling"
+      }
+    },
+    {
+      "id": 127,
+      "name": {
+        "ko": "거꾸로 된 금고 II",
+        "en": "Inverted Vault II",
+        "ja": "重力の庭 2 II"
+      },
+      "changed": false,
+      "beforeTicks": 380,
+      "clearTicks": 380,
+      "jumps": 5,
+      "turns": 4,
+      "conditionalStartCount": 4,
+      "flags": [
+        "NO_CLOSE_CALL_ON_WITNESS"
+      ],
+      "tombSamples": 0,
+      "tombSolved": 0,
+      "definitionHash": "1c60501ae32c855c7e68128b3a82bc3679d9a6759e2341879054ad5ad6a61591",
+      "signature": {
+        "route": "encore-127-ceiling-portal-normal-return-stair",
+        "primaryMechanic": "gravity",
+        "secondaryMechanics": [
+          "portal",
+          "keys",
+          "laser",
+          "route-revisit"
+        ],
+        "trick": "The normal-world roof is the last objective, and home is back beyond the ceiling portal",
+        "decision": "Finish the normal stairs before re-entering the portal and leaving gravity to the west",
+        "retryChange": "Treat the reverse portal arrival as another change of floor"
+      }
+    },
+    {
+      "id": 128,
+      "name": {
+        "ko": "잎사귀 아래 II",
+        "en": "Under the Canopy II",
+        "ja": "重力の庭 3 II"
+      },
+      "changed": false,
+      "beforeTicks": 709,
+      "clearTicks": 709,
+      "jumps": 1,
+      "turns": 7,
+      "conditionalStartCount": 15,
+      "flags": [
+        "NO_CLOSE_CALL_ON_WITNESS"
+      ],
+      "tombSamples": 0,
+      "tombSolved": 0,
+      "definitionHash": "cfd8f36b3f2257c9e1a1a6ae7c376e7647cca50667f6c34cf958118e57b8c413",
+      "signature": {
+        "route": "encore-128-spring-catches-inverted-crown",
+        "primaryMechanic": "spring",
+        "secondaryMechanics": [
+          "gravity",
+          "laser",
+          "keys",
+          "route-revisit"
+        ],
+        "trick": "Both sides of the timed ceiling are objectives above a ground-level home door",
+        "decision": "Cross the ceiling twice, then descend through the open west boundary",
+        "retryChange": "Leave the field only after resolving both roof objectives"
+      }
+    },
+    {
+      "id": 129,
+      "name": {
+        "ko": "뒤집힌 복도 II",
+        "en": "Inverted Corridor II",
+        "ja": "重力の庭 4 II"
+      },
+      "changed": false,
+      "beforeTicks": 391,
+      "clearTicks": 391,
+      "jumps": 9,
+      "turns": 5,
+      "conditionalStartCount": 4,
+      "flags": [
+        "NO_CLOSE_CALL_ON_WITNESS"
+      ],
+      "tombSamples": 0,
+      "tombSolved": 0,
+      "definitionHash": "3d37752ecd0813d604133779133f701f13a80aec696d9e7ff3ee3066136b8d3d",
+      "signature": {
+        "route": "encore-129-gravity-crown-key-divider",
+        "primaryMechanic": "gravity",
+        "secondaryMechanics": [
+          "keys",
+          "gates",
+          "spikes",
+          "route-revisit"
+        ],
+        "trick": "A normal landing bay separates two ceiling rules and opens the second vault",
+        "decision": "Resolve the first ceiling and middle landing before crossing the second field, then return west",
+        "retryChange": "Use the middle bay to settle before adopting the next ceiling height"
+      }
+    },
+    {
+      "id": 130,
+      "name": {
+        "ko": "중력의 왕관 II",
+        "en": "Gravity Crown II",
+        "ja": "重力の庭 5 II"
+      },
+      "changed": false,
+      "beforeTicks": 224,
+      "clearTicks": 224,
+      "jumps": 6,
+      "turns": 2,
+      "conditionalStartCount": 4,
+      "flags": [
+        "NO_CLOSE_CALL_ON_WITNESS",
+        "BELOW_DURATION_TARGET"
+      ],
+      "tombSamples": 0,
+      "tombSolved": 0,
+      "definitionHash": "ade0df87b48debe7b9e20d8c0ac265336e1985000f293c9f2375301c2ba11efe",
+      "signature": {
+        "route": "encore-130-ceiling-portal-normal-return-stair",
+        "primaryMechanic": "gravity",
+        "secondaryMechanics": [
+          "portal",
+          "keys",
+          "laser",
+          "route-revisit"
+        ],
+        "trick": "The portal changes from inverted gravity to reversed steering in an upright room",
+        "decision": "Reset both the floor and physical direction, then finish the far stair and roof objectives",
+        "retryChange": "Use the arrival floor to discover which control frame changed"
+      }
+    },
+    {
+      "id": 131,
+      "name": {
+        "ko": "반대로 내려가기 II",
+        "en": "Reverse Descent II",
+        "ja": "鏡の工場 1 II"
+      },
+      "changed": false,
+      "beforeTicks": 359,
+      "clearTicks": 359,
+      "jumps": 12,
+      "turns": 5,
+      "conditionalStartCount": 2,
+      "flags": [
+        "CONDITIONAL_TIMING_REVIEW",
+        "BELOW_DURATION_TARGET"
+      ],
+      "tombSamples": 2,
+      "tombSolved": 2,
+      "definitionHash": "c7486b786459020f24a62d7537bf852e0b9249d9c1198beff81f8ef227607f60",
+      "signature": {
+        "route": "encore-131-mirror-current-out-and-back",
+        "primaryMechanic": "input-invert",
+        "secondaryMechanics": [
+          "belt",
+          "keys",
+          "route-revisit"
+        ],
+        "trick": "The outer-bank spike precedes a return climb that crosses the control border in the air",
+        "decision": "Set up the visible jump outside the field, then climb the west roof after the roundtrip",
+        "retryChange": "Brake on the normal bank before the spike and on the stair before changing steering"
+      }
+    },
+    {
+      "id": 132,
+      "name": {
+        "ko": "거울 징검다리 II",
+        "en": "Mirror Stones II",
+        "ja": "鏡の工場 2 II"
+      },
+      "changed": false,
+      "beforeTicks": 468,
+      "clearTicks": 468,
+      "jumps": 13,
+      "turns": 7,
+      "conditionalStartCount": 2,
+      "flags": [
+        "CONDITIONAL_TIMING_REVIEW",
+        "NO_CLOSE_CALL_ON_WITNESS"
+      ],
+      "tombSamples": 0,
+      "tombSolved": 0,
+      "definitionHash": "c1a3a30f493cef3bc8881a54864821fe482ff1d86a5736a4a7e244929ec95689",
+      "signature": {
+        "route": "encore-132-mirror-gap-border-landings",
+        "primaryMechanic": "input-invert",
+        "secondaryMechanics": [
+          "gaps",
+          "keys",
+          "recovery-floor",
+          "route-revisit"
+        ],
+        "trick": "The near upper key changes the first gap and the central reversed island now has a full-height beam",
+        "decision": "Retrieve the short west branch and observe from each side of the central beam",
+        "retryChange": "Use the wide permanent central bank before changing both timing and steering"
+      }
+    },
+    {
+      "id": 133,
+      "name": {
+        "ko": "뒤집힌 귀갓길 II",
+        "en": "Backwards Home II",
+        "ja": "鏡の工場 3 II"
+      },
+      "changed": false,
+      "beforeTicks": 489,
+      "clearTicks": 489,
+      "jumps": 7,
+      "turns": 7,
+      "conditionalStartCount": 1,
+      "flags": [
+        "CONDITIONAL_TIMING_REVIEW",
+        "NO_CLOSE_CALL_ON_WITNESS"
+      ],
+      "tombSamples": 0,
+      "tombSolved": 0,
+      "definitionHash": "ed5829dbcd9b20b4ac775f29275ed94a8651f963aaf793553631ffbb3475a3aa",
+      "signature": {
+        "route": "encore-133-inverted-unfolded-home-balcony",
+        "primaryMechanic": "input-invert",
+        "secondaryMechanics": [
+          "keys",
+          "hidden-block",
+          "route-revisit"
+        ],
+        "trick": "The upper west return is an objective above the real lower finish",
+        "decision": "Read the far roof beam before returning through the reversed bridge, then descend home",
+        "retryChange": "The lower finish needs the high west key as well as the far roof pickup"
+      }
+    },
+    {
+      "id": 134,
+      "name": {
+        "ko": "반대편 발판 II",
+        "en": "Opposite Ledge II",
+        "ja": "鏡の工場 4 II"
+      },
+      "changed": false,
+      "beforeTicks": 273,
+      "clearTicks": 273,
+      "jumps": 3,
+      "turns": 5,
+      "conditionalStartCount": 4,
+      "flags": [
+        "BELOW_DURATION_TARGET"
+      ],
+      "tombSamples": 0,
+      "tombSolved": 0,
+      "definitionHash": "be0983adf4380a188afd3849c48871cd2ca457f166660d0cc71108f9c6d71acb",
+      "signature": {
+        "route": "encore-134-portal-mirror-room-roundtrip",
+        "primaryMechanic": "input-invert",
+        "secondaryMechanics": [
+          "portal",
+          "keys",
+          "route-revisit"
+        ],
+        "trick": "The reversed arrival room asks for an uphill key beyond a timed divider",
+        "decision": "Resolve the entry objective, then aim a reversed jump onto the far stair",
+        "retryChange": "Stop on the broad arrival bank before preparing the stair flight"
+      }
+    },
+    {
+      "id": 135,
+      "name": {
+        "ko": "엇갈린 낙하 II",
+        "en": "Crossed Fall II",
+        "ja": "鏡の工場 5 II"
+      },
+      "changed": false,
+      "beforeTicks": 500,
+      "clearTicks": 500,
+      "jumps": 12,
+      "turns": 9,
+      "conditionalStartCount": 1,
+      "flags": [
+        "CONDITIONAL_TIMING_REVIEW"
+      ],
+      "tombSamples": 3,
+      "tombSolved": 3,
+      "definitionHash": "d0e12213eb2aa926ee3223be0764a956117acc38df97280420d70783c4d8d1ce",
+      "signature": {
+        "route": "encore-135-crossed-fall-then-mirror-home",
+        "primaryMechanic": "input-invert",
+        "secondaryMechanics": [
+          "keys",
+          "spikes",
+          "route-revisit"
+        ],
+        "trick": "The low return key is below a final climb across the western control boundary",
+        "decision": "Finish the fall and spike return before using the new west stair",
+        "retryChange": "The low west floor gives room to reset steering before the last ascent"
+      }
+    },
+    {
+      "id": 136,
+      "name": {
+        "ko": "되돌아갈 용기 II",
+        "en": "Courage to Return II",
+        "ja": "遠い帰り道 1 II"
+      },
+      "changed": false,
+      "beforeTicks": 509,
+      "clearTicks": 509,
+      "jumps": 26,
+      "turns": 2,
+      "conditionalStartCount": 4,
+      "flags": [
+        "NO_CLOSE_CALL_ON_WITNESS"
+      ],
+      "tombSamples": 0,
+      "tombSolved": 0,
+      "definitionHash": "77e17197d629a95b1dd074d50f4064d80dcbbff0d03b40d8852f8b0a5c0d3dae",
+      "signature": {
+        "route": "encore-136-reactive-key-hub-return",
+        "primaryMechanic": "keys",
+        "secondaryMechanics": [
+          "triggered-crumble",
+          "hidden-block",
+          "gates",
+          "route-revisit"
+        ],
+        "trick": "The revealed middle roof holds a third key before the west finish stair",
+        "decision": "Resolve the left lock, far reaction and central roof before the final west climb",
+        "retryChange": "Use the permanent corners of the reacting far stair"
+      }
+    },
+    {
+      "id": 137,
+      "name": {
+        "ko": "발코니의 약속 II",
+        "en": "Balcony Promise II",
+        "ja": "遠い帰り道 2 II"
+      },
+      "changed": false,
+      "beforeTicks": 610,
+      "clearTicks": 610,
+      "jumps": 13,
+      "turns": 5,
+      "conditionalStartCount": 1,
+      "flags": [
+        "CONDITIONAL_TIMING_REVIEW",
+        "NO_CLOSE_CALL_ON_WITNESS"
+      ],
+      "tombSamples": 0,
+      "tombSolved": 0,
+      "definitionHash": "6b476412d67970cf9cf1bfc74186b96b561d2cf631ef51abe317b8b9575cc0a7",
+      "signature": {
+        "route": "encore-137-three-objective-open-order-launch-hub",
+        "primaryMechanic": "keys",
+        "secondaryMechanics": [
+          "spring",
+          "route-choice",
+          "route-revisit"
+        ],
+        "trick": "The left branch unlocks the ground route east and the high door flees below the far peak",
+        "decision": "Choose when to visit the central objective, but resolve the left dependency before the low east finish",
+        "retryChange": "The wide hub remains a recovery route after an early launch"
+      }
+    },
+    {
+      "id": 138,
+      "name": {
+        "ko": "말굽의 비밀 II",
+        "en": "Horseshoe Secret II",
+        "ja": "遠い帰り道 3 II"
+      },
+      "changed": false,
+      "beforeTicks": 577,
+      "clearTicks": 577,
+      "jumps": 13,
+      "turns": 5,
+      "conditionalStartCount": 1,
+      "flags": [
+        "CONDITIONAL_TIMING_REVIEW",
+        "NO_CLOSE_CALL_ON_WITNESS"
+      ],
+      "tombSamples": 0,
+      "tombSolved": 0,
+      "definitionHash": "0c4d948608aa02afb5a495ecfb5e3e99c6977712a6a7e23140fdc1d456cca2fb",
+      "signature": {
+        "route": "encore-138-missing-passage-opens-downward",
+        "primaryMechanic": "triggered-crumble",
+        "secondaryMechanics": [
+          "keys",
+          "hidden-route",
+          "route-revisit"
+        ],
+        "trick": "The lower key opens a second ceiling passage toward an upper west finish",
+        "decision": "Read two separate floor reactions and use the open western shaft for the final climb",
+        "retryChange": "Approach the low stair from the open right side of the new shaft"
+      }
+    },
+    {
+      "id": 139,
+      "name": {
+        "ko": "세 봉우리의 열쇠 II",
+        "en": "Three Summit Keys II",
+        "ja": "遠い帰り道 4 II"
+      },
+      "changed": false,
+      "beforeTicks": 344,
+      "clearTicks": 344,
+      "jumps": 6,
+      "turns": 8,
+      "conditionalStartCount": 3,
+      "flags": [
+        "CONDITIONAL_TIMING_REVIEW",
+        "BELOW_DURATION_TARGET"
+      ],
+      "tombSamples": 0,
+      "tombSolved": 0,
+      "definitionHash": "8ce2e2c88c20847b8cd9baf9033c3102de386fb76f3a1f846696ed04dcdc3a7e",
+      "signature": {
+        "route": "encore-139-side-first-three-key-hub-loop",
+        "primaryMechanic": "keys",
+        "secondaryMechanics": [
+          "gate",
+          "portal",
+          "crumble",
+          "route-revisit"
+        ],
+        "trick": "The summit shortcut returns below a separate transfer to the high home roof",
+        "decision": "Complete the three-key hub and distinguish the low return from the final high transfer",
+        "retryChange": "The smaller roof leaves the near branch takeoff clear below it"
+      }
+    },
+    {
+      "id": 140,
+      "name": {
+        "ko": "긴 귀갓길 II",
+        "en": "Long Way Home II",
+        "ja": "遠い帰り道 5 II"
+      },
+      "changed": false,
+      "beforeTicks": 641,
+      "clearTicks": 641,
+      "jumps": 17,
+      "turns": 4,
+      "conditionalStartCount": 1,
+      "flags": [
+        "CONDITIONAL_TIMING_REVIEW",
+        "NO_CLOSE_CALL_ON_WITNESS"
+      ],
+      "tombSamples": 0,
+      "tombSolved": 0,
+      "definitionHash": "894368908cf6ab6dd8711ee173fbd679733e6f6dbf0c1565e230857949ad7ad9",
+      "signature": {
+        "route": "encore-140-three-objective-open-order-launch-hub",
+        "primaryMechanic": "keys",
+        "secondaryMechanics": [
+          "spring",
+          "route-choice",
+          "route-revisit"
+        ],
+        "trick": "The central high key unlocks the western branch while the summit portal returns to the hub",
+        "decision": "Use the high launch to open the west dependency before completing both side branches",
+        "retryChange": "The low hub stays available for every unresolved objective"
+      }
+    },
+    {
+      "id": 141,
+      "name": {
+        "ko": "능선 위 추격 II",
+        "en": "Ridge Chase II",
+        "ja": "逃げる線路 1 II"
+      },
+      "changed": false,
+      "beforeTicks": 508,
+      "clearTicks": 508,
+      "jumps": 8,
+      "turns": 4,
+      "conditionalStartCount": 3,
+      "flags": [
+        "CONDITIONAL_TIMING_REVIEW"
+      ],
+      "tombSamples": 0,
+      "tombSolved": 0,
+      "definitionHash": "c3c11e38f94779fce38d6d268c832ee6894f09f393f9ed3a19eef9c6b6e6bc34",
+      "signature": {
+        "route": "encore-141-west-first-ridge-chase",
+        "primaryMechanic": "fleeing-exit",
+        "secondaryMechanics": [
+          "belt",
+          "keys",
+          "laser",
+          "route-revisit"
+        ],
+        "trick": "The first escape returns west through a visible beam; only then does the goal flee to the far lower bank",
+        "decision": "Stop chasing right when the door turns west, launch across the beam from the permanent middle ledge, then commit to the final eastward descent",
+        "retryChange": "Read the first destination before committing to the far bank; use the middle ledge to time both beam crossings"
+      }
+    },
+    {
+      "id": 142,
+      "name": {
+        "ko": "문을 따라 점프 II",
+        "en": "Follow That Door II",
+        "ja": "逃げる線路 2 II"
+      },
+      "changed": false,
+      "beforeTicks": 495,
+      "clearTicks": 495,
+      "jumps": 3,
+      "turns": 8,
+      "conditionalStartCount": 1,
+      "flags": [
+        "CONDITIONAL_TIMING_REVIEW"
+      ],
+      "tombSamples": 0,
+      "tombSolved": 0,
+      "definitionHash": "bf378d5ff159fa1ea07e09532f5a72acf4ea80d877ca8dec64db51f47f7dddac",
+      "signature": {
+        "route": "encore-142-summit-door-lower-express-return",
+        "primaryMechanic": "fleeing-exit",
+        "secondaryMechanics": [
+          "belt",
+          "laser",
+          "crumble",
+          "keys",
+          "route-revisit"
+        ],
+        "trick": "After returning home the goal makes one last escape onto a spring-accessed central roof",
+        "decision": "Collect the central key before the far chase, then use the new short launch for the last move",
+        "retryChange": "The central spring replaces another slow full climb"
+      }
+    },
+    {
+      "id": 143,
+      "name": {
+        "ko": "하늘로 도망 II",
+        "en": "Escape Skyward II",
+        "ja": "逃げる線路 3 II"
+      },
+      "changed": false,
+      "beforeTicks": 620,
+      "clearTicks": 620,
+      "jumps": 21,
+      "turns": 6,
+      "conditionalStartCount": 1,
+      "flags": [
+        "CONDITIONAL_TIMING_REVIEW"
+      ],
+      "tombSamples": 3,
+      "tombSolved": 3,
+      "definitionHash": "93300ab68f99a8dee064c2f4335d73643db6001ecdda84185571d4c559fdda23",
+      "signature": {
+        "route": "encore-143-horseshoe-low-key-central-finish",
+        "primaryMechanic": "fleeing-exit",
+        "secondaryMechanics": [
+          "keys",
+          "belt",
+          "route-revisit"
+        ],
+        "trick": "The middle door makes a final escape below the far balcony after the low west key",
+        "decision": "Finish the western basin objective, trigger the middle escape and jump the visible low spike",
+        "retryChange": "Prepare the last jump outside the far overhang"
+      }
+    },
+    {
+      "id": 144,
+      "name": {
+        "ko": "되돌아온 문 II",
+        "en": "The Returning Door II",
+        "ja": "逃げる線路 4 II"
+      },
+      "changed": false,
+      "beforeTicks": 393,
+      "clearTicks": 393,
+      "jumps": 8,
+      "turns": 3,
+      "conditionalStartCount": 3,
+      "flags": [
+        "CONDITIONAL_TIMING_REVIEW",
+        "NO_CLOSE_CALL_ON_WITNESS"
+      ],
+      "tombSamples": 0,
+      "tombSolved": 0,
+      "definitionHash": "8f5455f1cd9361cae4e7090e0486e46b34838ee3a4e2a2b2c365cc26c2535f32",
+      "signature": {
+        "route": "encore-144-vanishing-middle-fleeing-roundtrip",
+        "primaryMechanic": "blinking-floor",
+        "secondaryMechanics": [
+          "crumble",
+          "fleeing-exit",
+          "keys",
+          "spring",
+          "route-revisit"
+        ],
+        "trick": "The first upper branch is required, but the escaping door stops at the surviving near-island corner",
+        "decision": "Visit the west upper key before the islands and re-read the changed middle on return",
+        "retryChange": "Use the permanent near corner after the crumbling center is gone"
+      }
+    },
+    {
+      "id": 145,
+      "name": {
+        "ko": "마지막 유턴 II",
+        "en": "Last U-Turn II",
+        "ja": "逃げる線路 5 II"
+      },
+      "changed": false,
+      "beforeTicks": 509,
+      "clearTicks": 509,
+      "jumps": 10,
+      "turns": 10,
+      "conditionalStartCount": 2,
+      "flags": [
+        "CONDITIONAL_TIMING_REVIEW"
+      ],
+      "tombSamples": 0,
+      "tombSolved": 0,
+      "definitionHash": "8522a66bab15d86eb3c58fcaf99258cc8264e1321f360fb7001a484dca31588b",
+      "signature": {
+        "route": "encore-145-neon-u-turn-fleeing-summit",
+        "primaryMechanic": "spring",
+        "secondaryMechanics": [
+          "laser",
+          "keys",
+          "fleeing-exit",
+          "route-revisit"
+        ],
+        "trick": "The high western goal escapes downward after its nearby objective is reached",
+        "decision": "Complete the ceiling-side return, collect the west key and follow the final descent east",
+        "retryChange": "The last destination is a lower corridor rather than another high jump"
+      }
+    },
+    {
+      "id": 146,
+      "name": {
+        "ko": "처음으로 돌아가 II",
+        "en": "Back to the Start II",
+        "ja": "トリックスターの王冠 1 II"
+      },
+      "changed": false,
+      "beforeTicks": 373,
+      "clearTicks": 373,
+      "jumps": 5,
+      "turns": 4,
+      "conditionalStartCount": 2,
+      "flags": [
+        "CONDITIONAL_TIMING_REVIEW",
+        "NO_CLOSE_CALL_ON_WITNESS"
+      ],
+      "tombSamples": 0,
+      "tombSolved": 0,
+      "definitionHash": "8b3c8aa8d061d645c6ccfd5e8a5f459ab3d205ef093192d94de41296ea4be02e",
+      "signature": {
+        "route": "encore-146-summit-current-dive-under-beam",
+        "primaryMechanic": "spring",
+        "secondaryMechanics": [
+          "belt",
+          "laser",
+          "keys",
+          "route-revisit"
+        ],
+        "trick": "Three height bands contain objectives before the low door escapes through a portal return",
+        "decision": "Resolve the low bank before the last beam and take the new home shortcut",
+        "retryChange": "The low objective must be collected before committing to the return portal"
+      }
+    },
+    {
+      "id": 147,
+      "name": {
+        "ko": "왕관을 향한 비상 II",
+        "en": "Flight to the Crown II",
+        "ja": "トリックスターの王冠 2 II"
+      },
+      "changed": false,
+      "beforeTicks": 266,
+      "clearTicks": 266,
+      "jumps": 5,
+      "turns": 5,
+      "conditionalStartCount": 1,
+      "flags": [
+        "CONDITIONAL_TIMING_REVIEW",
+        "NO_CLOSE_CALL_ON_WITNESS",
+        "BELOW_DURATION_TARGET"
+      ],
+      "tombSamples": 0,
+      "tombSolved": 0,
+      "definitionHash": "31be1002dff6f241801a5a49fd92df5248a5a34c6fffccbef6b570678deb19bc",
+      "signature": {
+        "route": "encore-147-sealed-wall-key-and-launch-loop",
+        "primaryMechanic": "portal",
+        "secondaryMechanics": [
+          "keys",
+          "gate",
+          "spring",
+          "laser",
+          "route-revisit"
+        ],
+        "trick": "A reversed launch room returns to a high home key before the door escapes onto the lower stair",
+        "decision": "Reset steering after both portals and follow the last vertical goal move",
+        "retryChange": "The far arrival bank is the place to learn its reversed launch controls"
+      }
+    },
+    {
+      "id": 148,
+      "name": {
+        "ko": "최후의 고리 II",
+        "en": "The Final Loop II",
+        "ja": "トリックスターの王冠 3 II"
+      },
+      "changed": false,
+      "beforeTicks": 291,
+      "clearTicks": 291,
+      "jumps": 4,
+      "turns": 7,
+      "conditionalStartCount": 2,
+      "flags": [
+        "CONDITIONAL_TIMING_REVIEW",
+        "BELOW_DURATION_TARGET"
+      ],
+      "tombSamples": 0,
+      "tombSolved": 0,
+      "definitionHash": "f55ac0476fa3fc2b2298ac2338b06bd779c6eb35da6899f7b26393d339abb6ed",
+      "signature": {
+        "route": "encore-148-spring-catches-inverted-crown",
+        "primaryMechanic": "spring",
+        "secondaryMechanics": [
+          "gravity",
+          "laser",
+          "keys",
+          "route-revisit"
+        ],
+        "trick": "A reversed first landing precedes an inverted-gravity crown and a moving ceiling goal",
+        "decision": "Change physical steering at the first balcony, then read two ceiling beam crossings",
+        "retryChange": "Settle on each new surface before committing to the next rule boundary"
+      }
+    },
+    {
+      "id": 149,
+      "name": {
+        "ko": "공간을 접어 II",
+        "en": "Folded Space II",
+        "ja": "トリックスターの王冠 4 II"
+      },
+      "changed": false,
+      "beforeTicks": 574,
+      "clearTicks": 574,
+      "jumps": 17,
+      "turns": 6,
+      "conditionalStartCount": 1,
+      "flags": [
+        "CONDITIONAL_TIMING_REVIEW"
+      ],
+      "tombSamples": 0,
+      "tombSolved": 0,
+      "definitionHash": "2da59168552d9868b0b6bde372d304f719c6d46408ecef7f869a2a488e8cdadc",
+      "signature": {
+        "route": "encore-149-erased-footsteps-inverted-portal-home",
+        "primaryMechanic": "combined-route",
+        "secondaryMechanics": [
+          "keys",
+          "crumble",
+          "portal",
+          "input-invert",
+          "laser",
+          "belt",
+          "route-revisit"
+        ],
+        "trick": "The reversed high home route gives the third key above a final low east journey",
+        "decision": "Complete the high west objective and use the shallow catch to cross the erased pickup safely",
+        "retryChange": "A missed low jump now falls only one level onto a permanent recovery step"
+      }
+    },
+    {
+      "id": 150,
+      "name": {
+        "ko": "백 번째 장난 II",
+        "en": "The Hundredth Trick II",
+        "ja": "トリックスターの王冠 5 II"
+      },
+      "changed": false,
+      "beforeTicks": 465,
+      "clearTicks": 465,
+      "jumps": 8,
+      "turns": 8,
+      "conditionalStartCount": 5,
+      "flags": [],
+      "tombSamples": 0,
+      "tombSolved": 0,
+      "definitionHash": "d12207690258ac4ced60a2bcdc43cf4f9fd52b21230bf23adbf6b93e6350d6ac",
+      "signature": {
+        "route": "encore-150-hundredth-trick-three-key-fleeing-loop",
+        "primaryMechanic": "combined-route",
+        "secondaryMechanics": [
+          "spring",
+          "portal",
+          "laser",
+          "fleeing-exit",
+          "crumble",
+          "keys",
+          "route-revisit"
+        ],
+        "trick": "The fourth key sits beyond the cracked home middle before the final door escapes below the far summit",
+        "decision": "Read both launch clocks, land for the true home objective and reuse the portal for a timed final descent",
+        "retryChange": "Use permanent banks for each new direction and watch the far beam again before the last drop"
+      }
+    }
+  ]
+}

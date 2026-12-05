@@ -901,6 +901,21 @@
         27,
         14,
         "K"
+      ],
+      [
+        20,
+        15,
+        "F"
+      ],
+      [
+        21,
+        15,
+        "F"
+      ],
+      [
+        9,
+        14,
+        "S"
       ]
     ],
     "route": [
@@ -917,11 +932,23 @@
         14
       ],
       [
+        23,
+        14
+      ],
+      [
+        19,
+        14
+      ],
+      [
         15,
         14
       ],
       [
-        12,
+        11,
+        14
+      ],
+      [
+        7,
         14
       ],
       [
@@ -964,21 +991,81 @@
         ],
         "periodTicks": 180,
         "safeTicks": 110,
-        "warningTicks": 20,
+        "warningTicks": 30,
         "phaseOffsetTicks": 0,
         "initiallyEnabled": true
       }
     ],
     "signature": {
-      "route": "single-beam-return-phase",
+      "route": "first-beam-changed-return",
       "primaryMechanic": "laser",
       "secondaryMechanics": [
-        "keys"
+        "keys",
+        "triggered-crumble",
+        "hidden-spike"
       ],
-      "trick": "The same beam has a different phase on the return journey",
-      "decision": "Read the tall beam from permanent floor before crossing in either direction",
-      "retryChange": "Stop on the permanent approach instead of jumping into the active column"
-    }
+      "trick": "The far key wakes the cracked return seam and the previously quiet home teeth",
+      "decision": "Read the first beam, then jump the changed return seam and the revealed home hazard",
+      "retryChange": "The key changes what was safe; use the permanent banks instead of walking the same line home"
+    },
+    "bindings": [
+      {
+        "id": "far-key",
+        "type": "key",
+        "cell": [
+          27,
+          14
+        ]
+      },
+      {
+        "id": "return-seam",
+        "type": "crumble",
+        "cells": [
+          [
+            20,
+            15
+          ],
+          [
+            21,
+            15
+          ]
+        ],
+        "activation": "trigger"
+      },
+      {
+        "id": "home-teeth",
+        "type": "hiddenSpike",
+        "cell": [
+          9,
+          14
+        ],
+        "activation": "trigger"
+      }
+    ],
+    "triggers": [
+      {
+        "id": "return-is-not-the-outbound",
+        "condition": {
+          "event": "collectKey",
+          "key": "far-key"
+        },
+        "priority": 0,
+        "maxFires": 1,
+        "cooldownTicks": 0,
+        "actions": [
+          {
+            "cmd": "startCrumble",
+            "target": "return-seam",
+            "delayTicks": 36
+          },
+          {
+            "cmd": "reveal",
+            "target": "home-teeth",
+            "delayTicks": 18
+          }
+        ]
+      }
+    ]
   },
   {
     "id": 47,
@@ -1037,6 +1124,46 @@
         25,
         15,
         "B"
+      ],
+      [
+        10,
+        10,
+        "L"
+      ],
+      [
+        10,
+        11,
+        "L"
+      ],
+      [
+        10,
+        12,
+        "L"
+      ],
+      [
+        10,
+        13,
+        "L"
+      ],
+      [
+        10,
+        14,
+        "L"
+      ],
+      [
+        16,
+        10,
+        "F"
+      ],
+      [
+        17,
+        10,
+        "F"
+      ],
+      [
+        7,
+        14,
+        "S"
       ]
     ],
     "route": [
@@ -1051,6 +1178,22 @@
       [
         20,
         9
+      ],
+      [
+        23,
+        14
+      ],
+      [
+        12,
+        14
+      ],
+      [
+        9,
+        14
+      ],
+      [
+        5,
+        14
       ],
       [
         3,
@@ -1123,19 +1266,147 @@
         "warningTicks": 20,
         "phaseOffsetTicks": 90,
         "initiallyEnabled": true
+      },
+      {
+        "id": "basin-return",
+        "cells": [
+          [
+            10,
+            10
+          ],
+          [
+            10,
+            11
+          ],
+          [
+            10,
+            12
+          ],
+          [
+            10,
+            13
+          ],
+          [
+            10,
+            14
+          ]
+        ],
+        "periodTicks": 180,
+        "safeTicks": 120,
+        "warningTicks": 30,
+        "phaseOffsetTicks": 0,
+        "initiallyEnabled": false
       }
     ],
     "signature": {
-      "route": "laser-waterfall-recovery-loop",
+      "route": "waterfall-danger-changes-floor",
       "primaryMechanic": "laser",
       "secondaryMechanics": [
         "keys",
-        "portal"
+        "portal",
+        "triggered-crumble",
+        "hidden-spike"
       ],
-      "trick": "Two descending key terraces use different beam phases; a lower portal recovers a missed terrace",
-      "decision": "Read each landing separately, then descend and turn toward the lower exit",
-      "retryChange": "Use the bottom return portal if an upper key was missed"
-    }
+      "trick": "Collected terraces go quiet while a lower return clock wakes and the old middle seam opens",
+      "decision": "Read the new floor after each descent; recover missed objectives through the portal or time the basin return",
+      "retryChange": "Look down before leaving a cleared terrace, and jump the revealed home teeth after the lower crossing"
+    },
+    "bindings": [
+      {
+        "id": "upper-key",
+        "type": "key",
+        "cell": [
+          8,
+          5
+        ]
+      },
+      {
+        "id": "middle-key",
+        "type": "key",
+        "cell": [
+          20,
+          9
+        ]
+      },
+      {
+        "id": "middle-seam",
+        "type": "crumble",
+        "cells": [
+          [
+            16,
+            10
+          ],
+          [
+            17,
+            10
+          ]
+        ],
+        "activation": "trigger"
+      },
+      {
+        "id": "basin-teeth",
+        "type": "hiddenSpike",
+        "cell": [
+          7,
+          14
+        ],
+        "activation": "trigger"
+      }
+    ],
+    "triggers": [
+      {
+        "id": "upper-key-quiets-its-floor",
+        "condition": {
+          "event": "collectKey",
+          "key": "upper-key"
+        },
+        "priority": 0,
+        "maxFires": 1,
+        "cooldownTicks": 0,
+        "actions": [
+          {
+            "cmd": "setLaserEnabled",
+            "target": "upper",
+            "enabled": false,
+            "delayTicks": 1
+          }
+        ]
+      },
+      {
+        "id": "middle-key-moves-danger-down",
+        "condition": {
+          "event": "collectKey",
+          "key": "middle-key"
+        },
+        "priority": 0,
+        "maxFires": 1,
+        "cooldownTicks": 0,
+        "actions": [
+          {
+            "cmd": "setLaserEnabled",
+            "target": "lower",
+            "enabled": false,
+            "delayTicks": 1
+          },
+          {
+            "cmd": "setLaserEnabled",
+            "target": "basin-return",
+            "enabled": true,
+            "delayTicks": 18
+          },
+          {
+            "cmd": "startCrumble",
+            "target": "middle-seam",
+            "delayTicks": 36
+          },
+          {
+            "cmd": "reveal",
+            "target": "basin-teeth",
+            "delayTicks": 18
+          }
+        ]
+      }
+    ]
   },
   {
     "id": 48,
@@ -1167,6 +1438,16 @@
         28,
         14,
         "K"
+      ],
+      [
+        17,
+        15,
+        "F"
+      ],
+      [
+        18,
+        15,
+        "F"
       ]
     ],
     "route": [
@@ -1196,6 +1477,10 @@
       ],
       [
         20,
+        14
+      ],
+      [
+        16,
         14
       ],
       [
@@ -1288,15 +1573,60 @@
       }
     ],
     "signature": {
-      "route": "opposed-beam-airlock",
+      "route": "opposed-clocks-split-refuge",
       "primaryMechanic": "laser",
       "secondaryMechanics": [
-        "keys"
+        "keys",
+        "triggered-crumble"
       ],
-      "trick": "Opposite-phase beams require two separate decisions around a permanent central waiting pocket",
-      "decision": "Cross one beam, observe from the middle, then choose the next departure window",
-      "retryChange": "Wait on permanent floor between the columns instead of following the first green interval blindly"
-    }
+      "trick": "The central refuge splits into two permanent observation banks after the far pickup",
+      "decision": "Separate the far beam, seam jump and near beam instead of treating the middle as one safe corridor",
+      "retryChange": "Stop on either surviving bank and choose the next clock after landing"
+    },
+    "bindings": [
+      {
+        "id": "airlock-key",
+        "type": "key",
+        "cell": [
+          28,
+          14
+        ]
+      },
+      {
+        "id": "airlock-seam",
+        "type": "crumble",
+        "cells": [
+          [
+            17,
+            15
+          ],
+          [
+            18,
+            15
+          ]
+        ],
+        "activation": "trigger"
+      }
+    ],
+    "triggers": [
+      {
+        "id": "airlock-seam-opens",
+        "condition": {
+          "event": "collectKey",
+          "key": "airlock-key"
+        },
+        "priority": 0,
+        "maxFires": 1,
+        "cooldownTicks": 0,
+        "actions": [
+          {
+            "cmd": "startCrumble",
+            "target": "airlock-seam",
+            "delayTicks": 36
+          }
+        ]
+      }
+    ]
   },
   {
     "id": 49,
@@ -1340,6 +1670,16 @@
         26,
         10,
         "K"
+      ],
+      [
+        11,
+        15,
+        "F"
+      ],
+      [
+        12,
+        15,
+        "F"
       ]
     ],
     "route": [
@@ -1365,6 +1705,18 @@
       ],
       [
         29,
+        14
+      ],
+      [
+        17,
+        14
+      ],
+      [
+        13,
+        14
+      ],
+      [
+        9,
         14
       ],
       [
@@ -1394,6 +1746,21 @@
           26,
           10
         ]
+      },
+      {
+        "id": "reward-seam",
+        "type": "crumble",
+        "cells": [
+          [
+            11,
+            15
+          ],
+          [
+            12,
+            15
+          ]
+        ],
+        "activation": "trigger"
       }
     ],
     "lasers": [
@@ -1476,18 +1843,36 @@
             "delayTicks": 1
           }
         ]
+      },
+      {
+        "id": "open-return-seam",
+        "condition": {
+          "event": "collectKey",
+          "key": "balcony"
+        },
+        "priority": 0,
+        "maxFires": 1,
+        "cooldownTicks": 0,
+        "actions": [
+          {
+            "cmd": "startCrumble",
+            "target": "reward-seam",
+            "delayTicks": 36
+          }
+        ]
       }
     ],
     "signature": {
-      "route": "key-extinguishes-return-beam",
+      "route": "extinguished-beam-return-gap",
       "primaryMechanic": "laser",
       "secondaryMechanics": [
         "keys",
-        "vertical-route"
+        "vertical-route",
+        "triggered-crumble"
       ],
-      "trick": "The balcony key switches off the lower crossing and rewards a direct lower return",
-      "decision": "Time the climb to the key, then drop to the permanently cleared lower route",
-      "retryChange": "Use the extinguished lower beam rather than recrossing the upper one"
+      "trick": "The key still extinguishes the home beam but opens a visibly cracked seam on the lower return",
+      "decision": "Use the cleared beam as landing space after jumping the changed lower seam",
+      "retryChange": "The extinguished column is a reward; the missing floor is the new decision"
     }
   },
   {
@@ -1553,6 +1938,21 @@
         28,
         14,
         "K"
+      ],
+      [
+        5,
+        15,
+        "F"
+      ],
+      [
+        6,
+        15,
+        "F"
+      ],
+      [
+        21,
+        14,
+        "S"
       ]
     ],
     "route": [
@@ -1585,7 +1985,7 @@
         14
       ],
       [
-        21,
+        23,
         14
       ],
       [
@@ -1594,6 +1994,14 @@
       ],
       [
         10,
+        14
+      ],
+      [
+        7,
+        14
+      ],
+      [
+        4,
         14
       ],
       [
@@ -1712,16 +2120,82 @@
       }
     ],
     "signature": {
-      "route": "two-room-phase-crown",
+      "route": "two-rooms-two-return-surprises",
       "primaryMechanic": "laser",
       "secondaryMechanics": [
         "keys",
         "portal",
-        "vertical-route"
+        "vertical-route",
+        "hidden-spike",
+        "triggered-crumble"
       ],
-      "trick": "The portal journey keeps two independent beam clocks running while the exit needs both room objectives",
-      "decision": "Retrieve the near upper key, read the outward beam, then return with the far key through the other phase",
-      "retryChange": "Treat each arrival as a new observation point rather than carrying the previous beam timing through the portal"
-    }
+      "trick": "The far objective wakes portal-approach teeth and opens a different seam in the home room",
+      "decision": "Read the two-cell bank after the far beam, jump toward the portal, then inspect the changed home floor",
+      "retryChange": "Each arrival needs a fresh look; the earlier safe route changed when the far key was taken"
+    },
+    "bindings": [
+      {
+        "id": "far-objective",
+        "type": "key",
+        "cell": [
+          28,
+          14
+        ]
+      },
+      {
+        "id": "home-seam",
+        "type": "crumble",
+        "cells": [
+          [
+            5,
+            15
+          ],
+          [
+            6,
+            15
+          ]
+        ],
+        "activation": "trigger"
+      },
+      {
+        "id": "portal-teeth",
+        "type": "hiddenSpike",
+        "cell": [
+          21,
+          14
+        ],
+        "activation": "trigger"
+      }
+    ],
+    "triggers": [
+      {
+        "id": "two-room-return-changes",
+        "condition": {
+          "event": "collectKey",
+          "key": "far-objective"
+        },
+        "priority": 0,
+        "maxFires": 1,
+        "cooldownTicks": 0,
+        "actions": [
+          {
+            "cmd": "startCrumble",
+            "target": "home-seam",
+            "delayTicks": 36
+          },
+          {
+            "cmd": "reveal",
+            "target": "portal-teeth",
+            "delayTicks": 18
+          }
+        ]
+      }
+    ],
+    "noTombCells": [
+      [
+        21,
+        14
+      ]
+    ]
   }
 ]

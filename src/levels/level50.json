@@ -36,8 +36,8 @@
     "#...####.L......#.......L......#",
     "#........L......#.......L......#",
     "####.....L......#.......L......#",
-    "#.EG.P...L...a..#...b...L...K..#",
-    "###############.#.##############",
+    "#.EG.P...L...a..#...bS..L...K..#",
+    "#####FF########.#.##############",
     "#...............#..............#",
     "#...............#..............#"
   ],
@@ -72,7 +72,7 @@
       14
     ],
     [
-      21,
+      23,
       14
     ],
     [
@@ -84,6 +84,14 @@
       14
     ],
     [
+      7,
+      14
+    ],
+    [
+      4,
+      14
+    ],
+    [
       2,
       14
     ]
@@ -91,6 +99,10 @@
   "tombs": 2,
   "schemaVersion": 1,
   "noTombCells": [
+    [
+      21,
+      14
+    ],
     [
       9,
       3
@@ -185,26 +197,84 @@
     ]
   ],
   "design": {
-    "structure": "two-room-phase-crown",
+    "structure": "two-rooms-two-return-surprises",
     "chapter": 10,
     "lesson": "master",
     "spatialProfile": "wide-landings",
-    "decision": "Retrieve the near upper key, read the outward beam, then return with the far key through the other phase",
+    "decision": "Read the two-cell bank after the far beam, jump toward the portal, then inspect the changed home floor",
     "signature": {
-      "route": "two-room-phase-crown",
+      "route": "two-rooms-two-return-surprises",
       "primaryMechanic": "laser",
       "secondaryMechanics": [
         "keys",
         "portal",
-        "vertical-route"
+        "vertical-route",
+        "hidden-spike",
+        "triggered-crumble"
       ],
-      "trick": "The portal journey keeps two independent beam clocks running while the exit needs both room objectives",
-      "decision": "Retrieve the near upper key, read the outward beam, then return with the far key through the other phase",
-      "retryChange": "Treat each arrival as a new observation point rather than carrying the previous beam timing through the portal"
+      "trick": "The far objective wakes portal-approach teeth and opens a different seam in the home room",
+      "decision": "Read the two-cell bank after the far beam, jump toward the portal, then inspect the changed home floor",
+      "retryChange": "Each arrival needs a fresh look; the earlier safe route changed when the far key was taken"
     }
   },
-  "bindings": [],
-  "triggers": [],
+  "bindings": [
+    {
+      "id": "far-objective",
+      "type": "key",
+      "cell": [
+        28,
+        14
+      ]
+    },
+    {
+      "id": "home-seam",
+      "type": "crumble",
+      "cells": [
+        [
+          5,
+          15
+        ],
+        [
+          6,
+          15
+        ]
+      ],
+      "activation": "trigger"
+    },
+    {
+      "id": "portal-teeth",
+      "type": "hiddenSpike",
+      "cell": [
+        21,
+        14
+      ],
+      "activation": "trigger"
+    }
+  ],
+  "triggers": [
+    {
+      "id": "two-room-return-changes",
+      "condition": {
+        "event": "collectKey",
+        "key": "far-objective"
+      },
+      "priority": 0,
+      "maxFires": 1,
+      "cooldownTicks": 0,
+      "actions": [
+        {
+          "cmd": "startCrumble",
+          "target": "home-seam",
+          "delayTicks": 36
+        },
+        {
+          "cmd": "reveal",
+          "target": "portal-teeth",
+          "delayTicks": 18
+        }
+      ]
+    }
+  ],
   "lasers": [
     {
       "id": "near-room",

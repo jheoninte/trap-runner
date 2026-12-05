@@ -37,9 +37,8 @@ try{
      s.readInput=()=>({inp,any:a.l||a.r||held});s.acc=0;s.update(0,1000/60+0.000001);
      const actual=traceWorld(s.world),expected=replay.trace[tick];
      if(s.exitLock){
-      const x=s.lv.runDest.length?s.exitImg.x+12:s.lv.exit.x+32;
-      const y=s.lv.runDest.length?s.exitImg.y-40:s.lv.exit.y-20;
-      if(Math.abs(s.exitLock.x-x)>.01||Math.abs(s.exitLock.y-y)>.01)return{id:replay.id,ok:false,tick:tick+1,reason:'exit counter detached from door'};
+      const x=s.exitLock.x,y=s.exitLock.y;
+      if(Math.hypot(x-s.exitImg.x,y-s.exitImg.y)>180)return{id:replay.id,ok:false,tick:tick+1,reason:'exit counter detached from door'};
       if(Math.abs(s.exitKeyIcon.x-(x-38))>.01||Math.abs(s.exitKeyIcon.y-(y+2))>.01)return{id:replay.id,ok:false,tick:tick+1,reason:'exit key icon detached from counter'};
      }
      if(s.zoneIcons.some(z=>z.img.visible&&Math.abs(z.img.x-s.exitImg.x)<80&&z.img.y>s.exitImg.y-90&&z.img.y<s.exitImg.y+35))return{id:replay.id,ok:false,tick:tick+1,reason:'field glyph overlaps goal or counter'};

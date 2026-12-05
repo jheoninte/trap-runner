@@ -27,8 +27,8 @@
     "#..............................#",
     "#..............................#",
     "#..............................#",
-    "#......##################......#",
-    "#.........K.........K..........#",
+    "#......######>>>>>#######......#",
+    "#.........KE........K..........#",
     "#..............................#",
     "#..............................#",
     "#..............................#",
@@ -36,7 +36,7 @@
     "#..............#...............#",
     "#..............#...............#",
     "#..............#...............#",
-    "#.P............#.........S..E..#",
+    "#.P............#.........S.....#",
     "################################",
     "#..............................#",
     "#..............................#"
@@ -64,57 +64,85 @@
       6
     ],
     [
-      24,
-      12
-    ],
-    [
-      28,
-      14
+      11,
+      6
     ]
   ],
   "tombs": 2,
   "schemaVersion": 1,
-  "noTombCells": [
-    [
-      6,
-      14
-    ],
-    [
-      5,
-      14
-    ],
-    [
-      8,
-      4
-    ],
-    [
-      9,
-      4
-    ],
-    [
-      22,
-      4
-    ],
-    [
-      21,
-      4
-    ]
-  ],
+  "noTombCells": [],
   "design": {
-    "structure": "gravity-corridor",
+    "structure": "inverted-current-return-to-near-door",
     "chapter": 16,
     "lesson": "combine",
     "spatialProfile": "split-level",
-    "decision": "Brake before leaving an inverted corridor.",
+    "decision": "Read the ceiling arrows as world direction, collect the far objective, then counter-steer back to the near goal",
     "signature": {
-      "route": "gravity-corridor",
+      "route": "inverted-current-return-to-near-door",
       "primaryMechanic": "gravity",
       "secondaryMechanics": [
+        "belt",
         "keys"
       ],
-      "trick": "The ceiling becomes the route",
-      "decision": "Brake before leaving an inverted corridor. Collect both ceiling objectives before leaving the field",
-      "retryChange": "Move back for the near ceiling key; Brake before leaving an inverted corridor."
+      "trick": "The finish is back on the near ceiling while the world-space current still points east",
+      "decision": "Read the ceiling arrows as world direction, collect the far objective, then counter-steer back to the near goal",
+      "retryChange": "Brake at the far stone ceiling before turning against the current; leaving the field east is a recoverable detour"
     }
-  }
+  },
+  "bindings": [
+    {
+      "id": "far-ceiling",
+      "type": "key",
+      "cell": [
+        20,
+        6
+      ]
+    },
+    {
+      "id": "ceiling-current",
+      "type": "belt",
+      "cells": [
+        [
+          13,
+          5
+        ],
+        [
+          14,
+          5
+        ],
+        [
+          15,
+          5
+        ],
+        [
+          16,
+          5
+        ],
+        [
+          17,
+          5
+        ]
+      ]
+    }
+  ],
+  "triggers": [
+    {
+      "id": "far-ceiling-resists-home",
+      "condition": {
+        "event": "collectKey",
+        "key": "far-ceiling"
+      },
+      "priority": 0,
+      "maxFires": 1,
+      "cooldownTicks": 0,
+      "actions": [
+        {
+          "cmd": "setBeltDirection",
+          "target": "ceiling-current",
+          "direction": 1,
+          "delayTicks": 1
+        }
+      ]
+    }
+  ]
 }

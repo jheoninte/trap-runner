@@ -36,7 +36,7 @@ try{
    if(activeTick<es.frames)points.add(activeTick);
   }
   // First/last of each event family show the change without capturing every floor cell.
-  for(const kind of [5,6,8,9,15,20]){
+  for(const kind of [5,6,7,8,9,15,20]){
    const events=es.eventTicks.filter(e=>e.event===kind);
    for(const e of [events[0],events.at(-1)].filter(Boolean))points.add(Math.min(es.frames-1,e.tick+2));
   }
@@ -54,7 +54,7 @@ try{
    },{replay,stop});
    await capture(`t${stop}`);
   }
-  if([30,32,34,40,43,45,49,50,52,55,56,60,61,62,65,70,71,81,83,88,89,91,94,96,99,100,102,107,109,110].includes(replay.id)||replay.id>=111&&(replay.id%5===0||[111,116,122,138,146,148].includes(replay.id))){
+  if([30,32,34,40,43,45,46,47,48,49,50,52,55,56,60,61,62,65,70,71,81,83,88,89,91,94,96,97,98,99,100,102,107,109,110].includes(replay.id)||replay.id>=111&&(replay.id%5===0||[111,116,122,138,146,148].includes(replay.id))){
    const result=await page.evaluate(()=>{
     const s=window.__game.scene.getScene('Game'),before=Array.from(s.world.revealed);
     s.state='play';s.quickRestart();s.scene.pause();

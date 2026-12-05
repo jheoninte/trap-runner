@@ -632,5 +632,1509 @@
       "decision": "Ascend with the outgoing current, drop onto the far key, then brake before the lower beam and finish at the middle stop",
       "retryChange": "Use the permanent far landing to read the lower route before allowing the return current to carry you"
     }
+  },
+  {
+    "id": 73,
+    "platforms": [
+      [
+        26,
+        10,
+        5,
+        "#"
+      ],
+      [
+        1,
+        16,
+        3,
+        "#"
+      ],
+      [
+        6,
+        16,
+        2,
+        "#"
+      ]
+    ],
+    "tiles": [
+      [
+        15,
+        9,
+        "K"
+      ],
+      [
+        21,
+        9,
+        "R"
+      ],
+      [
+        13,
+        10,
+        "<"
+      ],
+      [
+        14,
+        10,
+        "<"
+      ],
+      [
+        15,
+        10,
+        "<"
+      ],
+      [
+        16,
+        10,
+        "<"
+      ],
+      [
+        20,
+        10,
+        ">"
+      ],
+      [
+        21,
+        10,
+        ">"
+      ],
+      [
+        22,
+        10,
+        ">"
+      ],
+      [
+        7,
+        13,
+        ">"
+      ],
+      [
+        8,
+        13,
+        "B"
+      ],
+      [
+        9,
+        13,
+        "B"
+      ],
+      [
+        3,
+        15,
+        "P"
+      ],
+      [
+        4,
+        16,
+        "B"
+      ],
+      [
+        5,
+        16,
+        "B"
+      ],
+      [
+        28,
+        9,
+        "K"
+      ],
+      [
+        14,
+        9,
+        "u"
+      ],
+      [
+        16,
+        9,
+        "."
+      ],
+      [
+        28,
+        8,
+        "."
+      ],
+      [
+        29,
+        9,
+        "r"
+      ]
+    ],
+    "route": [
+      [
+        7,
+        12
+      ],
+      [
+        15,
+        9
+      ],
+      [
+        21,
+        9
+      ],
+      [
+        28,
+        9
+      ],
+      [
+        14,
+        9
+      ]
+    ],
+    "zones": [],
+    "bindings": [
+      {
+        "id": "far-summit",
+        "type": "key",
+        "cell": [
+          28,
+          9
+        ]
+      },
+      {
+        "id": "home-current",
+        "type": "belt",
+        "cells": [
+          [
+            13,
+            10
+          ],
+          [
+            14,
+            10
+          ],
+          [
+            15,
+            10
+          ],
+          [
+            16,
+            10
+          ],
+          [
+            20,
+            10
+          ],
+          [
+            21,
+            10
+          ],
+          [
+            22,
+            10
+          ]
+        ]
+      }
+    ],
+    "triggers": [
+      {
+        "id": "far-turn",
+        "condition": {
+          "event": "collectKey",
+          "key": "far-summit"
+        },
+        "priority": 0,
+        "maxFires": 1,
+        "cooldownTicks": 0,
+        "actions": [
+          {
+            "cmd": "setBeltDirection",
+            "target": "home-current",
+            "direction": -1,
+            "delayTicks": 1
+          }
+        ]
+      }
+    ],
+    "signature": {
+      "route": "spring-summit-door-double-back",
+      "primaryMechanic": "fleeing-exit",
+      "secondaryMechanics": [
+        "spring",
+        "belt",
+        "keys"
+      ],
+      "trick": "The summit door escapes east before returning across the high ledges as their arrows turn west",
+      "decision": "Land for the first key, follow the far stop, then brake and cross back to the middle door",
+      "retryChange": "Use the far stone bank to release the spring-flight input before the westward return"
+    }
+  },
+  {
+    "id": 74,
+    "platforms": [
+      [
+        4,
+        10,
+        4,
+        "#"
+      ],
+      [
+        1,
+        16,
+        5,
+        "#"
+      ]
+    ],
+    "tiles": [
+      [
+        13,
+        10,
+        "<"
+      ],
+      [
+        14,
+        10,
+        ">"
+      ],
+      [
+        15,
+        10,
+        ">"
+      ],
+      [
+        16,
+        10,
+        ">"
+      ],
+      [
+        17,
+        10,
+        ">"
+      ],
+      [
+        23,
+        12,
+        "<"
+      ],
+      [
+        24,
+        12,
+        "<"
+      ],
+      [
+        25,
+        12,
+        "<"
+      ],
+      [
+        26,
+        12,
+        "<"
+      ],
+      [
+        17,
+        14,
+        ">"
+      ],
+      [
+        18,
+        14,
+        ">"
+      ],
+      [
+        3,
+        15,
+        "P"
+      ],
+      [
+        10,
+        15,
+        "<"
+      ],
+      [
+        11,
+        15,
+        "<"
+      ],
+      [
+        12,
+        9,
+        "u"
+      ],
+      [
+        24,
+        11,
+        "R"
+      ],
+      [
+        27,
+        11,
+        "K"
+      ],
+      [
+        6,
+        9,
+        "r"
+      ],
+      [
+        8,
+        15,
+        "#"
+      ],
+      [
+        9,
+        15,
+        "#"
+      ],
+      [
+        15,
+        14,
+        "#"
+      ],
+      [
+        16,
+        14,
+        "#"
+      ],
+      [
+        21,
+        12,
+        "#"
+      ],
+      [
+        22,
+        12,
+        "#"
+      ],
+      [
+        11,
+        10,
+        "#"
+      ],
+      [
+        12,
+        10,
+        "#"
+      ]
+    ],
+    "route": [
+      [
+        10,
+        14
+      ],
+      [
+        17,
+        13
+      ],
+      [
+        24,
+        11
+      ],
+      [
+        27,
+        11
+      ],
+      [
+        16,
+        9
+      ],
+      [
+        6,
+        9
+      ],
+      [
+        12,
+        9
+      ]
+    ],
+    "zones": [],
+    "bindings": [],
+    "triggers": [],
+    "signature": {
+      "route": "zigzag-chase-past-the-middle-stop",
+      "primaryMechanic": "fleeing-exit",
+      "secondaryMechanics": [
+        "belt",
+        "keys"
+      ],
+      "trick": "The far door first flees to the west summit and only then settles on the middle return balcony",
+      "decision": "Resolve the far pickup, climb west past the eventual finish, then return one short ledge to the settled door",
+      "retryChange": "Brake on the stone corners and follow the visible destination instead of waiting at the middle marker"
+    },
+    "noTombCells": [
+      [
+        11,
+        9
+      ],
+      [
+        12,
+        9
+      ],
+      [
+        13,
+        9
+      ]
+    ]
+  },
+  {
+    "id": 75,
+    "platforms": [
+      [
+        4,
+        4,
+        5,
+        "#"
+      ],
+      [
+        1,
+        16,
+        5,
+        "#"
+      ]
+    ],
+    "tiles": [
+      [
+        6,
+        3,
+        "r"
+      ],
+      [
+        14,
+        5,
+        "R"
+      ],
+      [
+        13,
+        6,
+        ">"
+      ],
+      [
+        14,
+        6,
+        ">"
+      ],
+      [
+        18,
+        8,
+        "<"
+      ],
+      [
+        19,
+        8,
+        "<"
+      ],
+      [
+        26,
+        9,
+        "K"
+      ],
+      [
+        26,
+        10,
+        ">"
+      ],
+      [
+        27,
+        10,
+        ">"
+      ],
+      [
+        28,
+        10,
+        ">"
+      ],
+      [
+        18,
+        12,
+        "<"
+      ],
+      [
+        21,
+        12,
+        "<"
+      ],
+      [
+        10,
+        14,
+        ">"
+      ],
+      [
+        11,
+        14,
+        ">"
+      ],
+      [
+        3,
+        15,
+        "P"
+      ],
+      [
+        5,
+        4,
+        "H"
+      ],
+      [
+        6,
+        4,
+        "H"
+      ],
+      [
+        7,
+        4,
+        "#"
+      ],
+      [
+        8,
+        14,
+        "#"
+      ],
+      [
+        9,
+        14,
+        "#"
+      ],
+      [
+        12,
+        14,
+        "#"
+      ],
+      [
+        13,
+        14,
+        "#"
+      ],
+      [
+        16,
+        12,
+        "#"
+      ],
+      [
+        17,
+        12,
+        "#"
+      ],
+      [
+        19,
+        12,
+        "#"
+      ],
+      [
+        20,
+        12,
+        "#"
+      ],
+      [
+        24,
+        10,
+        "#"
+      ],
+      [
+        25,
+        10,
+        "#"
+      ],
+      [
+        16,
+        8,
+        "#"
+      ],
+      [
+        17,
+        8,
+        "#"
+      ],
+      [
+        20,
+        8,
+        "#"
+      ],
+      [
+        21,
+        8,
+        "#"
+      ],
+      [
+        11,
+        6,
+        "#"
+      ],
+      [
+        12,
+        6,
+        "#"
+      ],
+      [
+        15,
+        6,
+        "#"
+      ],
+      [
+        16,
+        6,
+        "#"
+      ]
+    ],
+    "route": [
+      [
+        11,
+        13
+      ],
+      [
+        19,
+        11
+      ],
+      [
+        26,
+        9
+      ],
+      [
+        19,
+        7
+      ],
+      [
+        14,
+        5
+      ],
+      [
+        6,
+        3
+      ]
+    ],
+    "zones": [],
+    "bindings": [
+      {
+        "id": "turning-key",
+        "type": "key",
+        "cell": [
+          26,
+          9
+        ]
+      },
+      {
+        "id": "home-roof",
+        "type": "hiddenBlock",
+        "cells": [
+          [
+            5,
+            4
+          ],
+          [
+            6,
+            4
+          ]
+        ],
+        "activation": "trigger"
+      }
+    ],
+    "triggers": [
+      {
+        "id": "show-the-last-landing",
+        "condition": {
+          "event": "collectKey",
+          "key": "turning-key"
+        },
+        "priority": 0,
+        "maxFires": 1,
+        "cooldownTicks": 0,
+        "actions": [
+          {
+            "cmd": "reveal",
+            "target": "home-roof",
+            "delayTicks": 1
+          }
+        ]
+      }
+    ],
+    "signature": {
+      "route": "double-back-revealed-roof-finish",
+      "primaryMechanic": "fleeing-exit",
+      "secondaryMechanics": [
+        "belt",
+        "hidden-block",
+        "keys"
+      ],
+      "trick": "The far pickup reveals the middle of the high home landing before the final door flees there",
+      "decision": "Separate each direction change on a permanent corner, then use the far key to read and reach the high return landing",
+      "retryChange": "Brake on a permanent two-cell corner between currents, read the revealed roof, then choose the next jump"
+    },
+    "noTombCells": [
+      [
+        8,
+        13
+      ],
+      [
+        9,
+        13
+      ],
+      [
+        12,
+        13
+      ],
+      [
+        13,
+        13
+      ],
+      [
+        16,
+        11
+      ],
+      [
+        17,
+        11
+      ],
+      [
+        19,
+        11
+      ],
+      [
+        20,
+        11
+      ],
+      [
+        24,
+        9
+      ],
+      [
+        25,
+        9
+      ],
+      [
+        16,
+        7
+      ],
+      [
+        17,
+        7
+      ],
+      [
+        20,
+        7
+      ],
+      [
+        21,
+        7
+      ],
+      [
+        11,
+        5
+      ],
+      [
+        12,
+        5
+      ],
+      [
+        15,
+        5
+      ],
+      [
+        16,
+        5
+      ]
+    ]
+  },
+  {
+    "id": 76,
+    "platforms": [
+      [
+        7,
+        5,
+        18,
+        "#"
+      ],
+      [
+        15,
+        11,
+        1,
+        "#"
+      ],
+      [
+        15,
+        12,
+        1,
+        "#"
+      ],
+      [
+        15,
+        13,
+        1,
+        "#"
+      ],
+      [
+        15,
+        14,
+        1,
+        "#"
+      ],
+      [
+        15,
+        15,
+        1,
+        "#"
+      ],
+      [
+        1,
+        16,
+        30,
+        "#"
+      ]
+    ],
+    "tiles": [
+      [
+        10,
+        6,
+        "K"
+      ],
+      [
+        2,
+        15,
+        "P"
+      ],
+      [
+        28,
+        15,
+        "E"
+      ],
+      [
+        20,
+        6,
+        "."
+      ],
+      [
+        27,
+        15,
+        "K"
+      ]
+    ],
+    "route": [
+      [
+        6,
+        15
+      ],
+      [
+        10,
+        6
+      ],
+      [
+        20,
+        6
+      ],
+      [
+        24,
+        13
+      ],
+      [
+        27,
+        15
+      ],
+      [
+        28,
+        15
+      ]
+    ],
+    "zones": [
+      {
+        "type": "g",
+        "c0": 8,
+        "r0": 5,
+        "r1": 16,
+        "c1": 22
+      }
+    ],
+    "bindings": [],
+    "triggers": [],
+    "signature": {
+      "route": "gravity-arch-grounded-second-objective",
+      "primaryMechanic": "gravity",
+      "secondaryMechanics": [
+        "keys",
+        "descent"
+      ],
+      "trick": "The first objective is on the ceiling but the second waits after leaving the field",
+      "decision": "Collect the near ceiling key, cross the arch and release east into the grounded final pickup",
+      "retryChange": "Treat leaving the field as the start of a landing rather than searching the far ceiling for another key"
+    }
+  },
+  {
+    "id": 77,
+    "platforms": [
+      [
+        7,
+        6,
+        18,
+        "#"
+      ],
+      [
+        15,
+        11,
+        1,
+        "#"
+      ],
+      [
+        15,
+        12,
+        1,
+        "#"
+      ],
+      [
+        15,
+        13,
+        1,
+        "#"
+      ],
+      [
+        15,
+        14,
+        1,
+        "#"
+      ],
+      [
+        15,
+        15,
+        1,
+        "#"
+      ],
+      [
+        1,
+        16,
+        30,
+        "#"
+      ]
+    ],
+    "tiles": [
+      [
+        10,
+        7,
+        "K"
+      ],
+      [
+        20,
+        7,
+        "K"
+      ],
+      [
+        2,
+        15,
+        "P"
+      ],
+      [
+        25,
+        15,
+        "^"
+      ],
+      [
+        28,
+        15,
+        "E"
+      ],
+      [
+        16,
+        7,
+        "L"
+      ],
+      [
+        16,
+        8,
+        "L"
+      ],
+      [
+        16,
+        9,
+        "L"
+      ],
+      [
+        16,
+        10,
+        "L"
+      ],
+      [
+        16,
+        11,
+        "L"
+      ],
+      [
+        16,
+        12,
+        "L"
+      ]
+    ],
+    "route": [
+      [
+        6,
+        15
+      ],
+      [
+        10,
+        7
+      ],
+      [
+        14,
+        7
+      ],
+      [
+        20,
+        7
+      ],
+      [
+        24,
+        13
+      ],
+      [
+        28,
+        15
+      ]
+    ],
+    "zones": [
+      {
+        "type": "g",
+        "c0": 8,
+        "r0": 6,
+        "r1": 16,
+        "c1": 22
+      }
+    ],
+    "bindings": [],
+    "triggers": [],
+    "signature": {
+      "route": "gravity-vault-ceiling-observation-clock",
+      "primaryMechanic": "gravity",
+      "secondaryMechanics": [
+        "laser",
+        "keys",
+        "spikes"
+      ],
+      "trick": "A tall column divides the inverted vault, so a higher jump cannot replace observing its phase",
+      "decision": "Settle on the near ceiling bank, read the column, then cross to the far ceiling key before choosing the descent",
+      "retryChange": "Wait while attached to the permanent ceiling instead of committing to the column during the first upward flight"
+    },
+    "lasers": [
+      {
+        "id": "inverted-vault-clock",
+        "cells": [
+          [
+            16,
+            7
+          ],
+          [
+            16,
+            8
+          ],
+          [
+            16,
+            9
+          ],
+          [
+            16,
+            10
+          ],
+          [
+            16,
+            11
+          ],
+          [
+            16,
+            12
+          ]
+        ],
+        "periodTicks": 180,
+        "safeTicks": 120,
+        "warningTicks": 30,
+        "phaseOffsetTicks": 100,
+        "initiallyEnabled": true
+      }
+    ]
+  },
+  {
+    "id": 78,
+    "platforms": [
+      [
+        7,
+        6,
+        18,
+        "#"
+      ],
+      [
+        15,
+        11,
+        1,
+        "#"
+      ],
+      [
+        15,
+        12,
+        1,
+        "#"
+      ],
+      [
+        15,
+        13,
+        1,
+        "#"
+      ],
+      [
+        15,
+        14,
+        1,
+        "#"
+      ],
+      [
+        15,
+        15,
+        1,
+        "#"
+      ],
+      [
+        1,
+        16,
+        30,
+        "#"
+      ]
+    ],
+    "tiles": [
+      [
+        10,
+        7,
+        "K"
+      ],
+      [
+        20,
+        7,
+        "K"
+      ],
+      [
+        25,
+        15,
+        "^"
+      ],
+      [
+        28,
+        15,
+        "K"
+      ],
+      [
+        3,
+        15,
+        "P"
+      ],
+      [
+        6,
+        16,
+        "B"
+      ],
+      [
+        26,
+        15,
+        "."
+      ],
+      [
+        15,
+        11,
+        "G"
+      ],
+      [
+        15,
+        12,
+        "G"
+      ],
+      [
+        15,
+        13,
+        "G"
+      ],
+      [
+        15,
+        14,
+        "G"
+      ],
+      [
+        15,
+        15,
+        "G"
+      ],
+      [
+        7,
+        15,
+        "E"
+      ]
+    ],
+    "route": [
+      [
+        5,
+        15
+      ],
+      [
+        10,
+        7
+      ],
+      [
+        20,
+        7
+      ],
+      [
+        24,
+        13
+      ],
+      [
+        28,
+        15
+      ],
+      [
+        20,
+        15
+      ],
+      [
+        10,
+        15
+      ],
+      [
+        7,
+        15
+      ]
+    ],
+    "zones": [
+      {
+        "type": "g",
+        "c0": 8,
+        "c1": 22,
+        "r0": 6,
+        "r1": 13
+      }
+    ],
+    "bindings": [
+      {
+        "id": "ground-return",
+        "type": "key",
+        "cell": [
+          28,
+          15
+        ]
+      },
+      {
+        "id": "lower-shortcut",
+        "type": "gate",
+        "cells": [
+          [
+            15,
+            11
+          ],
+          [
+            15,
+            12
+          ],
+          [
+            15,
+            13
+          ],
+          [
+            15,
+            14
+          ],
+          [
+            15,
+            15
+          ]
+        ],
+        "requiredKeys": [
+          "ground-return"
+        ]
+      }
+    ],
+    "triggers": [],
+    "signature": {
+      "route": "spring-canopy-opens-low-home-corridor",
+      "primaryMechanic": "gravity",
+      "secondaryMechanics": [
+        "spring",
+        "keys",
+        "gates"
+      ],
+      "trick": "The far ground pickup opens the lower wall after a spring has carried the outward route into the canopy",
+      "decision": "Use one assisted launch for both ceiling objectives, leave the field east, then return below its lower boundary",
+      "retryChange": "The unlocked floor corridor replaces another ceiling journey; stay grounded on the homeward leg"
+    }
+  },
+  {
+    "id": 79,
+    "platforms": [
+      [
+        7,
+        5,
+        18,
+        "#"
+      ],
+      [
+        15,
+        11,
+        1,
+        "#"
+      ],
+      [
+        15,
+        12,
+        1,
+        "#"
+      ],
+      [
+        15,
+        13,
+        1,
+        "#"
+      ],
+      [
+        15,
+        14,
+        1,
+        "#"
+      ],
+      [
+        1,
+        15,
+        30,
+        "#"
+      ]
+    ],
+    "tiles": [
+      [
+        10,
+        6,
+        "K"
+      ],
+      [
+        20,
+        6,
+        "K"
+      ],
+      [
+        2,
+        14,
+        "P"
+      ],
+      [
+        25,
+        14,
+        "S"
+      ],
+      [
+        28,
+        14,
+        "."
+      ],
+      [
+        26,
+        14,
+        "."
+      ],
+      [
+        11,
+        6,
+        "E"
+      ],
+      [
+        13,
+        5,
+        ">"
+      ],
+      [
+        14,
+        5,
+        ">"
+      ],
+      [
+        15,
+        5,
+        ">"
+      ],
+      [
+        16,
+        5,
+        ">"
+      ],
+      [
+        17,
+        5,
+        ">"
+      ]
+    ],
+    "route": [
+      [
+        6,
+        14
+      ],
+      [
+        10,
+        6
+      ],
+      [
+        20,
+        6
+      ],
+      [
+        11,
+        6
+      ]
+    ],
+    "zones": [
+      {
+        "type": "g",
+        "c0": 8,
+        "r0": 5,
+        "r1": 16,
+        "c1": 22
+      }
+    ],
+    "bindings": [
+      {
+        "id": "far-ceiling",
+        "type": "key",
+        "cell": [
+          20,
+          6
+        ]
+      },
+      {
+        "id": "ceiling-current",
+        "type": "belt",
+        "cells": [
+          [
+            13,
+            5
+          ],
+          [
+            14,
+            5
+          ],
+          [
+            15,
+            5
+          ],
+          [
+            16,
+            5
+          ],
+          [
+            17,
+            5
+          ]
+        ]
+      }
+    ],
+    "triggers": [
+      {
+        "id": "far-ceiling-resists-home",
+        "condition": {
+          "event": "collectKey",
+          "key": "far-ceiling"
+        },
+        "priority": 0,
+        "maxFires": 1,
+        "cooldownTicks": 0,
+        "actions": [
+          {
+            "cmd": "setBeltDirection",
+            "target": "ceiling-current",
+            "direction": 1,
+            "delayTicks": 1
+          }
+        ]
+      }
+    ],
+    "signature": {
+      "route": "inverted-current-return-to-near-door",
+      "primaryMechanic": "gravity",
+      "secondaryMechanics": [
+        "belt",
+        "keys"
+      ],
+      "trick": "The finish is back on the near ceiling while the world-space current still points east",
+      "decision": "Read the ceiling arrows as world direction, collect the far objective, then counter-steer back to the near goal",
+      "retryChange": "Brake at the far stone ceiling before turning against the current; leaving the field east is a recoverable detour"
+    }
   }
 ]

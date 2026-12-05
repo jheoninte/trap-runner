@@ -14,6 +14,7 @@ import {StudioEffects} from '../studio-effects';
 import {JuiceRenderer} from '../juice-renderer';
 import {drawTechPanel} from '../ui-skin';
 import {writePlayerPose,type PlayerPose} from '../player-pose';
+import {placeGoalLabel,type ScreenRect,type GoalLabelMode} from '../goal-label-layout';
 import { CHAPTERS, chapterOf } from '../chapters';
 import { audio } from '../audio';
 import {SFX_TUNING} from '../sfx-kit';
@@ -73,6 +74,8 @@ export class GameScene extends Phaser.Scene {
   private exitDrawKeys = -1;
   private exitLock?: Phaser.GameObjects.Text;
   private exitKeyIcon?: Phaser.GameObjects.Graphics;
+  private goalLabelMode?:GoalLabelMode;
+  private titleCover:ScreenRect={x:14,y:10,width:250,height:82};
   private grid!: Phaser.GameObjects.TileSprite;
 
   private player!: Phaser.GameObjects.Container;
@@ -147,7 +150,7 @@ export class GameScene extends Phaser.Scene {
     this.reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     this.ceremony = undefined;
     this.controlGuide = undefined;
-    audio.playGameplay();
+    audio.playGameplay(this.idx);
     this.time.timeScale = 1; this.tweens.timeScale = 1;
     this.state = 'ready';
     this.acc = 0; this.deaths = 0; this.frames = 0; this.tombsMade = 0;
@@ -156,6 +159,7 @@ export class GameScene extends Phaser.Scene {
     this.cellSprites.clear(); this.hsSprites = []; this.fakeSprites = []; this.kSprites = []; this.zSprites = []; this.moverSprites = []; this.fallerSprites = []; this.zoneIcons = [];
     this.mechanismArt = []; this.keyArt = []; this.laserArt = []; this.exitLock = undefined; this.exitKeyIcon = undefined;
     this.laserDrawStates = new Int8Array(0);this.exitDrawKeys=-1;
+    this.goalLabelMode=undefined;
     this.panel = undefined;
     this.peeked = false;
     this.peekGraphics=undefined;
@@ -244,6 +248,9 @@ export class GameScene extends Phaser.Scene {
     const cssWidth = this.game.canvas.getBoundingClientRect().width;
     worldCamera.setZoom(!THUMB_MODE && cssWidth < 1100 ? 1.22 : 1);
     worldCamera.startFollow(this.cameraTarget, true, this.reducedMotion ? 1 : 0.12, this.reducedMotion ? 1 : 0.12);
+    const goalLabel=()=>this.layoutGoalLabel();
+    worldCamera.on(Phaser.Cameras.Scene2D.Events.FOLLOW_UPDATE,goalLabel);
+    this.events.once(Phaser.Scenes.Events.SHUTDOWN,()=>worldCamera.off(Phaser.Cameras.Scene2D.Events.FOLLOW_UPDATE,goalLabel));
     // Also classify transient particles and panels created after scene setup.
     const filter = () => {
       for (const child of this.children.list) {
@@ -532,7 +539,9 @@ export class GameScene extends Phaser.Scene {
       [pause, snd, menu].forEach((b, i) => b.setPosition(W - margin - size / 2 - i * (size + gap), margin + size / 2).setScale(size / 64));
       const maxTitleWidth = Math.max(120, W - 3 * size - 2 * gap - 3 * margin - 30);
       title.setScale(Math.min(1, maxTitleWidth / Math.max(1, title.width)));
-      plate.clear();drawTechPanel(plate,14,10,Math.max(250,title.displayWidth+28),82,VISUAL.surface);
+      const plateWidth=Math.max(250,title.displayWidth+28);
+      this.titleCover={x:14,y:10,width:plateWidth,height:82};
+      plate.clear();drawTechPanel(plate,14,10,plateWidth,82,VISUAL.surface);
     };
     layout();
     this.events.on('language-changed', layout);
@@ -998,8 +1007,6 @@ export class GameScene extends Phaser.Scene {
       const wobble = !moving && st < lv.runDest.length && Math.abs(pcx - restX) < 220 ? Math.sin(this.time.now / 30) * 1.2 : 0;
       this.exitImg.setPosition(x + wobble, y).setAngle(moving ? p * 360 : 0);
       this.exitGlow.setPosition(x, y);
-      this.exitLock?.setPosition(x+wobble+12,y-40);
-      this.exitKeyIcon?.setPosition(x+wobble-26,y-38);
     }
 
     // trapdoors / tripwire floor: shake just before they go, then vanish
@@ -1109,6 +1116,26 @@ export class GameScene extends Phaser.Scene {
     }
     this.radiance.update(delta);
     this.juiceRenderer?.render();
+    this.layoutGoalLabel();
+  }
+
+  private layoutGoalLabel():void {
+    if(!this.exitLock||!this.exitKeyIcon||!this.exitImg)return;
+    const camera=this.cameras.main,m=Phaser.GameObjects.GetCalcMatrix(this.exitImg,camera).camera;
+    const project=(x:number,y:number)=>m.transformPoint(x-camera.scrollX,y-camera.scrollY);
+    const preferred=project(this.exitImg.x+12,this.exitImg.y-40),b=this.exitImg.getBounds();
+    const tl=project(b.left,b.top),br=project(b.right,b.bottom),blocked:ScreenRect[]=[this.titleCover];
+    for(const name of ['hud-menu','hud-sound','hud-pause']){
+      const button=this.children.getByName(name) as Phaser.GameObjects.Container|undefined;
+      if(button?.visible){const r=button.getBounds();blocked.push({x:r.x,y:r.y,width:r.width,height:r.height});}
+    }
+    const scale=camera.zoom,halfWidth=this.exitLock.displayWidth*scale/2;
+    const anchor=placeGoalLabel({preferred,door:{x:tl.x,y:tl.y,width:br.x-tl.x,height:br.y-tl.y},
+      left:Math.max(halfWidth,(38+14*this.exitKeyIcon.scaleX)*scale),right:halfWidth,
+      halfHeight:this.exitLock.displayHeight*scale/2,viewport:{x:0,y:0,width:W,height:H},blocked,previous:this.goalLabelMode});
+    const world=camera.getWorldPoint(anchor.x,anchor.y);
+    this.goalLabelMode=anchor.mode;
+    this.exitLock.setPosition(world.x,world.y);this.exitKeyIcon.setPosition(world.x-38,world.y+2);
   }
 
   private syncPlayer(delta: number): void {

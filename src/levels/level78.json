@@ -33,26 +33,26 @@
     "#..............................#",
     "#..............................#",
     "#..............................#",
-    "#..............#...............#",
-    "#..............#...............#",
-    "#..............#...............#",
-    "#..............#...............#",
-    "#.P............#.........^..E..#",
-    "################################",
+    "#..............G...............#",
+    "#..............G...............#",
+    "#..............G...............#",
+    "#..............G...............#",
+    "#..P...E.......G.........^..K..#",
+    "######B#########################",
     "#..............................#"
   ],
   "zones": [
     {
       "type": "g",
       "c0": 8,
+      "c1": 22,
       "r0": 6,
-      "r1": 16,
-      "c1": 22
+      "r1": 13
     }
   ],
   "route": [
     [
-      6,
+      5,
       15
     ],
     [
@@ -70,51 +70,80 @@
     [
       28,
       15
+    ],
+    [
+      20,
+      15
+    ],
+    [
+      10,
+      15
+    ],
+    [
+      7,
+      15
     ]
   ],
   "tombs": 2,
   "schemaVersion": 1,
-  "noTombCells": [
-    [
-      6,
-      15
-    ],
-    [
-      5,
-      15
-    ],
-    [
-      8,
-      5
-    ],
-    [
-      9,
-      5
-    ],
-    [
-      22,
-      5
-    ],
-    [
-      21,
-      5
-    ]
-  ],
+  "noTombCells": [],
   "design": {
-    "structure": "gravity-canopy",
+    "structure": "spring-canopy-opens-low-home-corridor",
     "chapter": 16,
     "lesson": "twist",
     "spatialProfile": "split-level",
-    "decision": "Read the underside as the new floor.",
+    "decision": "Use one assisted launch for both ceiling objectives, leave the field east, then return below its lower boundary",
     "signature": {
-      "route": "gravity-canopy",
+      "route": "spring-canopy-opens-low-home-corridor",
       "primaryMechanic": "gravity",
       "secondaryMechanics": [
-        "keys"
+        "spring",
+        "keys",
+        "gates"
       ],
-      "trick": "The ceiling becomes the route",
-      "decision": "Read the underside as the new floor. Collect both ceiling objectives before leaving the field",
-      "retryChange": "Move back for the near ceiling key; Read the underside as the new floor."
+      "trick": "The far ground pickup opens the lower wall after a spring has carried the outward route into the canopy",
+      "decision": "Use one assisted launch for both ceiling objectives, leave the field east, then return below its lower boundary",
+      "retryChange": "The unlocked floor corridor replaces another ceiling journey; stay grounded on the homeward leg"
     }
-  }
+  },
+  "bindings": [
+    {
+      "id": "ground-return",
+      "type": "key",
+      "cell": [
+        28,
+        15
+      ]
+    },
+    {
+      "id": "lower-shortcut",
+      "type": "gate",
+      "cells": [
+        [
+          15,
+          11
+        ],
+        [
+          15,
+          12
+        ],
+        [
+          15,
+          13
+        ],
+        [
+          15,
+          14
+        ],
+        [
+          15,
+          15
+        ]
+      ],
+      "requiredKeys": [
+        "ground-return"
+      ]
+    }
+  ],
+  "triggers": []
 }

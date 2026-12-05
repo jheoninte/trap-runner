@@ -26,15 +26,15 @@
     "#..............................#",
     "#..............................#",
     "#..............................#",
+    "#..............................#",
+    "#..............................#",
     "#......##################......#",
-    "#.........K.........K..........#",
-    "#..............................#",
-    "#..............................#",
-    "#..............................#",
-    "#..............................#",
-    "#..............................#",
-    "#..............#...............#",
-    "#..............#...............#",
+    "#.........K.....L...K..........#",
+    "#...............L..............#",
+    "#...............L..............#",
+    "#...............L..............#",
+    "#..............#L..............#",
+    "#..............#L..............#",
     "#..............#...............#",
     "#..............#...............#",
     "#.P............#.........^..E..#",
@@ -45,7 +45,7 @@
     {
       "type": "g",
       "c0": 8,
-      "r0": 4,
+      "r0": 6,
       "r1": 16,
       "c1": 22
     }
@@ -57,11 +57,15 @@
     ],
     [
       10,
-      5
+      7
+    ],
+    [
+      14,
+      7
     ],
     [
       20,
-      5
+      7
     ],
     [
       24,
@@ -76,45 +80,85 @@
   "schemaVersion": 1,
   "noTombCells": [
     [
-      6,
-      15
+      16,
+      7
     ],
     [
-      5,
-      15
+      16,
+      8
     ],
     [
-      8,
-      3
+      16,
+      9
     ],
     [
-      9,
-      3
+      16,
+      10
     ],
     [
-      22,
-      3
+      16,
+      11
     ],
     [
-      21,
-      3
+      16,
+      12
     ]
   ],
   "design": {
-    "structure": "gravity-vault",
+    "structure": "gravity-vault-ceiling-observation-clock",
     "chapter": 16,
     "lesson": "develop",
     "spatialProfile": "split-level",
-    "decision": "Cross a tall inverted vault before the descent.",
+    "decision": "Settle on the near ceiling bank, read the column, then cross to the far ceiling key before choosing the descent",
     "signature": {
-      "route": "gravity-vault",
+      "route": "gravity-vault-ceiling-observation-clock",
       "primaryMechanic": "gravity",
       "secondaryMechanics": [
-        "keys"
+        "laser",
+        "keys",
+        "spikes"
       ],
-      "trick": "The ceiling becomes the route",
-      "decision": "Cross a tall inverted vault before the descent. Collect both ceiling objectives before leaving the field",
-      "retryChange": "Move back for the near ceiling key; Cross a tall inverted vault before the descent."
+      "trick": "A tall column divides the inverted vault, so a higher jump cannot replace observing its phase",
+      "decision": "Settle on the near ceiling bank, read the column, then cross to the far ceiling key before choosing the descent",
+      "retryChange": "Wait while attached to the permanent ceiling instead of committing to the column during the first upward flight"
     }
-  }
+  },
+  "bindings": [],
+  "triggers": [],
+  "lasers": [
+    {
+      "id": "inverted-vault-clock",
+      "cells": [
+        [
+          16,
+          7
+        ],
+        [
+          16,
+          8
+        ],
+        [
+          16,
+          9
+        ],
+        [
+          16,
+          10
+        ],
+        [
+          16,
+          11
+        ],
+        [
+          16,
+          12
+        ]
+      ],
+      "periodTicks": 180,
+      "safeTicks": 120,
+      "warningTicks": 30,
+      "phaseOffsetTicks": 100,
+      "initiallyEnabled": true
+    }
+  ]
 }

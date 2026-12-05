@@ -37,7 +37,7 @@
     "#.........L....................#",
     "#.........L.....####...........#",
     "#.EG.P....L....................#",
-    "################################",
+    "###########FF###################",
     "#..............................#",
     "#..............................#"
   ],
@@ -65,6 +65,18 @@
     ],
     [
       29,
+      14
+    ],
+    [
+      17,
+      14
+    ],
+    [
+      13,
+      14
+    ],
+    [
+      9,
       14
     ],
     [
@@ -133,21 +145,22 @@
     ]
   ],
   "design": {
-    "structure": "key-extinguishes-return-beam",
+    "structure": "extinguished-beam-return-gap",
     "chapter": 10,
     "lesson": "combine",
     "spatialProfile": "wide-landings",
-    "decision": "Time the climb to the key, then drop to the permanently cleared lower route",
+    "decision": "Use the cleared beam as landing space after jumping the changed lower seam",
     "signature": {
-      "route": "key-extinguishes-return-beam",
+      "route": "extinguished-beam-return-gap",
       "primaryMechanic": "laser",
       "secondaryMechanics": [
         "keys",
-        "vertical-route"
+        "vertical-route",
+        "triggered-crumble"
       ],
-      "trick": "The balcony key switches off the lower crossing and rewards a direct lower return",
-      "decision": "Time the climb to the key, then drop to the permanently cleared lower route",
-      "retryChange": "Use the extinguished lower beam rather than recrossing the upper one"
+      "trick": "The key still extinguishes the home beam but opens a visibly cracked seam on the lower return",
+      "decision": "Use the cleared beam as landing space after jumping the changed lower seam",
+      "retryChange": "The extinguished column is a reward; the missing floor is the new decision"
     }
   },
   "bindings": [
@@ -158,6 +171,21 @@
         26,
         10
       ]
+    },
+    {
+      "id": "reward-seam",
+      "type": "crumble",
+      "cells": [
+        [
+          11,
+          15
+        ],
+        [
+          12,
+          15
+        ]
+      ],
+      "activation": "trigger"
     }
   ],
   "triggers": [
@@ -176,6 +204,23 @@
           "target": "home",
           "enabled": false,
           "delayTicks": 1
+        }
+      ]
+    },
+    {
+      "id": "open-return-seam",
+      "condition": {
+        "event": "collectKey",
+        "key": "balcony"
+      },
+      "priority": 0,
+      "maxFires": 1,
+      "cooldownTicks": 0,
+      "actions": [
+        {
+          "cmd": "startCrumble",
+          "target": "reward-seam",
+          "delayTicks": 36
         }
       ]
     }

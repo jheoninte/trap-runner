@@ -23,208 +23,209 @@
   },
   "rows": [
     "################################",
+    "#...................G..........#",
+    "#...................G..........#",
+    "#...................G..........#",
+    "#...................G..........#",
+    "#...................G..........#",
+    "#...................G..........#",
+    "#...................G..........#",
+    "#...................G..........#",
+    "#...................G..........#",
+    "#...............E...G..........#",
+    "#............##HHH##G..........#",
+    "#...................G..........#",
+    "#...................G.##FF##...#",
+    "#..K...........P....G.......K..#",
+    "################################",
     "#..............................#",
-    "#..............................#",
-    "#..............................#",
-    "#..............................#",
-    "#.....E........................#",
-    "#...####.....K.................#",
-    "#..........#####...............#",
-    "#.............#####............#",
-    "#.......................K......#",
-    "#.....................##FF#....#",
-    "#..............................#",
-    "#..............#####...........#",
-    "#..............................#",
-    "#.......#####..................#",
-    "#..P...........................#",
-    "######.........................#",
     "#..............................#"
   ],
   "zones": [],
   "route": [
     [
-      10,
-      13
+      3,
+      14
     ],
     [
-      17,
-      11
+      28,
+      14
     ],
     [
-      24,
-      9
+      25,
+      12
     ],
     [
       16,
-      7
-    ],
-    [
-      13,
-      6
-    ],
-    [
-      6,
-      5
+      10
     ]
   ],
   "tombs": 2,
   "schemaVersion": 1,
   "noTombCells": [
     [
-      5,
-      15
-    ],
-    [
-      4,
-      15
-    ],
-    [
-      8,
-      13
-    ],
-    [
-      9,
-      13
-    ],
-    [
-      12,
-      13
-    ],
-    [
-      11,
-      13
-    ],
-    [
-      15,
-      11
-    ],
-    [
-      16,
-      11
+      22,
+      12
     ],
     [
       19,
-      11
-    ],
-    [
-      18,
-      11
-    ],
-    [
-      22,
-      9
+      10
     ],
     [
       23,
-      9
-    ],
-    [
-      22,
-      9
-    ],
-    [
-      23,
-      9
+      12
     ],
     [
       18,
-      7
-    ],
-    [
-      17,
-      7
-    ],
-    [
-      14,
-      7
+      10
     ],
     [
       15,
-      7
-    ],
-    [
-      15,
-      6
-    ],
-    [
-      14,
-      6
-    ],
-    [
-      11,
-      6
-    ],
-    [
-      12,
-      6
-    ],
-    [
-      7,
-      5
-    ],
-    [
-      6,
-      5
+      13
     ]
   ],
   "design": {
-    "structure": "switchback",
+    "structure": "reactive-key-hub-return",
     "chapter": 13,
     "lesson": "introduce",
     "spatialProfile": "split-level",
-    "decision": "Turn back across the upper route instead of running off the right edge.",
+    "decision": "Retrieve the left key, commit to the right branch, then climb the permanent corners of the reacting stair",
     "signature": {
-      "route": "switchback",
+      "route": "reactive-key-hub-return",
       "primaryMechanic": "keys",
       "secondaryMechanics": [
-        "triggered-crumble"
+        "triggered-crumble",
+        "hidden-block",
+        "gates"
       ],
-      "trick": "Collecting a key changes its platform after a warning",
-      "decision": "Turn back across the upper route instead of running off the right edge. Plan the return before picking up the key",
-      "retryChange": "Depart via the upper return path; Turn back across the upper route instead of running off the right edge."
+      "trick": "The far pickup reveals the central finish while warning on the only raised return stair",
+      "decision": "Retrieve the left key, commit to the right branch, then climb the permanent corners of the reacting stair",
+      "retryChange": "Prepare the raised return before picking up the far key"
     }
   },
   "bindings": [
     {
-      "id": "key-0",
+      "id": "left",
       "type": "key",
       "cell": [
-        13,
-        6
+        3,
+        14
       ]
     },
     {
-      "id": "key-1",
+      "id": "right",
       "type": "key",
       "cell": [
-        24,
-        9
+        28,
+        14
       ]
     },
     {
-      "id": "reaction-floor",
+      "id": "right-room",
+      "type": "gate",
+      "cells": [
+        [
+          20,
+          1
+        ],
+        [
+          20,
+          2
+        ],
+        [
+          20,
+          3
+        ],
+        [
+          20,
+          4
+        ],
+        [
+          20,
+          5
+        ],
+        [
+          20,
+          6
+        ],
+        [
+          20,
+          7
+        ],
+        [
+          20,
+          8
+        ],
+        [
+          20,
+          9
+        ],
+        [
+          20,
+          10
+        ],
+        [
+          20,
+          11
+        ],
+        [
+          20,
+          12
+        ],
+        [
+          20,
+          13
+        ],
+        [
+          20,
+          14
+        ]
+      ],
+      "requiredKeys": [
+        "left"
+      ]
+    },
+    {
+      "id": "stair",
       "type": "crumble",
       "cells": [
         [
           24,
-          10
+          13
         ],
         [
           25,
-          10
+          13
+        ]
+      ],
+      "activation": "trigger"
+    },
+    {
+      "id": "finish",
+      "type": "hiddenBlock",
+      "cells": [
+        [
+          15,
+          11
+        ],
+        [
+          16,
+          11
+        ],
+        [
+          17,
+          11
         ]
       ],
       "activation": "trigger"
     }
   ],
-  "lasers": [],
   "triggers": [
     {
-      "id": "key-reaction",
+      "id": "right-reaction",
       "condition": {
         "event": "collectKey",
-        "key": "key-1"
+        "key": "right"
       },
       "priority": 0,
       "maxFires": 1,
@@ -232,8 +233,13 @@
       "actions": [
         {
           "cmd": "startCrumble",
-          "target": "reaction-floor",
+          "target": "stair",
           "delayTicks": 24
+        },
+        {
+          "cmd": "reveal",
+          "target": "finish",
+          "delayTicks": 1
         }
       ]
     }

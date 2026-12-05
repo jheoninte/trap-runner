@@ -28,210 +28,193 @@
     "#...............#..............#",
     "#...............#..............#",
     "#...............#..............#",
+    "#....2.....K....#..............#",
+    "######FFFF#####.#..............#",
     "#...............#..............#",
     "#...............#..............#",
-    "#...............#.....E........#",
-    "#...............#...####.####..#",
     "#...............#..............#",
-    "#...........KaL.#..........K.L.#",
-    "#..........>>>>.#........BB>>>.#",
-    "#........L......#....bL........#",
-    "#......<<<......#..<<<<........#",
-    "#..P............#..............#",
-    "######..........#..............#",
+    "#...............#..............#",
+    "#.........K.Ga..#........K.G.1.#",
+    "#.......#######.#.......########",
+    "#..E.P..........#..b...........#",
+    "###############.#.##############",
+    "#...............#..............#",
     "#...............#..............#"
   ],
   "zones": [],
   "route": [
     [
-      8,
-      13
+      10,
+      12
     ],
     [
-      12,
-      11
+      13,
+      12
     ],
     [
-      21,
-      13
+      25,
+      12
     ],
     [
-      27,
-      11
+      29,
+      12
     ],
     [
-      22,
-      8
+      5,
+      6
+    ],
+    [
+      11,
+      6
+    ],
+    [
+      14,
+      9
+    ],
+    [
+      3,
+      14
     ]
   ],
   "tombs": 1,
   "schemaVersion": 1,
   "noTombCells": [
     [
-      5,
-      15
-    ],
-    [
-      4,
-      15
-    ],
-    [
-      7,
-      13
-    ],
-    [
-      8,
-      13
-    ],
-    [
-      9,
-      13
-    ],
-    [
-      8,
-      13
-    ],
-    [
-      11,
-      11
+      10,
+      14
     ],
     [
       12,
-      11
-    ],
-    [
-      14,
-      11
+      14
     ],
     [
       13,
-      11
-    ],
-    [
-      22,
-      13
-    ],
-    [
-      21,
-      13
+      14
     ],
     [
       25,
-      11
+      14
     ],
     [
-      26,
-      11
+      27,
+      14
     ],
     [
-      25,
-      11
-    ],
-    [
-      26,
-      11
-    ],
-    [
-      23,
-      8
-    ],
-    [
-      22,
-      8
+      29,
+      14
     ]
   ],
   "design": {
-    "structure": "portal-return",
+    "structure": "three-key-folded-roof-return",
     "chapter": 20,
     "lesson": "combine",
     "spatialProfile": "return-spur",
-    "decision": "Change elevation across a wall rather than crossing a gap.",
+    "decision": "Resolve each room key before transferring, then descend after the roof objective",
     "signature": {
-      "route": "portal-return",
-      "primaryMechanic": "combined-route",
+      "route": "three-key-folded-roof-return",
+      "primaryMechanic": "portal",
       "secondaryMechanics": [
-        "keys"
+        "keys",
+        "gates",
+        "crumble"
       ],
-      "trick": "Earlier movement lessons guard the final objective",
-      "decision": "Change elevation across a wall rather than crossing a gap. Link the learned decisions without adding a new rule",
-      "retryChange": "Plan the next landing before leaving safety; Change elevation across a wall rather than crossing a gap."
+      "trick": "Two locked room transfers reach the starting roof; its last key opens a drop back home",
+      "decision": "Resolve each room key before transferring, then descend after the roof objective",
+      "retryChange": "The lower starting floor remains a complete return route after the roof changes"
     }
   },
   "bindings": [
     {
-      "id": "key-0",
+      "id": "near",
       "type": "key",
       "cell": [
-        12,
-        11
+        10,
+        12
       ]
     },
     {
-      "id": "key-1",
+      "id": "far",
       "type": "key",
       "cell": [
-        27,
-        11
+        25,
+        12
       ]
-    }
-  ],
-  "lasers": [
-    {
-      "id": "beam-0",
-      "cells": [
-        [
-          14,
-          11
-        ]
-      ],
-      "periodTicks": 180,
-      "safeTicks": 110,
-      "warningTicks": 30,
-      "phaseOffsetTicks": 0,
-      "initiallyEnabled": true
     },
     {
-      "id": "beam-1",
-      "cells": [
-        [
-          29,
-          11
-        ]
-      ],
-      "periodTicks": 180,
-      "safeTicks": 110,
-      "warningTicks": 30,
-      "phaseOffsetTicks": 90,
-      "initiallyEnabled": true
+      "id": "roof",
+      "type": "key",
+      "cell": [
+        11,
+        6
+      ]
     },
     {
-      "id": "beam-2",
+      "id": "first-lock",
+      "type": "gate",
       "cells": [
+        [
+          12,
+          12
+        ]
+      ],
+      "requiredKeys": [
+        "near"
+      ]
+    },
+    {
+      "id": "second-lock",
+      "type": "gate",
+      "cells": [
+        [
+          27,
+          12
+        ]
+      ],
+      "requiredKeys": [
+        "far"
+      ]
+    },
+    {
+      "id": "roof-middle",
+      "type": "crumble",
+      "cells": [
+        [
+          6,
+          7
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          7
+        ],
         [
           9,
-          13
+          7
         ]
       ],
-      "periodTicks": 180,
-      "safeTicks": 110,
-      "warningTicks": 30,
-      "phaseOffsetTicks": 0,
-      "initiallyEnabled": true
-    },
-    {
-      "id": "beam-3",
-      "cells": [
-        [
-          22,
-          13
-        ]
-      ],
-      "periodTicks": 180,
-      "safeTicks": 110,
-      "warningTicks": 30,
-      "phaseOffsetTicks": 90,
-      "initiallyEnabled": true
+      "activation": "trigger"
     }
   ],
-  "triggers": []
+  "triggers": [
+    {
+      "id": "roof-release",
+      "condition": {
+        "event": "collectKey",
+        "key": "roof"
+      },
+      "priority": 0,
+      "maxFires": 1,
+      "cooldownTicks": 0,
+      "actions": [
+        {
+          "cmd": "startCrumble",
+          "target": "roof-middle",
+          "delayTicks": 12
+        }
+      ]
+    }
+  ]
 }

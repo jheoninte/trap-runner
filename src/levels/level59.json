@@ -31,118 +31,105 @@
     "#..............................#",
     "#..............................#",
     "#..............................#",
-    "#..........................E...#",
-    "#........................#####.#",
+    "#..............................#",
+    "#...........................E..#",
+    "#..........................#####",
     "#...................K..........#",
-    "#................##DD##........#",
-    "#..........K...................#",
-    "#........##F##.................#",
-    "#...P..........................#",
-    "#######........................#",
-    "#..............................#"
+    "#.............##DDDDDDDD##.....#",
+    "#....K.....P...................#",
+    "####DDDDDDD##..................#",
+    "#..............................#",
+    "##############.................#"
   ],
   "zones": [],
   "route": [
     [
-      11,
-      13
+      5,
+      14
+    ],
+    [
+      12,
+      14
+    ],
+    [
+      15,
+      12
     ],
     [
       20,
-      11
+      12
     ],
     [
-      27,
-      9
+      25,
+      12
+    ],
+    [
+      28,
+      10
     ]
   ],
   "tombs": 2,
   "schemaVersion": 1,
   "noTombCells": [
     [
-      6,
-      15
-    ],
-    [
-      5,
-      15
-    ],
-    [
-      9,
-      13
-    ],
-    [
-      10,
-      13
-    ],
-    [
-      13,
-      13
-    ],
-    [
       12,
-      13
+      14
     ],
     [
-      17,
-      11
+      14,
+      12
     ],
     [
-      18,
-      11
+      11,
+      14
     ],
     [
-      22,
-      11
-    ],
-    [
-      21,
-      11
+      15,
+      12
     ],
     [
       25,
-      9
+      12
     ],
     [
-      26,
-      9
+      27,
+      10
+    ],
+    [
+      24,
+      12
+    ],
+    [
+      28,
+      10
+    ],
+    [
+      5,
+      16
+    ],
+    [
+      11,
+      16
     ]
   ],
   "design": {
-    "structure": "terraces",
+    "structure": "patient-staircase-key-detour",
     "chapter": 12,
     "lesson": "combine",
     "spatialProfile": "return-spur",
-    "decision": "Use the flat terraces to stop and read the next obstacle.",
+    "decision": "Resolve the near detour before climbing and brake on permanent stair corners",
     "signature": {
-      "route": "terraces",
+      "route": "patient-staircase-key-detour",
       "primaryMechanic": "blinking-floor",
       "secondaryMechanics": [
-        "laser"
+        "keys",
+        "vertical-route"
       ],
-      "trick": "Two independent timers govern the crossing",
-      "decision": "Use the flat terraces to stop and read the next obstacle. Match takeoff to both the beam and the landing",
-      "retryChange": "Wait before entering the timed crossing; Use the flat terraces to stop and read the next obstacle."
+      "trick": "The first key is behind the start; the higher bridge needs a new departure from permanent pads",
+      "decision": "Resolve the near detour before climbing and brake on permanent stair corners",
+      "retryChange": "Wait at the two-cell observation pads before committing to the next blinking span"
     }
   },
-  "bindings": [
-    {
-      "id": "key-0",
-      "type": "key",
-      "cell": [
-        20,
-        11
-      ]
-    },
-    {
-      "id": "key-1",
-      "type": "key",
-      "cell": [
-        11,
-        13
-      ]
-    }
-  ],
-  "lasers": [],
+  "bindings": [],
   "triggers": []
 }

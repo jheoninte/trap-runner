@@ -27,121 +27,129 @@
     "#..............................#",
     "#..............................#",
     "#..............................#",
-    "#..........................E...#",
-    "#........................####..#",
     "#..............................#",
     "#..............................#",
     "#..............................#",
-    "#.......L.K....................#",
-    "#.......####.....###BB.........#",
+    "#.........L....................#",
+    "#.........L....................#",
+    "#.........L...K...........E....#",
+    "#.........L#######...###########",
+    "#.........L....................#",
+    "#.........L....................#",
+    "#..P......L....................#",
+    "#######B###....................#",
     "#..............................#",
-    "#..............................#",
-    "#.....###......................#",
-    "#..P...........................#",
-    "####BB.........................#",
     "#..............................#"
   ],
   "zones": [],
   "route": [
     [
-      10,
+      6,
+      14
+    ],
+    [
+      14,
       10
     ],
     [
-      19,
+      17,
       10
     ],
     [
-      27,
-      5
+      26,
+      10
     ]
   ],
   "tombs": 2,
   "schemaVersion": 1,
   "noTombCells": [
     [
-      5,
-      15
+      10,
+      8
     ],
     [
-      4,
-      15
-    ],
-    [
-      8,
-      10
-    ],
-    [
-      9,
-      10
-    ],
-    [
-      11,
-      10
+      10,
+      9
     ],
     [
       10,
       10
     ],
     [
-      21,
-      10
+      10,
+      11
     ],
     [
-      20,
-      10
+      10,
+      12
     ],
     [
-      25,
-      5
+      10,
+      13
     ],
     [
-      26,
-      5
+      10,
+      14
     ]
   ],
   "design": {
-    "structure": "spring-viaduct",
+    "structure": "timed-spring-viaduct",
     "chapter": 14,
     "lesson": "introduce",
     "spatialProfile": "split-level",
-    "decision": "Steer an automatic spring arc onto the next landing.",
+    "decision": "Read the column from the permanent spring approach, then steer onto the wide key balcony",
     "signature": {
-      "route": "spring-viaduct",
+      "route": "timed-spring-viaduct",
       "primaryMechanic": "spring",
       "secondaryMechanics": [
-        "laser"
+        "laser",
+        "keys"
       ],
-      "trick": "A safe launch also needs a safe arrival phase",
-      "decision": "Steer an automatic spring arc onto the next landing. Read the landing before using the spring",
-      "retryChange": "Choose a later launch moment; Steer an automatic spring arc onto the next landing."
+      "trick": "The tall column cannot be avoided by jumping higher; the launch needs a clear flight interval",
+      "decision": "Read the column from the permanent spring approach, then steer onto the wide key balcony",
+      "retryChange": "Wait before contacting the spring instead of trying to brake inside the beam"
     }
   },
-  "bindings": [
-    {
-      "id": "key-0",
-      "type": "key",
-      "cell": [
-        10,
-        10
-      ]
-    }
-  ],
+  "bindings": [],
+  "triggers": [],
   "lasers": [
     {
-      "id": "beam-0",
+      "id": "launch-window",
       "cells": [
         [
-          8,
+          10,
+          8
+        ],
+        [
+          10,
+          9
+        ],
+        [
+          10,
           10
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          10,
+          12
+        ],
+        [
+          10,
+          13
+        ],
+        [
+          10,
+          14
         ]
       ],
       "periodTicks": 180,
-      "safeTicks": 110,
+      "safeTicks": 120,
       "warningTicks": 30,
-      "phaseOffsetTicks": 0,
+      "phaseOffsetTicks": 90,
       "initiallyEnabled": true
     }
-  ],
-  "triggers": []
+  ]
 }

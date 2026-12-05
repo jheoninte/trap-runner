@@ -28,44 +28,44 @@
     "#..............................#",
     "#..............................#",
     "#..............................#",
-    "#.............K................#",
-    "#.....E.....#####..............#",
-    "#...#####.......#####..........#",
-    "#.........................K....#",
-    "#.......................##FF#..#",
     "#..............................#",
-    "#...............#####..........#",
     "#..............................#",
-    "#.......#####..................#",
-    "#..P...........................#",
-    "######.........................#",
-    "#..............................#"
+    "#..............................#",
+    "#..............................#",
+    "#..E........................K..#",
+    "########..##HHHHHHH###..########",
+    "#..............................#",
+    "#.....................####.....#",
+    "#....P.....K...................#",
+    "##########FFF###################",
+    "#..............................#",
+    "#......#########...............#"
   ],
   "zones": [],
   "route": [
     [
-      10,
-      13
+      11,
+      14
     ],
     [
-      18,
-      11
+      23,
+      12
     ],
     [
-      26,
-      9
+      28,
+      10
     ],
     [
-      18,
-      7
+      20,
+      10
     ],
     [
-      14,
-      6
+      11,
+      10
     ],
     [
-      6,
-      7
+      3,
+      10
     ]
   ],
   "tombs": 2,
@@ -73,22 +73,6 @@
   "noTombCells": [
     [
       5,
-      15
-    ],
-    [
-      4,
-      15
-    ],
-    [
-      8,
-      13
-    ],
-    [
-      9,
-      13
-    ],
-    [
-      12,
       13
     ],
     [
@@ -96,127 +80,98 @@
       13
     ],
     [
-      16,
-      11
-    ],
-    [
-      17,
-      11
-    ],
-    [
-      20,
-      11
-    ],
-    [
-      19,
-      11
-    ],
-    [
-      24,
-      9
-    ],
-    [
-      25,
-      9
-    ],
-    [
-      24,
-      9
-    ],
-    [
-      25,
-      9
-    ],
-    [
-      20,
-      7
-    ],
-    [
-      19,
-      7
-    ],
-    [
-      16,
-      7
-    ],
-    [
-      17,
-      7
-    ],
-    [
-      16,
-      6
-    ],
-    [
-      15,
-      6
-    ],
-    [
-      12,
-      6
-    ],
-    [
-      13,
-      6
+      11,
+      16
     ]
   ],
   "design": {
-    "structure": "return-balcony",
+    "structure": "balcony-unfolded-homeway",
     "chapter": 13,
     "lesson": "develop",
     "spatialProfile": "split-level",
-    "decision": "Retrieve the upper branch before returning toward the entrance.",
+    "decision": "Remember the unfolded balcony while escaping the lower pickup, then return high from the far key",
     "signature": {
-      "route": "return-balcony",
+      "route": "balcony-unfolded-homeway",
       "primaryMechanic": "keys",
       "secondaryMechanics": [
-        "triggered-crumble"
+        "triggered-crumble",
+        "hidden-block"
       ],
-      "trick": "Collecting a key changes its platform after a warning",
-      "decision": "Retrieve the upper branch before returning toward the entrance. Plan the return before picking up the key",
-      "retryChange": "Depart via the upper return path; Retrieve the upper branch before returning toward the entrance."
+      "trick": "The near pickup shakes its floor and reveals the long high return before the far climb",
+      "decision": "Remember the unfolded balcony while escaping the lower pickup, then return high from the far key",
+      "retryChange": "Use the lower catch to regain the permanent approach if the first reaction is missed"
     }
   },
   "bindings": [
     {
-      "id": "key-0",
+      "id": "near",
       "type": "key",
       "cell": [
-        14,
-        6
+        11,
+        14
       ]
     },
     {
-      "id": "key-1",
-      "type": "key",
-      "cell": [
-        26,
-        9
-      ]
-    },
-    {
-      "id": "reaction-floor",
+      "id": "pickup-floor",
       "type": "crumble",
       "cells": [
         [
-          26,
-          10
+          10,
+          15
         ],
         [
-          27,
-          10
+          11,
+          15
+        ],
+        [
+          12,
+          15
+        ]
+      ],
+      "activation": "trigger"
+    },
+    {
+      "id": "homeway",
+      "type": "hiddenBlock",
+      "cells": [
+        [
+          12,
+          11
+        ],
+        [
+          13,
+          11
+        ],
+        [
+          14,
+          11
+        ],
+        [
+          15,
+          11
+        ],
+        [
+          16,
+          11
+        ],
+        [
+          17,
+          11
+        ],
+        [
+          18,
+          11
         ]
       ],
       "activation": "trigger"
     }
   ],
-  "lasers": [],
   "triggers": [
     {
-      "id": "key-reaction",
+      "id": "near-reaction",
       "condition": {
         "event": "collectKey",
-        "key": "key-1"
+        "key": "near"
       },
       "priority": 0,
       "maxFires": 1,
@@ -224,8 +179,13 @@
       "actions": [
         {
           "cmd": "startCrumble",
-          "target": "reaction-floor",
-          "delayTicks": 24
+          "target": "pickup-floor",
+          "delayTicks": 18
+        },
+        {
+          "cmd": "reveal",
+          "target": "homeway",
+          "delayTicks": 1
         }
       ]
     }

@@ -29,132 +29,58 @@
     "#...............#..............#",
     "#...............#..............#",
     "#...............#..............#",
+    "#...............#........b.....#",
+    "#...............#.......#####..#",
     "#...............#..............#",
     "#...............#..............#",
-    "#...............#.....E........#",
-    "#...............#...####.####..#",
-    "#...........Ka..#..............#",
-    "#..........####.#..............#",
-    "#...............#........BB###.#",
-    "#......###......#..............#",
-    "#..P............#....b.........#",
-    "######..........#..##BB........#",
-    "#...............#..............#"
+    "#...............#..............#",
+    "#...............#..............#",
+    "#...............#..............#",
+    "#..P....K....a..#...E..........#",
+    "###############.#.######.......#",
+    "#...............#.......^^^^^^^#",
+    "#...............#.......########"
   ],
   "zones": [],
   "route": [
     [
       8,
-      13
+      14
     ],
     [
       12,
-      11
+      14
+    ],
+    [
+      25,
+      7
     ],
     [
       20,
-      15
-    ],
-    [
-      27,
-      12
-    ],
-    [
-      22,
-      9
+      14
     ]
   ],
   "tombs": 2,
   "schemaVersion": 1,
-  "noTombCells": [
-    [
-      5,
-      15
-    ],
-    [
-      4,
-      15
-    ],
-    [
-      7,
-      13
-    ],
-    [
-      8,
-      13
-    ],
-    [
-      9,
-      13
-    ],
-    [
-      8,
-      13
-    ],
-    [
-      11,
-      11
-    ],
-    [
-      12,
-      11
-    ],
-    [
-      14,
-      11
-    ],
-    [
-      13,
-      11
-    ],
-    [
-      22,
-      15
-    ],
-    [
-      21,
-      15
-    ],
-    [
-      25,
-      12
-    ],
-    [
-      26,
-      12
-    ],
-    [
-      25,
-      12
-    ],
-    [
-      26,
-      12
-    ],
-    [
-      23,
-      9
-    ],
-    [
-      22,
-      9
-    ]
-  ],
+  "noTombCells": [],
   "design": {
-    "structure": "portal-lock",
+    "structure": "portal-brake-and-drop",
     "chapter": 8,
     "lesson": "introduce",
     "spatialProfile": "offset-ledges",
-    "decision": "A portal bypasses a wall after a side objective.",
+    "decision": "Brake on the arrival balcony and drop inward toward the exit",
     "signature": {
-      "route": "portal-lock",
+      "route": "portal-brake-and-drop",
       "primaryMechanic": "portal",
       "secondaryMechanics": [
-        "walls"
+        "spikes",
+        "keys"
       ],
-      "trick": "An arrival keeps horizontal momentum",
-      "decision": "A portal bypasses a wall after a side objective. Control entry speed to prepare the next landing",
-      "retryChange": "Slow before entering the portal; A portal bypasses a wall after a side objective."
+      "trick": "The high arrival keeps outward speed while the real exit waits down and left",
+      "decision": "Brake on the arrival balcony and drop inward toward the exit",
+      "retryChange": "Release right before the portal, then steer left after arriving"
     }
-  }
+  },
+  "bindings": [],
+  "triggers": []
 }

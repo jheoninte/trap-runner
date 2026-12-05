@@ -35,90 +35,77 @@
     "#..............................#",
     "#..............................#",
     "#..............................#",
-    "#..P.............K^..........E.#",
-    "######..###....####...###...####",
     "#..............................#",
+    "#.EGP......................K...#",
+    "########..############..########",
     "#..............................#",
-    "#..............................#"
+    "#.......#################......#"
   ],
   "zones": [
     {
       "type": "c",
-      "c0": 14,
-      "c1": 19,
-      "r0": 9,
+      "c0": 10,
+      "c1": 21,
+      "r0": 8,
       "r1": 17
     }
   ],
   "route": [
     [
-      9,
-      13
+      7,
+      14
     ],
     [
-      17,
-      13
+      12,
+      14
     ],
     [
-      23,
-      13
+      20,
+      14
     ],
     [
-      29,
-      13
+      27,
+      14
+    ],
+    [
+      20,
+      14
+    ],
+    [
+      12,
+      14
+    ],
+    [
+      7,
+      14
+    ],
+    [
+      2,
+      14
     ]
   ],
   "tombs": 2,
   "schemaVersion": 1,
-  "noTombCells": [
-    [
-      5,
-      13
-    ],
-    [
-      4,
-      13
-    ],
-    [
-      10,
-      13
-    ],
-    [
-      9,
-      13
-    ],
-    [
-      18,
-      13
-    ],
-    [
-      17,
-      13
-    ],
-    [
-      24,
-      13
-    ],
-    [
-      23,
-      13
-    ]
-  ],
+  "noTombCells": [],
   "design": {
-    "structure": "stepping-stones",
+    "structure": "mirror-gap-border-landings",
     "chapter": 17,
     "lesson": "develop",
     "spatialProfile": "offset-ledges",
-    "decision": "Choose takeoff points rather than holding jump.",
+    "decision": "Change physical steering in the air while keeping a wide permanent landing in view",
     "signature": {
-      "route": "stepping-stones",
+      "route": "mirror-gap-border-landings",
       "primaryMechanic": "input-invert",
       "secondaryMechanics": [
-        "gaps"
+        "gaps",
+        "keys",
+        "recovery-floor"
       ],
-      "trick": "The same held key changes world direction",
-      "decision": "Choose takeoff points rather than holding jump. Read zone boundaries before steering",
-      "retryChange": "Reverse the physical input at the boundary; Choose takeoff points rather than holding jump."
+      "trick": "The field borders occur at the long central landing, not at the start of the jump",
+      "decision": "Change physical steering in the air while keeping a wide permanent landing in view",
+      "retryChange": "Use the lower catch and permanent banks if a border landing is missed"
     }
-  }
+  },
+  "bindings": [],
+  "triggers": []
 }

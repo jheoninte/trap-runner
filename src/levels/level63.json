@@ -23,168 +23,173 @@
   },
   "rows": [
     "################################",
-    "#..............................#",
-    "#..............................#",
-    "#..............................#",
-    "#..............................#",
-    "#..............................#",
-    "#..P...........................#",
-    "######.........................#",
-    "#............E.................#",
-    "#...........###................#",
-    "#.......#####........K.........#",
-    "#.................######.......#",
-    "#................K.^...........#",
-    "#.....###......#FFF#...........#",
-    "#..............................#",
-    "#......................BB####..#",
+    "#....................G.........#",
+    "#....................G.........#",
+    "#....................G.........#",
+    "#....................G.........#",
+    "#....................G.........#",
+    "#..P.................G.........#",
+    "########.............G.........#",
+    "#....................G.........#",
+    "#.............E......G....K....#",
+    "#...........#####.###G.#######.#",
+    "#....................G.........#",
+    "#....................G.........#",
+    "#....................G.........#",
+    "#...............K....G.........#",
+    "#########B#####FF###############",
     "#..............................#",
     "#..............................#"
   ],
   "zones": [],
   "route": [
     [
-      10,
-      9
-    ],
-    [
-      17,
-      12
-    ],
-    [
-      25,
-      14
-    ],
-    [
-      21,
+      8,
       10
     ],
     [
-      13,
-      8
+      16,
+      14
+    ],
+    [
+      10,
+      14
+    ],
+    [
+      14,
+      9
+    ],
+    [
+      19,
+      9
+    ],
+    [
+      26,
+      9
+    ],
+    [
+      14,
+      9
     ]
   ],
   "tombs": 2,
   "schemaVersion": 1,
-  "noTombCells": [
-    [
-      5,
-      6
-    ],
-    [
-      4,
-      6
-    ],
-    [
-      12,
-      9
-    ],
-    [
-      11,
-      9
-    ],
-    [
-      19,
-      12
-    ],
-    [
-      18,
-      12
-    ],
-    [
-      23,
-      14
-    ],
-    [
-      24,
-      14
-    ],
-    [
-      23,
-      10
-    ],
-    [
-      22,
-      10
-    ],
-    [
-      18,
-      10
-    ],
-    [
-      19,
-      10
-    ],
-    [
-      14,
-      8
-    ],
-    [
-      13,
-      8
-    ]
-  ],
+  "noTombCells": [],
   "design": {
-    "structure": "horseshoe",
+    "structure": "horseshoe-basin-unlock",
     "chapter": 13,
     "lesson": "twist",
     "spatialProfile": "split-level",
-    "decision": "Climb out on the inside of the horseshoe.",
+    "decision": "Descend for the basin key, turn back to launch, then traverse the opened high horseshoe",
     "signature": {
-      "route": "horseshoe",
+      "route": "horseshoe-basin-unlock",
       "primaryMechanic": "keys",
       "secondaryMechanics": [
+        "spring",
+        "gates",
         "triggered-crumble"
       ],
-      "trick": "Collecting a key changes its platform after a warning",
-      "decision": "Climb out on the inside of the horseshoe. Plan the return before picking up the key",
-      "retryChange": "Depart via the upper return path; Climb out on the inside of the horseshoe."
+      "trick": "The low key opens the upper horseshoe; the spring is the way out rather than the next forward step",
+      "decision": "Descend for the basin key, turn back to launch, then traverse the opened high horseshoe",
+      "retryChange": "Leave the shaking basin tiles and launch from the permanent left approach"
     }
   },
   "bindings": [
     {
-      "id": "key-0",
+      "id": "basin",
       "type": "key",
       "cell": [
-        21,
-        10
+        16,
+        14
       ]
     },
     {
-      "id": "key-1",
-      "type": "key",
-      "cell": [
-        17,
-        12
+      "id": "upper-divider",
+      "type": "gate",
+      "cells": [
+        [
+          21,
+          1
+        ],
+        [
+          21,
+          2
+        ],
+        [
+          21,
+          3
+        ],
+        [
+          21,
+          4
+        ],
+        [
+          21,
+          5
+        ],
+        [
+          21,
+          6
+        ],
+        [
+          21,
+          7
+        ],
+        [
+          21,
+          8
+        ],
+        [
+          21,
+          9
+        ],
+        [
+          21,
+          10
+        ],
+        [
+          21,
+          11
+        ],
+        [
+          21,
+          12
+        ],
+        [
+          21,
+          13
+        ],
+        [
+          21,
+          14
+        ]
+      ],
+      "requiredKeys": [
+        "basin"
       ]
     },
     {
-      "id": "reaction-floor",
+      "id": "basin-floor",
       "type": "crumble",
       "cells": [
         [
+          15,
+          15
+        ],
+        [
           16,
-          13
-        ],
-        [
-          17,
-          13
-        ],
-        [
-          18,
-          13
+          15
         ]
       ],
       "activation": "trigger"
     }
   ],
-  "lasers": [],
   "triggers": [
     {
-      "id": "key-reaction",
+      "id": "basin-reaction",
       "condition": {
         "event": "collectKey",
-        "key": "key-1"
+        "key": "basin"
       },
       "priority": 0,
       "maxFires": 1,
@@ -192,8 +197,8 @@
       "actions": [
         {
           "cmd": "startCrumble",
-          "target": "reaction-floor",
-          "delayTicks": 24
+          "target": "basin-floor",
+          "delayTicks": 18
         }
       ]
     }

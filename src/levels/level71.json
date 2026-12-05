@@ -29,132 +29,224 @@
     "#..............................#",
     "#..............................#",
     "#..............................#",
-    "#...........................r..#",
-    "#.........................######",
-    "#....................R.........#",
-    "#...................>>>........#",
-    "#...............K..............#",
-    "#.............<<<<.............#",
     "#..............................#",
-    "#.......>>>....................#",
-    "#..P...........................#",
-    "######.........................#",
+    "#..............................#",
+    "#..............................#",
+    "#.....................R........#",
+    "#..................##>>>##.....#",
+    "#..............K...............#",
+    "#...........##>>##..........r..#",
+    "#..P.u....................##>>##",
+    "##############>>>>>>>>>##......#",
+    "#..............................#",
     "#..............................#"
   ],
   "zones": [],
   "route": [
     [
-      9,
-      13
-    ],
-    [
-      16,
-      11
+      15,
+      12
     ],
     [
       21,
-      9
+      10
     ],
     [
       28,
-      7
+      13
+    ],
+    [
+      21,
+      14
+    ],
+    [
+      13,
+      14
+    ],
+    [
+      5,
+      14
     ]
   ],
   "tombs": 2,
   "schemaVersion": 1,
   "noTombCells": [
     [
-      5,
-      15
-    ],
-    [
-      4,
-      15
-    ],
-    [
-      8,
-      13
-    ],
-    [
-      9,
-      13
-    ],
-    [
-      10,
-      13
-    ],
-    [
-      9,
-      13
-    ],
-    [
-      14,
-      11
-    ],
-    [
-      15,
-      11
-    ],
-    [
       17,
-      11
+      12
+    ],
+    [
+      19,
+      10
     ],
     [
       16,
-      11
+      12
     ],
     [
       20,
-      9
+      10
     ],
     [
-      21,
-      9
-    ],
-    [
-      22,
-      9
-    ],
-    [
-      21,
-      9
-    ],
-    [
-      26,
-      7
-    ],
-    [
-      27,
-      7
+      15,
+      14
     ]
   ],
   "design": {
-    "structure": "staircase",
+    "structure": "ridge-chase-two-turns",
     "chapter": 15,
     "lesson": "introduce",
     "spatialProfile": "split-level",
-    "decision": "Launch late from each ledge to gain height.",
+    "decision": "Chase up to the ridge, brake and turn on the far bank, then read the lower return route instead of reclimbing",
     "signature": {
-      "route": "staircase",
+      "route": "ridge-chase-two-turns",
       "primaryMechanic": "fleeing-exit",
       "secondaryMechanics": [
-        "belt"
+        "belt",
+        "keys"
       ],
-      "trick": "The goal moves to a new platform",
-      "decision": "Launch late from each ledge to gain height. Follow the destination rather than the old doorway",
-      "retryChange": "Turn toward the final settling point; Launch late from each ledge to gain height."
+      "trick": "The goal first escapes toward the far bank, then returns home as the floor arrows turn left",
+      "decision": "Chase up to the ridge, brake and turn on the far bank, then read the lower return route instead of reclimbing",
+      "retryChange": "Follow the second destination and its changed arrows; permanent pads protect the uphill jumps"
     }
   },
   "bindings": [
     {
-      "id": "key-0",
+      "id": "ridge-key",
       "type": "key",
       "cell": [
-        16,
-        11
+        15,
+        12
+      ]
+    },
+    {
+      "id": "ridge-flow",
+      "type": "belt",
+      "cells": [
+        [
+          21,
+          11
+        ],
+        [
+          22,
+          11
+        ],
+        [
+          23,
+          11
+        ]
+      ]
+    },
+    {
+      "id": "home-flow",
+      "type": "belt",
+      "cells": [
+        [
+          14,
+          15
+        ],
+        [
+          15,
+          15
+        ],
+        [
+          16,
+          15
+        ],
+        [
+          17,
+          15
+        ],
+        [
+          18,
+          15
+        ],
+        [
+          19,
+          15
+        ],
+        [
+          20,
+          15
+        ],
+        [
+          21,
+          15
+        ],
+        [
+          22,
+          15
+        ]
+      ]
+    },
+    {
+      "id": "far-flow",
+      "type": "belt",
+      "cells": [
+        [
+          28,
+          14
+        ],
+        [
+          29,
+          14
+        ]
       ]
     }
   ],
-  "lasers": [],
-  "triggers": []
+  "triggers": [
+    {
+      "id": "key-resistance",
+      "condition": {
+        "event": "collectKey",
+        "key": "ridge-key"
+      },
+      "priority": 0,
+      "maxFires": 1,
+      "cooldownTicks": 0,
+      "actions": [
+        {
+          "cmd": "setBeltDirection",
+          "target": "ridge-flow",
+          "direction": -1,
+          "delayTicks": 1
+        }
+      ]
+    },
+    {
+      "id": "home-turn",
+      "condition": {
+        "event": "enterZone",
+        "region": {
+          "c0": 25,
+          "r0": 11,
+          "c1": 30,
+          "r1": 13
+        }
+      },
+      "priority": 0,
+      "maxFires": 1,
+      "cooldownTicks": 0,
+      "actions": [
+        {
+          "cmd": "setBeltDirection",
+          "target": "ridge-flow",
+          "direction": -1,
+          "delayTicks": 1
+        },
+        {
+          "cmd": "setBeltDirection",
+          "target": "home-flow",
+          "direction": -1,
+          "delayTicks": 1
+        },
+        {
+          "cmd": "setBeltDirection",
+          "target": "far-flow",
+          "direction": -1,
+          "delayTicks": 1
+        }
+      ]
+    }
+  ]
 }

@@ -165,6 +165,13 @@ export function makeCavernTextures(scene: Phaser.Scene): void {
   tex('eye',8,10,c=>{
     halo(c,4,5,5,'#34eaff88');c.fillStyle='#40eaff';c.fillRect(1,2,6,6);c.fillStyle='#d7ffff';c.fillRect(2,2,4,4);
   });
+  tex('player-shell',40,48,c=>{
+    c.drawImage(scene.textures.get('player').getSourceImage() as HTMLCanvasElement,0,12,40,36,0,12,40,36);
+  });
+  tex('player-antenna',20,18,c=>{
+    c.fillStyle='#111b35';c.fillRect(9,10,2,8);halo(c,10,10,8,'#ffe97955');
+    poly(c,[[10,5],[12,8],[15,9],[12,11],[10,14],[8,11],[5,9],[8,8]],'#ffec77');
+  });
   for(const flip of [false,true])tex(flip?'spike_flip':'spike',40,40,c=>{
     if(flip){c.translate(0,40);c.scale(1,-1);}
     c.shadowColor='#fa4bff';c.shadowBlur=7;

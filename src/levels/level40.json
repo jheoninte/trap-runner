@@ -29,132 +29,113 @@
     "#...............#..............#",
     "#...............#..............#",
     "#...............#..............#",
+    "#...............#......b...R...#",
+    "#...............#...##########.#",
+    "#...r......2....#..............#",
+    "#######HH######.#..............#",
     "#...............#..............#",
     "#...............#..............#",
-    "#...........KaS.#.....E........#",
-    "#..........####.#...####.####..#",
     "#...............#..............#",
-    "#......###......#..............#",
-    "#..P............#........BB###.#",
-    "######..........#..............#",
-    "#...............#....b.........#",
-    "#....###........#..##BB........#",
+    "#..P.........a..#...1.......K..#",
+    "###############.#.##############",
+    "#...............#..............#",
     "#...............#..............#"
   ],
   "zones": [],
   "route": [
     [
-      8,
-      11
-    ],
-    [
       12,
-      9
+      14
     ],
     [
-      20,
-      15
+      23,
+      7
     ],
     [
-      27,
-      12
+      25,
+      7
     ],
     [
-      22,
-      9
-    ]
-  ],
-  "tombs": 2,
-  "schemaVersion": 1,
-  "noTombCells": [
-    [
-      5,
-      13
+      28,
+      14
     ],
     [
-      4,
-      13
-    ],
-    [
-      7,
-      11
-    ],
-    [
-      8,
-      11
-    ],
-    [
-      9,
-      11
-    ],
-    [
-      8,
-      11
+      21,
+      14
     ],
     [
       11,
       9
     ],
     [
-      12,
-      9
-    ],
-    [
-      14,
-      9
-    ],
-    [
-      13,
-      9
-    ],
-    [
-      22,
-      15
-    ],
-    [
-      21,
-      15
-    ],
-    [
-      25,
-      12
-    ],
-    [
-      26,
-      12
-    ],
-    [
-      25,
-      12
-    ],
-    [
-      26,
-      12
-    ],
-    [
-      23,
-      9
-    ],
-    [
-      22,
+      4,
       9
     ]
   ],
+  "tombs": 2,
+  "schemaVersion": 1,
+  "noTombCells": [],
   "design": {
-    "structure": "portal-crown",
+    "structure": "portal-crown-home-loop",
     "chapter": 8,
     "lesson": "master",
     "spatialProfile": "offset-ledges",
-    "decision": "Spend height to cross rooms and recover it at the exit.",
+    "decision": "Approach the high goal, descend for the key, and choose the second portal pair to reach its final destination",
     "signature": {
-      "route": "portal-crown",
+      "route": "portal-crown-home-loop",
       "primaryMechanic": "portal",
       "secondaryMechanics": [
-        "walls"
+        "fleeing-exit",
+        "keys",
+        "hidden-block"
       ],
-      "trick": "An arrival keeps horizontal momentum",
-      "decision": "Spend height to cross rooms and recover it at the exit. Control entry speed to prepare the next landing",
-      "retryChange": "Slow before entering the portal; Spend height to cross rooms and recover it at the exit."
+      "trick": "The goal flees across the divider and the lower key reveals the final home bridge",
+      "decision": "Approach the high goal, descend for the key, and choose the second portal pair to reach its final destination",
+      "retryChange": "Complete the lower key loop instead of chasing the goal back through the outward portal"
     }
-  }
+  },
+  "bindings": [
+    {
+      "id": "crown-key",
+      "type": "key",
+      "cell": [
+        28,
+        14
+      ]
+    },
+    {
+      "id": "home-bridge",
+      "type": "hiddenBlock",
+      "cells": [
+        [
+          7,
+          10
+        ],
+        [
+          8,
+          10
+        ]
+      ],
+      "activation": "trigger"
+    }
+  ],
+  "triggers": [
+    {
+      "id": "reveal-homecoming",
+      "condition": {
+        "event": "collectKey",
+        "key": "crown-key"
+      },
+      "priority": 0,
+      "maxFires": 1,
+      "cooldownTicks": 0,
+      "actions": [
+        {
+          "cmd": "reveal",
+          "target": "home-bridge",
+          "delayTicks": 1
+        }
+      ]
+    }
+  ]
 }

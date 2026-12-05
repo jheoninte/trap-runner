@@ -31,130 +31,69 @@
     "#...............#..............#",
     "#...............#..............#",
     "#...............#..............#",
+    "#............a..#..............#",
+    "#.........#####.#..............#",
     "#...............#..............#",
-    "#...........Ka^.#.....E........#",
-    "#..........####.#...####.####..#",
     "#...............#..............#",
-    "#......###......#..............#",
-    "#..P............#........BB###.#",
-    "######..........#....b.........#",
-    "#...............#..####........#",
-    "#....###........#..............#"
+    "#...............#......b....K..#",
+    "#.E.G.P.........#..#############",
+    "#######B#######.#..............#",
+    "#...............#..............#",
+    "#...............#..............#"
   ],
   "zones": [],
   "route": [
     [
-      8,
-      12
+      6,
+      14
     ],
     [
       12,
-      10
+      9
     ],
     [
-      21,
-      15
-    ],
-    [
-      27,
+      23,
       13
     ],
     [
-      22,
-      10
+      28,
+      13
+    ],
+    [
+      24,
+      13
+    ],
+    [
+      13,
+      9
+    ],
+    [
+      2,
+      14
     ]
   ],
   "tombs": 2,
   "schemaVersion": 1,
-  "noTombCells": [
-    [
-      5,
-      14
-    ],
-    [
-      4,
-      14
-    ],
-    [
-      7,
-      12
-    ],
-    [
-      8,
-      12
-    ],
-    [
-      9,
-      12
-    ],
-    [
-      8,
-      12
-    ],
-    [
-      11,
-      10
-    ],
-    [
-      12,
-      10
-    ],
-    [
-      14,
-      10
-    ],
-    [
-      13,
-      10
-    ],
-    [
-      22,
-      15
-    ],
-    [
-      21,
-      15
-    ],
-    [
-      25,
-      13
-    ],
-    [
-      26,
-      13
-    ],
-    [
-      25,
-      13
-    ],
-    [
-      26,
-      13
-    ],
-    [
-      23,
-      10
-    ],
-    [
-      22,
-      10
-    ]
-  ],
+  "noTombCells": [],
   "design": {
-    "structure": "portal-rooftop",
+    "structure": "rooftop-portal-roundtrip",
     "chapter": 8,
     "lesson": "develop",
     "spatialProfile": "offset-ledges",
-    "decision": "Drop through a portal then climb the far tower.",
+    "decision": "Launch diagonally onto the portal shelf, fetch the key and deliberately re-enter the arrival portal",
     "signature": {
-      "route": "portal-rooftop",
+      "route": "rooftop-portal-roundtrip",
       "primaryMechanic": "portal",
       "secondaryMechanics": [
-        "walls"
+        "spring",
+        "keys",
+        "gates"
       ],
-      "trick": "An arrival keeps horizontal momentum",
-      "decision": "Drop through a portal then climb the far tower. Control entry speed to prepare the next landing",
-      "retryChange": "Slow before entering the portal; Drop through a portal then climb the far tower."
+      "trick": "The rooftop portal is also the return route after collecting the remote key",
+      "decision": "Launch diagonally onto the portal shelf, fetch the key and deliberately re-enter the arrival portal",
+      "retryChange": "Return to the same portal after its cooldown instead of looking for a second exit"
     }
-  }
+  },
+  "bindings": [],
+  "triggers": []
 }

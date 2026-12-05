@@ -19,8 +19,9 @@ export class Radiance {
     this.motes = scene.add.particles(0, 0, 'glint', {
       lifespan: { min: 240, max: 580 }, speed: { min: 55, max: 240 },
       scale: { start: 0.38, end: 0 }, alpha: { start: 0.9, end: 0 },
-      rotate: { min: 0, max: 90 }, gravityY: 90, blendMode: 'ADD', emitting: false, maxParticles: 72,
+      rotate: { min: 0, max: 90 }, gravityY: 90, blendMode: 'ADD', emitting: false, maxAliveParticles: 72,
     }).setDepth(12);
+    this.motes.reserve(72);
     for (let i = 0; i < VISUAL.budget.lightPulses; i++) {
       this.pulses.push({ halo: this.light('light_halo', 8), flare: this.light('light_flare', 12),
         rays: this.light('light_rays', 8), age: 1, life: 1, power: 0 });
@@ -37,6 +38,9 @@ export class Radiance {
     const f: Fixture = { source, tint, phase: this.fixtures.length * 1.7,
       halo: this.light('light_halo', 4), flare: this.light('light_flare', 8) };
     if (gate) f.shaft = this.light('light_shaft', 3).setOrigin(0.5, 0).setFlipY(true);
+    f.halo.setTint(tint).setScale(gate?1.15:0.48);
+    f.flare.setTint(tint).setScale(gate?0.56:0.24,gate?0.48:0.28);
+    f.shaft?.setTint(tint).setScale(0.65,0.37);
     this.fixtures.push(f);
   }
 
@@ -50,20 +54,24 @@ export class Radiance {
     this.motes.explode(celebration ? 28 : Math.round(5 * p.power), x, y);
   }
 
+  reset():void {
+    if(this.motes.scene)this.motes.killAll();
+    for(const p of this.pulses){p.age=p.life;for(const img of [p.halo,p.flare,p.rays])if(img.scene)img.setVisible(false);}
+  }
+
   update(delta: number): void {
     const time = this.scene.time.now / 1000;
     for (const f of this.fixtures) {
       const s = f.source;
       // Retracted spikes retain their subtle original tell until fully extended.
       const visible = s.visible && s.alpha > 0.15 && Math.abs(s.scaleY) >= 0.99;
+      f.halo.setVisible(visible);f.flare.setVisible(visible);f.shaft?.setVisible(visible);
+      if(!visible)continue;
       const breath = 0.86 + 0.14 * Math.sin(time * 2 + f.phase);
       const alpha = s.alpha * breath;
-      f.halo.setVisible(visible).setPosition(s.x, s.y).setTint(f.tint)
-        .setScale(f.shaft ? 1.15 : 0.48).setAlpha(alpha * (f.shaft ? 0.4 : 0.32));
-      f.flare.setVisible(visible).setPosition(s.x, s.y + (f.shaft ? 15 : 0)).setTint(f.tint)
-        .setScale(f.shaft ? 0.56 : 0.24, f.shaft ? 0.48 : 0.28).setAlpha(alpha * 0.7);
-      f.shaft?.setVisible(visible).setPosition(s.x, s.y - 122).setTint(f.tint)
-        .setScale(0.65, 0.37).setAlpha(alpha * 0.7);
+      f.halo.setPosition(s.x, s.y).setAlpha(alpha * (f.shaft ? 0.4 : 0.32));
+      f.flare.setPosition(s.x, s.y + (f.shaft ? 15 : 0)).setAlpha(alpha * 0.7);
+      f.shaft?.setPosition(s.x, s.y - 122).setAlpha(alpha * 0.7);
     }
     for (const p of this.pulses) {
       if (p.age >= p.life) continue;

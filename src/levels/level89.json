@@ -28,9 +28,9 @@
     "#..............................#",
     "#..............................#",
     "#..............................#",
-    "#...........S.K................#",
-    "#.....E.....####...............#",
-    "#...#####.......####...........#",
+    "#..............................#",
+    "#.....E.......K................#",
+    "#...#####HHHHHH#####...........#",
     "#........................K.....#",
     "#......................####N...#",
     "#..............................#",
@@ -61,7 +61,7 @@
     ],
     [
       14,
-      6
+      7
     ],
     [
       6,
@@ -76,12 +76,12 @@
       15
     ],
     [
-      4,
-      15
-    ],
-    [
       8,
       13
+    ],
+    [
+      4,
+      15
     ],
     [
       9,
@@ -92,12 +92,12 @@
       13
     ],
     [
-      11,
-      13
-    ],
-    [
       16,
       11
+    ],
+    [
+      11,
+      13
     ],
     [
       17,
@@ -108,20 +108,12 @@
       11
     ],
     [
+      23,
+      9
+    ],
+    [
       19,
       11
-    ],
-    [
-      23,
-      9
-    ],
-    [
-      24,
-      9
-    ],
-    [
-      23,
-      9
     ],
     [
       24,
@@ -134,67 +126,84 @@
     [
       18,
       7
-    ],
-    [
-      16,
-      7
-    ],
-    [
-      17,
-      7
-    ],
-    [
-      15,
-      6
-    ],
-    [
-      14,
-      6
-    ],
-    [
-      12,
-      6
-    ],
-    [
-      13,
-      6
     ]
   ],
   "design": {
-    "structure": "return-balcony",
+    "structure": "returning-mirage-unfolded-switchback",
     "chapter": 18,
     "lesson": "combine",
     "spatialProfile": "return-spur",
-    "decision": "Retrieve the upper branch before returning toward the entrance.",
+    "decision": "Turn toward the newly unfolded bridge and collect the return key instead of walking beyond the summit",
     "signature": {
-      "route": "return-balcony",
-      "primaryMechanic": "ghost-floor",
+      "route": "returning-mirage-unfolded-switchback",
+      "primaryMechanic": "hidden-route",
       "secondaryMechanics": [
-        "hidden-spikes"
+        "ghost-floor",
+        "keys"
       ],
-      "trick": "An apparent edge does not support weight",
-      "decision": "Retrieve the upper branch before returning toward the entrance. Use revealed geometry rather than the silhouette",
-      "retryChange": "Take off before the false edge; Retrieve the upper branch before returning toward the entrance."
+      "trick": "The far pickup reveals a continuous high return while the tempting far edge remains false",
+      "decision": "Turn toward the newly unfolded bridge and collect the return key instead of walking beyond the summit",
+      "retryChange": "Use the permanent left takeoff on the summit; the false end is a cue to turn"
     }
   },
   "bindings": [
     {
-      "id": "key-0",
-      "type": "key",
-      "cell": [
-        14,
-        6
-      ]
-    },
-    {
-      "id": "key-1",
+      "id": "summit",
       "type": "key",
       "cell": [
         25,
         9
       ]
+    },
+    {
+      "id": "return-bridge",
+      "type": "hiddenBlock",
+      "cells": [
+        [
+          9,
+          8
+        ],
+        [
+          10,
+          8
+        ],
+        [
+          11,
+          8
+        ],
+        [
+          12,
+          8
+        ],
+        [
+          13,
+          8
+        ],
+        [
+          14,
+          8
+        ]
+      ],
+      "activation": "trigger"
     }
   ],
-  "lasers": [],
-  "triggers": []
+  "triggers": [
+    {
+      "id": "unfold-return",
+      "condition": {
+        "event": "collectKey",
+        "key": "summit"
+      },
+      "priority": 0,
+      "maxFires": 1,
+      "cooldownTicks": 0,
+      "actions": [
+        {
+          "cmd": "reveal",
+          "target": "return-bridge",
+          "delayTicks": 1
+        }
+      ]
+    }
+  ]
 }

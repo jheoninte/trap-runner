@@ -29,96 +29,78 @@
     "#..............................#",
     "#..............................#",
     "#..P...........................#",
-    "######.........................#",
+    "#########......................#",
     "#..............................#",
     "#..............................#",
-    "#.......####...................#",
+    "#.......................K......#",
+    "#.....................######...#",
     "#..............................#",
-    "#...............K^..........E..#",
-    "#.............####........######",
-    "#..............................#",
-    "#...................####.......#",
+    "#................####..........#",
+    "#....K......................E..#",
+    "################################",
     "#..............................#",
     "#..............................#"
   ],
   "zones": [],
   "route": [
     [
-      10,
+      9,
       9
     ],
     [
-      16,
-      12
-    ],
-    [
-      22,
+      5,
       14
     ],
     [
-      28,
+      18,
       12
+    ],
+    [
+      24,
+      10
+    ],
+    [
+      28,
+      14
     ]
   ],
   "tombs": 2,
   "schemaVersion": 1,
   "noTombCells": [
     [
-      5,
-      6
-    ],
-    [
-      4,
-      6
-    ],
-    [
-      11,
-      9
-    ],
-    [
-      10,
-      9
-    ],
-    [
-      17,
+      20,
       12
     ],
     [
-      16,
+      22,
+      10
+    ],
+    [
+      19,
       12
     ],
     [
       23,
-      14
-    ],
-    [
-      22,
-      14
-    ],
-    [
-      26,
-      12
-    ],
-    [
-      27,
-      12
+      10
     ]
   ],
   "design": {
-    "structure": "ravine",
+    "structure": "ravine-under-spawn-detour",
     "chapter": 9,
     "lesson": "develop",
     "spatialProfile": "wide-landings",
-    "decision": "Brake on descent before the climb out.",
+    "decision": "Steer back under the starting ledge during the descent before climbing the far bank",
     "signature": {
-      "route": "ravine",
+      "route": "ravine-under-spawn-detour",
       "primaryMechanic": "keys",
       "secondaryMechanics": [
-        "gates"
+        "vertical-route"
       ],
-      "trick": "The exit waits for a side objective",
-      "decision": "Brake on descent before the climb out. Visit the objective before committing to the exit",
-      "retryChange": "Return for the missing key; Brake on descent before the climb out."
+      "trick": "The first key waits below the starting balcony rather than ahead",
+      "decision": "Steer back under the starting ledge during the descent before climbing the far bank",
+      "retryChange": "Use the broad basin floor to retrieve the missed near key before the far climb"
     }
-  }
+  },
+  "bindings": [],
+  "triggers": []
 }

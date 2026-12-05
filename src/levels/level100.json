@@ -27,183 +27,294 @@
     "#...............#..............#",
     "#...............#..............#",
     "#...............#..............#",
+    "#..r........2...#..............#",
+    "####FF##..#####.#..............#",
+    "#........L......#........L.....#",
+    "#........L......#........L.....#",
+    "#........L..Ka..#........L.KR.1#",
+    "#........L#####.#........L######",
+    "#........L......#........L.....#",
+    "#........L......#........L.....#",
+    "#........L......#........L.....#",
+    "#..P.K...L......#...b....L.....#",
+    "#######B#######.#.#####B########",
     "#...............#..............#",
-    "#...............#..............#",
-    "#...............#..............#",
-    "#...............#..............#",
-    "#..........LKa.S#.....E........#",
-    "#..........#<<<<#...####.####..#",
-    "#...............#..............#",
-    "#......#>>>>....#..........K...#",
-    "#..P............#........BB<<<.#",
-    "######..........#..............#",
-    "#...............#..L.b.........#",
-    "#....###........#..#>>BB.......#",
     "#...............#..............#"
   ],
   "zones": [],
   "route": [
     [
-      9,
-      11
+      5,
+      14
+    ],
+    [
+      6,
+      14
     ],
     [
       12,
       9
     ],
     [
-      21,
-      15
+      13,
+      9
     ],
     [
-      27,
-      12
+      20,
+      14
     ],
     [
       22,
+      14
+    ],
+    [
+      27,
       9
+    ],
+    [
+      28,
+      9
+    ],
+    [
+      30,
+      9
+    ],
+    [
+      12,
+      5
+    ],
+    [
+      7,
+      5
+    ],
+    [
+      3,
+      5
     ]
   ],
   "tombs": 1,
   "schemaVersion": 1,
   "noTombCells": [
     [
-      5,
-      13
+      9,
+      7
     ],
     [
-      4,
-      13
+      25,
+      7
     ],
     [
-      7,
-      11
+      9,
+      8
     ],
     [
-      8,
-      11
+      25,
+      8
     ],
     [
-      11,
-      11
-    ],
-    [
-      10,
-      11
-    ],
-    [
-      11,
+      9,
       9
+    ],
+    [
+      25,
+      9
+    ],
+    [
+      9,
+      10
+    ],
+    [
+      25,
+      10
+    ],
+    [
+      9,
+      11
+    ],
+    [
+      25,
+      11
+    ],
+    [
+      9,
+      12
+    ],
+    [
+      25,
+      12
+    ],
+    [
+      9,
+      13
+    ],
+    [
+      25,
+      13
+    ],
+    [
+      9,
+      14
+    ],
+    [
+      25,
+      14
     ],
     [
       12,
-      9
+      8
     ],
     [
-      15,
-      9
-    ],
-    [
-      14,
-      9
-    ],
-    [
-      23,
-      15
-    ],
-    [
-      22,
-      15
-    ],
-    [
-      25,
-      12
-    ],
-    [
-      26,
-      12
-    ],
-    [
-      25,
-      12
-    ],
-    [
-      26,
-      12
-    ],
-    [
-      23,
-      9
-    ],
-    [
-      22,
-      9
+      13,
+      8
     ]
   ],
   "design": {
-    "structure": "portal-crown",
+    "structure": "hundredth-trick-three-key-fleeing-loop",
     "chapter": 20,
     "lesson": "master",
     "spatialProfile": "return-spur",
-    "decision": "Spend height to cross rooms and recover it at the exit.",
+    "decision": "Read two launch clocks, follow the moved goal and choose a permanent final landing",
     "signature": {
-      "route": "portal-crown",
+      "route": "hundredth-trick-three-key-fleeing-loop",
       "primaryMechanic": "combined-route",
       "secondaryMechanics": [
+        "spring",
+        "portal",
+        "laser",
+        "fleeing-exit",
+        "crumble",
         "keys"
       ],
-      "trick": "Earlier movement lessons guard the final objective",
-      "decision": "Spend height to cross rooms and recover it at the exit. Link the learned decisions without adding a new rule",
-      "retryChange": "Plan the next landing before leaving safety; Spend height to cross rooms and recover it at the exit."
+      "trick": "The apparent final door flees home; the last portal reaches a reacting high finish bridge",
+      "decision": "Read two launch clocks, follow the moved goal and choose a permanent final landing",
+      "retryChange": "Pause on room banks and aim beyond the final cracked middle rather than rushing the last portal"
     }
   },
   "bindings": [
     {
-      "id": "key-0",
-      "type": "key",
-      "cell": [
-        12,
-        9
-      ]
-    },
+      "id": "last-home-gap",
+      "type": "crumble",
+      "cells": [
+        [
+          4,
+          6
+        ],
+        [
+          5,
+          6
+        ]
+      ],
+      "activation": "trigger"
+    }
+  ],
+  "triggers": [
     {
-      "id": "key-1",
-      "type": "key",
-      "cell": [
-        27,
-        12
+      "id": "last-arrival",
+      "condition": {
+        "event": "enterZone",
+        "region": {
+          "c0": 10,
+          "c1": 14,
+          "r0": 4,
+          "r1": 5
+        }
+      },
+      "priority": 0,
+      "maxFires": 1,
+      "cooldownTicks": 0,
+      "actions": [
+        {
+          "cmd": "startCrumble",
+          "target": "last-home-gap",
+          "delayTicks": 18
+        }
       ]
     }
   ],
   "lasers": [
     {
-      "id": "beam-0",
+      "id": "near-flight",
       "cells": [
         [
-          11,
+          9,
+          7
+        ],
+        [
+          9,
+          8
+        ],
+        [
+          9,
           9
-        ]
-      ],
-      "periodTicks": 180,
-      "safeTicks": 110,
-      "warningTicks": 30,
-      "phaseOffsetTicks": 0,
-      "initiallyEnabled": true
-    },
-    {
-      "id": "beam-1",
-      "cells": [
+        ],
         [
-          19,
-          15
+          9,
+          10
+        ],
+        [
+          9,
+          11
+        ],
+        [
+          9,
+          12
+        ],
+        [
+          9,
+          13
+        ],
+        [
+          9,
+          14
         ]
       ],
       "periodTicks": 180,
-      "safeTicks": 110,
+      "safeTicks": 120,
       "warningTicks": 30,
       "phaseOffsetTicks": 90,
       "initiallyEnabled": true
+    },
+    {
+      "id": "far-flight",
+      "cells": [
+        [
+          25,
+          7
+        ],
+        [
+          25,
+          8
+        ],
+        [
+          25,
+          9
+        ],
+        [
+          25,
+          10
+        ],
+        [
+          25,
+          11
+        ],
+        [
+          25,
+          12
+        ],
+        [
+          25,
+          13
+        ],
+        [
+          25,
+          14
+        ]
+      ],
+      "periodTicks": 150,
+      "safeTicks": 100,
+      "warningTicks": 30,
+      "phaseOffsetTicks": 60,
+      "initiallyEnabled": true
     }
-  ],
-  "triggers": []
+  ]
 }

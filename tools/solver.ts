@@ -21,7 +21,7 @@ export function applyAct(w: World, a: Act, heldBefore: boolean, observe?:()=>voi
   return held;
 }
 
-interface Node { w: World; held: boolean; wp: number; g: number; f: number; parent: Node | null; act: Act | null }
+interface Node { w: World; held: boolean; heldTicks:number; wp: number; g: number; f: number; parent: Node | null; act: Act | null }
 
 class Heap {
   a: Node[] = [];
@@ -63,7 +63,7 @@ function key(w: World, wp: number, held: boolean): string {
   return s + '|' + cr;
 }
 
-export function solveLevel(meta: Pick<LevelMeta, 'def' | 'route'>, maxNodes = 120_000, memory?:{tomb?:Uint8Array;revealed?:Uint8Array}): { ok: boolean; frames: number; expanded: number; seconds: number; actions: Act[]; bestWp?: number } {
+export function solveLevel(meta: Pick<LevelMeta, 'def' | 'route'>, maxNodes = 120_000, memory?:{tomb?:Uint8Array;revealed?:Uint8Array}, execution?:{minJumpTicks:number}): { ok: boolean; frames: number; expanded: number; seconds: number; actions: Act[]; bestWp?: number; partialActions?:Act[] } {
   const lv = new Level(meta.def);
   const route = meta.route.map(([c, r]) => {
     const inverted=lv.zones.some(z=>z.type==='g'&&c>=z.c0&&c<=z.c1&&r>=z.r0&&r<=z.r1);
@@ -87,15 +87,20 @@ export function solveLevel(meta: Pick<LevelMeta, 'def' | 'route'>, maxNodes = 12
   const start = new World(lv,memory?.revealed?.slice(),memory?.tomb?.slice()); start.emit = false;
   const heap = new Heap();
   const seen = new Map<string, number>();
-  const root: Node = { w: start, held: false, wp: 0, g: 0, f: hfn(start, 0), parent: null, act: null };
+  const minJumpTicks=execution?.minJumpTicks??0;
+  if(!Number.isInteger(minJumpTicks)||minJumpTicks<0)throw Error('minJumpTicks must be a nonnegative integer');
+  const root: Node = { w: start, held: false, heldTicks:0, wp: 0, g: 0, f: hfn(start, 0), parent: null, act: null };
   heap.push(root);
   const t0 = Date.now();
   let expanded = 0;
-  let bestWp = 0; let bestPos = '';
+  let bestWp = 0; let bestPos = '';let partialActions:Act[]=[];
   while (heap.size && expanded < maxNodes) {
     const n = heap.pop()!;
     expanded++;
     for (const a of ACTS) {
+      // Optional authoring profile: do not prove mobile reachability solely with
+      // 1–2 tick taps. Defaults preserve the existing search and runtime physics.
+      if(minJumpTicks&&(a.mode==='p'||a.mode==='t'||n.held&&n.heldTicks<minJumpTicks&&a.mode==='n'))continue;
       const w = n.w.clone();
       let wp=n.wp;
       const advance=()=>{
@@ -115,16 +120,22 @@ export function solveLevel(meta: Pick<LevelMeta, 'def' | 'route'>, maxNodes = 12
         actions.reverse();
         return { ok: true, frames: g, expanded, seconds: (Date.now() - t0) / 1000, actions };
       }
-      const k = key(w, wp, held);
+      const heldTicks=held?Math.min(minJumpTicks,n.held?n.heldTicks+K:K):0;
+      const k = key(w, wp, held)+(minJumpTicks?`|press${heldTicks}`:'');
       const prev = seen.get(k);
       if (prev !== undefined && prev <= g) continue;
-      if (wp > bestWp) { bestWp = wp; bestPos = `${(w.x/TILE).toFixed(1)},${(w.y/TILE).toFixed(1)}`; }
+      if (wp > bestWp) {
+        bestWp = wp; bestPos = `${(w.x/TILE).toFixed(1)},${(w.y/TILE).toFixed(1)}`;
+        // Authoring diagnostics only: an exhausted search still has ok:false and
+        // no winning actions. A continuation must replay a complete winning tape.
+        partialActions=[a];for(let at:Node|null=n;at?.act;at=at.parent)partialActions.push(at.act);partialActions.reverse();
+      }
       seen.set(k, g);
-      heap.push({ w, held, wp, g, f: g + 1.6 * hfn(w, wp), parent: n, act: a });
+      heap.push({ w, held, heldTicks, wp, g, f: g + 1.6 * hfn(w, wp), parent: n, act: a });
     }
   }
   console.log(`  best waypoint reached: ${bestWp}/${route.length} at tile ${bestPos}`);
-  return { ok: false, frames: 0, expanded, seconds: (Date.now() - t0) / 1000, actions: [], bestWp };
+  return { ok: false, frames: 0, expanded, seconds: (Date.now() - t0) / 1000, actions: [], bestWp,partialActions };
 }
 
 export function replaySolution(def: LevelMeta['def'], actions: Act[], memory?:{tomb?:Uint8Array;revealed?:Uint8Array}): World {

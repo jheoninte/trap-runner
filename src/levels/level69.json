@@ -24,129 +24,145 @@
   "rows": [
     "################################",
     "#..............................#",
+    "#................L.............#",
+    "#................L.............#",
+    "#................L.............#",
+    "#................L.............#",
+    "#........r....#######..........#",
+    "#.....######.............K..R..#",
+    "#.......................########",
+    "#..............................#",
+    "#..............K...............#",
+    "#...........#########B.........#",
     "#..............................#",
     "#..............................#",
-    "#.......E.....###..............#",
-    "#.....#####.............K..S...#",
-    "#...................########...#",
-    "#..............................#",
-    "#..............................#",
-    "#..............................#",
-    "#..............................#",
-    "#..........###BB...............#",
-    "#..............................#",
-    "#..............................#",
-    "#........###...................#",
     "#...P..........................#",
-    "#.###BB........................#",
+    "#######B###....................#",
+    "#..............................#",
     "#..............................#"
   ],
   "zones": [],
   "route": [
     [
-      13,
+      6,
+      14
+    ],
+    [
+      15,
       10
     ],
     [
+      20,
+      10
+    ],
+    [
+      25,
+      7
+    ],
+    [
       24,
+      7
+    ],
+    [
+      19,
+      5
+    ],
+    [
+      18,
       5
     ],
     [
       15,
-      3
+      5
     ],
     [
-      8,
-      4
+      9,
+      6
     ]
   ],
   "tombs": 2,
   "schemaVersion": 1,
   "noTombCells": [
     [
-      6,
-      15
+      17,
+      2
     ],
     [
-      5,
-      15
+      17,
+      3
     ],
     [
-      11,
-      10
+      17,
+      4
     ],
     [
-      12,
-      10
+      17,
+      5
     ],
     [
-      15,
-      10
-    ],
-    [
-      14,
-      10
+      24,
+      7
     ],
     [
       20,
       5
     ],
     [
-      21,
+      25,
+      7
+    ],
+    [
+      19,
       5
-    ],
-    [
-      20,
-      5
-    ],
-    [
-      21,
-      5
-    ],
-    [
-      16,
-      3
-    ],
-    [
-      15,
-      3
-    ],
-    [
-      14,
-      3
-    ],
-    [
-      15,
-      3
     ]
   ],
   "design": {
-    "structure": "spring-return",
+    "structure": "neon-u-turn-fleeing-summit",
     "chapter": 14,
     "lesson": "combine",
     "spatialProfile": "split-level",
-    "decision": "Turn in the air after the second launch.",
+    "decision": "Link two launches, turn toward the moved goal, and observe from the permanent right end of the return bridge",
     "signature": {
-      "route": "spring-return",
+      "route": "neon-u-turn-fleeing-summit",
       "primaryMechanic": "spring",
       "secondaryMechanics": [
-        "laser"
+        "laser",
+        "keys",
+        "fleeing-exit"
       ],
-      "trick": "A safe launch also needs a safe arrival phase",
-      "decision": "Turn in the air after the second launch. Read the landing before using the spring",
-      "retryChange": "Choose a later launch moment; Turn in the air after the second launch."
+      "trick": "The summit door flees left, but the higher return bridge has its own timed column",
+      "decision": "Link two launches, turn toward the moved goal, and observe from the permanent right end of the return bridge",
+      "retryChange": "Brake on the summit before committing to the upward-left return jump"
     }
   },
-  "bindings": [
+  "bindings": [],
+  "triggers": [],
+  "lasers": [
     {
-      "id": "key-0",
-      "type": "key",
-      "cell": [
-        24,
-        5
-      ]
+      "id": "return-window",
+      "cells": [
+        [
+          17,
+          2
+        ],
+        [
+          17,
+          3
+        ],
+        [
+          17,
+          4
+        ],
+        [
+          17,
+          5
+        ]
+      ],
+      "periodTicks": 180,
+      "safeTicks": 120,
+      "warningTicks": 30,
+      "phaseOffsetTicks": 90,
+      "initiallyEnabled": true
     }
-  ],
-  "lasers": [],
-  "triggers": []
+  ]
 }

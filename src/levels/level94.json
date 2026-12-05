@@ -29,195 +29,187 @@
     "#...............#..............#",
     "#...............#..............#",
     "#...............#..............#",
+    "#...............#........L.....#",
+    "#.E...2.........#........L.....#",
+    "#########.......#........L.K.1.#",
+    "#...............#........L######",
+    "#...............#........L.....#",
+    "#.........K.Ga..#........L.....#",
+    "#........######.#........L.....#",
+    "#..P............#...b....L.....#",
+    "###############.#.#####B########",
     "#...............#..............#",
-    "#...............#..............#",
-    "#...............#.....E........#",
-    "#...............#...####.####..#",
-    "#...........KaL.#..............#",
-    "#..........>>>>.#..........K.L.#",
-    "#........L......#........BB>>>.#",
-    "#......<<<......#..............#",
-    "#..P............#....b.........#",
-    "######..........#..<<BB........#",
     "#...............#..............#"
   ],
   "zones": [],
   "route": [
     [
-      8,
-      13
-    ],
-    [
-      12,
-      11
-    ],
-    [
-      20,
-      15
-    ],
-    [
-      27,
+      10,
       12
     ],
     [
+      13,
+      12
+    ],
+    [
+      20,
+      14
+    ],
+    [
       22,
+      14
+    ],
+    [
+      27,
       9
+    ],
+    [
+      29,
+      9
+    ],
+    [
+      6,
+      8
+    ],
+    [
+      2,
+      8
     ]
   ],
   "tombs": 1,
   "schemaVersion": 1,
   "noTombCells": [
     [
-      5,
-      15
+      25,
+      7
     ],
     [
-      4,
-      15
+      25,
+      8
     ],
     [
-      7,
-      13
+      25,
+      9
     ],
     [
-      8,
-      13
+      25,
+      10
     ],
     [
-      9,
-      13
-    ],
-    [
-      8,
-      13
-    ],
-    [
-      11,
+      25,
       11
+    ],
+    [
+      25,
+      12
+    ],
+    [
+      25,
+      13
+    ],
+    [
+      25,
+      14
+    ],
+    [
+      10,
+      14
     ],
     [
       12,
-      11
-    ],
-    [
-      14,
-      11
+      14
     ],
     [
       13,
-      11
-    ],
-    [
-      22,
-      15
-    ],
-    [
-      21,
-      15
-    ],
-    [
-      25,
-      12
-    ],
-    [
-      26,
-      12
-    ],
-    [
-      25,
-      12
-    ],
-    [
-      26,
-      12
-    ],
-    [
-      23,
-      9
-    ],
-    [
-      22,
-      9
+      14
     ]
   ],
   "design": {
-    "structure": "portal-lock",
+    "structure": "sealed-wall-key-and-launch-loop",
     "chapter": 19,
     "lesson": "combine",
     "spatialProfile": "return-spur",
-    "decision": "A portal bypasses a wall after a side objective.",
+    "decision": "Collect the stair objective before entering the portal, then time the far flight separately",
     "signature": {
-      "route": "portal-lock",
-      "primaryMechanic": "combined-route",
+      "route": "sealed-wall-key-and-launch-loop",
+      "primaryMechanic": "portal",
       "secondaryMechanics": [
+        "keys",
+        "gate",
+        "spring",
         "laser"
       ],
-      "trick": "Position and timing constrain the same jump",
-      "decision": "A portal bypasses a wall after a side objective. Resolve the landing before committing to the next action",
-      "retryChange": "Separate observation from the crossing; A portal bypasses a wall after a side objective."
+      "trick": "The first stair unlocks a portal; the other room returns to a high starting-room exit",
+      "decision": "Collect the stair objective before entering the portal, then time the far flight separately",
+      "retryChange": "Stop on the far arrival bank before contacting its spring"
     }
   },
   "bindings": [
     {
-      "id": "key-0",
+      "id": "stair-key",
       "type": "key",
       "cell": [
-        12,
-        11
-      ]
-    },
-    {
-      "id": "key-1",
-      "type": "key",
-      "cell": [
-        27,
+        10,
         12
       ]
-    }
-  ],
-  "lasers": [
-    {
-      "id": "beam-0",
-      "cells": [
-        [
-          14,
-          11
-        ]
-      ],
-      "periodTicks": 180,
-      "safeTicks": 110,
-      "warningTicks": 30,
-      "phaseOffsetTicks": 0,
-      "initiallyEnabled": true
     },
     {
-      "id": "beam-1",
+      "id": "portal-lock",
+      "type": "gate",
       "cells": [
         [
-          29,
+          12,
           12
         ]
       ],
-      "periodTicks": 180,
-      "safeTicks": 110,
-      "warningTicks": 30,
-      "phaseOffsetTicks": 90,
-      "initiallyEnabled": true
-    },
-    {
-      "id": "beam-2",
-      "cells": [
-        [
-          9,
-          13
-        ]
-      ],
-      "periodTicks": 180,
-      "safeTicks": 110,
-      "warningTicks": 30,
-      "phaseOffsetTicks": 0,
-      "initiallyEnabled": true
+      "requiredKeys": [
+        "stair-key"
+      ]
     }
   ],
-  "triggers": []
+  "triggers": [],
+  "lasers": [
+    {
+      "id": "far-flight",
+      "cells": [
+        [
+          25,
+          7
+        ],
+        [
+          25,
+          8
+        ],
+        [
+          25,
+          9
+        ],
+        [
+          25,
+          10
+        ],
+        [
+          25,
+          11
+        ],
+        [
+          25,
+          12
+        ],
+        [
+          25,
+          13
+        ],
+        [
+          25,
+          14
+        ]
+      ],
+      "periodTicks": 150,
+      "safeTicks": 100,
+      "warningTicks": 30,
+      "phaseOffsetTicks": 60,
+      "initiallyEnabled": true
+    }
+  ]
 }

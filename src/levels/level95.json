@@ -26,182 +26,163 @@
     "#...............#..............#",
     "#...............#..............#",
     "#...............#..............#",
+    "#......########.#..............#",
+    "#..........K.a..#..............#",
     "#...............#..............#",
     "#...............#..............#",
-    "#...............#..............#",
-    "#...............#..............#",
-    "#...............#.....E........#",
-    "#...............#...####.####..#",
-    "#..P............#..............#",
-    "######..........#..........K...#",
-    "#......L........#........BB<<<.#",
-    "#......#>>>>....#..............#",
-    "#..........LKa.S#..L.b.........#",
-    "#..........#<<<<#..#>>BB.......#",
-    "#...............#..............#",
-    "#....###........#..............#"
+    "#...............#.......L......#",
+    "#...............#.......L......#",
+    "#...............#..E....L......#",
+    "#...............#.######L......#",
+    "#...............#.......L...K..#",
+    "#...............#........#######",
+    "#...............#...b..........#",
+    "#..P............#.##############",
+    "###############.#..............#",
+    "#...............#..............#"
   ],
-  "zones": [],
+  "zones": [
+    {
+      "type": "g",
+      "c0": 8,
+      "c1": 14,
+      "r0": 4,
+      "r1": 16
+    }
+  ],
   "route": [
     [
-      9,
+      6,
+      15
+    ],
+    [
+      11,
+      5
+    ],
+    [
+      13,
+      5
+    ],
+    [
+      20,
+      14
+    ],
+    [
+      28,
       12
     ],
     [
-      12,
-      14
+      26,
+      12
     ],
     [
-      21,
-      14
-    ],
-    [
-      27,
-      11
-    ],
-    [
-      22,
-      8
+      19,
+      10
     ]
   ],
   "tombs": 1,
   "schemaVersion": 1,
   "noTombCells": [
     [
-      5,
-      10
-    ],
-    [
-      4,
-      10
-    ],
-    [
-      11,
-      12
-    ],
-    [
-      10,
-      12
-    ],
-    [
-      15,
-      14
-    ],
-    [
-      14,
-      14
-    ],
-    [
-      23,
-      14
-    ],
-    [
-      22,
-      14
-    ],
-    [
-      25,
-      11
-    ],
-    [
-      26,
-      11
-    ],
-    [
-      25,
-      11
-    ],
-    [
-      26,
-      11
-    ],
-    [
-      23,
+      24,
       8
     ],
     [
+      24,
+      9
+    ],
+    [
+      24,
+      10
+    ],
+    [
+      24,
+      11
+    ],
+    [
+      24,
+      12
+    ],
+    [
+      25,
+      12
+    ],
+    [
+      23,
+      10
+    ],
+    [
+      26,
+      12
+    ],
+    [
       22,
-      8
+      10
+    ],
+    [
+      20,
+      13
+    ],
+    [
+      24,
+      14
+    ],
+    [
+      28,
+      14
     ]
   ],
   "design": {
-    "structure": "portal-basin",
+    "structure": "ceiling-portal-normal-return-stair",
     "chapter": 19,
     "lesson": "master",
     "spatialProfile": "return-spur",
-    "decision": "The lower portal leads into an uphill second room.",
+    "decision": "Retrieve the inverted key, reset the idea of floor at arrival, then read the high divider",
     "signature": {
-      "route": "portal-basin",
-      "primaryMechanic": "combined-route",
+      "route": "ceiling-portal-normal-return-stair",
+      "primaryMechanic": "gravity",
       "secondaryMechanics": [
+        "portal",
+        "keys",
         "laser"
       ],
-      "trick": "Position and timing constrain the same jump",
-      "decision": "The lower portal leads into an uphill second room. Resolve the landing before committing to the next action",
-      "retryChange": "Separate observation from the crossing; The lower portal leads into an uphill second room."
+      "trick": "The portal ends the ceiling rule; the new room asks for a normal uphill return",
+      "decision": "Retrieve the inverted key, reset the idea of floor at arrival, then read the high divider",
+      "retryChange": "Wait on the far permanent stair before jumping back toward the upper exit"
     }
   },
-  "bindings": [
-    {
-      "id": "key-0",
-      "type": "key",
-      "cell": [
-        27,
-        11
-      ]
-    },
-    {
-      "id": "key-1",
-      "type": "key",
-      "cell": [
-        12,
-        14
-      ]
-    }
-  ],
+  "bindings": [],
+  "triggers": [],
   "lasers": [
     {
-      "id": "beam-0",
+      "id": "normal-world-return",
       "cells": [
         [
-          7,
+          24,
+          8
+        ],
+        [
+          24,
+          9
+        ],
+        [
+          24,
+          10
+        ],
+        [
+          24,
+          11
+        ],
+        [
+          24,
           12
         ]
       ],
       "periodTicks": 180,
-      "safeTicks": 110,
-      "warningTicks": 30,
-      "phaseOffsetTicks": 0,
-      "initiallyEnabled": true
-    },
-    {
-      "id": "beam-1",
-      "cells": [
-        [
-          11,
-          14
-        ]
-      ],
-      "periodTicks": 180,
-      "safeTicks": 110,
+      "safeTicks": 120,
       "warningTicks": 30,
       "phaseOffsetTicks": 90,
       "initiallyEnabled": true
-    },
-    {
-      "id": "beam-2",
-      "cells": [
-        [
-          19,
-          14
-        ]
-      ],
-      "periodTicks": 180,
-      "safeTicks": 110,
-      "warningTicks": 30,
-      "phaseOffsetTicks": 0,
-      "initiallyEnabled": true
     }
-  ],
-  "triggers": []
+  ]
 }

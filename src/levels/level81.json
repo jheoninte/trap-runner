@@ -28,105 +28,129 @@
     "#..............................#",
     "#..............................#",
     "#..............................#",
-    "#..P...........................#",
-    "######.........................#",
     "#..............................#",
     "#..............................#",
-    "#.......###....................#",
     "#..............................#",
-    "#...............K...........E..#",
-    "#.............####........######",
-    "#.....###......................#",
-    "#...................###........#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#.EGP......................K...#",
+    "##############>>>>##############",
     "#..............................#",
     "#..............................#"
   ],
   "zones": [
     {
       "type": "c",
-      "c0": 13,
-      "c1": 18,
+      "c0": 10,
+      "c1": 21,
       "r0": 8,
-      "r1": 17
+      "r1": 16
     }
   ],
   "route": [
     [
-      9,
-      9
-    ],
-    [
-      16,
-      12
-    ],
-    [
-      21,
+      8,
       14
     ],
     [
-      28,
-      12
+      15,
+      14
+    ],
+    [
+      23,
+      14
+    ],
+    [
+      27,
+      14
+    ],
+    [
+      15,
+      14
+    ],
+    [
+      8,
+      14
+    ],
+    [
+      2,
+      14
     ]
   ],
   "tombs": 2,
   "schemaVersion": 1,
-  "noTombCells": [
-    [
-      5,
-      6
-    ],
-    [
-      4,
-      6
-    ],
-    [
-      10,
-      9
-    ],
-    [
-      9,
-      9
-    ],
-    [
-      17,
-      12
-    ],
-    [
-      16,
-      12
-    ],
-    [
-      22,
-      14
-    ],
-    [
-      21,
-      14
-    ],
-    [
-      26,
-      12
-    ],
-    [
-      27,
-      12
-    ]
-  ],
+  "noTombCells": [],
   "design": {
-    "structure": "ravine",
+    "structure": "mirror-current-out-and-back",
     "chapter": 17,
     "lesson": "introduce",
     "spatialProfile": "offset-ledges",
-    "decision": "Brake on descent before the climb out.",
+    "decision": "Switch the physical direction at each border and read the changed current on the return",
     "signature": {
-      "route": "ravine",
+      "route": "mirror-current-out-and-back",
       "primaryMechanic": "input-invert",
       "secondaryMechanics": [
-        "gaps"
+        "belt",
+        "keys"
       ],
-      "trick": "The same held key changes world direction",
-      "decision": "Brake on descent before the climb out. Read zone boundaries before steering",
-      "retryChange": "Reverse the physical input at the boundary; Brake on descent before the climb out."
+      "trick": "Physical input reverses in the field while conveyor arrows retain world direction",
+      "decision": "Switch the physical direction at each border and read the changed current on the return",
+      "retryChange": "Brake on the permanent bank before switching input"
     }
-  }
+  },
+  "bindings": [
+    {
+      "id": "far",
+      "type": "key",
+      "cell": [
+        27,
+        14
+      ]
+    },
+    {
+      "id": "flow",
+      "type": "belt",
+      "cells": [
+        [
+          14,
+          15
+        ],
+        [
+          15,
+          15
+        ],
+        [
+          16,
+          15
+        ],
+        [
+          17,
+          15
+        ]
+      ]
+    }
+  ],
+  "triggers": [
+    {
+      "id": "return-flow",
+      "condition": {
+        "event": "collectKey",
+        "key": "far"
+      },
+      "priority": 0,
+      "maxFires": 1,
+      "cooldownTicks": 0,
+      "actions": [
+        {
+          "cmd": "setBeltDirection",
+          "target": "flow",
+          "direction": -1,
+          "delayTicks": 1
+        }
+      ]
+    }
+  ]
 }

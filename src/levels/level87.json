@@ -32,121 +32,131 @@
     "#..............................#",
     "#..............................#",
     "#..............................#",
-    "#..............................#",
-    "#..............K...............#",
-    "#............####H.............#",
-    "#....................K.........#",
-    "#......###..........##N........#",
+    "#...................K..........#",
+    "#...............##HHHHH##......#",
+    "#.........K....................#",
+    "#.......#####..................#",
     "#..P........................E..#",
-    "######....................######",
-    "#..............................#"
+    "########NNNNNNNNNNNNNNNNN#######",
+    "#..............................#",
+    "#.......#######B#########......#"
   ],
   "zones": [],
   "route": [
     [
-      8,
-      13
+      10,
+      12
     ],
     [
-      15,
-      11
+      17,
+      10
     ],
     [
-      21,
-      13
+      20,
+      10
     ],
     [
       28,
-      15
+      14
     ]
   ],
   "tombs": 2,
   "schemaVersion": 1,
   "noTombCells": [
     [
-      5,
-      15
-    ],
-    [
-      4,
-      15
-    ],
-    [
-      7,
-      13
-    ],
-    [
-      8,
-      13
-    ],
-    [
-      9,
-      13
-    ],
-    [
-      8,
-      13
-    ],
-    [
-      13,
-      11
-    ],
-    [
-      14,
-      11
-    ],
-    [
-      17,
-      11
+      12,
+      12
     ],
     [
       16,
-      11
+      10
     ],
     [
-      22,
-      13
+      11,
+      12
     ],
     [
-      21,
-      13
+      17,
+      10
+    ],
+    [
+      10,
+      14
     ]
   ],
   "design": {
-    "structure": "ridge",
+    "structure": "true-high-ridge-false-low-line",
     "chapter": 18,
     "lesson": "develop",
     "spatialProfile": "return-spur",
-    "decision": "Switch from climbing to controlled falling at the summit.",
+    "decision": "Jump onto the permanent near step, reveal the high ridge, and avoid trusting the lower silhouette",
     "signature": {
-      "route": "ridge",
+      "route": "true-high-ridge-false-low-line",
       "primaryMechanic": "ghost-floor",
       "secondaryMechanics": [
-        "hidden-spikes"
+        "hidden-block",
+        "spring",
+        "keys"
       ],
-      "trick": "An apparent edge does not support weight",
-      "decision": "Switch from climbing to controlled falling at the summit. Use revealed geometry rather than the silhouette",
-      "retryChange": "Take off before the false edge; Switch from climbing to controlled falling at the summit."
+      "trick": "The apparent low bridge is false; the first key confirms the real high ridge",
+      "decision": "Jump onto the permanent near step, reveal the high ridge, and avoid trusting the lower silhouette",
+      "retryChange": "If the low line drops away, steer the catch spring back toward the near step"
     }
   },
   "bindings": [
     {
-      "id": "key-0",
+      "id": "near",
       "type": "key",
       "cell": [
-        15,
-        11
+        10,
+        12
       ]
     },
     {
-      "id": "key-1",
-      "type": "key",
-      "cell": [
-        21,
-        13
-      ]
+      "id": "true-ridge",
+      "type": "hiddenBlock",
+      "cells": [
+        [
+          18,
+          11
+        ],
+        [
+          19,
+          11
+        ],
+        [
+          20,
+          11
+        ],
+        [
+          21,
+          11
+        ],
+        [
+          22,
+          11
+        ]
+      ],
+      "activation": "trigger"
     }
   ],
-  "lasers": [],
-  "triggers": []
+  "triggers": [
+    {
+      "id": "show-ridge",
+      "condition": {
+        "event": "collectKey",
+        "key": "near"
+      },
+      "priority": 0,
+      "maxFires": 1,
+      "cooldownTicks": 0,
+      "actions": [
+        {
+          "cmd": "reveal",
+          "target": "true-ridge",
+          "delayTicks": 1
+        }
+      ]
+    }
+  ]
 }

@@ -31,125 +31,116 @@
     "#..............................#",
     "#..............................#",
     "#..............................#",
-    "#...........................E..#",
-    "#........................#######",
     "#..............................#",
-    "#................######........#",
-    "#..........LK..................#",
-    "#........######................#",
-    "#...P..........................#",
-    "#######........................#",
+    "#.............L................#",
+    "#.............L................#",
+    "#.............L................#",
+    "#.............L................#",
+    "#.EG.P........L............K...#",
+    "################################",
+    "#..............................#",
     "#..............................#"
   ],
   "zones": [],
   "route": [
     [
       12,
-      13
+      14
     ],
     [
-      20,
-      11
+      15,
+      14
     ],
     [
-      28,
-      9
+      27,
+      14
+    ],
+    [
+      15,
+      14
+    ],
+    [
+      12,
+      14
+    ],
+    [
+      2,
+      14
     ]
   ],
   "tombs": 2,
   "schemaVersion": 1,
   "noTombCells": [
     [
-      6,
-      15
+      14,
+      10
     ],
     [
-      5,
-      15
+      14,
+      11
     ],
     [
-      9,
-      13
-    ],
-    [
-      10,
-      13
+      14,
+      12
     ],
     [
       14,
       13
     ],
     [
-      13,
-      13
-    ],
-    [
-      17,
-      11
-    ],
-    [
-      18,
-      11
-    ],
-    [
-      22,
-      11
-    ],
-    [
-      21,
-      11
-    ],
-    [
-      25,
-      9
-    ],
-    [
-      26,
-      9
+      14,
+      14
     ]
   ],
   "design": {
-    "structure": "terraces",
+    "structure": "single-beam-return-phase",
     "chapter": 10,
     "lesson": "introduce",
     "spatialProfile": "wide-landings",
-    "decision": "Use the flat terraces to stop and read the next obstacle.",
+    "decision": "Read the tall beam from permanent floor before crossing in either direction",
     "signature": {
-      "route": "terraces",
+      "route": "single-beam-return-phase",
       "primaryMechanic": "laser",
       "secondaryMechanics": [
-        "platforms"
+        "keys"
       ],
-      "trick": "Separate beams have different phases",
-      "decision": "Use the flat terraces to stop and read the next obstacle. Read the next landing and the next safe interval",
-      "retryChange": "Wait at the permanent observation ledge; Use the flat terraces to stop and read the next obstacle."
+      "trick": "The same beam has a different phase on the return journey",
+      "decision": "Read the tall beam from permanent floor before crossing in either direction",
+      "retryChange": "Stop on the permanent approach instead of jumping into the active column"
     }
   },
-  "bindings": [
-    {
-      "id": "key-0",
-      "type": "key",
-      "cell": [
-        12,
-        13
-      ]
-    }
-  ],
+  "bindings": [],
+  "triggers": [],
   "lasers": [
     {
-      "id": "beam-0",
+      "id": "crossing",
       "cells": [
         [
-          11,
+          14,
+          10
+        ],
+        [
+          14,
+          11
+        ],
+        [
+          14,
+          12
+        ],
+        [
+          14,
           13
+        ],
+        [
+          14,
+          14
         ]
       ],
       "periodTicks": 180,
       "safeTicks": 110,
-      "warningTicks": 30,
+      "warningTicks": 20,
       "phaseOffsetTicks": 0,
       "initiallyEnabled": true
     }
-  ],
-  "triggers": []
+  ]
 }

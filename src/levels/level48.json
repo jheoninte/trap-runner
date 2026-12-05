@@ -28,180 +28,185 @@
     "#..............................#",
     "#..............................#",
     "#..............................#",
-    "#...........L..................#",
-    "#.....E.....#####..............#",
-    "#...#####.......####...........#",
-    "#.........................K....#",
-    "#......................######..#",
     "#..............................#",
-    "#...............#####..........#",
     "#..............................#",
-    "#.......#####..................#",
-    "#..P...........................#",
-    "######.........................#",
+    "#..............................#",
+    "#..............................#",
+    "#............L........L........#",
+    "#............L........L........#",
+    "#............L........L........#",
+    "#............L........L........#",
+    "#.EG..P......L........L.....K..#",
+    "################################",
+    "#..............................#",
     "#..............................#"
   ],
   "zones": [],
   "route": [
     [
-      10,
-      13
+      12,
+      14
     ],
     [
-      18,
-      11
+      15,
+      14
     ],
     [
-      26,
-      9
+      21,
+      14
     ],
     [
-      18,
-      7
+      24,
+      14
+    ],
+    [
+      28,
+      14
+    ],
+    [
+      24,
+      14
+    ],
+    [
+      20,
+      14
     ],
     [
       14,
-      6
+      14
     ],
     [
-      6,
-      7
+      11,
+      14
+    ],
+    [
+      2,
+      14
     ]
   ],
   "tombs": 2,
   "schemaVersion": 1,
   "noTombCells": [
     [
-      5,
-      15
+      13,
+      10
     ],
     [
-      4,
-      15
-    ],
-    [
-      8,
-      13
-    ],
-    [
-      9,
-      13
-    ],
-    [
-      12,
-      13
-    ],
-    [
-      11,
-      13
-    ],
-    [
-      16,
-      11
-    ],
-    [
-      17,
-      11
-    ],
-    [
-      20,
-      11
-    ],
-    [
-      19,
-      11
-    ],
-    [
-      23,
-      9
-    ],
-    [
-      24,
-      9
-    ],
-    [
-      23,
-      9
-    ],
-    [
-      24,
-      9
-    ],
-    [
-      19,
-      7
-    ],
-    [
-      18,
-      7
-    ],
-    [
-      16,
-      7
-    ],
-    [
-      17,
-      7
-    ],
-    [
-      16,
-      6
-    ],
-    [
-      15,
-      6
-    ],
-    [
-      12,
-      6
+      22,
+      10
     ],
     [
       13,
-      6
+      11
+    ],
+    [
+      22,
+      11
+    ],
+    [
+      13,
+      12
+    ],
+    [
+      22,
+      12
+    ],
+    [
+      13,
+      13
+    ],
+    [
+      22,
+      13
+    ],
+    [
+      13,
+      14
+    ],
+    [
+      22,
+      14
     ]
   ],
   "design": {
-    "structure": "return-balcony",
+    "structure": "opposed-beam-airlock",
     "chapter": 10,
     "lesson": "twist",
     "spatialProfile": "wide-landings",
-    "decision": "Retrieve the upper branch before returning toward the entrance.",
+    "decision": "Cross one beam, observe from the middle, then choose the next departure window",
     "signature": {
-      "route": "return-balcony",
+      "route": "opposed-beam-airlock",
       "primaryMechanic": "laser",
       "secondaryMechanics": [
-        "platforms"
+        "keys"
       ],
-      "trick": "Separate beams have different phases",
-      "decision": "Retrieve the upper branch before returning toward the entrance. Read the next landing and the next safe interval",
-      "retryChange": "Wait at the permanent observation ledge; Retrieve the upper branch before returning toward the entrance."
+      "trick": "Opposite-phase beams require two separate decisions around a permanent central waiting pocket",
+      "decision": "Cross one beam, observe from the middle, then choose the next departure window",
+      "retryChange": "Wait on permanent floor between the columns instead of following the first green interval blindly"
     }
   },
-  "bindings": [
-    {
-      "id": "key-0",
-      "type": "key",
-      "cell": [
-        26,
-        9
-      ]
-    }
-  ],
+  "bindings": [],
+  "triggers": [],
   "lasers": [
     {
-      "id": "beam-0",
+      "id": "near",
       "cells": [
         [
-          12,
-          6
+          13,
+          10
+        ],
+        [
+          13,
+          11
+        ],
+        [
+          13,
+          12
+        ],
+        [
+          13,
+          13
+        ],
+        [
+          13,
+          14
         ]
       ],
       "periodTicks": 180,
-      "safeTicks": 110,
-      "warningTicks": 30,
+      "safeTicks": 90,
+      "warningTicks": 20,
       "phaseOffsetTicks": 0,
       "initiallyEnabled": true
+    },
+    {
+      "id": "far",
+      "cells": [
+        [
+          22,
+          10
+        ],
+        [
+          22,
+          11
+        ],
+        [
+          22,
+          12
+        ],
+        [
+          22,
+          13
+        ],
+        [
+          22,
+          14
+        ]
+      ],
+      "periodTicks": 180,
+      "safeTicks": 90,
+      "warningTicks": 20,
+      "phaseOffsetTicks": 90,
+      "initiallyEnabled": true
     }
-  ],
-  "triggers": []
+  ]
 }

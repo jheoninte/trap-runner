@@ -35,145 +35,72 @@
     "#..............................#",
     "#..............................#",
     "#..............................#",
-    "#..P........L....K.L....K.L..E.#",
-    "######..#FFFF..#DDDD..#FFFF.####",
     "#..............................#",
+    "#.EGP.......................K..#",
+    "######DDDDDDD######DDDDDDD######",
     "#..............................#",
-    "#..............................#"
+    "#..........##########..........#"
   ],
   "zones": [],
   "route": [
     [
-      10,
-      13
+      5,
+      14
     ],
     [
-      17,
-      13
+      9,
+      14
     ],
     [
-      24,
-      13
+      15,
+      14
     ],
     [
-      29,
-      13
+      22,
+      14
+    ],
+    [
+      28,
+      14
+    ],
+    [
+      22,
+      14
+    ],
+    [
+      16,
+      14
+    ],
+    [
+      9,
+      14
+    ],
+    [
+      2,
+      14
     ]
   ],
   "tombs": 2,
   "schemaVersion": 1,
-  "noTombCells": [
-    [
-      5,
-      13
-    ],
-    [
-      4,
-      13
-    ],
-    [
-      12,
-      13
-    ],
-    [
-      11,
-      13
-    ],
-    [
-      19,
-      13
-    ],
-    [
-      18,
-      13
-    ],
-    [
-      26,
-      13
-    ],
-    [
-      25,
-      13
-    ]
-  ],
+  "noTombCells": [],
   "design": {
-    "structure": "stepping-stones",
+    "structure": "two-phase-stepping-refuge",
     "chapter": 12,
     "lesson": "develop",
     "spatialProfile": "return-spur",
-    "decision": "Choose takeoff points rather than holding jump.",
+    "decision": "Treat the center as a fresh observation point, not a continuation of the first crossing",
     "signature": {
-      "route": "stepping-stones",
+      "route": "two-phase-stepping-refuge",
       "primaryMechanic": "blinking-floor",
       "secondaryMechanics": [
-        "laser"
+        "keys",
+        "permanent-refuge"
       ],
-      "trick": "Two independent timers govern the crossing",
-      "decision": "Choose takeoff points rather than holding jump. Match takeoff to both the beam and the landing",
-      "retryChange": "Wait before entering the timed crossing; Choose takeoff points rather than holding jump."
+      "trick": "The two bridge groups have different phases around a permanent center",
+      "decision": "Treat the center as a fresh observation point, not a continuation of the first crossing",
+      "retryChange": "Wait in the center instead of following the first bridge phase blindly"
     }
   },
-  "bindings": [
-    {
-      "id": "key-0",
-      "type": "key",
-      "cell": [
-        17,
-        13
-      ]
-    },
-    {
-      "id": "key-1",
-      "type": "key",
-      "cell": [
-        24,
-        13
-      ]
-    }
-  ],
-  "lasers": [
-    {
-      "id": "beam-0",
-      "cells": [
-        [
-          12,
-          13
-        ]
-      ],
-      "periodTicks": 180,
-      "safeTicks": 110,
-      "warningTicks": 30,
-      "phaseOffsetTicks": 0,
-      "initiallyEnabled": true
-    },
-    {
-      "id": "beam-1",
-      "cells": [
-        [
-          19,
-          13
-        ]
-      ],
-      "periodTicks": 180,
-      "safeTicks": 110,
-      "warningTicks": 30,
-      "phaseOffsetTicks": 90,
-      "initiallyEnabled": true
-    },
-    {
-      "id": "beam-2",
-      "cells": [
-        [
-          26,
-          13
-        ]
-      ],
-      "periodTicks": 180,
-      "safeTicks": 110,
-      "warningTicks": 30,
-      "phaseOffsetTicks": 0,
-      "initiallyEnabled": true
-    }
-  ],
+  "bindings": [],
   "triggers": []
 }

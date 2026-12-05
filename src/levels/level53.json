@@ -31,102 +31,81 @@
     "#..............................#",
     "#..............................#",
     "#..............................#",
+    "#..E...........................#",
+    "#######..##FFFF##..............#",
     "#..............................#",
+    "#.......................K......#",
+    "#...................#B#####....#",
+    "#...P.........K................#",
+    "#########..##FFF##.............#",
     "#..............................#",
-    "#..............................#",
-    "#..............................#",
-    "#..............................#",
-    "#......##FFF.......##FFF.......#",
-    "#..P...........K............E..#",
-    "######.......#FF##........######",
     "#..............................#"
   ],
   "zones": [],
   "route": [
     [
-      9,
-      13
+      7,
+      14
     ],
     [
-      15,
-      15
+      14,
+      14
     ],
     [
-      21,
-      13
+      24,
+      12
     ],
     [
-      28,
-      15
+      22,
+      12
+    ],
+    [
+      16,
+      9
+    ],
+    [
+      3,
+      9
     ]
   ],
   "tombs": 2,
   "schemaVersion": 1,
   "noTombCells": [
     [
-      5,
-      15
-    ],
-    [
-      4,
-      15
-    ],
-    [
-      7,
-      13
-    ],
-    [
-      8,
-      13
-    ],
-    [
-      11,
-      13
-    ],
-    [
-      10,
-      13
-    ],
-    [
       17,
-      15
-    ],
-    [
-      16,
-      15
-    ],
-    [
-      19,
-      13
+      14
     ],
     [
       20,
-      13
+      12
     ],
     [
-      23,
-      13
+      16,
+      14
     ],
     [
-      22,
-      13
+      21,
+      12
     ]
   ],
   "design": {
-    "structure": "sawtooth",
+    "structure": "next-step-spring-return",
     "chapter": 11,
     "lesson": "twist",
     "spatialProfile": "offset-ledges",
-    "decision": "Alternate long high jumps and short landings.",
+    "decision": "Choose the next landing before the current floor gives way, then steer the spring left",
     "signature": {
-      "route": "sawtooth",
+      "route": "next-step-spring-return",
       "primaryMechanic": "crumble",
       "secondaryMechanics": [
-        "gaps"
+        "spring",
+        "keys"
       ],
-      "trick": "A touched platform will not wait",
-      "decision": "Alternate long high jumps and short landings. Continue toward a permanent corner",
-      "retryChange": "Leave the temporary platform earlier; Alternate long high jumps and short landings."
+      "trick": "The lower pickup commits the next landing; the return uses a higher temporary bridge",
+      "decision": "Choose the next landing before the current floor gives way, then steer the spring left",
+      "retryChange": "Land on the permanent bridge ends before deciding the next jump"
     }
-  }
+  },
+  "bindings": [],
+  "triggers": []
 }

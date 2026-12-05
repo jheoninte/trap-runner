@@ -28,117 +28,230 @@
     "#..............................#",
     "#..............................#",
     "#..............................#",
-    "#..............................#",
-    "#..............................#",
-    "#..............................#",
     "#..P...........................#",
-    "######.......................E.#",
-    "#..........................#####",
-    "#................K.....K.......#",
-    "#.......##N....###H...###......#",
+    "#########......................#",
+    "#.............K................#",
+    "#..........########............#",
+    "#..........................K...#",
+    "#....................###########",
     "#..............................#",
+    "#######################FFF######",
     "#..............................#",
-    "#..............................#",
-    "#.....###......................#"
+    "#.....E........................#",
+    "################################",
+    "#..............................#"
   ],
   "zones": [],
   "route": [
     [
-      9,
-      12
-    ],
-    [
-      17,
-      12
-    ],
-    [
-      23,
-      12
-    ],
-    [
-      29,
-      10
-    ]
-  ],
-  "tombs": 2,
-  "schemaVersion": 1,
-  "noTombCells": [
-    [
-      5,
-      9
-    ],
-    [
-      4,
-      9
-    ],
-    [
-      10,
-      12
-    ],
-    [
-      9,
-      12
-    ],
-    [
-      18,
-      12
-    ],
-    [
-      17,
-      12
-    ],
-    [
-      24,
-      12
-    ],
-    [
-      23,
-      12
+      14,
+      8
     ],
     [
       27,
       10
     ],
     [
+      20,
+      12
+    ],
+    [
+      24,
+      13
+    ],
+    [
+      6,
+      15
+    ]
+  ],
+  "tombs": 2,
+  "schemaVersion": 1,
+  "noTombCells": [
+    [
+      27,
+      12
+    ],
+    [
+      1,
+      15
+    ],
+    [
+      2,
+      15
+    ],
+    [
+      3,
+      15
+    ],
+    [
+      4,
+      15
+    ],
+    [
+      5,
+      15
+    ],
+    [
+      7,
+      15
+    ],
+    [
+      8,
+      15
+    ],
+    [
+      9,
+      15
+    ],
+    [
+      10,
+      15
+    ],
+    [
+      11,
+      15
+    ],
+    [
+      12,
+      15
+    ],
+    [
+      13,
+      15
+    ],
+    [
+      14,
+      15
+    ],
+    [
+      15,
+      15
+    ],
+    [
+      16,
+      15
+    ],
+    [
+      17,
+      15
+    ],
+    [
+      18,
+      15
+    ],
+    [
+      19,
+      15
+    ],
+    [
+      20,
+      15
+    ],
+    [
+      21,
+      15
+    ],
+    [
+      22,
+      15
+    ],
+    [
+      23,
+      15
+    ],
+    [
+      24,
+      15
+    ],
+    [
+      25,
+      15
+    ],
+    [
+      26,
+      15
+    ],
+    [
+      27,
+      15
+    ],
+    [
       28,
-      10
+      15
+    ],
+    [
+      29,
+      15
+    ],
+    [
+      30,
+      15
     ]
   ],
   "design": {
-    "structure": "sunken-causeway",
+    "structure": "missing-passage-opens-downward",
     "chapter": 18,
     "lesson": "twist",
     "spatialProfile": "return-spur",
-    "decision": "Keep a reserve of horizontal speed for the final climb.",
+    "decision": "Leave the upper balcony, turn into the newly opened floor passage, then follow the lower finish corridor",
     "signature": {
-      "route": "sunken-causeway",
-      "primaryMechanic": "ghost-floor",
+      "route": "missing-passage-opens-downward",
+      "primaryMechanic": "triggered-crumble",
       "secondaryMechanics": [
-        "hidden-spikes"
+        "keys",
+        "hidden-route"
       ],
-      "trick": "An apparent edge does not support weight",
-      "decision": "Keep a reserve of horizontal speed for the final climb. Use revealed geometry rather than the silhouette",
-      "retryChange": "Take off before the false edge; Keep a reserve of horizontal speed for the final climb."
+      "trick": "The final key opens the sealed lower passage instead of destroying the route ahead",
+      "decision": "Leave the upper balcony, turn into the newly opened floor passage, then follow the lower finish corridor",
+      "retryChange": "Look below the key reaction instead of trying to retrace every upper jump"
     }
   },
   "bindings": [
     {
-      "id": "key-0",
+      "id": "far",
       "type": "key",
       "cell": [
-        17,
-        12
+        27,
+        10
       ]
     },
     {
-      "id": "key-1",
-      "type": "key",
-      "cell": [
-        23,
-        12
-      ]
+      "id": "seal",
+      "type": "crumble",
+      "cells": [
+        [
+          23,
+          13
+        ],
+        [
+          24,
+          13
+        ],
+        [
+          25,
+          13
+        ]
+      ],
+      "activation": "trigger"
     }
   ],
-  "lasers": [],
-  "triggers": []
+  "triggers": [
+    {
+      "id": "open-passage",
+      "condition": {
+        "event": "collectKey",
+        "key": "far"
+      },
+      "priority": 0,
+      "maxFires": 1,
+      "cooldownTicks": 0,
+      "actions": [
+        {
+          "cmd": "startCrumble",
+          "target": "seal",
+          "delayTicks": 12
+        }
+      ]
+    }
+  ]
 }

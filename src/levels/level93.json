@@ -26,144 +26,143 @@
     "#..............................#",
     "#..............................#",
     "#..............................#",
-    "#...............L.K.^..........#",
-    "#...............#<<<<..........#",
     "#..............................#",
     "#..............................#",
     "#..............................#",
-    "#.......L.K...............E....#",
-    "#.......#>>BB...........#####..#",
-    "#..............................#",
-    "#..............................#",
-    "#..............................#",
-    "#..P..###......................#",
-    "####BB.........................#",
-    "#..............................#",
+    "#.........................K....#",
+    "#.....................##>>>#####",
+    "#.......................L......#",
+    "#.......................L......#",
+    "#............K..........L......#",
+    "#..........######B#.....L......#",
+    "#.......................L......#",
+    "#.......................L......#",
+    "#..P....................L....E.#",
+    "######B###..........############",
     "#..............................#"
   ],
   "zones": [],
   "route": [
     [
-      10,
-      9
+      5,
+      15
     ],
     [
-      18,
-      4
+      13,
+      11
+    ],
+    [
+      16,
+      11
     ],
     [
       26,
-      9
+      7
+    ],
+    [
+      21,
+      10
+    ],
+    [
+      21,
+      15
+    ],
+    [
+      29,
+      15
     ]
   ],
   "tombs": 1,
   "schemaVersion": 1,
   "noTombCells": [
     [
-      5,
+      24,
+      9
+    ],
+    [
+      24,
+      10
+    ],
+    [
+      24,
+      11
+    ],
+    [
+      24,
+      12
+    ],
+    [
+      24,
+      13
+    ],
+    [
+      24,
       14
     ],
     [
-      4,
-      14
-    ],
-    [
-      8,
-      9
-    ],
-    [
-      9,
-      9
-    ],
-    [
-      12,
-      9
-    ],
-    [
-      11,
-      9
-    ],
-    [
-      16,
-      4
-    ],
-    [
-      17,
-      4
-    ],
-    [
-      20,
-      4
-    ],
-    [
-      19,
-      4
+      24,
+      15
     ]
   ],
   "design": {
-    "structure": "spring-dive",
+    "structure": "summit-current-dive-under-beam",
     "chapter": 19,
     "lesson": "twist",
     "spatialProfile": "return-spur",
-    "decision": "Transition from assisted ascent to an unassisted dive.",
+    "decision": "Link two flights, brake against the summit current and read the beam before the low return",
     "signature": {
-      "route": "spring-dive",
-      "primaryMechanic": "combined-route",
+      "route": "summit-current-dive-under-beam",
+      "primaryMechanic": "spring",
       "secondaryMechanics": [
-        "laser"
+        "belt",
+        "laser",
+        "keys"
       ],
-      "trick": "Position and timing constrain the same jump",
-      "decision": "Transition from assisted ascent to an unassisted dive. Resolve the landing before committing to the next action",
-      "retryChange": "Separate observation from the crossing; Transition from assisted ascent to an unassisted dive."
+      "trick": "The lower divider is harmless on the high ascent but blocks the final ground return",
+      "decision": "Link two flights, brake against the summit current and read the beam before the low return",
+      "retryChange": "Use the high bank to choose when to descend rather than dropping into an active divider"
     }
   },
-  "bindings": [
-    {
-      "id": "key-0",
-      "type": "key",
-      "cell": [
-        18,
-        4
-      ]
-    },
-    {
-      "id": "key-1",
-      "type": "key",
-      "cell": [
-        10,
-        9
-      ]
-    }
-  ],
+  "bindings": [],
+  "triggers": [],
   "lasers": [
     {
-      "id": "beam-0",
+      "id": "descent-divider",
       "cells": [
         [
-          16,
-          4
-        ]
-      ],
-      "periodTicks": 180,
-      "safeTicks": 110,
-      "warningTicks": 30,
-      "phaseOffsetTicks": 0,
-      "initiallyEnabled": true
-    },
-    {
-      "id": "beam-1",
-      "cells": [
-        [
-          8,
+          24,
           9
+        ],
+        [
+          24,
+          10
+        ],
+        [
+          24,
+          11
+        ],
+        [
+          24,
+          12
+        ],
+        [
+          24,
+          13
+        ],
+        [
+          24,
+          14
+        ],
+        [
+          24,
+          15
         ]
       ],
       "periodTicks": 180,
-      "safeTicks": 110,
+      "safeTicks": 120,
       "warningTicks": 30,
-      "phaseOffsetTicks": 90,
+      "phaseOffsetTicks": 45,
       "initiallyEnabled": true
     }
-  ],
-  "triggers": []
+  ]
 }

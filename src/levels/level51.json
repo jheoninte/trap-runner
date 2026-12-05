@@ -29,120 +29,71 @@
     "#..............................#",
     "#..............................#",
     "#..............................#",
-    "#...........................E..#",
-    "#.........................######",
     "#..............................#",
-    "#...................##F##......#",
-    "#...............K..............#",
-    "#.............##F##............#",
     "#..............................#",
-    "#.......##F##..................#",
-    "#..P...........................#",
-    "######.........................#",
+    "#..............................#",
+    "#..P......................K....#",
+    "#########FFFFFFF##..############",
+    "#..............................#",
+    "#...............####...........#",
+    "#.....E........................#",
+    "################################",
+    "#..............................#",
     "#..............................#"
   ],
   "zones": [],
   "route": [
     [
-      10,
-      13
+      7,
+      10
     ],
     [
-      16,
-      11
+      13,
+      10
     ],
     [
-      22,
-      9
+      17,
+      10
     ],
     [
-      28,
-      7
+      26,
+      10
+    ],
+    [
+      19,
+      12
+    ],
+    [
+      6,
+      14
     ]
   ],
   "tombs": 2,
   "schemaVersion": 1,
   "noTombCells": [
     [
-      5,
-      15
-    ],
-    [
-      4,
-      15
-    ],
-    [
-      8,
+      6,
       13
-    ],
-    [
-      9,
-      13
-    ],
-    [
-      12,
-      13
-    ],
-    [
-      11,
-      13
-    ],
-    [
-      14,
-      11
-    ],
-    [
-      15,
-      11
-    ],
-    [
-      18,
-      11
-    ],
-    [
-      17,
-      11
-    ],
-    [
-      20,
-      9
-    ],
-    [
-      21,
-      9
-    ],
-    [
-      24,
-      9
-    ],
-    [
-      23,
-      9
-    ],
-    [
-      26,
-      7
-    ],
-    [
-      27,
-      7
     ]
   ],
   "design": {
-    "structure": "staircase",
+    "structure": "crumble-outward-lower-home",
     "chapter": 11,
     "lesson": "introduce",
     "spatialProfile": "offset-ledges",
-    "decision": "Launch late from each ledge to gain height.",
+    "decision": "Keep moving across the upper bridge, retrieve the key, then drop to the lower exit",
     "signature": {
-      "route": "staircase",
+      "route": "crumble-outward-lower-home",
       "primaryMechanic": "crumble",
       "secondaryMechanics": [
-        "gaps"
+        "keys",
+        "recovery-floor"
       ],
-      "trick": "A touched platform will not wait",
-      "decision": "Launch late from each ledge to gain height. Continue toward a permanent corner",
-      "retryChange": "Leave the temporary platform earlier; Launch late from each ledge to gain height."
+      "trick": "The outward bridge falls away while the lower route becomes the return",
+      "decision": "Keep moving across the upper bridge, retrieve the key, then drop to the lower exit",
+      "retryChange": "If the bridge drops early, recover through the middle stair instead of restarting a long climb"
     }
-  }
+  },
+  "bindings": [],
+  "triggers": []
 }

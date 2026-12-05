@@ -1,5 +1,31 @@
 # Visual Design: Neon Trickster — Crystal Cavern
 
+## Elastic motion and contact light · 2026-12-05
+
+Add restrained overshoot to the grounded body and spring glyphs. Keep the antenna as
+a separate delayed spring; eyes respond to velocity and actual trap activation events.
+Reuse event particle counts for terrain-colliding streaks with a fixed 32-slot pool.
+A 33ms body-only white silhouette has a 334ms cooldown and is disabled by reduced motion.
+WebGL adds one 320×180 additive lightmap, refreshed at 30Hz with at most eight stamps.
+Keep the player, goal and nearby active/warning lasers as its only light sources.
+See [CRAFTED_FEEL.md](docs/CRAFTED_FEEL.md) for flags, fallback, evidence and device limits.
+
+## Machined HUD and local VFX · 2026-12-05
+
+The current captured game is the visual target. Extend the collision tiles' cut corners,
+recessed metal and cyan contacts into HUD plates, icons, touch pads and dialogs. Keep
+localized text, hit areas and the single-canvas capture path. Use mint-filled primary
+resume/retry actions and dark secondary actions; optional ad offers remain secondary.
+The runtime role palette in `src/visuals.ts` is authoritative.
+
+Portal accents use one eight-frame circuit atlas and the global Animation Manager with
+guarded keys. Spring glyphs compress into their cell while the collider and tile stay still.
+An unlocking goal keeps its original silhouette above a short, small native preFX underlay.
+Do not apply camera-wide bloom or distortion. Reduced motion holds portal art still and
+skips new spring/glow motion. Canvas retains the existing sprite-light fallback.
+See [STUDIO_VISUAL_POLISH.md](docs/STUDIO_VISUAL_POLISH.md) for version boundaries,
+before/after evidence, budgets, test results and unmeasured device GPU cost.
+
 ## Locked stages and first-play clarity · 2026-12-03
 
 Locked cards use a muted plum face and pale mauve padlock; unlocked cards use a

@@ -23,126 +23,232 @@
   },
   "rows": [
     "################################",
+    "#..........G...........G.......#",
+    "#..........G...........G.......#",
+    "#..........G...........G.......#",
+    "#..........G...........G.......#",
+    "#..........G...........G.......#",
+    "#..........G...........G.......#",
+    "#..........G...........G.......#",
+    "#..........G...........G.......#",
+    "#..........G...........G.......#",
+    "#..........GK..........G.......#",
+    "#..........G####.......G.......#",
+    "#..........G...........G.......#",
+    "#..........G.....####..G.......#",
+    "#....P..K..G...........G....E..#",
+    "################################",
     "#..............................#",
-    "#..............................#",
-    "#..............................#",
-    "#..............................#",
-    "#..............................#",
-    "#..............................#",
-    "#.........................G.E..#",
-    "#.........................######",
-    "#..............................#",
-    "#...................####.......#",
-    "#...............K..............#",
-    "#.............####.............#",
-    "#..............................#",
-    "#.......####...................#",
-    "#..P...........................#",
-    "######.........................#",
     "#..............................#"
   ],
   "zones": [],
   "route": [
     [
-      10,
-      13
+      8,
+      14
     ],
     [
-      16,
-      11
+      14,
+      14
     ],
     [
-      22,
-      9
+      18,
+      12
+    ],
+    [
+      12,
+      10
     ],
     [
       28,
-      7
+      14
     ]
   ],
   "tombs": 2,
   "schemaVersion": 1,
   "noTombCells": [
     [
-      5,
-      15
-    ],
-    [
-      4,
-      15
-    ],
-    [
-      8,
-      13
-    ],
-    [
-      9,
-      13
-    ],
-    [
-      11,
-      13
-    ],
-    [
-      10,
-      13
-    ],
-    [
-      14,
-      11
+      17,
+      12
     ],
     [
       15,
-      11
+      10
     ],
     [
-      17,
-      11
+      18,
+      12
     ],
     [
-      16,
-      11
-    ],
-    [
-      20,
-      9
-    ],
-    [
-      21,
-      9
-    ],
-    [
-      23,
-      9
-    ],
-    [
-      22,
-      9
-    ],
-    [
-      26,
-      7
-    ],
-    [
-      27,
-      7
+      14,
+      10
     ]
   ],
   "design": {
-    "structure": "staircase",
+    "structure": "sequential-key-turnback",
     "chapter": 9,
     "lesson": "introduce",
     "spatialProfile": "wide-landings",
-    "decision": "Launch late from each ledge to gain height.",
+    "decision": "Pass the first divider, turn back up the side stairs, then open the final divider",
     "signature": {
-      "route": "staircase",
+      "route": "sequential-key-turnback",
       "primaryMechanic": "keys",
       "secondaryMechanics": [
-        "gates"
+        "gates",
+        "vertical-route"
       ],
-      "trick": "The exit waits for a side objective",
-      "decision": "Launch late from each ledge to gain height. Visit the objective before committing to the exit",
-      "retryChange": "Return for the missing key; Launch late from each ledge to gain height."
+      "trick": "The second key is above and behind the route opened by the first",
+      "decision": "Pass the first divider, turn back up the side stairs, then open the final divider",
+      "retryChange": "Turn left from the middle stair instead of pushing into the second gate"
     }
-  }
+  },
+  "bindings": [
+    {
+      "id": "near",
+      "type": "key",
+      "cell": [
+        8,
+        14
+      ]
+    },
+    {
+      "id": "upper",
+      "type": "key",
+      "cell": [
+        12,
+        10
+      ]
+    },
+    {
+      "id": "first",
+      "type": "gate",
+      "cells": [
+        [
+          11,
+          1
+        ],
+        [
+          11,
+          2
+        ],
+        [
+          11,
+          3
+        ],
+        [
+          11,
+          4
+        ],
+        [
+          11,
+          5
+        ],
+        [
+          11,
+          6
+        ],
+        [
+          11,
+          7
+        ],
+        [
+          11,
+          8
+        ],
+        [
+          11,
+          9
+        ],
+        [
+          11,
+          10
+        ],
+        [
+          11,
+          11
+        ],
+        [
+          11,
+          12
+        ],
+        [
+          11,
+          13
+        ],
+        [
+          11,
+          14
+        ]
+      ],
+      "requiredKeys": [
+        "near"
+      ]
+    },
+    {
+      "id": "second",
+      "type": "gate",
+      "cells": [
+        [
+          23,
+          1
+        ],
+        [
+          23,
+          2
+        ],
+        [
+          23,
+          3
+        ],
+        [
+          23,
+          4
+        ],
+        [
+          23,
+          5
+        ],
+        [
+          23,
+          6
+        ],
+        [
+          23,
+          7
+        ],
+        [
+          23,
+          8
+        ],
+        [
+          23,
+          9
+        ],
+        [
+          23,
+          10
+        ],
+        [
+          23,
+          11
+        ],
+        [
+          23,
+          12
+        ],
+        [
+          23,
+          13
+        ],
+        [
+          23,
+          14
+        ]
+      ],
+      "requiredKeys": [
+        "upper"
+      ]
+    }
+  ],
+  "triggers": []
 }

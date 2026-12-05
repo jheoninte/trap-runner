@@ -4,10 +4,10 @@ import assert from 'node:assert/strict';
 const require=createRequire(import.meta.url);
 const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright');
 const base=process.argv[2]||'http://127.0.0.1:5174/';
-const from=Number(process.argv[3]||1),to=Number(process.argv[4]||110);
+const {replays}=JSON.parse(await readFile('artifacts/campaign/replays.json','utf8'));
+const from=Number(process.argv[3]||1),to=Number(process.argv[4]||Math.max(...replays.map(r=>r.id)));
 const captureTick=Number(process.env.CAPTURE_TICK||0),captureIds=process.env.CAPTURE_IDS?.split(',').map(Number);
 const out='artifacts/campaign/browser';await mkdir(out,{recursive:true});
-const {replays}=JSON.parse(await readFile('artifacts/campaign/replays.json','utf8'));
 const browser=await chromium.launch({headless:true,...(process.env.PLAYWRIGHT_EXECUTABLE?{executablePath:process.env.PLAYWRIGHT_EXECUTABLE}:{channel:process.env.PLAYWRIGHT_CHANNEL||'msedge'})});
 const errors=[],results=[];
 try{
@@ -36,6 +36,13 @@ try{
      const inp=replayInput(a,f,held);held=inp.jumpHeld;
      s.readInput=()=>({inp,any:a.l||a.r||held});s.acc=0;s.update(0,1000/60+0.000001);
      const actual=traceWorld(s.world),expected=replay.trace[tick];
+     if(s.exitLock){
+      const x=s.lv.runDest.length?s.exitImg.x+12:s.lv.exit.x+32;
+      const y=s.lv.runDest.length?s.exitImg.y-40:s.lv.exit.y-20;
+      if(Math.abs(s.exitLock.x-x)>.01||Math.abs(s.exitLock.y-y)>.01)return{id:replay.id,ok:false,tick:tick+1,reason:'exit counter detached from door'};
+      if(Math.abs(s.exitKeyIcon.x-(x-38))>.01||Math.abs(s.exitKeyIcon.y-(y+2))>.01)return{id:replay.id,ok:false,tick:tick+1,reason:'exit key icon detached from counter'};
+     }
+     if(s.zoneIcons.some(z=>z.img.visible&&Math.abs(z.img.x-s.exitImg.x)<80&&z.img.y>s.exitImg.y-90&&z.img.y<s.exitImg.y+35))return{id:replay.id,ok:false,tick:tick+1,reason:'field glyph overlaps goal or counter'};
      if(actual!==expected){delete s.readInput;return{id:replay.id,ok:false,tick:tick+1,actual,expected,cause:s.world.deathCause};}
      tick++;if(s.world.dead||s.world.won||(captureTick&&tick>=captureTick))break;
     }

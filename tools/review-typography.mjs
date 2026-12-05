@@ -26,12 +26,12 @@ try {
     const family = {ko:'Neon Round KR',ja:'Neon Round JP',zh:'Neon Round SC','zh-TW':'Neon Round TC',th:'Neon Thai',hi:'Neon Deva'}[locale];
     assert(loaded.includes('Neon UI') && loaded.includes('Neon Display') && (!family || loaded.includes(family)), `${locale}: adopted faces loaded`);
     corpus[locale] = await page.evaluate(async ({ locale, keys }) => {
-      const i = await import('/src/i18n.ts'); const { LEVELS } = await import('/src/levels.ts');
+      const i = await import('/src/i18n.ts'); const { LEVELS,UPCOMING_LEVELS } = await import('/src/levels.ts');
       const { save } = await import('/src/save.ts');
       save.unlocked = 19; save.bestDeaths = Object.fromEntries(LEVELS.map((_, n) => [n, 123]));
       i.setLang(locale);
       window.__game.scene.getScene('Game').scene.start('Menu');
-      return keys.map(k => i.t(k)).concat(LEVELS.flatMap(l => [l.name[locale], l.hint[locale]])).join('\n');
+      return keys.map(k => i.t(k)).concat([...LEVELS,...UPCOMING_LEVELS].flatMap(l => [l.name[locale], l.hint[locale]])).join('\n');
     }, { locale, keys });
     await page.waitForFunction(() => window.__game.scene.isActive('Menu'));
     await page.waitForTimeout(140);

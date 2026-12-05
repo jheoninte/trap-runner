@@ -33,11 +33,11 @@
     "#..............................#",
     "#..............................#",
     "#..............................#",
-    "#..............K.^.............#",
-    "#............##FFF.........E...#",
-    "#.......................######.#",
+    "#..............K...............#",
+    "#............##FF##........K...#",
+    "#........................#######",
     "#......##F##...................#",
-    "#..P..............#FF##........#",
+    "#.EP................##B##......#",
     "######.........................#",
     "#..............................#"
   ],
@@ -52,12 +52,24 @@
       11
     ],
     [
-      20,
+      27,
+      12
+    ],
+    [
+      22,
       14
     ],
     [
-      27,
-      12
+      17,
+      11
+    ],
+    [
+      9,
+      13
+    ],
+    [
+      2,
+      15
     ]
   ],
   "tombs": 2,
@@ -68,12 +80,12 @@
       15
     ],
     [
-      4,
-      15
-    ],
-    [
       7,
       13
+    ],
+    [
+      4,
+      15
     ],
     [
       8,
@@ -84,57 +96,78 @@
       13
     ],
     [
-      10,
-      13
-    ],
-    [
       13,
       11
     ],
     [
+      10,
+      13
+    ],
+    [
       14,
       11
-    ],
-    [
-      17,
-      11
-    ],
-    [
-      16,
-      11
-    ],
-    [
-      22,
-      14
-    ],
-    [
-      21,
-      14
-    ],
-    [
-      24,
-      12
-    ],
-    [
-      25,
-      12
     ]
   ],
   "design": {
-    "structure": "twin-peaks",
+    "structure": "two-crumbling-peaks-home",
     "chapter": 11,
     "lesson": "develop",
     "spatialProfile": "offset-ledges",
-    "decision": "Land in the basin with enough room for a second ascent.",
+    "decision": "Link the first pickup to the far peak, then use the basin spring to return",
     "signature": {
-      "route": "twin-peaks",
+      "route": "two-crumbling-peaks-home",
       "primaryMechanic": "crumble",
       "secondaryMechanics": [
-        "gaps"
+        "keys",
+        "spring"
       ],
-      "trick": "A touched platform will not wait",
-      "decision": "Land in the basin with enough room for a second ascent. Continue toward a permanent corner",
-      "retryChange": "Leave the temporary platform earlier; Land in the basin with enough room for a second ascent."
+      "trick": "The first summit key starts its central floor while the second summit still waits",
+      "decision": "Link the first pickup to the far peak, then use the basin spring to return",
+      "retryChange": "Leave the shaking summit center and use the permanent edges on the return"
     }
-  }
+  },
+  "bindings": [
+    {
+      "id": "summit",
+      "type": "key",
+      "cell": [
+        15,
+        11
+      ]
+    },
+    {
+      "id": "summit-floor",
+      "type": "crumble",
+      "cells": [
+        [
+          15,
+          12
+        ],
+        [
+          16,
+          12
+        ]
+      ],
+      "activation": "trigger"
+    }
+  ],
+  "triggers": [
+    {
+      "id": "summit-reaction",
+      "condition": {
+        "event": "collectKey",
+        "key": "summit"
+      },
+      "priority": 0,
+      "maxFires": 1,
+      "cooldownTicks": 0,
+      "actions": [
+        {
+          "cmd": "startCrumble",
+          "target": "summit-floor",
+          "delayTicks": 12
+        }
+      ]
+    }
+  ]
 }

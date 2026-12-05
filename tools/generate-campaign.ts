@@ -1,11 +1,13 @@
 /** Authored platform grammar, not random live generation. Writes reviewable JSON only. */
-import { mkdirSync, writeFileSync, readFileSync, existsSync } from 'node:fs';
+import { mkdirSync, readFileSync, existsSync } from 'node:fs';
+import { writeContent as writeFileSync } from './write-content';
 import { createHash } from 'node:crypto';
 import { Level, type Zone } from '../src/sim';
 import { LANGS } from '../src/langs';
 import chapterNames from '../src/locales/campaign.json';
 import { SPATIAL_PROFILES, ENCOUNTER_PACKS, CAMPAIGN_ORDER } from '../src/campaign';
 import type { StageDefinitionV1, EntityBinding, TriggerDef } from '../src/stages/contracts';
+import { authoredLayout } from './authored-layouts';
 import { reserveUphillPads, reservedPadSet } from './traversal-safety';
 
 type Platform = [number, number, number]; // left column, top row, width
@@ -262,12 +264,22 @@ export function buildStage(group: number, slot: number, id=21+group*5+slot) {
   const result={id,name,rows:safeRows,zones,route,tombs:group>=14?1:2,schemaVersion:1 as const,noTombCells,
     design:{structure:shape.id,chapter:Math.floor((id-1)/5)+1,lesson:['introduce','develop','twist','combine','master'][slot],spatialProfile:SPATIAL_PROFILES[version],decision:shape.decision,
       signature:{route:shape.id,primaryMechanic:DECISIONS[group][0],secondaryMechanics:[DECISIONS[group][1]],trick:DECISIONS[group][2],decision:shape.decision+' '+DECISIONS[group][3],retryChange:DECISIONS[group][4]+'; '+shape.decision}}};
+  const authored=authoredLayout(id);
+  if(authored){
+    const {signature,...layout}=authored;
+    const polished={...result,...layout,design:{...result.design,structure:signature.route,decision:signature.decision,signature}};
+    const {route:_,...definition}=layout;
+    new Level(definition);
+    return polished;
+  }
   new Level({rows:result.rows,zones,schemaVersion:1,noTombCells});
   return result;
 }
 
 /** Explicitly authored overlays; the compiler resolves every ID before gameplay. */
 export function withOverlays(base:ReturnType<typeof buildStage>, timed=false):ReturnType<typeof buildStage>&StageDefinitionV1 {
+  // Authored batches already own their bindings, reaction rules and laser phases.
+  if(authoredLayout(base.id))return base;
   base={...base,rows:reserveUphillPads(base,base.route)};
   const rows=base.rows.map(r=>r.split(''));const bindings:EntityBinding[]=[];const triggers:TriggerDef[]=[];
   const protectedPads=reservedPadSet(base,base.route);
@@ -296,6 +308,10 @@ export function withOverlays(base:ReturnType<typeof buildStage>, timed=false):Re
 export function buildUpdate(slot:number){
   const group=slot<5?10:6,sourceSlot=slot%5;
   const base=buildStage(group,sourceSlot,101+slot);
+  if(authoredLayout(base.id)){
+    for(const language of LANGS)base.name[language]+=' +';
+    return base;
+  }
   const rows=base.rows.map(r=>r.split(''));
   const p=STRUCTURES[CHAPTER_SHAPES[group][sourceSlot]].path[1];
   const branchRow=p[1];
@@ -310,6 +326,17 @@ export function buildUpdate(slot:number){
   return withOverlays(base,true);
 }
 
+/** Explicitly authored next update: the same compiled contracts, isolated from launch. */
+export function buildEncore(slot:number){
+  if(!Number.isInteger(slot)||slot<0||slot>=40)throw Error('Encore slot must be 0..39');
+  const id=111+slot,group=[2,3,5,8,7,10,11,15][Math.floor(slot/5)],sourceSlot=slot%5;
+  const authored=authoredLayout(id);if(!authored)throw Error(`Missing authored encounter ${id}`);
+  const {signature,...layout}=authored;
+  const name=Object.fromEntries(LANGS.map(l=>[l,(l==='ko'?TITLES_KO[group][sourceSlot]:l==='en'?TITLES_EN[group][sourceSlot]:`${chapterNames[l][group]} ${sourceSlot+1}`)+' II']));
+  const {route:_,...definition}=layout;new Level(definition);
+  return {id,name,...layout,tombs:2,design:{structure:signature.route,chapter:Math.floor((id-1)/5)+1,lesson:['introduce','develop','twist','combine','master'][sourceSlot],spatialProfile:'authored-encore',decision:signature.decision,signature}};
+}
+
 if(process.argv[1]?.replace(/\\/g,'/').endsWith('/generate-campaign.ts')) {
   const write=process.argv.includes('--write');
   const levels=Array.from({length:80},(_,i)=>{
@@ -318,6 +345,7 @@ if(process.argv[1]?.replace(/\\/g,'/').endsWith('/generate-campaign.ts')) {
   });
   const hashes=new Set(levels.map(l=>createHash('sha256').update(JSON.stringify([l.rows,l.zones])).digest('hex')));
   const updates=Array.from({length:10},(_,i)=>buildUpdate(i));
+  const encore=Array.from({length:40},(_,i)=>buildEncore(i));
   if(hashes.size!==80) throw Error(`duplicate stage layouts: ${hashes.size}/80`);
   mkdirSync('docs/campaign',{recursive:true});
   const catalogue=STRUCTURES.flatMap(structure=>SPATIAL_PROFILES.flatMap(spatial=>ENCOUNTER_PACKS.map(pack=>({
@@ -331,7 +359,8 @@ if(process.argv[1]?.replace(/\\/g,'/').endsWith('/generate-campaign.ts')) {
     }
     writeFileSync('docs/campaign/structure-catalogue.json',JSON.stringify({version:1,status:'design-capacity-not-playable-levels',count:catalogue.length,slots:catalogue},null,2)+'\n');
     mkdirSync('src/updates',{recursive:true});
-    writeFileSync('src/updates/afterhours.json',JSON.stringify({id:'afterhours',contentVersion:2,status:'preview',levels:updates},null,2)+'\n');
+    writeFileSync('src/updates/afterhours.json',JSON.stringify({id:'afterhours',contentVersion:3,status:'preview',levels:updates},null,2)+'\n');
+    writeFileSync('src/updates/encore.json',JSON.stringify({id:'encore',contentVersion:2,status:'preview',levels:encore},null,2)+'\n');
   }
-  console.log(`${levels.length} authored launch layouts, ${hashes.size} unique maps, ${catalogue.length} planned expansion slots. ${write?'Wrote JSON.':'Dry run only.'}`);
+  console.log(`${levels.length} authored launch layouts, ${hashes.size} unique launch maps, ${updates.length+encore.length} preview layouts, ${catalogue.length} planned expansion slots. ${write?'Wrote JSON.':'Dry run only.'}`);
 }

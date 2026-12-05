@@ -6,7 +6,7 @@ import {applyAct,replaySolution,solveLevel,type Act} from './solver';
 const cache:Record<string,Act[]>=JSON.parse(readFileSync('tools/level-solutions.json','utf8'));
 let alternatives:Record<string,Act[]>={};try{alternatives=JSON.parse(readFileSync('tools/retry-solutions.json','utf8'));}catch{/* initial audit */}
 const results=[];let failures=0;
-const from=Number(process.argv[2]||1),to=Number(process.argv[3]||110);
+const from=Number(process.argv[2]||1),to=Number(process.argv[3]||Math.max(...[...LEVELS,...UPCOMING_LEVELS].map(m=>m.id)));
 for(const meta of [...LEVELS,...UPCOMING_LEVELS].filter(m=>m.id>=from&&m.id<=to)){
   const lv=new Level(meta.def),contexts=new Map<number,Uint8Array>();
   const good=cache[meta.id];let base=new World(lv),held=false;

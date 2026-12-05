@@ -23,41 +23,53 @@
   },
   "rows": [
     "################################",
+    "#.........................G....#",
+    "#.........................G....#",
+    "#.........................G....#",
+    "#.........................G....#",
+    "#.........................G....#",
+    "#.........................G....#",
+    "#.........................G....#",
+    "#.........................G....#",
+    "#.........................G....#",
+    "#.K.......................G..K.#",
+    "#####.......##HHHH##......G#####",
+    "#.........................G....#",
+    "#....#####...........#####G....#",
+    "#..............PE.........G....#",
+    "################################",
     "#..............................#",
-    "#..............................#",
-    "#..............................#",
-    "#..............................#",
-    "#..............................#",
-    "#..............................#",
-    "#..............................#",
-    "#..............................#",
-    "#..............................#",
-    "#..............................#",
-    "#..............K^..............#",
-    "#............####..........E...#",
-    "#.......................######.#",
-    "#......####....................#",
-    "#..P..............####.........#",
-    "######.........................#",
     "#..............................#"
   ],
   "zones": [],
   "route": [
     [
-      9,
-      13
+      7,
+      12
+    ],
+    [
+      2,
+      10
+    ],
+    [
+      7,
+      12
     ],
     [
       15,
-      11
+      10
     ],
     [
-      20,
-      14
-    ],
-    [
-      27,
+      23,
       12
+    ],
+    [
+      29,
+      10
+    ],
+    [
+      16,
+      14
     ]
   ],
   "tombs": 2,
@@ -65,76 +77,202 @@
   "noTombCells": [
     [
       5,
-      15
+      12
     ],
     [
       4,
-      15
+      10
     ],
     [
-      7,
-      13
+      6,
+      12
     ],
     [
-      8,
-      13
-    ],
-    [
-      10,
-      13
+      3,
+      10
     ],
     [
       9,
-      13
+      12
+    ],
+    [
+      12,
+      10
+    ],
+    [
+      8,
+      12
     ],
     [
       13,
-      11
+      10
     ],
     [
-      14,
-      11
+      25,
+      12
     ],
     [
-      16,
-      11
-    ],
-    [
-      15,
-      11
-    ],
-    [
-      21,
-      14
-    ],
-    [
-      20,
-      14
+      27,
+      10
     ],
     [
       24,
       12
     ],
     [
-      25,
-      12
+      28,
+      10
+    ],
+    [
+      15,
+      13
+    ],
+    [
+      16,
+      13
     ]
   ],
   "design": {
-    "structure": "twin-peaks",
+    "structure": "twin-summit-key-bridge",
     "chapter": 9,
     "lesson": "master",
     "spatialProfile": "wide-landings",
-    "decision": "Land in the basin with enough room for a second ascent.",
+    "decision": "Resolve the left peak before crossing the revealed high bridge to the right peak",
     "signature": {
-      "route": "twin-peaks",
+      "route": "twin-summit-key-bridge",
       "primaryMechanic": "keys",
       "secondaryMechanics": [
+        "hidden-block",
         "gates"
       ],
-      "trick": "The exit waits for a side objective",
-      "decision": "Land in the basin with enough room for a second ascent. Visit the objective before committing to the exit",
-      "retryChange": "Return for the missing key; Land in the basin with enough room for a second ascent."
+      "trick": "The left summit key reveals the cross-route and opens the right summit",
+      "decision": "Resolve the left peak before crossing the revealed high bridge to the right peak",
+      "retryChange": "Return via the middle stair instead of dropping immediately to the floor"
     }
-  }
+  },
+  "bindings": [
+    {
+      "id": "left",
+      "type": "key",
+      "cell": [
+        2,
+        10
+      ]
+    },
+    {
+      "id": "right",
+      "type": "key",
+      "cell": [
+        29,
+        10
+      ]
+    },
+    {
+      "id": "summit",
+      "type": "gate",
+      "cells": [
+        [
+          26,
+          1
+        ],
+        [
+          26,
+          2
+        ],
+        [
+          26,
+          3
+        ],
+        [
+          26,
+          4
+        ],
+        [
+          26,
+          5
+        ],
+        [
+          26,
+          6
+        ],
+        [
+          26,
+          7
+        ],
+        [
+          26,
+          8
+        ],
+        [
+          26,
+          9
+        ],
+        [
+          26,
+          10
+        ],
+        [
+          26,
+          11
+        ],
+        [
+          26,
+          12
+        ],
+        [
+          26,
+          13
+        ],
+        [
+          26,
+          14
+        ]
+      ],
+      "requiredKeys": [
+        "left"
+      ]
+    },
+    {
+      "id": "bridge",
+      "type": "hiddenBlock",
+      "cells": [
+        [
+          14,
+          11
+        ],
+        [
+          15,
+          11
+        ],
+        [
+          16,
+          11
+        ],
+        [
+          17,
+          11
+        ]
+      ],
+      "activation": "trigger"
+    }
+  ],
+  "triggers": [
+    {
+      "id": "unfold",
+      "condition": {
+        "event": "collectKey",
+        "key": "left"
+      },
+      "priority": 0,
+      "maxFires": 1,
+      "cooldownTicks": 0,
+      "actions": [
+        {
+          "cmd": "reveal",
+          "target": "bridge",
+          "delayTicks": 1
+        }
+      ]
+    }
+  ]
 }

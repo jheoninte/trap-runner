@@ -29,15 +29,15 @@
     "#..............................#",
     "#..............................#",
     "#..............................#",
+    "#.....E.......K......L.........#",
+    "#...###########>>>##.L.........#",
+    "#....................L....K....#",
+    "#....................L.##<<<##.#",
+    "#....................L.........#",
+    "#...............#>>##..........#",
     "#..............................#",
-    "#..............................#",
-    "#.....E.....KL.................#",
-    "#...####...<<<>>>>.............#",
-    "#.......................K.L....#",
-    "#....................<<<<<<....#",
-    "#..............................#",
-    "#..............>>>>............#",
-    "#..P....<<<<...................#",
+    "#.......#>>##..................#",
+    "#..P...........................#",
     "######.........................#",
     "#..............................#"
   ],
@@ -45,177 +45,205 @@
   "route": [
     [
       10,
-      14
-    ],
-    [
-      17,
       13
     ],
     [
-      24,
+      18,
       11
     ],
     [
-      16,
+      26,
       9
     ],
     [
-      12,
-      9
+      18,
+      7
+    ],
+    [
+      14,
+      7
     ],
     [
       6,
-      9
+      7
     ]
   ],
   "tombs": 1,
   "schemaVersion": 1,
   "noTombCells": [
     [
+      21,
+      7
+    ],
+    [
+      21,
+      8
+    ],
+    [
+      21,
+      9
+    ],
+    [
+      21,
+      10
+    ],
+    [
+      21,
+      11
+    ],
+    [
       5,
       15
+    ],
+    [
+      8,
+      13
     ],
     [
       4,
       15
     ],
     [
-      8,
-      14
-    ],
-    [
       9,
-      14
-    ],
-    [
-      11,
-      14
-    ],
-    [
-      10,
-      14
-    ],
-    [
-      15,
       13
-    ],
-    [
-      16,
-      13
-    ],
-    [
-      18,
-      13
-    ],
-    [
-      17,
-      13
-    ],
-    [
-      21,
-      11
-    ],
-    [
-      22,
-      11
-    ],
-    [
-      21,
-      11
-    ],
-    [
-      22,
-      11
-    ],
-    [
-      17,
-      9
-    ],
-    [
-      16,
-      9
-    ],
-    [
-      14,
-      9
-    ],
-    [
-      15,
-      9
-    ],
-    [
-      11,
-      9
     ],
     [
       12,
+      13
+    ],
+    [
+      16,
+      11
+    ],
+    [
+      11,
+      13
+    ],
+    [
+      17,
+      11
+    ],
+    [
+      20,
+      11
+    ],
+    [
+      23,
       9
+    ],
+    [
+      19,
+      11
+    ],
+    [
+      24,
+      9
+    ],
+    [
+      19,
+      7
+    ],
+    [
+      18,
+      7
     ]
   ],
   "design": {
-    "structure": "long-zigzag",
+    "structure": "belt-zigzag-high-return",
     "chapter": 19,
     "lesson": "develop",
     "spatialProfile": "return-spur",
-    "decision": "A full-width lower run becomes a return journey.",
+    "decision": "Brake on the last terrace, cross its beam and turn onto the upper return",
     "signature": {
-      "route": "long-zigzag",
-      "primaryMechanic": "combined-route",
+      "route": "belt-zigzag-high-return",
+      "primaryMechanic": "belt",
       "secondaryMechanics": [
-        "laser"
+        "laser",
+        "keys"
       ],
-      "trick": "Position and timing constrain the same jump",
-      "decision": "A full-width lower run becomes a return journey. Resolve the landing before committing to the next action",
-      "retryChange": "Separate observation from the crossing; A full-width lower run becomes a return journey."
+      "trick": "The outward climb accelerates then resists; the summit reverses the high home current",
+      "decision": "Brake on the last terrace, cross its beam and turn onto the upper return",
+      "retryChange": "Use the permanent terrace corners before each jump and read the upper arrows after the pickup"
     }
   },
   "bindings": [
     {
-      "id": "key-0",
+      "id": "summit",
       "type": "key",
       "cell": [
-        12,
+        26,
         9
       ]
     },
     {
-      "id": "key-1",
-      "type": "key",
-      "cell": [
-        24,
-        11
+      "id": "return-current",
+      "type": "belt",
+      "cells": [
+        [
+          15,
+          8
+        ],
+        [
+          16,
+          8
+        ],
+        [
+          17,
+          8
+        ]
+      ]
+    }
+  ],
+  "triggers": [
+    {
+      "id": "turn-current",
+      "condition": {
+        "event": "collectKey",
+        "key": "summit"
+      },
+      "priority": 0,
+      "maxFires": 1,
+      "cooldownTicks": 0,
+      "actions": [
+        {
+          "cmd": "setBeltDirection",
+          "target": "return-current",
+          "delayTicks": 1,
+          "direction": -1
+        }
       ]
     }
   ],
   "lasers": [
     {
-      "id": "beam-0",
+      "id": "summit-window",
       "cells": [
         [
-          13,
+          21,
+          7
+        ],
+        [
+          21,
+          8
+        ],
+        [
+          21,
           9
-        ]
-      ],
-      "periodTicks": 180,
-      "safeTicks": 110,
-      "warningTicks": 30,
-      "phaseOffsetTicks": 0,
-      "initiallyEnabled": true
-    },
-    {
-      "id": "beam-1",
-      "cells": [
+        ],
         [
-          26,
+          21,
+          10
+        ],
+        [
+          21,
           11
         ]
       ],
       "periodTicks": 180,
-      "safeTicks": 110,
+      "safeTicks": 120,
       "warningTicks": 30,
       "phaseOffsetTicks": 90,
       "initiallyEnabled": true
     }
-  ],
-  "triggers": []
+  ]
 }

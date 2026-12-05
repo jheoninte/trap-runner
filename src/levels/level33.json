@@ -23,118 +23,163 @@
   },
   "rows": [
     "################################",
+    "#..............G...............#",
+    "#..............G...............#",
+    "#..............G...............#",
+    "#..............G...............#",
+    "#..............G...............#",
+    "#..............G...............#",
+    "#..............G...............#",
+    "#..............G...............#",
+    "#..............G...............#",
+    "#..........K...G...............#",
+    "#........#####.G...............#",
+    "#..............G...............#",
+    "#...####.......G...............#",
+    "#.EP...........G.........K.....#",
+    "################################",
     "#..............................#",
-    "#..............................#",
-    "#..............................#",
-    "#..............................#",
-    "#..............................#",
-    "#..............................#",
-    "#..............................#",
-    "#..............................#",
-    "#..............................#",
-    "#..............................#",
-    "#..............K^..............#",
-    "#............####..........E...#",
-    "#.......................######.#",
-    "#......###.....................#",
-    "#..P..............###..........#",
-    "######.........................#",
     "#..............................#"
   ],
   "zones": [],
   "route": [
     [
-      8,
-      13
+      5,
+      12
     ],
     [
-      15,
-      11
+      11,
+      10
     ],
     [
-      19,
+      25,
       14
     ],
     [
-      27,
-      12
+      2,
+      14
     ]
   ],
   "tombs": 2,
   "schemaVersion": 1,
   "noTombCells": [
     [
-      5,
-      15
-    ],
-    [
-      4,
-      15
-    ],
-    [
       7,
-      13
-    ],
-    [
-      8,
-      13
+      12
     ],
     [
       9,
-      13
+      10
     ],
     [
-      8,
-      13
-    ],
-    [
-      13,
-      11
-    ],
-    [
-      14,
-      11
-    ],
-    [
-      16,
-      11
-    ],
-    [
-      15,
-      11
-    ],
-    [
-      20,
-      14
-    ],
-    [
-      19,
-      14
-    ],
-    [
-      24,
+      6,
       12
     ],
     [
-      25,
-      12
+      10,
+      10
     ]
   ],
   "design": {
-    "structure": "twin-peaks",
+    "structure": "two-key-stair-underpass",
     "chapter": 7,
     "lesson": "twist",
     "spatialProfile": "offset-ledges",
-    "decision": "Land in the basin with enough room for a second ascent.",
+    "decision": "Visit the raised key first and return beneath the stairs after retrieving the far key",
     "signature": {
-      "route": "twin-peaks",
-      "primaryMechanic": "vertical-route",
+      "route": "two-key-stair-underpass",
+      "primaryMechanic": "keys",
       "secondaryMechanics": [
-        "spikes"
+        "gates",
+        "vertical-route"
       ],
-      "trick": "The route changes elevation and direction",
-      "decision": "Land in the basin with enough room for a second ascent. Choose takeoff and landing height",
-      "retryChange": "Turn before the last platform ends; Land in the basin with enough room for a second ascent."
+      "trick": "The first key opens the divider but the home exit still needs the second",
+      "decision": "Visit the raised key first and return beneath the stairs after retrieving the far key",
+      "retryChange": "Resolve the visible gate dependency before running toward the far side"
     }
-  }
+  },
+  "bindings": [
+    {
+      "id": "balcony-key",
+      "type": "key",
+      "cell": [
+        11,
+        10
+      ]
+    },
+    {
+      "id": "far-key",
+      "type": "key",
+      "cell": [
+        25,
+        14
+      ]
+    },
+    {
+      "id": "room-gate",
+      "type": "gate",
+      "cells": [
+        [
+          15,
+          1
+        ],
+        [
+          15,
+          2
+        ],
+        [
+          15,
+          3
+        ],
+        [
+          15,
+          4
+        ],
+        [
+          15,
+          5
+        ],
+        [
+          15,
+          6
+        ],
+        [
+          15,
+          7
+        ],
+        [
+          15,
+          8
+        ],
+        [
+          15,
+          9
+        ],
+        [
+          15,
+          10
+        ],
+        [
+          15,
+          11
+        ],
+        [
+          15,
+          12
+        ],
+        [
+          15,
+          13
+        ],
+        [
+          15,
+          14
+        ]
+      ],
+      "requiredKeys": [
+        "balcony-key"
+      ]
+    }
+  ],
+  "triggers": []
 }

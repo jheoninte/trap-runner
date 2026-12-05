@@ -29,116 +29,125 @@
     "#..............................#",
     "#..............................#",
     "#..P...........................#",
-    "######.........................#",
+    "########NNNNNNNNNNNNN######....#",
     "#..............................#",
     "#..............................#",
-    "#.......##N....................#",
     "#..............................#",
-    "#...............K...........E..#",
-    "#.............###H........######",
-    "#.....###............K.........#",
-    "#...................###........#",
+    "#..............................#",
+    "#...........K..................#",
+    "#.........#######..............#",
+    "#....K....................E....#",
+    "#################HHHHHH#########",
     "#..............................#",
     "#..............................#"
   ],
   "zones": [],
   "route": [
     [
-      9,
-      9
+      6,
+      6
     ],
     [
-      16,
+      12,
       12
     ],
     [
-      21,
+      5,
       14
     ],
     [
-      28,
-      12
+      20,
+      14
+    ],
+    [
+      26,
+      14
     ]
   ],
   "tombs": 2,
   "schemaVersion": 1,
   "noTombCells": [
     [
-      5,
-      6
-    ],
-    [
-      4,
-      6
-    ],
-    [
-      10,
-      9
-    ],
-    [
-      9,
-      9
-    ],
-    [
-      17,
-      12
-    ],
-    [
-      16,
-      12
-    ],
-    [
-      22,
+      12,
       14
-    ],
-    [
-      21,
-      14
-    ],
-    [
-      26,
-      12
-    ],
-    [
-      27,
-      12
     ]
   ],
   "design": {
-    "structure": "ravine",
+    "structure": "false-horizon-helpful-key-drop",
     "chapter": 18,
     "lesson": "introduce",
     "spatialProfile": "return-spur",
-    "decision": "Brake on descent before the climb out.",
+    "decision": "Aim the fall at the near balcony, collect the key behind the start, then follow the revealed lower route",
     "signature": {
-      "route": "ravine",
+      "route": "false-horizon-helpful-key-drop",
       "primaryMechanic": "ghost-floor",
       "secondaryMechanics": [
-        "hidden-spikes"
+        "hidden-block",
+        "keys"
       ],
-      "trick": "An apparent edge does not support weight",
-      "decision": "Brake on descent before the climb out. Use revealed geometry rather than the silhouette",
-      "retryChange": "Take off before the false edge; Brake on descent before the climb out."
+      "trick": "The false upper horizon drops toward the first key, which unfolds the real lower crossing",
+      "decision": "Aim the fall at the near balcony, collect the key behind the start, then follow the revealed lower route",
+      "retryChange": "Recover the missed balcony from its open side rather than chasing the false upper horizon"
     }
   },
   "bindings": [
     {
-      "id": "key-0",
+      "id": "balcony",
       "type": "key",
       "cell": [
-        16,
+        12,
         12
       ]
     },
     {
-      "id": "key-1",
-      "type": "key",
-      "cell": [
-        21,
-        14
-      ]
+      "id": "lower-crossing",
+      "type": "hiddenBlock",
+      "cells": [
+        [
+          17,
+          15
+        ],
+        [
+          18,
+          15
+        ],
+        [
+          19,
+          15
+        ],
+        [
+          20,
+          15
+        ],
+        [
+          21,
+          15
+        ],
+        [
+          22,
+          15
+        ]
+      ],
+      "activation": "trigger"
     }
   ],
-  "lasers": [],
-  "triggers": []
+  "triggers": [
+    {
+      "id": "reveal-lower",
+      "condition": {
+        "event": "collectKey",
+        "key": "balcony"
+      },
+      "priority": 0,
+      "maxFires": 1,
+      "cooldownTicks": 0,
+      "actions": [
+        {
+          "cmd": "reveal",
+          "target": "lower-crossing",
+          "delayTicks": 1
+        }
+      ]
+    }
+  ]
 }

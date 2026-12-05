@@ -23,151 +23,288 @@
   },
   "rows": [
     "################################",
-    "#..............................#",
-    "#..............................#",
-    "#..............................#",
-    "#..............................#",
-    "#..................K.S.........#",
-    "#................#####.........#",
-    "#..............................#",
-    "#..............................#",
-    "#..............................#",
-    "#.......L................L.....#",
-    "#.......###BB............####..#",
-    "#..............................#",
-    "#..............................#",
-    "#.....###............E.........#",
-    "#..P...............#####.......#",
-    "####BB.........................#",
-    "#..............................#"
+    "#...............#..............#",
+    "#...............#..............#",
+    "#...............#..............#",
+    "#...............#..............#",
+    "#...........2...#..............#",
+    "#.........#####.#..............#",
+    "#..E.....L......#........L.....#",
+    "####FF##.L......#........L.....#",
+    "#........L...a..#........L.K.1.#",
+    "#........L#####.#........L######",
+    "#........L......#........L.....#",
+    "#........L......#........L.....#",
+    "#........L......#........L.....#",
+    "#..P.K...L......#...b....L.....#",
+    "#######B#######.#.#####B########",
+    "#...............#..............#",
+    "#...............#..............#"
   ],
   "zones": [],
   "route": [
     [
-      10,
-      10
+      5,
+      14
     ],
     [
-      19,
-      5
+      6,
+      14
+    ],
+    [
+      12,
+      9
+    ],
+    [
+      13,
+      9
+    ],
+    [
+      20,
+      14
+    ],
+    [
+      22,
+      14
     ],
     [
       27,
-      10
+      9
     ],
     [
-      21,
-      14
+      29,
+      9
+    ],
+    [
+      12,
+      5
+    ],
+    [
+      7,
+      7
+    ],
+    [
+      3,
+      7
     ]
   ],
   "tombs": 2,
   "schemaVersion": 1,
   "noTombCells": [
     [
-      5,
-      15
+      9,
+      7
     ],
     [
-      4,
-      15
+      25,
+      7
     ],
     [
-      8,
-      10
+      9,
+      8
+    ],
+    [
+      25,
+      8
+    ],
+    [
+      9,
+      9
+    ],
+    [
+      25,
+      9
     ],
     [
       9,
       10
     ],
     [
-      12,
-      10
-    ],
-    [
-      11,
-      10
-    ],
-    [
-      17,
-      5
-    ],
-    [
-      18,
-      5
-    ],
-    [
-      21,
-      5
-    ],
-    [
-      20,
-      5
-    ],
-    [
       25,
       10
     ],
     [
-      26,
-      10
+      9,
+      11
+    ],
+    [
+      25,
+      11
+    ],
+    [
+      9,
+      12
+    ],
+    [
+      25,
+      12
+    ],
+    [
+      9,
+      13
+    ],
+    [
+      25,
+      13
+    ],
+    [
+      9,
+      14
+    ],
+    [
+      25,
+      14
+    ],
+    [
+      13,
+      8
     ]
   ],
   "design": {
-    "structure": "spring-loop",
+    "structure": "two-room-spring-flight-crown",
     "chapter": 14,
     "lesson": "master",
     "spatialProfile": "split-level",
-    "decision": "Collect the high objective before dropping to the lower exit.",
+    "decision": "Read each launch window separately, then choose a deep final landing or jump between permanent home islands",
     "signature": {
-      "route": "spring-loop",
+      "route": "two-room-spring-flight-crown",
       "primaryMechanic": "spring",
       "secondaryMechanics": [
-        "laser"
+        "laser",
+        "portal",
+        "keys",
+        "triggered-crumble"
       ],
-      "trick": "A safe launch also needs a safe arrival phase",
-      "decision": "Collect the high objective before dropping to the lower exit. Read the landing before using the spring",
-      "retryChange": "Choose a later launch moment; Collect the high objective before dropping to the lower exit."
+      "trick": "The far room has a faster clock; the final arrival warns before a small home-bridge gap opens",
+      "decision": "Read each launch window separately, then choose a deep final landing or jump between permanent home islands",
+      "retryChange": "Wait off the spring for a fresh far-room window and aim at the permanent final landing pads"
     }
   },
   "bindings": [
     {
-      "id": "key-0",
-      "type": "key",
-      "cell": [
-        19,
-        5
+      "id": "last-gap",
+      "type": "crumble",
+      "cells": [
+        [
+          4,
+          8
+        ],
+        [
+          5,
+          8
+        ]
+      ],
+      "activation": "trigger"
+    }
+  ],
+  "triggers": [
+    {
+      "id": "home-arrival",
+      "condition": {
+        "event": "enterZone",
+        "region": {
+          "c0": 10,
+          "r0": 4,
+          "c1": 14,
+          "r1": 5
+        }
+      },
+      "priority": 0,
+      "maxFires": 1,
+      "cooldownTicks": 0,
+      "actions": [
+        {
+          "cmd": "startCrumble",
+          "target": "last-gap",
+          "delayTicks": 18
+        }
       ]
     }
   ],
   "lasers": [
     {
-      "id": "beam-0",
+      "id": "near-flight",
       "cells": [
         [
-          8,
+          9,
+          7
+        ],
+        [
+          9,
+          8
+        ],
+        [
+          9,
+          9
+        ],
+        [
+          9,
           10
+        ],
+        [
+          9,
+          11
+        ],
+        [
+          9,
+          12
+        ],
+        [
+          9,
+          13
+        ],
+        [
+          9,
+          14
         ]
       ],
       "periodTicks": 180,
-      "safeTicks": 110,
+      "safeTicks": 120,
       "warningTicks": 30,
       "phaseOffsetTicks": 0,
       "initiallyEnabled": true
     },
     {
-      "id": "beam-1",
+      "id": "far-flight",
       "cells": [
         [
           25,
+          7
+        ],
+        [
+          25,
+          8
+        ],
+        [
+          25,
+          9
+        ],
+        [
+          25,
           10
+        ],
+        [
+          25,
+          11
+        ],
+        [
+          25,
+          12
+        ],
+        [
+          25,
+          13
+        ],
+        [
+          25,
+          14
         ]
       ],
-      "periodTicks": 180,
-      "safeTicks": 110,
-      "warningTicks": 30,
-      "phaseOffsetTicks": 90,
+      "periodTicks": 150,
+      "safeTicks": 95,
+      "warningTicks": 25,
+      "phaseOffsetTicks": 120,
       "initiallyEnabled": true
     }
-  ],
-  "triggers": []
+  ]
 }

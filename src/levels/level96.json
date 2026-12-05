@@ -27,190 +27,245 @@
     "#..............................#",
     "#..............................#",
     "#..............................#",
-    "#.....E........................#",
-    "#...####.....K.................#",
-    "#..........#>>>>...............#",
-    "#.............#<<<<............#",
-    "#.......................K......#",
-    "#.....................#>>>>....#",
     "#..............................#",
-    "#..............#<<<<...........#",
     "#..............................#",
-    "#.......#>>>>..................#",
-    "#..P...........................#",
-    "######.........................#",
+    "#..............................#",
+    "#...................L..........#",
+    "#...................L..........#",
+    "#...................L.....K..R.#",
+    "#...................L..##FFF####",
+    "#...................L..........#",
+    "#.............#####............#",
+    "#.r.P.....K....................#",
+    "############>>>>>>>>>>>#########",
+    "#..............................#",
     "#..............................#"
   ],
-  "zones": [
-    {
-      "type": "c",
-      "c0": 14,
-      "c1": 20,
-      "r0": 7,
-      "r1": 17
-    }
-  ],
+  "zones": [],
   "route": [
     [
       10,
-      13
-    ],
-    [
-      17,
-      11
-    ],
-    [
-      24,
-      9
+      14
     ],
     [
       16,
-      7
+      12
     ],
     [
-      13,
-      6
+      26,
+      10
     ],
     [
-      6,
-      5
+      28,
+      10
+    ],
+    [
+      21,
+      14
+    ],
+    [
+      2,
+      14
     ]
   ],
   "tombs": 1,
   "schemaVersion": 1,
   "noTombCells": [
     [
-      5,
-      15
+      20,
+      8
     ],
     [
-      4,
-      15
+      20,
+      9
     ],
     [
-      8,
-      13
+      20,
+      10
     ],
     [
-      9,
-      13
-    ],
-    [
-      12,
-      13
-    ],
-    [
-      11,
-      13
-    ],
-    [
-      15,
+      20,
       11
     ],
     [
-      16,
-      11
-    ],
-    [
-      19,
-      11
+      20,
+      12
     ],
     [
       18,
-      11
-    ],
-    [
-      22,
-      9
+      12
     ],
     [
       23,
-      9
-    ],
-    [
-      22,
-      9
-    ],
-    [
-      23,
-      9
-    ],
-    [
-      18,
-      7
+      10
     ],
     [
       17,
-      7
+      12
     ],
     [
-      14,
-      7
+      24,
+      10
     ],
     [
-      15,
-      7
-    ],
-    [
-      15,
-      6
-    ],
-    [
-      14,
-      6
-    ],
-    [
-      11,
-      6
-    ],
-    [
-      12,
-      6
-    ],
-    [
-      7,
-      5
-    ],
-    [
-      6,
-      5
+      20,
+      14
     ]
   ],
   "design": {
-    "structure": "switchback",
+    "structure": "summit-door-lower-express-return",
     "chapter": 20,
     "lesson": "introduce",
     "spatialProfile": "return-spur",
-    "decision": "Turn back across the upper route instead of running off the right edge.",
+    "decision": "Climb through the high beam, then choose the lower return instead of repeating the climb",
     "signature": {
-      "route": "switchback",
-      "primaryMechanic": "combined-route",
+      "route": "summit-door-lower-express-return",
+      "primaryMechanic": "fleeing-exit",
       "secondaryMechanics": [
+        "belt",
+        "laser",
+        "crumble",
         "keys"
       ],
-      "trick": "Earlier movement lessons guard the final objective",
-      "decision": "Turn back across the upper route instead of running off the right edge. Link the learned decisions without adding a new rule",
-      "retryChange": "Plan the next landing before leaving safety; Turn back across the upper route instead of running off the right edge."
+      "trick": "The door returns to the start while the low arrows become the express route home",
+      "decision": "Climb through the high beam, then choose the lower return instead of repeating the climb",
+      "retryChange": "Turn after the door flees and land below the beam on the changed current"
     }
   },
   "bindings": [
     {
-      "id": "key-0",
+      "id": "far",
       "type": "key",
       "cell": [
-        13,
-        6
+        26,
+        10
       ]
     },
     {
-      "id": "key-1",
-      "type": "key",
-      "cell": [
-        24,
-        9
+      "id": "lower-home",
+      "type": "belt",
+      "cells": [
+        [
+          12,
+          15
+        ],
+        [
+          13,
+          15
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          15,
+          15
+        ],
+        [
+          16,
+          15
+        ],
+        [
+          17,
+          15
+        ],
+        [
+          18,
+          15
+        ],
+        [
+          19,
+          15
+        ],
+        [
+          20,
+          15
+        ],
+        [
+          21,
+          15
+        ],
+        [
+          22,
+          15
+        ]
+      ]
+    },
+    {
+      "id": "summit-middle",
+      "type": "crumble",
+      "cells": [
+        [
+          25,
+          11
+        ],
+        [
+          26,
+          11
+        ],
+        [
+          27,
+          11
+        ]
+      ],
+      "activation": "trigger"
+    }
+  ],
+  "triggers": [
+    {
+      "id": "home-opens",
+      "condition": {
+        "event": "collectKey",
+        "key": "far"
+      },
+      "priority": 0,
+      "maxFires": 1,
+      "cooldownTicks": 0,
+      "actions": [
+        {
+          "cmd": "setBeltDirection",
+          "target": "lower-home",
+          "delayTicks": 1,
+          "direction": -1
+        },
+        {
+          "cmd": "startCrumble",
+          "target": "summit-middle",
+          "delayTicks": 12
+        }
       ]
     }
   ],
-  "lasers": [],
-  "triggers": []
+  "lasers": [
+    {
+      "id": "ridge-entry",
+      "cells": [
+        [
+          20,
+          8
+        ],
+        [
+          20,
+          9
+        ],
+        [
+          20,
+          10
+        ],
+        [
+          20,
+          11
+        ],
+        [
+          20,
+          12
+        ]
+      ],
+      "periodTicks": 180,
+      "safeTicks": 120,
+      "warningTicks": 30,
+      "phaseOffsetTicks": 45,
+      "initiallyEnabled": true
+    }
+  ]
 }

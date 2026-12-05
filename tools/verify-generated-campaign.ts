@@ -1,12 +1,13 @@
 import {mkdirSync,readFileSync,writeFileSync,existsSync} from 'node:fs';
-import {buildStage,withOverlays,buildUpdate} from './generate-campaign';
+import {buildStage,withOverlays,buildUpdate,buildEncore} from './generate-campaign';
+import {CONTENT_SOURCES} from '../src/levels';
 import {CAMPAIGN_ORDER} from '../src/campaign';
 const definitions=[];
-for(let id=21;id<=110;id++){
- const raw=id<=100?JSON.parse(readFileSync(`src/levels/level${id}.json`,'utf8')):JSON.parse(readFileSync('src/updates/afterhours.json','utf8')).levels.find((m:{id:number})=>m.id===id);
+for(const raw of CONTENT_SOURCES.filter(l=>l.id>20)){
+ const id=raw.id;
  const group=CAMPAIGN_ORDER[Math.floor((id-21)/5)];
- const base=id<=100?buildStage(group,(id-21)%5,id):buildUpdate(id-101);
- const generated=id<=100&&(group===3||group>=9)?withOverlays(base,group===10):base;
+ const base=id<=100?buildStage(group,(id-21)%5,id):undefined;
+ const generated=base?(group===3||group>=9?withOverlays(base,group===10):base):id<=110?buildUpdate(id-101):buildEncore(id-111);
  if(JSON.stringify(raw)!==JSON.stringify(generated))throw Error(`Stage ${id} differs from generator; preserve manual changes before regenerating.`);
  definitions.push(raw);
 }

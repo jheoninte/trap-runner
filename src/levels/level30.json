@@ -34,99 +34,123 @@
     "#..............................#",
     "#..............................#",
     "#..............................#",
-    "#..P.............K^..........E.#",
-    "######.........<<<<........#####",
     "#..............................#",
-    "#.......>>>>..........>>>>.....#",
+    "#..............................#",
+    "#.EG.P.....................K...#",
+    "##########..>>>>>>>>..##########",
     "#..............................#",
     "#..............................#"
   ],
   "zones": [],
   "route": [
     [
-      10,
-      14
-    ],
-    [
-      17,
-      12
-    ],
-    [
-      24,
-      14
-    ],
-    [
-      29,
-      12
-    ]
-  ],
-  "tombs": 2,
-  "schemaVersion": 1,
-  "noTombCells": [
-    [
-      5,
-      12
-    ],
-    [
-      4,
-      12
-    ],
-    [
-      11,
-      14
-    ],
-    [
-      10,
+      8,
       14
     ],
     [
       15,
-      12
-    ],
-    [
-      16,
-      12
-    ],
-    [
-      18,
-      12
-    ],
-    [
-      17,
-      12
-    ],
-    [
-      25,
-      14
-    ],
-    [
-      24,
       14
     ],
     [
       27,
-      12
+      14
     ],
     [
-      28,
-      12
+      15,
+      14
+    ],
+    [
+      2,
+      14
     ]
   ],
+  "tombs": 2,
+  "schemaVersion": 1,
+  "noTombCells": [],
   "design": {
-    "structure": "broken-bridge",
+    "structure": "belt-out-and-back",
     "chapter": 6,
     "lesson": "master",
     "spatialProfile": "wide-landings",
-    "decision": "Change jump height at every gap.",
+    "decision": "Plan two gap crossings in each direction; brake before the home landing",
     "signature": {
-      "route": "broken-bridge",
+      "route": "belt-out-and-back",
       "primaryMechanic": "belt",
       "secondaryMechanics": [
+        "keys",
         "gaps"
       ],
-      "trick": "The floor changes horizontal speed",
-      "decision": "Change jump height at every gap. Brake against the surface before a gap",
-      "retryChange": "Change input before the edge; Change jump height at every gap."
+      "trick": "The outward conveyor reverses when the far key is collected",
+      "decision": "Plan two gap crossings in each direction; brake before the home landing",
+      "retryChange": "Turn with the reversed arrows instead of fighting the return current"
     }
-  }
+  },
+  "bindings": [
+    {
+      "id": "return-key",
+      "type": "key",
+      "cell": [
+        27,
+        14
+      ]
+    },
+    {
+      "id": "return-belt",
+      "type": "belt",
+      "cells": [
+        [
+          12,
+          15
+        ],
+        [
+          13,
+          15
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          15,
+          15
+        ],
+        [
+          16,
+          15
+        ],
+        [
+          17,
+          15
+        ],
+        [
+          18,
+          15
+        ],
+        [
+          19,
+          15
+        ]
+      ]
+    }
+  ],
+  "triggers": [
+    {
+      "id": "reverse-on-key",
+      "condition": {
+        "event": "collectKey",
+        "key": "return-key"
+      },
+      "priority": 0,
+      "maxFires": 1,
+      "cooldownTicks": 0,
+      "actions": [
+        {
+          "cmd": "setBeltDirection",
+          "target": "return-belt",
+          "direction": -1,
+          "delayTicks": 1
+        }
+      ]
+    }
+  ]
 }

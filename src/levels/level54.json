@@ -31,98 +31,145 @@
     "#..............................#",
     "#..............................#",
     "#..............................#",
-    "#..........................E...#",
-    "#........................#####.#",
     "#..............................#",
-    "#................##FF##........#",
-    "#..........K...................#",
-    "#........##F##.................#",
-    "#...P..........................#",
-    "#######........................#",
-    "#..............................#"
+    "#................L.............#",
+    "#................L.............#",
+    "#................L.............#",
+    "#................L.............#",
+    "#..E.P...........L..........K..#",
+    "#..####FFFFFF#######FFFFFF######",
+    "#..............................#",
+    "################################"
   ],
   "zones": [],
   "route": [
     [
-      11,
-      13
+      10,
+      14
     ],
     [
-      20,
-      11
+      15,
+      14
     ],
     [
-      27,
-      9
+      18,
+      14
+    ],
+    [
+      23,
+      14
+    ],
+    [
+      28,
+      14
+    ],
+    [
+      22,
+      16
+    ],
+    [
+      2,
+      16
+    ],
+    [
+      4,
+      14
+    ],
+    [
+      3,
+      14
     ]
   ],
   "tombs": 2,
   "schemaVersion": 1,
   "noTombCells": [
     [
-      6,
-      15
-    ],
-    [
-      5,
-      15
-    ],
-    [
-      9,
-      13
-    ],
-    [
-      10,
-      13
-    ],
-    [
-      13,
-      13
-    ],
-    [
-      12,
-      13
+      17,
+      10
     ],
     [
       17,
       11
     ],
     [
-      18,
-      11
+      17,
+      12
     ],
     [
-      22,
-      11
+      17,
+      13
     ],
     [
-      21,
-      11
+      17,
+      14
     ],
     [
-      25,
-      9
+      3,
+      16
     ],
     [
-      26,
-      9
+      5,
+      16
+    ],
+    [
+      17,
+      16
+    ],
+    [
+      28,
+      16
     ]
   ],
   "design": {
-    "structure": "terraces",
+    "structure": "permanent-observation-refuge",
     "chapter": 11,
     "lesson": "combine",
     "spatialProfile": "offset-ledges",
-    "decision": "Use the flat terraces to stop and read the next obstacle.",
+    "decision": "Cross temporary floors without pausing, wait on stone, and use the lower return after the bridge falls",
     "signature": {
-      "route": "terraces",
+      "route": "permanent-observation-refuge",
       "primaryMechanic": "crumble",
       "secondaryMechanics": [
-        "gaps"
+        "laser",
+        "keys"
       ],
-      "trick": "A touched platform will not wait",
-      "decision": "Use the flat terraces to stop and read the next obstacle. Continue toward a permanent corner",
-      "retryChange": "Leave the temporary platform earlier; Use the flat terraces to stop and read the next obstacle."
+      "trick": "Only the middle permanent island is a sensible place to wait for the beam",
+      "decision": "Cross temporary floors without pausing, wait on stone, and use the lower return after the bridge falls",
+      "retryChange": "Stop before the beam on permanent floor rather than on the cracking approach"
     }
-  }
+  },
+  "bindings": [],
+  "triggers": [],
+  "lasers": [
+    {
+      "id": "refuge",
+      "cells": [
+        [
+          17,
+          10
+        ],
+        [
+          17,
+          11
+        ],
+        [
+          17,
+          12
+        ],
+        [
+          17,
+          13
+        ],
+        [
+          17,
+          14
+        ]
+      ],
+      "periodTicks": 180,
+      "safeTicks": 120,
+      "warningTicks": 24,
+      "phaseOffsetTicks": 0,
+      "initiallyEnabled": true
+    }
+  ]
 }

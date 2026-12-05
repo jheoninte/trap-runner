@@ -23,160 +23,283 @@
   },
   "rows": [
     "################################",
+    "#..........G.........G.........#",
+    "#..........G.........G.........#",
+    "#..........G.........G.........#",
+    "#..........G.........G.........#",
+    "#..........G.........G.........#",
+    "#..........G.........G.........#",
+    "#..........G.........G.........#",
+    "#..........G.........G.........#",
+    "#..........G.........G.........#",
+    "#..Eb......G....K....G.........#",
+    "#######....G########.G.........#",
+    "#.......K..G.........G.....K.a.#",
+    "#....####..G.........G..##FF####",
+    "#..P.......G.........G.........#",
+    "################################",
     "#..............................#",
-    "#..............................#",
-    "#..............................#",
-    "#..............................#",
-    "#..............................#",
-    "#..............................#",
-    "#..............................#",
-    "#..............................#",
-    "#..............K.S..........E..#",
-    "#............#####........######",
-    "#..............................#",
-    "#.....................K........#",
-    "#......###BB........#FFBB......#",
-    "#..............................#",
-    "#..P...........................#",
-    "####BB##.......................#",
     "#..............................#"
   ],
   "zones": [],
   "route": [
     [
-      9,
+      8,
       12
     ],
     [
-      15,
-      9
+      16,
+      10
     ],
     [
-      22,
+      27,
       12
     ],
     [
-      28,
-      9
+      29,
+      12
+    ],
+    [
+      4,
+      10
+    ],
+    [
+      3,
+      10
     ]
   ],
   "tombs": 2,
   "schemaVersion": 1,
   "noTombCells": [
     [
-      5,
-      15
+      8,
+      12
     ],
     [
-      4,
-      15
+      12,
+      10
     ],
     [
       7,
       12
     ],
     [
-      8,
-      12
-    ],
-    [
-      11,
-      12
-    ],
-    [
-      10,
-      12
-    ],
-    [
       13,
-      9
+      10
     ],
     [
-      14,
-      9
+      3,
+      13
     ],
     [
-      17,
-      9
-    ],
-    [
-      16,
-      9
-    ],
-    [
-      24,
-      12
-    ],
-    [
-      23,
-      12
-    ],
-    [
-      26,
-      9
+      8,
+      14
     ],
     [
       27,
-      9
+      14
+    ],
+    [
+      29,
+      14
     ]
   ],
   "design": {
-    "structure": "crown",
+    "structure": "three-summit-key-relay",
     "chapter": 13,
     "lesson": "combine",
     "spatialProfile": "split-level",
-    "decision": "Three summits demand a different landing angle.",
+    "decision": "Resolve three key dependencies, then use the portal beyond the reacting third summit",
     "signature": {
-      "route": "crown",
+      "route": "three-summit-key-relay",
       "primaryMechanic": "keys",
       "secondaryMechanics": [
+        "gates",
+        "portal",
         "triggered-crumble"
       ],
-      "trick": "Collecting a key changes its platform after a warning",
-      "decision": "Three summits demand a different landing angle. Plan the return before picking up the key",
-      "retryChange": "Depart via the upper return path; Three summits demand a different landing angle."
+      "trick": "Each summit opens the next, and the third pickup warns before the home shortcut",
+      "decision": "Resolve three key dependencies, then use the portal beyond the reacting third summit",
+      "retryChange": "Collect the third key before committing to the portal; the permanent edge remains available"
     }
   },
   "bindings": [
     {
-      "id": "key-0",
+      "id": "first",
       "type": "key",
       "cell": [
-        15,
-        9
-      ]
-    },
-    {
-      "id": "key-1",
-      "type": "key",
-      "cell": [
-        22,
+        8,
         12
       ]
     },
     {
-      "id": "reaction-floor",
-      "type": "crumble",
+      "id": "second",
+      "type": "key",
+      "cell": [
+        16,
+        10
+      ]
+    },
+    {
+      "id": "third",
+      "type": "key",
+      "cell": [
+        27,
+        12
+      ]
+    },
+    {
+      "id": "first-divider",
+      "type": "gate",
       "cells": [
+        [
+          11,
+          1
+        ],
+        [
+          11,
+          2
+        ],
+        [
+          11,
+          3
+        ],
+        [
+          11,
+          4
+        ],
+        [
+          11,
+          5
+        ],
+        [
+          11,
+          6
+        ],
+        [
+          11,
+          7
+        ],
+        [
+          11,
+          8
+        ],
+        [
+          11,
+          9
+        ],
+        [
+          11,
+          10
+        ],
+        [
+          11,
+          11
+        ],
+        [
+          11,
+          12
+        ],
+        [
+          11,
+          13
+        ],
+        [
+          11,
+          14
+        ]
+      ],
+      "requiredKeys": [
+        "first"
+      ]
+    },
+    {
+      "id": "second-divider",
+      "type": "gate",
+      "cells": [
+        [
+          21,
+          1
+        ],
+        [
+          21,
+          2
+        ],
+        [
+          21,
+          3
+        ],
+        [
+          21,
+          4
+        ],
+        [
+          21,
+          5
+        ],
+        [
+          21,
+          6
+        ],
+        [
+          21,
+          7
+        ],
+        [
+          21,
+          8
+        ],
+        [
+          21,
+          9
+        ],
+        [
+          21,
+          10
+        ],
+        [
+          21,
+          11
+        ],
+        [
+          21,
+          12
+        ],
         [
           21,
           13
         ],
         [
-          22,
+          21,
+          14
+        ]
+      ],
+      "requiredKeys": [
+        "second"
+      ]
+    },
+    {
+      "id": "third-floor",
+      "type": "crumble",
+      "cells": [
+        [
+          26,
+          13
+        ],
+        [
+          27,
           13
         ]
       ],
       "activation": "trigger"
     }
   ],
-  "lasers": [],
   "triggers": [
     {
-      "id": "key-reaction",
+      "id": "third-reaction",
       "condition": {
         "event": "collectKey",
-        "key": "key-1"
+        "key": "third"
       },
       "priority": 0,
       "maxFires": 1,
@@ -184,8 +307,8 @@
       "actions": [
         {
           "cmd": "startCrumble",
-          "target": "reaction-floor",
-          "delayTicks": 24
+          "target": "third-floor",
+          "delayTicks": 6
         }
       ]
     }

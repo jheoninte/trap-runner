@@ -23,173 +23,276 @@
   },
   "rows": [
     "################################",
-    "#..............................#",
-    "#..............................#",
-    "#..............................#",
-    "#..............................#",
-    "#..............................#",
-    "#..............................#",
-    "#..............................#",
-    "#..............................#",
-    "#............L.K.^..........E..#",
-    "#............#####........######",
-    "#..............................#",
-    "#......L............L..........#",
-    "#......##BB.........##BB.......#",
-    "#..............................#",
-    "#..P...........................#",
-    "####BB.........................#",
-    "#..............................#"
+    "#...............#..............#",
+    "#...............#..............#",
+    "#........L......#..............#",
+    "#........L......#..............#",
+    "#........L......#..............#",
+    "#........L......#..............#",
+    "#........L......#..............#",
+    "#........L......#..............#",
+    "#........L......#..............#",
+    "#.....K..L......#.......L......#",
+    "#...####.L......#.......L......#",
+    "#........L......#.......L......#",
+    "####.....L......#.......L......#",
+    "#.EG.P...L...a..#...b...L...K..#",
+    "###############.#.##############",
+    "#...............#..............#",
+    "#...............#..............#"
   ],
   "zones": [],
   "route": [
     [
+      2,
+      12
+    ],
+    [
+      6,
+      10
+    ],
+    [
       8,
-      12
+      14
     ],
     [
-      15,
-      9
+      12,
+      14
     ],
     [
-      21,
-      12
+      20,
+      14
+    ],
+    [
+      23,
+      14
     ],
     [
       28,
-      9
+      14
+    ],
+    [
+      21,
+      14
+    ],
+    [
+      13,
+      14
+    ],
+    [
+      10,
+      14
+    ],
+    [
+      2,
+      14
     ]
   ],
   "tombs": 2,
   "schemaVersion": 1,
   "noTombCells": [
     [
-      5,
-      15
+      9,
+      3
     ],
     [
-      4,
-      15
+      9,
+      4
     ],
     [
-      7,
-      12
+      9,
+      5
     ],
     [
-      8,
-      12
+      9,
+      6
     ],
     [
-      10,
-      12
+      9,
+      7
+    ],
+    [
+      9,
+      8
+    ],
+    [
+      9,
+      9
+    ],
+    [
+      9,
+      10
+    ],
+    [
+      24,
+      10
+    ],
+    [
+      9,
+      11
+    ],
+    [
+      24,
+      11
     ],
     [
       9,
       12
     ],
     [
-      13,
-      9
-    ],
-    [
-      14,
-      9
-    ],
-    [
-      17,
-      9
-    ],
-    [
-      16,
-      9
-    ],
-    [
-      23,
+      24,
       12
     ],
     [
-      22,
+      9,
+      13
+    ],
+    [
+      24,
+      13
+    ],
+    [
+      9,
+      14
+    ],
+    [
+      24,
+      14
+    ],
+    [
+      3,
       12
     ],
     [
-      26,
-      9
+      4,
+      10
     ],
     [
-      27,
-      9
+      2,
+      12
+    ],
+    [
+      5,
+      10
+    ],
+    [
+      9,
+      2
+    ],
+    [
+      5,
+      13
     ]
   ],
   "design": {
-    "structure": "crown",
+    "structure": "two-room-phase-crown",
     "chapter": 10,
     "lesson": "master",
     "spatialProfile": "wide-landings",
-    "decision": "Three summits demand a different landing angle.",
+    "decision": "Retrieve the near upper key, read the outward beam, then return with the far key through the other phase",
     "signature": {
-      "route": "crown",
+      "route": "two-room-phase-crown",
       "primaryMechanic": "laser",
       "secondaryMechanics": [
-        "platforms"
+        "keys",
+        "portal",
+        "vertical-route"
       ],
-      "trick": "Separate beams have different phases",
-      "decision": "Three summits demand a different landing angle. Read the next landing and the next safe interval",
-      "retryChange": "Wait at the permanent observation ledge; Three summits demand a different landing angle."
+      "trick": "The portal journey keeps two independent beam clocks running while the exit needs both room objectives",
+      "decision": "Retrieve the near upper key, read the outward beam, then return with the far key through the other phase",
+      "retryChange": "Treat each arrival as a new observation point rather than carrying the previous beam timing through the portal"
     }
   },
-  "bindings": [
-    {
-      "id": "key-0",
-      "type": "key",
-      "cell": [
-        15,
-        9
-      ]
-    }
-  ],
+  "bindings": [],
+  "triggers": [],
   "lasers": [
     {
-      "id": "beam-0",
+      "id": "near-room",
       "cells": [
         [
-          13,
+          9,
+          3
+        ],
+        [
+          9,
+          4
+        ],
+        [
+          9,
+          5
+        ],
+        [
+          9,
+          6
+        ],
+        [
+          9,
+          7
+        ],
+        [
+          9,
+          8
+        ],
+        [
+          9,
           9
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          9,
+          11
+        ],
+        [
+          9,
+          12
+        ],
+        [
+          9,
+          13
+        ],
+        [
+          9,
+          14
         ]
       ],
       "periodTicks": 180,
       "safeTicks": 110,
-      "warningTicks": 30,
+      "warningTicks": 20,
       "phaseOffsetTicks": 0,
       "initiallyEnabled": true
     },
     {
-      "id": "beam-1",
+      "id": "far-room",
       "cells": [
         [
-          7,
+          24,
+          10
+        ],
+        [
+          24,
+          11
+        ],
+        [
+          24,
           12
+        ],
+        [
+          24,
+          13
+        ],
+        [
+          24,
+          14
         ]
       ],
       "periodTicks": 180,
       "safeTicks": 110,
-      "warningTicks": 30,
+      "warningTicks": 20,
       "phaseOffsetTicks": 90,
       "initiallyEnabled": true
-    },
-    {
-      "id": "beam-2",
-      "cells": [
-        [
-          20,
-          12
-        ]
-      ],
-      "periodTicks": 180,
-      "safeTicks": 110,
-      "warningTicks": 30,
-      "phaseOffsetTicks": 0,
-      "initiallyEnabled": true
     }
-  ],
-  "triggers": []
+  ]
 }

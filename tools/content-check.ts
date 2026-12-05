@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
 import {createHash} from 'node:crypto';
-import {LEVELS,UPCOMING_LEVELS,CONTENT_VERSION} from '../src/levels';
+import {LEVELS,UPCOMING_LEVELS,CONTENT_VERSION,CONTENT_SOURCES} from '../src/levels';
 import {LANGS} from '../src/langs';
 import {Level} from '../src/sim';
 import {replaySolution,type Act} from './solver';
@@ -16,7 +16,7 @@ for(const [index,meta] of all.entries()){
   assert(witnesses[meta.id]&&replaySolution(meta.def,witnesses[meta.id]).won,`stale/missing witness ${meta.id}`);
   hashes.add(createHash('sha256').update(JSON.stringify(meta.def)).digest('hex'));
   if(meta.id>20){
-    const raw=meta.id<=100?JSON.parse(readFileSync(`src/levels/level${meta.id}.json`,'utf8')):JSON.parse(readFileSync('src/updates/afterhours.json','utf8')).levels.find((l:{id:number})=>l.id===meta.id);
+    const raw=CONTENT_SOURCES.find(l=>l.id===meta.id)!;
     const signature=raw.design?.signature as StageSignature;assert(signature&&signature.retryChange&&signature.decision,`missing decision signature ${meta.id}`);
     signatures.push({id:meta.id,signature});
   }

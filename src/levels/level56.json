@@ -33,143 +33,79 @@
     "#..............................#",
     "#..............................#",
     "#..............................#",
-    "#..............K...............#",
-    "#............##DDD.........E...#",
-    "#.......................######.#",
-    "#......##F##......L.K..........#",
-    "#..P..............#FF##........#",
-    "######.........................#",
-    "#..............................#"
+    "#..............................#",
+    "#..b...........................#",
+    "#.###..........................#",
+    "#.EGP..................K.......#",
+    "#########DDDDDDDDDD#############",
+    "#..........a...................#",
+    "#############..................#"
   ],
   "zones": [],
   "route": [
     [
-      9,
-      13
+      7,
+      14
     ],
     [
-      15,
-      11
+      14,
+      14
+    ],
+    [
+      23,
+      14
     ],
     [
       20,
       14
     ],
     [
-      27,
-      12
+      14,
+      14
+    ],
+    [
+      7,
+      14
+    ],
+    [
+      2,
+      14
     ]
   ],
   "tombs": 2,
   "schemaVersion": 1,
   "noTombCells": [
     [
-      5,
-      15
+      2,
+      16
+    ],
+    [
+      3,
+      16
     ],
     [
       4,
-      15
-    ],
-    [
-      7,
-      13
-    ],
-    [
-      8,
-      13
-    ],
-    [
-      11,
-      13
-    ],
-    [
-      10,
-      13
-    ],
-    [
-      13,
-      11
-    ],
-    [
-      14,
-      11
-    ],
-    [
-      17,
-      11
-    ],
-    [
-      16,
-      11
-    ],
-    [
-      22,
-      14
-    ],
-    [
-      21,
-      14
-    ],
-    [
-      24,
-      12
-    ],
-    [
-      25,
-      12
+      16
     ]
   ],
   "design": {
-    "structure": "twin-peaks",
+    "structure": "long-blinking-bridge-return",
     "chapter": 12,
     "lesson": "introduce",
     "spatialProfile": "return-spur",
-    "decision": "Land in the basin with enough room for a second ascent.",
+    "decision": "Wait on a permanent bank, cross the full interval, then read the return phase again",
     "signature": {
-      "route": "twin-peaks",
+      "route": "long-blinking-bridge-return",
       "primaryMechanic": "blinking-floor",
       "secondaryMechanics": [
-        "laser"
+        "keys",
+        "recovery-portal"
       ],
-      "trick": "Two independent timers govern the crossing",
-      "decision": "Land in the basin with enough room for a second ascent. Match takeoff to both the beam and the landing",
-      "retryChange": "Wait before entering the timed crossing; Land in the basin with enough room for a second ascent."
+      "trick": "A long bridge cannot be crossed by treating its first visible frame as a permanent promise",
+      "decision": "Wait on a permanent bank, cross the full interval, then read the return phase again",
+      "retryChange": "Use the lower recovery portal after an early fall; wait for a fresh full bridge interval"
     }
   },
-  "bindings": [
-    {
-      "id": "key-0",
-      "type": "key",
-      "cell": [
-        15,
-        11
-      ]
-    },
-    {
-      "id": "key-1",
-      "type": "key",
-      "cell": [
-        20,
-        14
-      ]
-    }
-  ],
-  "lasers": [
-    {
-      "id": "beam-0",
-      "cells": [
-        [
-          18,
-          14
-        ]
-      ],
-      "periodTicks": 180,
-      "safeTicks": 110,
-      "warningTicks": 30,
-      "phaseOffsetTicks": 0,
-      "initiallyEnabled": true
-    }
-  ],
+  "bindings": [],
   "triggers": []
 }

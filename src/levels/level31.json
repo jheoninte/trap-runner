@@ -28,105 +28,60 @@
     "#..............................#",
     "#..............................#",
     "#..............................#",
+    "#..P...........................#",
+    "########NNNNNNNNNNN#####.......#",
     "#..............................#",
     "#..............................#",
     "#..............................#",
     "#..............................#",
+    "#...........K..................#",
+    "#........#######...............#",
+    "#..E...........................#",
+    "########.......................#",
     "#..............................#",
-    "#..............K...............#",
-    "#............#####.............#",
-    "#..............................#",
-    "#......###..........###........#",
-    "#..P........................E..#",
-    "######....................######",
-    "#..............................#"
+    "####################B###########"
   ],
   "zones": [],
   "route": [
     [
-      8,
-      13
+      6,
+      6
     ],
     [
-      15,
-      11
+      12,
+      12
     ],
     [
-      21,
-      13
-    ],
-    [
-      28,
-      15
+      3,
+      14
     ]
   ],
   "tombs": 2,
   "schemaVersion": 1,
   "noTombCells": [
     [
-      5,
-      15
-    ],
-    [
-      4,
-      15
-    ],
-    [
-      7,
-      13
-    ],
-    [
-      8,
-      13
-    ],
-    [
-      9,
-      13
-    ],
-    [
-      8,
-      13
-    ],
-    [
-      13,
-      11
-    ],
-    [
-      14,
-      11
-    ],
-    [
-      17,
-      11
-    ],
-    [
-      16,
-      11
-    ],
-    [
-      22,
-      13
-    ],
-    [
-      21,
-      13
+      3,
+      16
     ]
   ],
   "design": {
-    "structure": "ridge",
+    "structure": "beneficial-fall-basin",
     "chapter": 7,
     "lesson": "introduce",
     "spatialProfile": "offset-ledges",
-    "decision": "Switch from climbing to controlled falling at the summit.",
+    "decision": "Read the key below, fall onto its balcony, then return left; recover missed landings via the spring",
     "signature": {
-      "route": "ridge",
-      "primaryMechanic": "vertical-route",
+      "route": "beneficial-fall-basin",
+      "primaryMechanic": "ghost-floor",
       "secondaryMechanics": [
-        "spikes"
+        "keys",
+        "spring"
       ],
-      "trick": "The route changes elevation and direction",
-      "decision": "Switch from climbing to controlled falling at the summit. Choose takeoff and landing height",
-      "retryChange": "Turn before the last platform ends; Switch from climbing to controlled falling at the summit."
+      "trick": "The false bridge drops the player toward the real objective rather than killing them",
+      "decision": "Read the key below, fall onto its balcony, then return left; recover missed landings via the spring",
+      "retryChange": "Stop pushing right during the fall and aim at the central balcony"
     }
-  }
+  },
+  "bindings": [],
+  "triggers": []
 }

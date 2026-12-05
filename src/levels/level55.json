@@ -31,13 +31,13 @@
     "#..............................#",
     "#..............................#",
     "#..............................#",
-    "#.....E........................#",
-    "#...####...#FFFFF##............#",
-    "#.......................K......#",
-    "#.....................##FFF....#",
+    "#.....R........................#",
+    "#...####...###FFF###...........#",
+    "#.......................Kr.....#",
+    "#....................########..#",
     "#..............................#",
-    "#..............##F##...........#",
-    "#..P....##F##..................#",
+    "#.............##FF##...........#",
+    "#..P....#####..................#",
     "######.........................#",
     "#..............................#"
   ],
@@ -56,16 +56,28 @@
       11
     ],
     [
-      16,
+      18,
       9
     ],
     [
-      13,
+      12,
       9
     ],
     [
       6,
       9
+    ],
+    [
+      12,
+      9
+    ],
+    [
+      18,
+      9
+    ],
+    [
+      25,
+      11
     ]
   ],
   "tombs": 2,
@@ -76,12 +88,12 @@
       15
     ],
     [
-      4,
-      15
-    ],
-    [
       8,
       14
+    ],
+    [
+      4,
+      15
     ],
     [
       9,
@@ -92,6 +104,10 @@
       14
     ],
     [
+      14,
+      13
+    ],
+    [
       11,
       14
     ],
@@ -100,14 +116,14 @@
       13
     ],
     [
-      16,
-      13
-    ],
-    [
       19,
       13
     ],
     [
+      21,
+      11
+    ],
+    [
       18,
       13
     ],
@@ -116,57 +132,99 @@
       11
     ],
     [
-      23,
-      11
-    ],
-    [
-      22,
-      11
-    ],
-    [
-      23,
-      11
+      19,
+      9
     ],
     [
       18,
       9
-    ],
-    [
-      17,
-      9
-    ],
-    [
-      14,
-      9
-    ],
-    [
-      15,
-      9
-    ],
-    [
-      11,
-      9
-    ],
-    [
-      12,
-      9
     ]
   ],
   "design": {
-    "structure": "long-zigzag",
+    "structure": "erased-footprints-fleeing-goal",
     "chapter": 11,
     "lesson": "master",
     "spatialProfile": "offset-ledges",
-    "decision": "A full-width lower run becomes a return journey.",
+    "decision": "Reach the left goal, then reinterpret the vanished middle as a jump on the way back",
     "signature": {
-      "route": "long-zigzag",
+      "route": "erased-footprints-fleeing-goal",
       "primaryMechanic": "crumble",
       "secondaryMechanics": [
-        "gaps"
+        "fleeing-exit",
+        "trigger-wave"
       ],
-      "trick": "A touched platform will not wait",
-      "decision": "A full-width lower run becomes a return journey. Continue toward a permanent corner",
-      "retryChange": "Leave the temporary platform earlier; A full-width lower run becomes a return journey."
+      "trick": "A warned wave erases the upper footprints before the goal asks for a second crossing",
+      "decision": "Reach the left goal, then reinterpret the vanished middle as a jump on the way back",
+      "retryChange": "Use the permanent islands on both sides of the erased strip"
     }
-  }
+  },
+  "bindings": [
+    {
+      "id": "wave-14",
+      "type": "crumble",
+      "cells": [
+        [
+          14,
+          10
+        ]
+      ],
+      "activation": "trigger"
+    },
+    {
+      "id": "wave-15",
+      "type": "crumble",
+      "cells": [
+        [
+          15,
+          10
+        ]
+      ],
+      "activation": "trigger"
+    },
+    {
+      "id": "wave-16",
+      "type": "crumble",
+      "cells": [
+        [
+          16,
+          10
+        ]
+      ],
+      "activation": "trigger"
+    }
+  ],
+  "triggers": [
+    {
+      "id": "return-wave",
+      "condition": {
+        "event": "enterZone",
+        "region": {
+          "c0": 15,
+          "r0": 8,
+          "c1": 19,
+          "r1": 9
+        }
+      },
+      "priority": 0,
+      "maxFires": 1,
+      "cooldownTicks": 0,
+      "actions": [
+        {
+          "cmd": "startCrumble",
+          "target": "wave-14",
+          "delayTicks": 12
+        },
+        {
+          "cmd": "startCrumble",
+          "target": "wave-15",
+          "delayTicks": 20
+        },
+        {
+          "cmd": "startCrumble",
+          "target": "wave-16",
+          "delayTicks": 28
+        }
+      ]
+    }
+  ]
 }

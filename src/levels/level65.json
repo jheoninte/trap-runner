@@ -25,215 +25,180 @@
     "################################",
     "#..............................#",
     "#..............................#",
-    "#.....E........................#",
-    "#...#####......................#",
-    "#.............K................#",
-    "#...........#####..............#",
     "#..............................#",
-    "#................#####.........#",
-    "#..........................K...#",
-    "#........................##FF#.#",
     "#..............................#",
-    "#................#####.........#",
     "#..............................#",
-    "#.......######.................#",
-    "#..P...........................#",
-    "######.........................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#...........##F##..##F##.......#",
+    "#.EG.P....K.................K..#",
+    "############>>>>>>>>>>>>########",
+    "#..............................#",
     "#..............................#"
   ],
   "zones": [],
   "route": [
     [
-      11,
-      13
-    ],
-    [
-      19,
-      11
-    ],
-    [
-      27,
-      9
-    ],
-    [
-      19,
-      7
+      10,
+      14
     ],
     [
       14,
-      5
+      12
     ],
     [
-      6,
-      3
+      21,
+      12
+    ],
+    [
+      28,
+      14
+    ],
+    [
+      22,
+      12
+    ],
+    [
+      14,
+      12
+    ],
+    [
+      2,
+      14
     ]
   ],
   "tombs": 2,
   "schemaVersion": 1,
-  "noTombCells": [
-    [
-      5,
-      15
-    ],
-    [
-      4,
-      15
-    ],
-    [
-      8,
-      13
-    ],
-    [
-      9,
-      13
-    ],
-    [
-      13,
-      13
-    ],
-    [
-      12,
-      13
-    ],
-    [
-      17,
-      11
-    ],
-    [
-      18,
-      11
-    ],
-    [
-      21,
-      11
-    ],
-    [
-      20,
-      11
-    ],
-    [
-      25,
-      9
-    ],
-    [
-      26,
-      9
-    ],
-    [
-      25,
-      9
-    ],
-    [
-      26,
-      9
-    ],
-    [
-      21,
-      7
-    ],
-    [
-      20,
-      7
-    ],
-    [
-      17,
-      7
-    ],
-    [
-      18,
-      7
-    ],
-    [
-      16,
-      5
-    ],
-    [
-      15,
-      5
-    ],
-    [
-      12,
-      5
-    ],
-    [
-      13,
-      5
-    ],
-    [
-      8,
-      3
-    ],
-    [
-      7,
-      3
-    ]
-  ],
+  "noTombCells": [],
   "design": {
-    "structure": "double-back",
+    "structure": "hostile-current-express-return",
     "chapter": 13,
     "lesson": "master",
     "spatialProfile": "split-level",
-    "decision": "Reverse direction while keeping height over the lower path.",
+    "decision": "Use the raised islands to avoid fighting the changed floor current on both legs",
     "signature": {
-      "route": "double-back",
+      "route": "hostile-current-express-return",
       "primaryMechanic": "keys",
       "secondaryMechanics": [
-        "triggered-crumble"
+        "belt",
+        "crumble"
       ],
-      "trick": "Collecting a key changes its platform after a warning",
-      "decision": "Reverse direction while keeping height over the lower path. Plan the return before picking up the key",
-      "retryChange": "Depart via the upper return path; Reverse direction while keeping height over the lower path."
+      "trick": "Both pickups turn the current against the next journey, while raised islands offer an express route",
+      "decision": "Use the raised islands to avoid fighting the changed floor current on both legs",
+      "retryChange": "Take off before the belt-side ledge and use permanent island edges after their centers crumble"
     }
   },
   "bindings": [
     {
-      "id": "key-0",
+      "id": "near",
       "type": "key",
       "cell": [
-        14,
-        5
+        10,
+        14
       ]
     },
     {
-      "id": "key-1",
+      "id": "far",
       "type": "key",
       "cell": [
-        27,
-        9
+        28,
+        14
       ]
     },
     {
-      "id": "reaction-floor",
-      "type": "crumble",
+      "id": "current",
+      "type": "belt",
       "cells": [
         [
-          27,
-          10
+          12,
+          15
         ],
         [
-          28,
-          10
+          13,
+          15
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          15,
+          15
+        ],
+        [
+          16,
+          15
+        ],
+        [
+          17,
+          15
+        ],
+        [
+          18,
+          15
+        ],
+        [
+          19,
+          15
+        ],
+        [
+          20,
+          15
+        ],
+        [
+          21,
+          15
+        ],
+        [
+          22,
+          15
+        ],
+        [
+          23,
+          15
         ]
-      ],
-      "activation": "trigger"
+      ]
     }
   ],
-  "lasers": [],
   "triggers": [
     {
-      "id": "key-reaction",
+      "id": "outward-resistance",
       "condition": {
         "event": "collectKey",
-        "key": "key-1"
+        "key": "near"
       },
       "priority": 0,
       "maxFires": 1,
       "cooldownTicks": 0,
       "actions": [
         {
-          "cmd": "startCrumble",
-          "target": "reaction-floor",
-          "delayTicks": 24
+          "cmd": "setBeltDirection",
+          "target": "current",
+          "direction": -1,
+          "delayTicks": 1
+        }
+      ]
+    },
+    {
+      "id": "home-resistance",
+      "condition": {
+        "event": "collectKey",
+        "key": "far"
+      },
+      "priority": 0,
+      "maxFires": 1,
+      "cooldownTicks": 0,
+      "actions": [
+        {
+          "cmd": "setBeltDirection",
+          "target": "current",
+          "direction": 1,
+          "delayTicks": 1
         }
       ]
     }

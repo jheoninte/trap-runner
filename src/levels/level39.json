@@ -23,138 +23,151 @@
   },
   "rows": [
     "################################",
-    "#...............#..............#",
-    "#...............#..............#",
-    "#...............#..............#",
-    "#...............#..............#",
-    "#...............#..............#",
-    "#...............#..............#",
-    "#...............#..............#",
-    "#...............#.....E........#",
-    "#...............#...####.####..#",
-    "#...............#..............#",
-    "#...........KaS.#..............#",
-    "#..........####.#........BB###.#",
-    "#...............#....b.........#",
-    "#......###......#..####........#",
-    "#..P............#..............#",
-    "######..........#..............#",
-    "#...............#..............#"
+    "#...............#......G.......#",
+    "#...............#......G.......#",
+    "#...............#......G.......#",
+    "#...............#......G.......#",
+    "#...............#......G.......#",
+    "#...............#......G.......#",
+    "#...............#......G.......#",
+    "#...............#......G.......#",
+    "#...............#......G.......#",
+    "#...............#......G.......#",
+    "#...............#......G.......#",
+    "#...............#......G.......#",
+    "#...............#......G.......#",
+    "#..P.........a..#..b.E.G....K..#",
+    "######.....####.#.##############",
+    "#.......K.......#..............#",
+    "#....####B#.....#..............#"
   ],
   "zones": [],
   "route": [
     [
       8,
-      13
+      16
     ],
     [
       12,
-      11
+      14
+    ],
+    [
+      19,
+      14
+    ],
+    [
+      28,
+      14
     ],
     [
       21,
-      13
-    ],
-    [
-      27,
-      11
-    ],
-    [
-      22,
-      8
+      14
     ]
   ],
   "tombs": 2,
   "schemaVersion": 1,
-  "noTombCells": [
-    [
-      5,
-      15
-    ],
-    [
-      4,
-      15
-    ],
-    [
-      7,
-      13
-    ],
-    [
-      8,
-      13
-    ],
-    [
-      9,
-      13
-    ],
-    [
-      8,
-      13
-    ],
-    [
-      11,
-      11
-    ],
-    [
-      12,
-      11
-    ],
-    [
-      14,
-      11
-    ],
-    [
-      13,
-      11
-    ],
-    [
-      22,
-      13
-    ],
-    [
-      21,
-      13
-    ],
-    [
-      25,
-      11
-    ],
-    [
-      26,
-      11
-    ],
-    [
-      25,
-      11
-    ],
-    [
-      26,
-      11
-    ],
-    [
-      23,
-      8
-    ],
-    [
-      22,
-      8
-    ]
-  ],
+  "noTombCells": [],
   "design": {
-    "structure": "portal-return",
+    "structure": "basin-key-two-room-dependency",
     "chapter": 8,
     "lesson": "combine",
     "spatialProfile": "offset-ledges",
-    "decision": "Change elevation across a wall rather than crossing a gap.",
+    "decision": "Drop for the near key before taking the portal, then retrieve the far key and return to the lower exit",
     "signature": {
-      "route": "portal-return",
-      "primaryMechanic": "portal",
+      "route": "basin-key-two-room-dependency",
+      "primaryMechanic": "keys",
       "secondaryMechanics": [
-        "walls"
+        "portal",
+        "spring",
+        "gates"
       ],
-      "trick": "An arrival keeps horizontal momentum",
-      "decision": "Change elevation across a wall rather than crossing a gap. Control entry speed to prepare the next landing",
-      "retryChange": "Slow before entering the portal; Change elevation across a wall rather than crossing a gap."
+      "trick": "The low first-room detour opens the full-height divider in the second room",
+      "decision": "Drop for the near key before taking the portal, then retrieve the far key and return to the lower exit",
+      "retryChange": "If the divider is closed, use the ground-level arrival portal to retrieve the basin key"
     }
-  }
+  },
+  "bindings": [
+    {
+      "id": "basin-key",
+      "type": "key",
+      "cell": [
+        8,
+        16
+      ]
+    },
+    {
+      "id": "far-key",
+      "type": "key",
+      "cell": [
+        28,
+        14
+      ]
+    },
+    {
+      "id": "second-room-gate",
+      "type": "gate",
+      "cells": [
+        [
+          23,
+          1
+        ],
+        [
+          23,
+          2
+        ],
+        [
+          23,
+          3
+        ],
+        [
+          23,
+          4
+        ],
+        [
+          23,
+          5
+        ],
+        [
+          23,
+          6
+        ],
+        [
+          23,
+          7
+        ],
+        [
+          23,
+          8
+        ],
+        [
+          23,
+          9
+        ],
+        [
+          23,
+          10
+        ],
+        [
+          23,
+          11
+        ],
+        [
+          23,
+          12
+        ],
+        [
+          23,
+          13
+        ],
+        [
+          23,
+          14
+        ]
+      ],
+      "requiredKeys": [
+        "basin-key"
+      ]
+    }
+  ],
+  "triggers": []
 }

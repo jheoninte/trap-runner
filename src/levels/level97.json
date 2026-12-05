@@ -25,38 +25,54 @@
     "################################",
     "#..............................#",
     "#..............................#",
-    "#..............K...............#",
-    "#.......E.....<<<..............#",
-    "#.....#####.............K..L...#",
-    "#...................>>>>>>>>...#",
+    "#....................###########",
+    "#......................E.L..K..#",
+    "#........................L.....#",
+    "#........................L.....#",
+    "#........................L.....#",
     "#..............................#",
     "#..............................#",
     "#..............................#",
+    "#............K.................#",
+    "#..........######B#............#",
     "#..............................#",
-    "#..........<<<BB...............#",
     "#..............................#",
-    "#..............................#",
-    "#..............................#",
-    "#...P....###...................#",
-    "#.###BB........................#",
+    "#..P...........................#",
+    "######B###.....................#",
     "#..............................#"
   ],
-  "zones": [],
+  "zones": [
+    {
+      "type": "g",
+      "c0": 21,
+      "c1": 30,
+      "r0": 3,
+      "r1": 12
+    }
+  ],
   "route": [
     [
+      5,
+      15
+    ],
+    [
       13,
-      10
+      11
     ],
     [
-      24,
-      5
+      16,
+      11
     ],
     [
-      15,
-      3
+      23,
+      4
     ],
     [
-      8,
+      28,
+      4
+    ],
+    [
+      23,
       4
     ]
   ],
@@ -64,112 +80,109 @@
   "schemaVersion": 1,
   "noTombCells": [
     [
-      6,
-      15
+      25,
+      4
     ],
     [
-      5,
-      15
-    ],
-    [
-      11,
-      10
-    ],
-    [
-      12,
-      10
-    ],
-    [
-      15,
-      10
-    ],
-    [
-      14,
-      10
-    ],
-    [
-      20,
+      25,
       5
+    ],
+    [
+      25,
+      6
+    ],
+    [
+      25,
+      7
     ],
     [
       21,
-      5
+      2
     ],
     [
-      20,
-      5
+      22,
+      2
     ],
     [
-      21,
-      5
+      23,
+      2
     ],
     [
-      16,
-      3
+      24,
+      2
     ],
     [
-      15,
-      3
+      25,
+      2
     ],
     [
-      14,
-      3
+      26,
+      2
     ],
     [
-      15,
-      3
+      27,
+      2
+    ],
+    [
+      28,
+      2
+    ],
+    [
+      29,
+      2
+    ],
+    [
+      30,
+      2
     ]
   ],
   "design": {
-    "structure": "spring-return",
+    "structure": "spring-catches-inverted-crown",
     "chapter": 20,
     "lesson": "develop",
     "spatialProfile": "return-spur",
-    "decision": "Turn in the air after the second launch.",
+    "decision": "Separate the ordinary first landing from the inverted ceiling traverse and far-key return",
     "signature": {
-      "route": "spring-return",
-      "primaryMechanic": "combined-route",
+      "route": "spring-catches-inverted-crown",
+      "primaryMechanic": "spring",
       "secondaryMechanics": [
+        "gravity",
+        "laser",
         "keys"
       ],
-      "trick": "Earlier movement lessons guard the final objective",
-      "decision": "Turn in the air after the second launch. Link the learned decisions without adding a new rule",
-      "retryChange": "Plan the next landing before leaving safety; Turn in the air after the second launch."
+      "trick": "The second launch is caught by a ceiling vault with a timed roundtrip beyond the nearby exit",
+      "decision": "Separate the ordinary first landing from the inverted ceiling traverse and far-key return",
+      "retryChange": "Settle under the permanent ceiling before crossing the beam"
     }
   },
-  "bindings": [
-    {
-      "id": "key-0",
-      "type": "key",
-      "cell": [
-        15,
-        3
-      ]
-    },
-    {
-      "id": "key-1",
-      "type": "key",
-      "cell": [
-        24,
-        5
-      ]
-    }
-  ],
+  "bindings": [],
+  "triggers": [],
   "lasers": [
     {
-      "id": "beam-0",
+      "id": "ceiling-roundtrip",
       "cells": [
         [
-          27,
+          25,
+          4
+        ],
+        [
+          25,
           5
+        ],
+        [
+          25,
+          6
+        ],
+        [
+          25,
+          7
         ]
       ],
       "periodTicks": 180,
-      "safeTicks": 110,
+      "safeTicks": 120,
       "warningTicks": 30,
-      "phaseOffsetTicks": 0,
+      "phaseOffsetTicks": 90,
       "initiallyEnabled": true
     }
-  ],
-  "triggers": []
+  ]
 }

@@ -1,5 +1,7 @@
 node_modules/
 dist/
+# Local generated builds, review captures, audit scratch files and logs.
+/artifacts/
 *.zip
 .DS_Store
 *.log
@@ -29,3 +31,19 @@ artifacts/ios-release/
 /artifacts/traversal/
 
 /artifacts/lifecycle/
+/artifacts/polish-30-40/
+/artifacts/polish-41-50/
+/artifacts/polish-51-60/
+/artifacts/polish-61-70/
+/artifacts/polish-70-71/
+/artifacts/polish-80-91/
+/artifacts/polish-92-110/
+/artifacts/polish-111-150/
+/artifacts/performance/
+/artifacts/feel-pooling/
+
+/artifacts/neon-polish/
+/artifacts/skill-review/
+/artifacts/audio-polish/
+/artifacts/studio-polish/
+/artifacts/crafted-feel/

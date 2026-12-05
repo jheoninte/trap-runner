@@ -1,0 +1,1727 @@
+[
+  {
+    "id": 41,
+    "platforms": [
+      [
+        1,
+        15,
+        30,
+        "#"
+      ],
+      [
+        17,
+        13,
+        4,
+        "#"
+      ],
+      [
+        11,
+        11,
+        5,
+        "#"
+      ]
+    ],
+    "tiles": [
+      [
+        5,
+        14,
+        "P"
+      ],
+      [
+        8,
+        14,
+        "K"
+      ],
+      [
+        12,
+        10,
+        "K"
+      ],
+      [
+        28,
+        14,
+        "E"
+      ]
+    ],
+    "route": [
+      [
+        8,
+        14
+      ],
+      [
+        14,
+        14
+      ],
+      [
+        18,
+        12
+      ],
+      [
+        12,
+        10
+      ],
+      [
+        28,
+        14
+      ]
+    ],
+    "walls": [
+      [
+        11,
+        1,
+        14,
+        "G"
+      ],
+      [
+        23,
+        1,
+        14,
+        "G"
+      ]
+    ],
+    "bindings": [
+      {
+        "id": "near",
+        "type": "key",
+        "cell": [
+          8,
+          14
+        ]
+      },
+      {
+        "id": "upper",
+        "type": "key",
+        "cell": [
+          12,
+          10
+        ]
+      },
+      {
+        "id": "first",
+        "type": "gate",
+        "cells": [
+          [
+            11,
+            1
+          ],
+          [
+            11,
+            2
+          ],
+          [
+            11,
+            3
+          ],
+          [
+            11,
+            4
+          ],
+          [
+            11,
+            5
+          ],
+          [
+            11,
+            6
+          ],
+          [
+            11,
+            7
+          ],
+          [
+            11,
+            8
+          ],
+          [
+            11,
+            9
+          ],
+          [
+            11,
+            10
+          ],
+          [
+            11,
+            11
+          ],
+          [
+            11,
+            12
+          ],
+          [
+            11,
+            13
+          ],
+          [
+            11,
+            14
+          ]
+        ],
+        "requiredKeys": [
+          "near"
+        ]
+      },
+      {
+        "id": "second",
+        "type": "gate",
+        "cells": [
+          [
+            23,
+            1
+          ],
+          [
+            23,
+            2
+          ],
+          [
+            23,
+            3
+          ],
+          [
+            23,
+            4
+          ],
+          [
+            23,
+            5
+          ],
+          [
+            23,
+            6
+          ],
+          [
+            23,
+            7
+          ],
+          [
+            23,
+            8
+          ],
+          [
+            23,
+            9
+          ],
+          [
+            23,
+            10
+          ],
+          [
+            23,
+            11
+          ],
+          [
+            23,
+            12
+          ],
+          [
+            23,
+            13
+          ],
+          [
+            23,
+            14
+          ]
+        ],
+        "requiredKeys": [
+          "upper"
+        ]
+      }
+    ],
+    "signature": {
+      "route": "sequential-key-turnback",
+      "primaryMechanic": "keys",
+      "secondaryMechanics": [
+        "gates",
+        "vertical-route"
+      ],
+      "trick": "The second key is above and behind the route opened by the first",
+      "decision": "Pass the first divider, turn back up the side stairs, then open the final divider",
+      "retryChange": "Turn left from the middle stair instead of pushing into the second gate"
+    }
+  },
+  {
+    "id": 42,
+    "platforms": [
+      [
+        1,
+        7,
+        8,
+        "#"
+      ],
+      [
+        1,
+        15,
+        30,
+        "#"
+      ],
+      [
+        17,
+        13,
+        4,
+        "#"
+      ],
+      [
+        22,
+        11,
+        6,
+        "#"
+      ]
+    ],
+    "tiles": [
+      [
+        3,
+        6,
+        "P"
+      ],
+      [
+        5,
+        14,
+        "K"
+      ],
+      [
+        24,
+        10,
+        "K"
+      ],
+      [
+        28,
+        14,
+        "E"
+      ]
+    ],
+    "route": [
+      [
+        9,
+        9
+      ],
+      [
+        5,
+        14
+      ],
+      [
+        18,
+        12
+      ],
+      [
+        24,
+        10
+      ],
+      [
+        28,
+        14
+      ]
+    ],
+    "signature": {
+      "route": "ravine-under-spawn-detour",
+      "primaryMechanic": "keys",
+      "secondaryMechanics": [
+        "vertical-route"
+      ],
+      "trick": "The first key waits below the starting balcony rather than ahead",
+      "decision": "Steer back under the starting ledge during the descent before climbing the far bank",
+      "retryChange": "Use the broad basin floor to retrieve the missed near key before the far climb"
+    }
+  },
+  {
+    "id": 43,
+    "platforms": [
+      [
+        1,
+        15,
+        8,
+        "#"
+      ],
+      [
+        11,
+        15,
+        10,
+        ">"
+      ],
+      [
+        23,
+        15,
+        8,
+        "#"
+      ],
+      [
+        6,
+        13,
+        5,
+        "#"
+      ],
+      [
+        22,
+        13,
+        5,
+        "#"
+      ],
+      [
+        13,
+        11,
+        6,
+        "#"
+      ]
+    ],
+    "tiles": [
+      [
+        15,
+        14,
+        "P"
+      ],
+      [
+        4,
+        14,
+        "K"
+      ],
+      [
+        27,
+        14,
+        "K"
+      ],
+      [
+        16,
+        10,
+        "E"
+      ]
+    ],
+    "route": [
+      [
+        27,
+        14
+      ],
+      [
+        15,
+        14
+      ],
+      [
+        4,
+        14
+      ],
+      [
+        8,
+        12
+      ],
+      [
+        16,
+        10
+      ]
+    ],
+    "bindings": [
+      {
+        "id": "left",
+        "type": "key",
+        "cell": [
+          4,
+          14
+        ]
+      },
+      {
+        "id": "right",
+        "type": "key",
+        "cell": [
+          27,
+          14
+        ]
+      },
+      {
+        "id": "hub",
+        "type": "belt",
+        "cells": [
+          [
+            11,
+            15
+          ],
+          [
+            12,
+            15
+          ],
+          [
+            13,
+            15
+          ],
+          [
+            14,
+            15
+          ],
+          [
+            15,
+            15
+          ],
+          [
+            16,
+            15
+          ],
+          [
+            17,
+            15
+          ],
+          [
+            18,
+            15
+          ],
+          [
+            19,
+            15
+          ],
+          [
+            20,
+            15
+          ]
+        ]
+      }
+    ],
+    "triggers": [
+      {
+        "id": "left-flow",
+        "condition": {
+          "event": "collectKey",
+          "key": "left"
+        },
+        "priority": 0,
+        "maxFires": 1,
+        "cooldownTicks": 0,
+        "actions": [
+          {
+            "cmd": "setBeltDirection",
+            "target": "hub",
+            "direction": 1,
+            "delayTicks": 1
+          }
+        ]
+      },
+      {
+        "id": "right-flow",
+        "condition": {
+          "event": "collectKey",
+          "key": "right"
+        },
+        "priority": 0,
+        "maxFires": 1,
+        "cooldownTicks": 0,
+        "actions": [
+          {
+            "cmd": "setBeltDirection",
+            "target": "hub",
+            "direction": -1,
+            "delayTicks": 1
+          }
+        ]
+      }
+    ],
+    "signature": {
+      "route": "two-arm-current-hub",
+      "primaryMechanic": "keys",
+      "secondaryMechanics": [
+        "belt",
+        "gaps"
+      ],
+      "trick": "The exit overlooks two separate key arms and each pickup helps the next crossing",
+      "decision": "Choose an arm, traverse the hub for the other key, then climb to the central exit",
+      "retryChange": "Read the changed belt arrows before the next crossing"
+    }
+  },
+  {
+    "id": 44,
+    "platforms": [
+      [
+        1,
+        15,
+        30,
+        "#"
+      ],
+      [
+        18,
+        13,
+        4,
+        "#"
+      ],
+      [
+        24,
+        11,
+        7,
+        "#"
+      ],
+      [
+        6,
+        10,
+        5,
+        "#"
+      ]
+    ],
+    "tiles": [
+      [
+        5,
+        14,
+        "P"
+      ],
+      [
+        2,
+        14,
+        "E"
+      ],
+      [
+        3,
+        14,
+        "G"
+      ],
+      [
+        26,
+        10,
+        "K"
+      ],
+      [
+        29,
+        10,
+        "a"
+      ],
+      [
+        8,
+        9,
+        "b"
+      ]
+    ],
+    "route": [
+      [
+        19,
+        12
+      ],
+      [
+        26,
+        10
+      ],
+      [
+        29,
+        10
+      ],
+      [
+        8,
+        9
+      ],
+      [
+        2,
+        14
+      ]
+    ],
+    "signature": {
+      "route": "key-balcony-portal-shortcut",
+      "primaryMechanic": "keys",
+      "secondaryMechanics": [
+        "portal",
+        "vertical-route"
+      ],
+      "trick": "The portal beyond the key folds the long outward climb into a short home drop",
+      "decision": "Climb to the key before using the far portal to return above the entrance",
+      "retryChange": "Land on the key balcony before committing to the return portal"
+    }
+  },
+  {
+    "id": 45,
+    "platforms": [
+      [
+        1,
+        15,
+        30,
+        "#"
+      ],
+      [
+        5,
+        13,
+        5,
+        "#"
+      ],
+      [
+        1,
+        11,
+        4,
+        "#"
+      ],
+      [
+        21,
+        13,
+        5,
+        "#"
+      ],
+      [
+        27,
+        11,
+        4,
+        "#"
+      ],
+      [
+        12,
+        11,
+        8,
+        "#"
+      ]
+    ],
+    "tiles": [
+      [
+        15,
+        14,
+        "P"
+      ],
+      [
+        16,
+        14,
+        "E"
+      ],
+      [
+        2,
+        10,
+        "K"
+      ],
+      [
+        29,
+        10,
+        "K"
+      ],
+      [
+        14,
+        11,
+        "H"
+      ],
+      [
+        15,
+        11,
+        "H"
+      ],
+      [
+        16,
+        11,
+        "H"
+      ],
+      [
+        17,
+        11,
+        "H"
+      ]
+    ],
+    "route": [
+      [
+        7,
+        12
+      ],
+      [
+        2,
+        10
+      ],
+      [
+        7,
+        12
+      ],
+      [
+        15,
+        10
+      ],
+      [
+        23,
+        12
+      ],
+      [
+        29,
+        10
+      ],
+      [
+        16,
+        14
+      ]
+    ],
+    "walls": [
+      [
+        26,
+        1,
+        14,
+        "G"
+      ]
+    ],
+    "bindings": [
+      {
+        "id": "left",
+        "type": "key",
+        "cell": [
+          2,
+          10
+        ]
+      },
+      {
+        "id": "right",
+        "type": "key",
+        "cell": [
+          29,
+          10
+        ]
+      },
+      {
+        "id": "summit",
+        "type": "gate",
+        "cells": [
+          [
+            26,
+            1
+          ],
+          [
+            26,
+            2
+          ],
+          [
+            26,
+            3
+          ],
+          [
+            26,
+            4
+          ],
+          [
+            26,
+            5
+          ],
+          [
+            26,
+            6
+          ],
+          [
+            26,
+            7
+          ],
+          [
+            26,
+            8
+          ],
+          [
+            26,
+            9
+          ],
+          [
+            26,
+            10
+          ],
+          [
+            26,
+            11
+          ],
+          [
+            26,
+            12
+          ],
+          [
+            26,
+            13
+          ],
+          [
+            26,
+            14
+          ]
+        ],
+        "requiredKeys": [
+          "left"
+        ]
+      },
+      {
+        "id": "bridge",
+        "type": "hiddenBlock",
+        "cells": [
+          [
+            14,
+            11
+          ],
+          [
+            15,
+            11
+          ],
+          [
+            16,
+            11
+          ],
+          [
+            17,
+            11
+          ]
+        ],
+        "activation": "trigger"
+      }
+    ],
+    "triggers": [
+      {
+        "id": "unfold",
+        "condition": {
+          "event": "collectKey",
+          "key": "left"
+        },
+        "priority": 0,
+        "maxFires": 1,
+        "cooldownTicks": 0,
+        "actions": [
+          {
+            "cmd": "reveal",
+            "target": "bridge",
+            "delayTicks": 1
+          }
+        ]
+      }
+    ],
+    "signature": {
+      "route": "twin-summit-key-bridge",
+      "primaryMechanic": "keys",
+      "secondaryMechanics": [
+        "hidden-block",
+        "gates"
+      ],
+      "trick": "The left summit key reveals the cross-route and opens the right summit",
+      "decision": "Resolve the left peak before crossing the revealed high bridge to the right peak",
+      "retryChange": "Return via the middle stair instead of dropping immediately to the floor"
+    }
+  },
+  {
+    "id": 46,
+    "platforms": [
+      [
+        1,
+        15,
+        30,
+        "#"
+      ]
+    ],
+    "tiles": [
+      [
+        5,
+        14,
+        "P"
+      ],
+      [
+        2,
+        14,
+        "E"
+      ],
+      [
+        3,
+        14,
+        "G"
+      ],
+      [
+        27,
+        14,
+        "K"
+      ]
+    ],
+    "route": [
+      [
+        12,
+        14
+      ],
+      [
+        15,
+        14
+      ],
+      [
+        27,
+        14
+      ],
+      [
+        15,
+        14
+      ],
+      [
+        12,
+        14
+      ],
+      [
+        2,
+        14
+      ]
+    ],
+    "walls": [
+      [
+        14,
+        10,
+        14,
+        "L"
+      ]
+    ],
+    "lasers": [
+      {
+        "id": "crossing",
+        "cells": [
+          [
+            14,
+            10
+          ],
+          [
+            14,
+            11
+          ],
+          [
+            14,
+            12
+          ],
+          [
+            14,
+            13
+          ],
+          [
+            14,
+            14
+          ]
+        ],
+        "periodTicks": 180,
+        "safeTicks": 110,
+        "warningTicks": 20,
+        "phaseOffsetTicks": 0,
+        "initiallyEnabled": true
+      }
+    ],
+    "signature": {
+      "route": "single-beam-return-phase",
+      "primaryMechanic": "laser",
+      "secondaryMechanics": [
+        "keys"
+      ],
+      "trick": "The same beam has a different phase on the return journey",
+      "decision": "Read the tall beam from permanent floor before crossing in either direction",
+      "retryChange": "Stop on the permanent approach instead of jumping into the active column"
+    }
+  },
+  {
+    "id": 47,
+    "platforms": [
+      [
+        1,
+        6,
+        9,
+        "#"
+      ],
+      [
+        11,
+        10,
+        11,
+        "#"
+      ],
+      [
+        1,
+        15,
+        30,
+        "#"
+      ]
+    ],
+    "tiles": [
+      [
+        3,
+        5,
+        "P"
+      ],
+      [
+        8,
+        5,
+        "K"
+      ],
+      [
+        20,
+        9,
+        "K"
+      ],
+      [
+        3,
+        14,
+        "E"
+      ],
+      [
+        28,
+        14,
+        "a"
+      ],
+      [
+        2,
+        5,
+        "b"
+      ],
+      [
+        25,
+        15,
+        "B"
+      ]
+    ],
+    "route": [
+      [
+        8,
+        5
+      ],
+      [
+        13,
+        9
+      ],
+      [
+        20,
+        9
+      ],
+      [
+        3,
+        14
+      ]
+    ],
+    "walls": [
+      [
+        6,
+        2,
+        5,
+        "L"
+      ],
+      [
+        16,
+        6,
+        9,
+        "L"
+      ]
+    ],
+    "lasers": [
+      {
+        "id": "upper",
+        "cells": [
+          [
+            6,
+            2
+          ],
+          [
+            6,
+            3
+          ],
+          [
+            6,
+            4
+          ],
+          [
+            6,
+            5
+          ]
+        ],
+        "periodTicks": 180,
+        "safeTicks": 110,
+        "warningTicks": 20,
+        "phaseOffsetTicks": 0,
+        "initiallyEnabled": true
+      },
+      {
+        "id": "lower",
+        "cells": [
+          [
+            16,
+            6
+          ],
+          [
+            16,
+            7
+          ],
+          [
+            16,
+            8
+          ],
+          [
+            16,
+            9
+          ]
+        ],
+        "periodTicks": 180,
+        "safeTicks": 110,
+        "warningTicks": 20,
+        "phaseOffsetTicks": 90,
+        "initiallyEnabled": true
+      }
+    ],
+    "signature": {
+      "route": "laser-waterfall-recovery-loop",
+      "primaryMechanic": "laser",
+      "secondaryMechanics": [
+        "keys",
+        "portal"
+      ],
+      "trick": "Two descending key terraces use different beam phases; a lower portal recovers a missed terrace",
+      "decision": "Read each landing separately, then descend and turn toward the lower exit",
+      "retryChange": "Use the bottom return portal if an upper key was missed"
+    }
+  },
+  {
+    "id": 48,
+    "platforms": [
+      [
+        1,
+        15,
+        30,
+        "#"
+      ]
+    ],
+    "tiles": [
+      [
+        6,
+        14,
+        "P"
+      ],
+      [
+        2,
+        14,
+        "E"
+      ],
+      [
+        3,
+        14,
+        "G"
+      ],
+      [
+        28,
+        14,
+        "K"
+      ]
+    ],
+    "route": [
+      [
+        12,
+        14
+      ],
+      [
+        15,
+        14
+      ],
+      [
+        21,
+        14
+      ],
+      [
+        24,
+        14
+      ],
+      [
+        28,
+        14
+      ],
+      [
+        24,
+        14
+      ],
+      [
+        20,
+        14
+      ],
+      [
+        14,
+        14
+      ],
+      [
+        11,
+        14
+      ],
+      [
+        2,
+        14
+      ]
+    ],
+    "walls": [
+      [
+        13,
+        10,
+        14,
+        "L"
+      ],
+      [
+        22,
+        10,
+        14,
+        "L"
+      ]
+    ],
+    "lasers": [
+      {
+        "id": "near",
+        "cells": [
+          [
+            13,
+            10
+          ],
+          [
+            13,
+            11
+          ],
+          [
+            13,
+            12
+          ],
+          [
+            13,
+            13
+          ],
+          [
+            13,
+            14
+          ]
+        ],
+        "periodTicks": 180,
+        "safeTicks": 90,
+        "warningTicks": 20,
+        "phaseOffsetTicks": 0,
+        "initiallyEnabled": true
+      },
+      {
+        "id": "far",
+        "cells": [
+          [
+            22,
+            10
+          ],
+          [
+            22,
+            11
+          ],
+          [
+            22,
+            12
+          ],
+          [
+            22,
+            13
+          ],
+          [
+            22,
+            14
+          ]
+        ],
+        "periodTicks": 180,
+        "safeTicks": 90,
+        "warningTicks": 20,
+        "phaseOffsetTicks": 90,
+        "initiallyEnabled": true
+      }
+    ],
+    "signature": {
+      "route": "opposed-beam-airlock",
+      "primaryMechanic": "laser",
+      "secondaryMechanics": [
+        "keys"
+      ],
+      "trick": "Opposite-phase beams require two separate decisions around a permanent central waiting pocket",
+      "decision": "Cross one beam, observe from the middle, then choose the next departure window",
+      "retryChange": "Wait on permanent floor between the columns instead of following the first green interval blindly"
+    }
+  },
+  {
+    "id": 49,
+    "platforms": [
+      [
+        1,
+        15,
+        30,
+        "#"
+      ],
+      [
+        16,
+        13,
+        4,
+        "#"
+      ],
+      [
+        22,
+        11,
+        8,
+        "#"
+      ]
+    ],
+    "tiles": [
+      [
+        5,
+        14,
+        "P"
+      ],
+      [
+        2,
+        14,
+        "E"
+      ],
+      [
+        3,
+        14,
+        "G"
+      ],
+      [
+        26,
+        10,
+        "K"
+      ]
+    ],
+    "route": [
+      [
+        9,
+        14
+      ],
+      [
+        12,
+        14
+      ],
+      [
+        17,
+        12
+      ],
+      [
+        23,
+        10
+      ],
+      [
+        26,
+        10
+      ],
+      [
+        29,
+        14
+      ],
+      [
+        2,
+        14
+      ]
+    ],
+    "walls": [
+      [
+        10,
+        10,
+        14,
+        "L"
+      ],
+      [
+        24,
+        6,
+        10,
+        "L"
+      ]
+    ],
+    "bindings": [
+      {
+        "id": "balcony",
+        "type": "key",
+        "cell": [
+          26,
+          10
+        ]
+      }
+    ],
+    "lasers": [
+      {
+        "id": "home",
+        "cells": [
+          [
+            10,
+            10
+          ],
+          [
+            10,
+            11
+          ],
+          [
+            10,
+            12
+          ],
+          [
+            10,
+            13
+          ],
+          [
+            10,
+            14
+          ]
+        ],
+        "periodTicks": 180,
+        "safeTicks": 110,
+        "warningTicks": 20,
+        "phaseOffsetTicks": 0,
+        "initiallyEnabled": true
+      },
+      {
+        "id": "balcony-beam",
+        "cells": [
+          [
+            24,
+            6
+          ],
+          [
+            24,
+            7
+          ],
+          [
+            24,
+            8
+          ],
+          [
+            24,
+            9
+          ],
+          [
+            24,
+            10
+          ]
+        ],
+        "periodTicks": 180,
+        "safeTicks": 110,
+        "warningTicks": 20,
+        "phaseOffsetTicks": 90,
+        "initiallyEnabled": true
+      }
+    ],
+    "triggers": [
+      {
+        "id": "clear-home",
+        "condition": {
+          "event": "collectKey",
+          "key": "balcony"
+        },
+        "priority": 0,
+        "maxFires": 1,
+        "cooldownTicks": 0,
+        "actions": [
+          {
+            "cmd": "setLaserEnabled",
+            "target": "home",
+            "enabled": false,
+            "delayTicks": 1
+          }
+        ]
+      }
+    ],
+    "signature": {
+      "route": "key-extinguishes-return-beam",
+      "primaryMechanic": "laser",
+      "secondaryMechanics": [
+        "keys",
+        "vertical-route"
+      ],
+      "trick": "The balcony key switches off the lower crossing and rewards a direct lower return",
+      "decision": "Time the climb to the key, then drop to the permanently cleared lower route",
+      "retryChange": "Use the extinguished lower beam rather than recrossing the upper one"
+    }
+  },
+  {
+    "id": 50,
+    "platforms": [
+      [
+        1,
+        15,
+        14,
+        "#"
+      ],
+      [
+        1,
+        13,
+        3,
+        "#"
+      ],
+      [
+        4,
+        11,
+        4,
+        "#"
+      ],
+      [
+        18,
+        15,
+        13,
+        "#"
+      ]
+    ],
+    "tiles": [
+      [
+        5,
+        14,
+        "P"
+      ],
+      [
+        2,
+        14,
+        "E"
+      ],
+      [
+        3,
+        14,
+        "G"
+      ],
+      [
+        6,
+        10,
+        "K"
+      ],
+      [
+        13,
+        14,
+        "a"
+      ],
+      [
+        20,
+        14,
+        "b"
+      ],
+      [
+        28,
+        14,
+        "K"
+      ]
+    ],
+    "route": [
+      [
+        2,
+        12
+      ],
+      [
+        6,
+        10
+      ],
+      [
+        8,
+        14
+      ],
+      [
+        12,
+        14
+      ],
+      [
+        20,
+        14
+      ],
+      [
+        23,
+        14
+      ],
+      [
+        28,
+        14
+      ],
+      [
+        21,
+        14
+      ],
+      [
+        13,
+        14
+      ],
+      [
+        10,
+        14
+      ],
+      [
+        2,
+        14
+      ]
+    ],
+    "walls": [
+      [
+        16,
+        1,
+        17,
+        "#"
+      ],
+      [
+        9,
+        3,
+        14,
+        "L"
+      ],
+      [
+        24,
+        10,
+        14,
+        "L"
+      ]
+    ],
+    "lasers": [
+      {
+        "id": "near-room",
+        "cells": [
+          [
+            9,
+            3
+          ],
+          [
+            9,
+            4
+          ],
+          [
+            9,
+            5
+          ],
+          [
+            9,
+            6
+          ],
+          [
+            9,
+            7
+          ],
+          [
+            9,
+            8
+          ],
+          [
+            9,
+            9
+          ],
+          [
+            9,
+            10
+          ],
+          [
+            9,
+            11
+          ],
+          [
+            9,
+            12
+          ],
+          [
+            9,
+            13
+          ],
+          [
+            9,
+            14
+          ]
+        ],
+        "periodTicks": 180,
+        "safeTicks": 110,
+        "warningTicks": 20,
+        "phaseOffsetTicks": 0,
+        "initiallyEnabled": true
+      },
+      {
+        "id": "far-room",
+        "cells": [
+          [
+            24,
+            10
+          ],
+          [
+            24,
+            11
+          ],
+          [
+            24,
+            12
+          ],
+          [
+            24,
+            13
+          ],
+          [
+            24,
+            14
+          ]
+        ],
+        "periodTicks": 180,
+        "safeTicks": 110,
+        "warningTicks": 20,
+        "phaseOffsetTicks": 90,
+        "initiallyEnabled": true
+      }
+    ],
+    "signature": {
+      "route": "two-room-phase-crown",
+      "primaryMechanic": "laser",
+      "secondaryMechanics": [
+        "keys",
+        "portal",
+        "vertical-route"
+      ],
+      "trick": "The portal journey keeps two independent beam clocks running while the exit needs both room objectives",
+      "decision": "Retrieve the near upper key, read the outward beam, then return with the far key through the other phase",
+      "retryChange": "Treat each arrival as a new observation point rather than carrying the previous beam timing through the portal"
+    }
+  }
+]

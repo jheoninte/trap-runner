@@ -23,118 +23,88 @@
   },
   "rows": [
     "################################",
-    "#..............................#",
-    "#..............................#",
-    "#..............................#",
-    "#..............................#",
-    "#..............................#",
-    "#..............................#",
-    "#..............................#",
-    "#..............................#",
-    "#..............................#",
-    "#..............................#",
-    "#..............................#",
-    "#..P.............KS..........E.#",
-    "######.........####........#####",
-    "#..............................#",
-    "#.......####..........###......#",
-    "#..............................#",
-    "#..............................#"
+    "#...............#..............#",
+    "#...............#..............#",
+    "#...............#..............#",
+    "#...............#..............#",
+    "#...............#..............#",
+    "#...............#..............#",
+    "#...............#..............#",
+    "#...............#..............#",
+    "#...............#..............#",
+    "#...............#..............#",
+    "#...............#..............#",
+    "#...............#..............#",
+    "#...............#..............#",
+    "#.EG.P.......a..#...b.......K..#",
+    "###############.#.##############",
+    "#...............#..............#",
+    "#...............#..............#"
   ],
   "zones": [
     {
       "type": "c",
-      "c0": 14,
-      "c1": 19,
+      "c0": 18,
+      "c1": 30,
       "r0": 8,
-      "r1": 17
+      "r1": 16
     }
   ],
   "route": [
     [
-      10,
+      12,
       14
     ],
     [
-      17,
-      12
-    ],
-    [
-      23,
+      13,
       14
     ],
     [
-      29,
-      12
+      20,
+      14
+    ],
+    [
+      28,
+      14
+    ],
+    [
+      21,
+      14
+    ],
+    [
+      20,
+      14
+    ],
+    [
+      13,
+      14
+    ],
+    [
+      2,
+      14
     ]
   ],
   "tombs": 2,
   "schemaVersion": 1,
-  "noTombCells": [
-    [
-      5,
-      12
-    ],
-    [
-      4,
-      12
-    ],
-    [
-      11,
-      14
-    ],
-    [
-      10,
-      14
-    ],
-    [
-      15,
-      12
-    ],
-    [
-      16,
-      12
-    ],
-    [
-      18,
-      12
-    ],
-    [
-      17,
-      12
-    ],
-    [
-      24,
-      14
-    ],
-    [
-      23,
-      14
-    ],
-    [
-      27,
-      12
-    ],
-    [
-      28,
-      12
-    ]
-  ],
+  "noTombCells": [],
   "design": {
-    "structure": "broken-bridge",
+    "structure": "portal-mirror-room-roundtrip",
     "chapter": 17,
     "lesson": "combine",
     "spatialProfile": "offset-ledges",
-    "decision": "Change jump height at every gap.",
+    "decision": "Step clear of the arrival portal, retrieve the far key with reversed controls, then reset steering at home",
     "signature": {
-      "route": "broken-bridge",
+      "route": "portal-mirror-room-roundtrip",
       "primaryMechanic": "input-invert",
       "secondaryMechanics": [
-        "gaps"
+        "portal",
+        "keys"
       ],
-      "trick": "The same held key changes world direction",
-      "decision": "Change jump height at every gap. Read zone boundaries before steering",
-      "retryChange": "Reverse the physical input at the boundary; Change jump height at every gap."
+      "trick": "The portal arrives inside a reversed room, and its return leaves that rule behind",
+      "decision": "Step clear of the arrival portal, retrieve the far key with reversed controls, then reset steering at home",
+      "retryChange": "Treat each arrival as a new control boundary rather than holding the previous physical key"
     }
-  }
+  },
+  "bindings": [],
+  "triggers": []
 }

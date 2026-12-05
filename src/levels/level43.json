@@ -32,101 +32,180 @@
     "#..............................#",
     "#..............................#",
     "#..............................#",
+    "#...............E..............#",
+    "#............######............#",
     "#..............................#",
-    "#..............K.^.............#",
-    "#............#####.............#",
+    "#.....#####...........#####....#",
+    "#...K..........P...........K...#",
+    "#########..>>>>>>>>>>..#########",
     "#..............................#",
-    "#......####.........####.......#",
-    "#..P........................E..#",
-    "######....................######",
     "#..............................#"
   ],
   "zones": [],
   "route": [
     [
-      9,
-      13
+      27,
+      14
     ],
     [
       15,
-      11
+      14
     ],
     [
-      22,
-      13
+      4,
+      14
     ],
     [
-      28,
-      15
+      8,
+      12
+    ],
+    [
+      16,
+      10
     ]
   ],
   "tombs": 2,
   "schemaVersion": 1,
   "noTombCells": [
     [
-      5,
-      15
-    ],
-    [
-      4,
-      15
-    ],
-    [
-      7,
-      13
-    ],
-    [
-      8,
-      13
-    ],
-    [
       10,
-      13
-    ],
-    [
-      9,
-      13
+      12
     ],
     [
       13,
-      11
+      10
+    ],
+    [
+      9,
+      12
     ],
     [
       14,
-      11
+      10
     ],
     [
-      17,
-      11
-    ],
-    [
-      16,
-      11
-    ],
-    [
-      23,
-      13
-    ],
-    [
-      22,
+      15,
       13
     ]
   ],
   "design": {
-    "structure": "ridge",
+    "structure": "two-arm-current-hub",
     "chapter": 9,
     "lesson": "twist",
     "spatialProfile": "wide-landings",
-    "decision": "Switch from climbing to controlled falling at the summit.",
+    "decision": "Choose an arm, traverse the hub for the other key, then climb to the central exit",
     "signature": {
-      "route": "ridge",
+      "route": "two-arm-current-hub",
       "primaryMechanic": "keys",
       "secondaryMechanics": [
-        "gates"
+        "belt",
+        "gaps"
       ],
-      "trick": "The exit waits for a side objective",
-      "decision": "Switch from climbing to controlled falling at the summit. Visit the objective before committing to the exit",
-      "retryChange": "Return for the missing key; Switch from climbing to controlled falling at the summit."
+      "trick": "The exit overlooks two separate key arms and each pickup helps the next crossing",
+      "decision": "Choose an arm, traverse the hub for the other key, then climb to the central exit",
+      "retryChange": "Read the changed belt arrows before the next crossing"
     }
-  }
+  },
+  "bindings": [
+    {
+      "id": "left",
+      "type": "key",
+      "cell": [
+        4,
+        14
+      ]
+    },
+    {
+      "id": "right",
+      "type": "key",
+      "cell": [
+        27,
+        14
+      ]
+    },
+    {
+      "id": "hub",
+      "type": "belt",
+      "cells": [
+        [
+          11,
+          15
+        ],
+        [
+          12,
+          15
+        ],
+        [
+          13,
+          15
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          15,
+          15
+        ],
+        [
+          16,
+          15
+        ],
+        [
+          17,
+          15
+        ],
+        [
+          18,
+          15
+        ],
+        [
+          19,
+          15
+        ],
+        [
+          20,
+          15
+        ]
+      ]
+    }
+  ],
+  "triggers": [
+    {
+      "id": "left-flow",
+      "condition": {
+        "event": "collectKey",
+        "key": "left"
+      },
+      "priority": 0,
+      "maxFires": 1,
+      "cooldownTicks": 0,
+      "actions": [
+        {
+          "cmd": "setBeltDirection",
+          "target": "hub",
+          "direction": 1,
+          "delayTicks": 1
+        }
+      ]
+    },
+    {
+      "id": "right-flow",
+      "condition": {
+        "event": "collectKey",
+        "key": "right"
+      },
+      "priority": 0,
+      "maxFires": 1,
+      "cooldownTicks": 0,
+      "actions": [
+        {
+          "cmd": "setBeltDirection",
+          "target": "hub",
+          "direction": -1,
+          "delayTicks": 1
+        }
+      ]
+    }
+  ]
 }

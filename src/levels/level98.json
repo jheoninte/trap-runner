@@ -23,40 +23,60 @@
   },
   "rows": [
     "################################",
-    "#..............................#",
-    "#..............................#",
-    "#..............................#",
-    "#..............................#",
-    "#................L.K.^.........#",
-    "#................#<<<<.........#",
-    "#..............................#",
-    "#..............................#",
-    "#..............................#",
-    "#.......L................L.K...#",
-    "#.......#>>BB............#>>>>.#",
-    "#..............................#",
-    "#..............................#",
-    "#....................E.........#",
-    "#..P..###..........#####.......#",
-    "####BB.........................#",
-    "#..............................#"
+    "#...............#..............#",
+    "#...............#..............#",
+    "#...............#..............#",
+    "#...............#..............#",
+    "#...............#..............#",
+    "#..P.......K.a..#..b...........#",
+    "###############.#.####>>>>>#...#",
+    "#...............#.......L......#",
+    "#...............#.......L......#",
+    "#...............#.......L......#",
+    "#...............#.......L......#",
+    "#...............#.......L......#",
+    "#...............#.......L......#",
+    "#..E........2...#...1...L..K...#",
+    "###############.#.##############",
+    "#...............#..............#",
+    "#...............#..............#"
   ],
   "zones": [],
   "route": [
     [
-      10,
-      10
+      11,
+      6
+    ],
+    [
+      13,
+      6
     ],
     [
       19,
-      5
+      6
     ],
     [
-      27,
+      29,
+      6
+    ],
+    [
+      30,
       10
     ],
     [
-      21,
+      27,
+      14
+    ],
+    [
+      20,
+      14
+    ],
+    [
+      12,
+      14
+    ],
+    [
+      3,
       14
     ]
   ],
@@ -64,132 +84,93 @@
   "schemaVersion": 1,
   "noTombCells": [
     [
-      5,
-      15
+      24,
+      8
     ],
     [
-      4,
-      15
+      24,
+      9
     ],
     [
-      8,
+      24,
       10
     ],
     [
-      9,
-      10
+      24,
+      11
     ],
     [
-      12,
-      10
+      24,
+      12
     ],
     [
-      11,
-      10
+      24,
+      13
     ],
     [
-      17,
-      5
-    ],
-    [
-      18,
-      5
-    ],
-    [
-      21,
-      5
-    ],
-    [
-      20,
-      5
-    ],
-    [
-      25,
-      10
-    ],
-    [
-      26,
-      10
+      24,
+      14
     ]
   ],
   "design": {
-    "structure": "spring-loop",
+    "structure": "two-room-high-out-low-home",
     "chapter": 20,
     "lesson": "twist",
     "spatialProfile": "return-spur",
-    "decision": "Collect the high objective before dropping to the lower exit.",
+    "decision": "Choose where to leave the high room, retrieve the lower key and cross back to the return portal",
     "signature": {
-      "route": "spring-loop",
-      "primaryMechanic": "combined-route",
+      "route": "two-room-high-out-low-home",
+      "primaryMechanic": "portal",
       "secondaryMechanics": [
+        "laser",
+        "belt",
         "keys"
       ],
-      "trick": "Earlier movement lessons guard the final objective",
-      "decision": "Collect the high objective before dropping to the lower exit. Link the learned decisions without adding a new rule",
-      "retryChange": "Plan the next landing before leaving safety; Collect the high objective before dropping to the lower exit."
+      "trick": "The arrival balcony hides a low return portal; the second key is below the outer edge",
+      "decision": "Choose where to leave the high room, retrieve the lower key and cross back to the return portal",
+      "retryChange": "Observe the lower divider from a permanent bank instead of carrying the upper current into the descent"
     }
   },
-  "bindings": [
-    {
-      "id": "key-0",
-      "type": "key",
-      "cell": [
-        19,
-        5
-      ]
-    },
-    {
-      "id": "key-1",
-      "type": "key",
-      "cell": [
-        27,
-        10
-      ]
-    }
-  ],
+  "bindings": [],
+  "triggers": [],
   "lasers": [
     {
-      "id": "beam-0",
+      "id": "lower-loop",
       "cells": [
         [
-          17,
-          5
-        ]
-      ],
-      "periodTicks": 180,
-      "safeTicks": 110,
-      "warningTicks": 30,
-      "phaseOffsetTicks": 0,
-      "initiallyEnabled": true
-    },
-    {
-      "id": "beam-1",
-      "cells": [
+          24,
+          8
+        ],
         [
-          8,
+          24,
+          9
+        ],
+        [
+          24,
           10
-        ]
-      ],
-      "periodTicks": 180,
-      "safeTicks": 110,
-      "warningTicks": 30,
-      "phaseOffsetTicks": 90,
-      "initiallyEnabled": true
-    },
-    {
-      "id": "beam-2",
-      "cells": [
+        ],
         [
-          25,
-          10
+          24,
+          11
+        ],
+        [
+          24,
+          12
+        ],
+        [
+          24,
+          13
+        ],
+        [
+          24,
+          14
         ]
       ],
       "periodTicks": 180,
-      "safeTicks": 110,
+      "safeTicks": 120,
       "warningTicks": 30,
-      "phaseOffsetTicks": 0,
+      "phaseOffsetTicks": 30,
       "initiallyEnabled": true
     }
-  ],
-  "triggers": []
+  ]
 }

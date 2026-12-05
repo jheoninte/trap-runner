@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { LEVELS, UPCOMING_LEVELS } from '../src/levels';
-import { buildStage, buildUpdate, withOverlays } from './generate-campaign';
+import { buildStage, buildUpdate, buildEncore, withOverlays } from './generate-campaign';
 import { CAMPAIGN_ORDER } from '../src/campaign';
 import { replayInput, type ReplayAction } from '../src/stages/replay-input';
 import { padViolations, uphillJumps, measureJump, reserveUphillPads, MIN_TAKEOFF_WINDOW_PX } from './traversal-safety';
@@ -29,7 +29,11 @@ test('all launch and prepared expansion uphill pads and input windows satisfy th
       assert(measureJump(meta.def,jump).windowPx>=MIN_TAKEOFF_WINDOW_PX,`stage ${meta.id}: ${JSON.stringify(jump)}`);checked++;
     }
   }
-  assert(checked>=150,'route inventory unexpectedly disappeared');
+  // Track each route explicitly: authored timing rooms replace some old jumping
+  // corridors. A fixed total minimum would punish that intentional variation.
+  const inventory=JSON.parse(readFileSync('tools/fixtures/uphill-inventory.json','utf8'));
+  assert.deepEqual(Object.fromEntries([...LEVELS,...UPCOMING_LEVELS].filter(m=>m.id>20).map(m=>[m.id,uphillJumps(m.def,m.route).length])),inventory,'review any changed ordinary-jump inventory');
+  assert.equal(checked,Object.values(inventory).reduce<number>((n,v)=>n+Number(v),0));
 });
 
 test('generator and delayed crumble overlays cannot reintroduce protected-edge traps',()=>{
@@ -43,6 +47,7 @@ test('generator and delayed crumble overlays cannot reintroduce protected-edge t
     if(level.design.signature.primaryMechanic==='crumble')assert(level.rows.some(row=>row.includes('F')),'retain temporary floor between safe pads');
   }
   for(let slot=0;slot<10;slot++){const level=buildUpdate(slot);assert.deepEqual(padViolations(level,level.route),[]);}
+  for(let slot=0;slot<40;slot++){const level=buildEncore(slot);assert.deepEqual(padViolations(level,level.route),[]);}
 });
 
 test('flat-route hazards are retained and mirrored uphill directions receive matching protection',()=>{

@@ -33,30 +33,38 @@
     "#..............................#",
     "#..............................#",
     "#..............................#",
-    "#..............................#",
-    "#..............................#",
-    "#...................R..........#",
-    "#......<<<.........<<<.........#",
-    "#..P...........K............r..#",
-    "######.......>>>>.........######",
+    "#....................R.........#",
+    "#.................#>>>>>#......#",
+    "#...........K..................#",
+    "#........##>>>##...L........rK.#",
+    "#..P........u......L......######",
+    "########.##>>>>>>>>>##>##......#",
     "#..............................#"
   ],
   "zones": [],
   "route": [
     [
-      8,
+      12,
       13
     ],
     [
-      15,
+      21,
+      11
+    ],
+    [
+      29,
+      14
+    ],
+    [
+      23,
       15
     ],
     [
       20,
-      13
+      15
     ],
     [
-      28,
+      12,
       15
     ]
   ],
@@ -64,81 +72,159 @@
   "schemaVersion": 1,
   "noTombCells": [
     [
-      5,
-      15
+      19,
+      14
     ],
     [
-      4,
+      19,
       15
     ],
     [
       7,
-      13
-    ],
-    [
-      8,
-      13
+      15
     ],
     [
       9,
       13
     ],
     [
-      8,
-      13
+      6,
+      15
     ],
     [
-      16,
-      15
+      10,
+      13
     ],
     [
       15,
-      15
+      13
+    ],
+    [
+      18,
+      11
+    ],
+    [
+      14,
+      13
     ],
     [
       19,
-      13
-    ],
-    [
-      20,
-      13
-    ],
-    [
-      21,
-      13
-    ],
-    [
-      20,
-      13
+      11
     ]
   ],
   "design": {
-    "structure": "sawtooth",
+    "structure": "chase-high-outbound-low-braking-return",
     "chapter": 15,
     "lesson": "develop",
     "spatialProfile": "split-level",
-    "decision": "Alternate long high jumps and short landings.",
+    "decision": "Ascend with the outgoing current, drop onto the far key, then brake before the lower beam and finish at the middle stop",
     "signature": {
-      "route": "sawtooth",
+      "route": "chase-high-outbound-low-braking-return",
       "primaryMechanic": "fleeing-exit",
       "secondaryMechanics": [
-        "belt"
+        "belt",
+        "keys",
+        "laser"
       ],
-      "trick": "The goal moves to a new platform",
-      "decision": "Alternate long high jumps and short landings. Follow the destination rather than the old doorway",
-      "retryChange": "Turn toward the final settling point; Alternate long high jumps and short landings."
+      "trick": "The door drops to the lower return instead of asking for the same climb; the far key turns the return belt toward a timed beam",
+      "decision": "Ascend with the outgoing current, drop onto the far key, then brake before the lower beam and finish at the middle stop",
+      "retryChange": "Use the permanent far landing to read the lower route before allowing the return current to carry you"
     }
   },
   "bindings": [
     {
-      "id": "key-0",
+      "id": "far-key",
       "type": "key",
       "cell": [
-        15,
-        15
+        29,
+        14
+      ]
+    },
+    {
+      "id": "lower-current",
+      "type": "belt",
+      "cells": [
+        [
+          11,
+          16
+        ],
+        [
+          12,
+          16
+        ],
+        [
+          13,
+          16
+        ],
+        [
+          14,
+          16
+        ],
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          17,
+          16
+        ],
+        [
+          18,
+          16
+        ],
+        [
+          19,
+          16
+        ],
+        [
+          22,
+          16
+        ]
       ]
     }
   ],
-  "lasers": [],
-  "triggers": []
+  "triggers": [
+    {
+      "id": "far-key-returns-current",
+      "condition": {
+        "event": "collectKey",
+        "key": "far-key"
+      },
+      "priority": 0,
+      "maxFires": 1,
+      "cooldownTicks": 0,
+      "actions": [
+        {
+          "cmd": "setBeltDirection",
+          "target": "lower-current",
+          "direction": -1,
+          "delayTicks": 1
+        }
+      ]
+    }
+  ],
+  "lasers": [
+    {
+      "id": "lower-return",
+      "cells": [
+        [
+          19,
+          14
+        ],
+        [
+          19,
+          15
+        ]
+      ],
+      "periodTicks": 180,
+      "safeTicks": 120,
+      "warningTicks": 30,
+      "phaseOffsetTicks": 10,
+      "initiallyEnabled": true
+    }
+  ]
 }

@@ -1,0 +1,1542 @@
+[
+  {
+    "id": 30,
+    "platforms": [
+      [
+        1,
+        15,
+        9,
+        "#"
+      ],
+      [
+        12,
+        15,
+        8,
+        ">"
+      ],
+      [
+        22,
+        15,
+        9,
+        "#"
+      ]
+    ],
+    "tiles": [
+      [
+        5,
+        14,
+        "P"
+      ],
+      [
+        2,
+        14,
+        "E"
+      ],
+      [
+        3,
+        14,
+        "G"
+      ],
+      [
+        27,
+        14,
+        "K"
+      ]
+    ],
+    "route": [
+      [
+        8,
+        14
+      ],
+      [
+        15,
+        14
+      ],
+      [
+        27,
+        14
+      ],
+      [
+        15,
+        14
+      ],
+      [
+        2,
+        14
+      ]
+    ],
+    "bindings": [
+      {
+        "id": "return-key",
+        "type": "key",
+        "cell": [
+          27,
+          14
+        ]
+      },
+      {
+        "id": "return-belt",
+        "type": "belt",
+        "cells": [
+          [
+            12,
+            15
+          ],
+          [
+            13,
+            15
+          ],
+          [
+            14,
+            15
+          ],
+          [
+            15,
+            15
+          ],
+          [
+            16,
+            15
+          ],
+          [
+            17,
+            15
+          ],
+          [
+            18,
+            15
+          ],
+          [
+            19,
+            15
+          ]
+        ]
+      }
+    ],
+    "triggers": [
+      {
+        "id": "reverse-on-key",
+        "condition": {
+          "event": "collectKey",
+          "key": "return-key"
+        },
+        "priority": 0,
+        "maxFires": 1,
+        "cooldownTicks": 0,
+        "actions": [
+          {
+            "cmd": "setBeltDirection",
+            "target": "return-belt",
+            "direction": -1,
+            "delayTicks": 1
+          }
+        ]
+      }
+    ],
+    "signature": {
+      "route": "belt-out-and-back",
+      "primaryMechanic": "belt",
+      "secondaryMechanics": [
+        "keys",
+        "gaps"
+      ],
+      "trick": "The outward conveyor reverses when the far key is collected",
+      "decision": "Plan two gap crossings in each direction; brake before the home landing",
+      "retryChange": "Turn with the reversed arrows instead of fighting the return current"
+    }
+  },
+  {
+    "id": 31,
+    "platforms": [
+      [
+        1,
+        7,
+        7,
+        "#"
+      ],
+      [
+        8,
+        7,
+        11,
+        "N"
+      ],
+      [
+        19,
+        7,
+        5,
+        "#"
+      ],
+      [
+        9,
+        13,
+        7,
+        "#"
+      ],
+      [
+        1,
+        15,
+        7,
+        "#"
+      ],
+      [
+        1,
+        17,
+        30,
+        "#"
+      ]
+    ],
+    "tiles": [
+      [
+        3,
+        6,
+        "P"
+      ],
+      [
+        12,
+        12,
+        "K"
+      ],
+      [
+        3,
+        14,
+        "E"
+      ],
+      [
+        20,
+        17,
+        "B"
+      ]
+    ],
+    "route": [
+      [
+        6,
+        6
+      ],
+      [
+        12,
+        12
+      ],
+      [
+        3,
+        14
+      ]
+    ],
+    "signature": {
+      "route": "beneficial-fall-basin",
+      "primaryMechanic": "ghost-floor",
+      "secondaryMechanics": [
+        "keys",
+        "spring"
+      ],
+      "trick": "The false bridge drops the player toward the real objective rather than killing them",
+      "decision": "Read the key below, fall onto its balcony, then return left; recover missed landings via the spring",
+      "retryChange": "Stop pushing right during the fall and aim at the central balcony"
+    }
+  },
+  {
+    "id": 32,
+    "platforms": [
+      [
+        1,
+        16,
+        5,
+        "#"
+      ],
+      [
+        8,
+        14,
+        4,
+        "#"
+      ],
+      [
+        15,
+        12,
+        4,
+        "#"
+      ],
+      [
+        21,
+        10,
+        6,
+        "#"
+      ],
+      [
+        4,
+        8,
+        14,
+        "#"
+      ]
+    ],
+    "tiles": [
+      [
+        3,
+        15,
+        "P"
+      ],
+      [
+        24,
+        9,
+        "K"
+      ],
+      [
+        6,
+        7,
+        "E"
+      ],
+      [
+        8,
+        8,
+        "H"
+      ],
+      [
+        9,
+        8,
+        "H"
+      ],
+      [
+        10,
+        8,
+        "H"
+      ],
+      [
+        11,
+        8,
+        "H"
+      ],
+      [
+        12,
+        8,
+        "H"
+      ],
+      [
+        13,
+        8,
+        "H"
+      ]
+    ],
+    "route": [
+      [
+        10,
+        13
+      ],
+      [
+        17,
+        11
+      ],
+      [
+        24,
+        9
+      ],
+      [
+        16,
+        7
+      ],
+      [
+        11,
+        7
+      ],
+      [
+        6,
+        7
+      ]
+    ],
+    "bindings": [
+      {
+        "id": "summit-key",
+        "type": "key",
+        "cell": [
+          24,
+          9
+        ]
+      },
+      {
+        "id": "folded-step",
+        "type": "hiddenBlock",
+        "cells": [
+          [
+            8,
+            8
+          ],
+          [
+            9,
+            8
+          ],
+          [
+            10,
+            8
+          ],
+          [
+            11,
+            8
+          ],
+          [
+            12,
+            8
+          ],
+          [
+            13,
+            8
+          ]
+        ],
+        "activation": "trigger"
+      }
+    ],
+    "triggers": [
+      {
+        "id": "unfold-return",
+        "condition": {
+          "event": "collectKey",
+          "key": "summit-key"
+        },
+        "priority": 0,
+        "maxFires": 1,
+        "cooldownTicks": 0,
+        "actions": [
+          {
+            "cmd": "reveal",
+            "target": "folded-step",
+            "delayTicks": 1
+          }
+        ]
+      }
+    ],
+    "signature": {
+      "route": "revealed-upper-switchback",
+      "primaryMechanic": "vertical-route",
+      "secondaryMechanics": [
+        "keys",
+        "hidden-block"
+      ],
+      "trick": "The summit key reveals a six-cell bridge across the upper return",
+      "decision": "Climb right, then follow the newly unfolded bridge back toward the upper-left exit",
+      "retryChange": "Turn at the key and use the upper step rather than dropping to the outward route"
+    }
+  },
+  {
+    "id": 33,
+    "platforms": [
+      [
+        1,
+        15,
+        30,
+        "#"
+      ],
+      [
+        4,
+        13,
+        4,
+        "#"
+      ],
+      [
+        9,
+        11,
+        5,
+        "#"
+      ]
+    ],
+    "walls": [
+      [
+        15,
+        1,
+        14,
+        "G"
+      ]
+    ],
+    "tiles": [
+      [
+        3,
+        14,
+        "P"
+      ],
+      [
+        2,
+        14,
+        "E"
+      ],
+      [
+        11,
+        10,
+        "K"
+      ],
+      [
+        25,
+        14,
+        "K"
+      ]
+    ],
+    "route": [
+      [
+        5,
+        12
+      ],
+      [
+        11,
+        10
+      ],
+      [
+        25,
+        14
+      ],
+      [
+        2,
+        14
+      ]
+    ],
+    "bindings": [
+      {
+        "id": "balcony-key",
+        "type": "key",
+        "cell": [
+          11,
+          10
+        ]
+      },
+      {
+        "id": "far-key",
+        "type": "key",
+        "cell": [
+          25,
+          14
+        ]
+      },
+      {
+        "id": "room-gate",
+        "type": "gate",
+        "cells": [
+          [
+            15,
+            1
+          ],
+          [
+            15,
+            2
+          ],
+          [
+            15,
+            3
+          ],
+          [
+            15,
+            4
+          ],
+          [
+            15,
+            5
+          ],
+          [
+            15,
+            6
+          ],
+          [
+            15,
+            7
+          ],
+          [
+            15,
+            8
+          ],
+          [
+            15,
+            9
+          ],
+          [
+            15,
+            10
+          ],
+          [
+            15,
+            11
+          ],
+          [
+            15,
+            12
+          ],
+          [
+            15,
+            13
+          ],
+          [
+            15,
+            14
+          ]
+        ],
+        "requiredKeys": [
+          "balcony-key"
+        ]
+      }
+    ],
+    "signature": {
+      "route": "two-key-stair-underpass",
+      "primaryMechanic": "keys",
+      "secondaryMechanics": [
+        "gates",
+        "vertical-route"
+      ],
+      "trick": "The first key opens the divider but the home exit still needs the second",
+      "decision": "Visit the raised key first and return beneath the stairs after retrieving the far key",
+      "retryChange": "Resolve the visible gate dependency before running toward the far side"
+    }
+  },
+  {
+    "id": 34,
+    "platforms": [
+      [
+        1,
+        16,
+        5,
+        "#"
+      ],
+      [
+        8,
+        15,
+        4,
+        "#"
+      ],
+      [
+        14,
+        14,
+        6,
+        "#"
+      ],
+      [
+        21,
+        12,
+        6,
+        "#"
+      ],
+      [
+        11,
+        10,
+        7,
+        "#"
+      ],
+      [
+        4,
+        10,
+        4,
+        "#"
+      ]
+    ],
+    "tiles": [
+      [
+        3,
+        15,
+        "P"
+      ],
+      [
+        24,
+        11,
+        "K"
+      ],
+      [
+        6,
+        9,
+        "E"
+      ],
+      [
+        23,
+        12,
+        "F"
+      ],
+      [
+        24,
+        12,
+        "F"
+      ]
+    ],
+    "route": [
+      [
+        10,
+        14
+      ],
+      [
+        17,
+        13
+      ],
+      [
+        24,
+        11
+      ],
+      [
+        16,
+        9
+      ],
+      [
+        12,
+        9
+      ],
+      [
+        6,
+        9
+      ]
+    ],
+    "bindings": [
+      {
+        "id": "balcony-key",
+        "type": "key",
+        "cell": [
+          24,
+          11
+        ]
+      },
+      {
+        "id": "old-step",
+        "type": "crumble",
+        "cells": [
+          [
+            23,
+            12
+          ],
+          [
+            24,
+            12
+          ]
+        ],
+        "activation": "trigger"
+      }
+    ],
+    "triggers": [
+      {
+        "id": "leave-old-route",
+        "condition": {
+          "event": "collectKey",
+          "key": "balcony-key"
+        },
+        "priority": 0,
+        "maxFires": 1,
+        "cooldownTicks": 0,
+        "actions": [
+          {
+            "cmd": "startCrumble",
+            "target": "old-step",
+            "delayTicks": 24
+          }
+        ]
+      }
+    ],
+    "signature": {
+      "route": "reacting-upper-return",
+      "primaryMechanic": "keys",
+      "secondaryMechanics": [
+        "triggered-crumble",
+        "vertical-route"
+      ],
+      "trick": "The key starts a warning on its own balcony while the upper return and edge pads remain permanent",
+      "decision": "Plan the upper return before collecting the key, then jump from the permanent left edge",
+      "retryChange": "Leave the shaking key tiles for the wide left takeoff pad before choosing the upper return"
+    }
+  },
+  {
+    "id": 35,
+    "platforms": [
+      [
+        1,
+        15,
+        10,
+        "#"
+      ],
+      [
+        12,
+        11,
+        7,
+        "#"
+      ],
+      [
+        23,
+        8,
+        8,
+        "#"
+      ]
+    ],
+    "tiles": [
+      [
+        3,
+        14,
+        "P"
+      ],
+      [
+        6,
+        15,
+        "B"
+      ],
+      [
+        15,
+        10,
+        "K"
+      ],
+      [
+        17,
+        11,
+        "B"
+      ],
+      [
+        26,
+        7,
+        "R"
+      ],
+      [
+        7,
+        14,
+        "r"
+      ]
+    ],
+    "route": [
+      [
+        5,
+        14
+      ],
+      [
+        15,
+        10
+      ],
+      [
+        25,
+        7
+      ],
+      [
+        7,
+        14
+      ]
+    ],
+    "signature": {
+      "route": "spring-summit-homecoming",
+      "primaryMechanic": "spring",
+      "secondaryMechanics": [
+        "fleeing-exit",
+        "keys"
+      ],
+      "trick": "The summit goal flees all the way back to the starting balcony",
+      "decision": "Steer two spring arcs, then reverse the journey through broad landing balconies",
+      "retryChange": "After the goal moves, drop left in stages instead of jumping farther right"
+    }
+  },
+  {
+    "id": 36,
+    "platforms": [
+      [
+        1,
+        15,
+        14,
+        "#"
+      ],
+      [
+        24,
+        8,
+        5,
+        "#"
+      ],
+      [
+        18,
+        15,
+        6,
+        "#"
+      ],
+      [
+        24,
+        17,
+        7,
+        "#"
+      ]
+    ],
+    "walls": [
+      [
+        16,
+        1,
+        17,
+        "#"
+      ]
+    ],
+    "tiles": [
+      [
+        3,
+        14,
+        "P"
+      ],
+      [
+        8,
+        14,
+        "K"
+      ],
+      [
+        13,
+        14,
+        "a"
+      ],
+      [
+        25,
+        7,
+        "b"
+      ],
+      [
+        20,
+        14,
+        "E"
+      ],
+      [
+        24,
+        16,
+        "^"
+      ],
+      [
+        25,
+        16,
+        "^"
+      ],
+      [
+        26,
+        16,
+        "^"
+      ],
+      [
+        27,
+        16,
+        "^"
+      ],
+      [
+        28,
+        16,
+        "^"
+      ],
+      [
+        29,
+        16,
+        "^"
+      ],
+      [
+        30,
+        16,
+        "^"
+      ]
+    ],
+    "route": [
+      [
+        8,
+        14
+      ],
+      [
+        12,
+        14
+      ],
+      [
+        25,
+        7
+      ],
+      [
+        20,
+        14
+      ]
+    ],
+    "signature": {
+      "route": "portal-brake-and-drop",
+      "primaryMechanic": "portal",
+      "secondaryMechanics": [
+        "spikes",
+        "keys"
+      ],
+      "trick": "The high arrival keeps outward speed while the real exit waits down and left",
+      "decision": "Brake on the arrival balcony and drop inward toward the exit",
+      "retryChange": "Release right before the portal, then steer left after arriving"
+    }
+  },
+  {
+    "id": 37,
+    "platforms": [
+      [
+        1,
+        15,
+        14,
+        "#"
+      ],
+      [
+        10,
+        10,
+        5,
+        "#"
+      ],
+      [
+        19,
+        14,
+        12,
+        "#"
+      ]
+    ],
+    "walls": [
+      [
+        16,
+        1,
+        17,
+        "#"
+      ]
+    ],
+    "tiles": [
+      [
+        6,
+        14,
+        "P"
+      ],
+      [
+        2,
+        14,
+        "E"
+      ],
+      [
+        4,
+        14,
+        "G"
+      ],
+      [
+        7,
+        15,
+        "B"
+      ],
+      [
+        13,
+        9,
+        "a"
+      ],
+      [
+        23,
+        13,
+        "b"
+      ],
+      [
+        28,
+        13,
+        "K"
+      ]
+    ],
+    "route": [
+      [
+        6,
+        14
+      ],
+      [
+        12,
+        9
+      ],
+      [
+        23,
+        13
+      ],
+      [
+        28,
+        13
+      ],
+      [
+        24,
+        13
+      ],
+      [
+        13,
+        9
+      ],
+      [
+        2,
+        14
+      ]
+    ],
+    "signature": {
+      "route": "rooftop-portal-roundtrip",
+      "primaryMechanic": "portal",
+      "secondaryMechanics": [
+        "spring",
+        "keys",
+        "gates"
+      ],
+      "trick": "The rooftop portal is also the return route after collecting the remote key",
+      "decision": "Launch diagonally onto the portal shelf, fetch the key and deliberately re-enter the arrival portal",
+      "retryChange": "Return to the same portal after its cooldown instead of looking for a second exit"
+    }
+  },
+  {
+    "id": 38,
+    "platforms": [
+      [
+        1,
+        6,
+        8,
+        "#"
+      ],
+      [
+        1,
+        15,
+        14,
+        "#"
+      ],
+      [
+        20,
+        6,
+        7,
+        "#"
+      ],
+      [
+        27,
+        6,
+        2,
+        "N"
+      ],
+      [
+        18,
+        15,
+        13,
+        "#"
+      ]
+    ],
+    "walls": [
+      [
+        16,
+        1,
+        17,
+        "#"
+      ]
+    ],
+    "tiles": [
+      [
+        3,
+        5,
+        "P"
+      ],
+      [
+        13,
+        14,
+        "a"
+      ],
+      [
+        23,
+        5,
+        "b"
+      ],
+      [
+        3,
+        14,
+        "E"
+      ],
+      [
+        28,
+        14,
+        "K"
+      ],
+      [
+        20,
+        14,
+        "1"
+      ],
+      [
+        7,
+        14,
+        "2"
+      ]
+    ],
+    "route": [
+      [
+        12,
+        14
+      ],
+      [
+        23,
+        5
+      ],
+      [
+        28,
+        14
+      ],
+      [
+        21,
+        14
+      ],
+      [
+        7,
+        14
+      ],
+      [
+        3,
+        14
+      ]
+    ],
+    "signature": {
+      "route": "two-pair-downward-shortcut",
+      "primaryMechanic": "portal",
+      "secondaryMechanics": [
+        "ghost-floor",
+        "keys"
+      ],
+      "trick": "The apparent upper extension drops onto the key and a different portal pair closes the loop",
+      "decision": "Follow the objective downward, then use the lower portal pair to return home",
+      "retryChange": "Do not try to climb back to the high arrival; read the lower return portal"
+    }
+  },
+  {
+    "id": 39,
+    "platforms": [
+      [
+        1,
+        15,
+        5,
+        "#"
+      ],
+      [
+        11,
+        15,
+        4,
+        "#"
+      ],
+      [
+        5,
+        17,
+        6,
+        "#"
+      ],
+      [
+        18,
+        15,
+        13,
+        "#"
+      ]
+    ],
+    "walls": [
+      [
+        16,
+        1,
+        17,
+        "#"
+      ],
+      [
+        23,
+        1,
+        14,
+        "G"
+      ]
+    ],
+    "tiles": [
+      [
+        3,
+        14,
+        "P"
+      ],
+      [
+        8,
+        16,
+        "K"
+      ],
+      [
+        9,
+        17,
+        "B"
+      ],
+      [
+        13,
+        14,
+        "a"
+      ],
+      [
+        19,
+        14,
+        "b"
+      ],
+      [
+        28,
+        14,
+        "K"
+      ],
+      [
+        21,
+        14,
+        "E"
+      ]
+    ],
+    "route": [
+      [
+        8,
+        16
+      ],
+      [
+        12,
+        14
+      ],
+      [
+        19,
+        14
+      ],
+      [
+        28,
+        14
+      ],
+      [
+        21,
+        14
+      ]
+    ],
+    "bindings": [
+      {
+        "id": "basin-key",
+        "type": "key",
+        "cell": [
+          8,
+          16
+        ]
+      },
+      {
+        "id": "far-key",
+        "type": "key",
+        "cell": [
+          28,
+          14
+        ]
+      },
+      {
+        "id": "second-room-gate",
+        "type": "gate",
+        "cells": [
+          [
+            23,
+            1
+          ],
+          [
+            23,
+            2
+          ],
+          [
+            23,
+            3
+          ],
+          [
+            23,
+            4
+          ],
+          [
+            23,
+            5
+          ],
+          [
+            23,
+            6
+          ],
+          [
+            23,
+            7
+          ],
+          [
+            23,
+            8
+          ],
+          [
+            23,
+            9
+          ],
+          [
+            23,
+            10
+          ],
+          [
+            23,
+            11
+          ],
+          [
+            23,
+            12
+          ],
+          [
+            23,
+            13
+          ],
+          [
+            23,
+            14
+          ]
+        ],
+        "requiredKeys": [
+          "basin-key"
+        ]
+      }
+    ],
+    "signature": {
+      "route": "basin-key-two-room-dependency",
+      "primaryMechanic": "keys",
+      "secondaryMechanics": [
+        "portal",
+        "spring",
+        "gates"
+      ],
+      "trick": "The low first-room detour opens the full-height divider in the second room",
+      "decision": "Drop for the near key before taking the portal, then retrieve the far key and return to the lower exit",
+      "retryChange": "If the divider is closed, use the ground-level arrival portal to retrieve the basin key"
+    }
+  },
+  {
+    "id": 40,
+    "platforms": [
+      [
+        1,
+        15,
+        14,
+        "#"
+      ],
+      [
+        20,
+        8,
+        10,
+        "#"
+      ],
+      [
+        18,
+        15,
+        13,
+        "#"
+      ],
+      [
+        9,
+        10,
+        6,
+        "#"
+      ],
+      [
+        1,
+        10,
+        6,
+        "#"
+      ],
+      [
+        7,
+        10,
+        2,
+        "H"
+      ]
+    ],
+    "walls": [
+      [
+        16,
+        1,
+        17,
+        "#"
+      ]
+    ],
+    "tiles": [
+      [
+        3,
+        14,
+        "P"
+      ],
+      [
+        13,
+        14,
+        "a"
+      ],
+      [
+        23,
+        7,
+        "b"
+      ],
+      [
+        27,
+        7,
+        "R"
+      ],
+      [
+        28,
+        14,
+        "K"
+      ],
+      [
+        20,
+        14,
+        "1"
+      ],
+      [
+        11,
+        9,
+        "2"
+      ],
+      [
+        4,
+        9,
+        "r"
+      ]
+    ],
+    "route": [
+      [
+        12,
+        14
+      ],
+      [
+        23,
+        7
+      ],
+      [
+        25,
+        7
+      ],
+      [
+        28,
+        14
+      ],
+      [
+        21,
+        14
+      ],
+      [
+        11,
+        9
+      ],
+      [
+        4,
+        9
+      ]
+    ],
+    "bindings": [
+      {
+        "id": "crown-key",
+        "type": "key",
+        "cell": [
+          28,
+          14
+        ]
+      },
+      {
+        "id": "home-bridge",
+        "type": "hiddenBlock",
+        "cells": [
+          [
+            7,
+            10
+          ],
+          [
+            8,
+            10
+          ]
+        ],
+        "activation": "trigger"
+      }
+    ],
+    "triggers": [
+      {
+        "id": "reveal-homecoming",
+        "condition": {
+          "event": "collectKey",
+          "key": "crown-key"
+        },
+        "priority": 0,
+        "maxFires": 1,
+        "cooldownTicks": 0,
+        "actions": [
+          {
+            "cmd": "reveal",
+            "target": "home-bridge",
+            "delayTicks": 1
+          }
+        ]
+      }
+    ],
+    "signature": {
+      "route": "portal-crown-home-loop",
+      "primaryMechanic": "portal",
+      "secondaryMechanics": [
+        "fleeing-exit",
+        "keys",
+        "hidden-block"
+      ],
+      "trick": "The goal flees across the divider and the lower key reveals the final home bridge",
+      "decision": "Approach the high goal, descend for the key, and choose the second portal pair to reach its final destination",
+      "retryChange": "Complete the lower key loop instead of chasing the goal back through the outward portal"
+    }
+  }
+]

@@ -132,8 +132,11 @@ export function makeDigitalTextures(scene: Phaser.Scene): void {
     }
   });
   texture(scene, 'btn_small', 64, 64, c => {
-    cut(c, 2, 5, 60, 57, '#11182d', 6); cut(c, 2, 2, 60, 57, '#2a2c4a', 6);
-    block(c, 8, 2, 48, 2, '#83759e');
+    cut(c,2,5,60,57,'#050b19',8);cut(c,2,2,60,57,'#406679',8);
+    cut(c,4,4,56,53,'#162c43',6);block(c,11,5,42,3,'#35576c');
+    block(c,11,51,42,4,'#091629');
+    path(c,[[5,24],[5,12],[12,5],[27,5]],'#91edfa',2);
+    path(c,[[37,55],[51,55],[58,48],[58,36]],'#61b8cd',2);
   });
   texture(scene, 'panel', 64, 64, c => { cut(c, 0, 0, 64, 64, '#171f39', 4); block(c, 4, 0, 56, 2, '#a698cf'); });
   texture(scene, 'spark', 10, 10, c => block(c, 3, 3, 4, 4, '#ffffff'));

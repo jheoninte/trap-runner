@@ -94,6 +94,13 @@ unlocked stage names/records, dialog bounds, persistence, pause-state preservati
 and loaded fonts. Native iPhone rendering and native speaker editorial review
 remain outside this Windows/browser check.
 
+### Encore preview · 2026-12-05
+
+The localized corpus now includes 100 launch and 50 preview stages (through 150).
+Encore reuses the existing localized title families with an ASCII `II` suffix.
+All 19 locales passed the expanded glyph, font hash, license and fixed-width
+numeral checks. The bundled font payloads were not changed.
+
 ### Campaign expansion · 2026-12-03
 
 The corpus now includes 100 launch and 10 preview stage names/hints plus chapter

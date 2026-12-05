@@ -34,9 +34,9 @@
     "#.....E........................#",
     "#...####...#######.............#",
     "#.......................K......#",
-    "#....................######....#",
+    "#....................##FF##....#",
     "#..............................#",
-    "#..............####............#",
+    "#.............######...........#",
     "#..P....####...................#",
     "######.........................#",
     "#..............................#"
@@ -76,12 +76,12 @@
       15
     ],
     [
-      4,
-      15
-    ],
-    [
       8,
       14
+    ],
+    [
+      4,
+      15
     ],
     [
       9,
@@ -92,6 +92,10 @@
       14
     ],
     [
+      14,
+      13
+    ],
+    [
       10,
       14
     ],
@@ -100,30 +104,18 @@
       13
     ],
     [
-      16,
+      19,
       13
+    ],
+    [
+      21,
+      11
     ],
     [
       18,
       13
     ],
     [
-      17,
-      13
-    ],
-    [
-      21,
-      11
-    ],
-    [
-      22,
-      11
-    ],
-    [
-      21,
-      11
-    ],
-    [
       22,
       11
     ],
@@ -134,39 +126,68 @@
     [
       16,
       9
-    ],
-    [
-      14,
-      9
-    ],
-    [
-      15,
-      9
-    ],
-    [
-      11,
-      9
-    ],
-    [
-      12,
-      9
     ]
   ],
   "design": {
-    "structure": "long-zigzag",
+    "structure": "reacting-upper-return",
     "chapter": 7,
     "lesson": "combine",
     "spatialProfile": "offset-ledges",
-    "decision": "A full-width lower run becomes a return journey.",
+    "decision": "Plan the upper return before collecting the key, then jump from the permanent left edge",
     "signature": {
-      "route": "long-zigzag",
-      "primaryMechanic": "vertical-route",
+      "route": "reacting-upper-return",
+      "primaryMechanic": "keys",
       "secondaryMechanics": [
-        "spikes"
+        "triggered-crumble",
+        "vertical-route"
       ],
-      "trick": "The route changes elevation and direction",
-      "decision": "A full-width lower run becomes a return journey. Choose takeoff and landing height",
-      "retryChange": "Turn before the last platform ends; A full-width lower run becomes a return journey."
+      "trick": "The key starts a warning on its own balcony while the upper return and edge pads remain permanent",
+      "decision": "Plan the upper return before collecting the key, then jump from the permanent left edge",
+      "retryChange": "Leave the shaking key tiles for the wide left takeoff pad before choosing the upper return"
     }
-  }
+  },
+  "bindings": [
+    {
+      "id": "balcony-key",
+      "type": "key",
+      "cell": [
+        24,
+        11
+      ]
+    },
+    {
+      "id": "old-step",
+      "type": "crumble",
+      "cells": [
+        [
+          23,
+          12
+        ],
+        [
+          24,
+          12
+        ]
+      ],
+      "activation": "trigger"
+    }
+  ],
+  "triggers": [
+    {
+      "id": "leave-old-route",
+      "condition": {
+        "event": "collectKey",
+        "key": "balcony-key"
+      },
+      "priority": 0,
+      "maxFires": 1,
+      "cooldownTicks": 0,
+      "actions": [
+        {
+          "cmd": "startCrumble",
+          "target": "old-step",
+          "delayTicks": 24
+        }
+      ]
+    }
+  ]
 }

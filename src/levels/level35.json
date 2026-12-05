@@ -25,164 +25,62 @@
     "################################",
     "#..............................#",
     "#..............................#",
-    "#.....E........................#",
-    "#...#####......................#",
     "#..............................#",
-    "#...........####...............#",
     "#..............................#",
-    "#................####..........#",
-    "#.........................K....#",
-    "#.......................#####..#",
     "#..............................#",
-    "#................#####.........#",
     "#..............................#",
-    "#.......######.................#",
-    "#..P...........................#",
-    "######.........................#",
+    "#.........................R....#",
+    "#......................#########",
+    "#..............................#",
+    "#..............K...............#",
+    "#...........#####B#............#",
+    "#..............................#",
+    "#..............................#",
+    "#..P...r.......................#",
+    "######B####....................#",
+    "#..............................#",
     "#..............................#"
   ],
   "zones": [],
   "route": [
     [
-      11,
-      13
+      5,
+      14
     ],
     [
-      19,
-      11
+      15,
+      10
     ],
     [
-      26,
-      9
-    ],
-    [
-      19,
+      25,
       7
     ],
     [
-      14,
-      5
-    ],
-    [
-      6,
-      3
+      7,
+      14
     ]
   ],
   "tombs": 2,
   "schemaVersion": 1,
-  "noTombCells": [
-    [
-      5,
-      15
-    ],
-    [
-      4,
-      15
-    ],
-    [
-      8,
-      13
-    ],
-    [
-      9,
-      13
-    ],
-    [
-      13,
-      13
-    ],
-    [
-      12,
-      13
-    ],
-    [
-      17,
-      11
-    ],
-    [
-      18,
-      11
-    ],
-    [
-      21,
-      11
-    ],
-    [
-      20,
-      11
-    ],
-    [
-      24,
-      9
-    ],
-    [
-      25,
-      9
-    ],
-    [
-      24,
-      9
-    ],
-    [
-      25,
-      9
-    ],
-    [
-      20,
-      7
-    ],
-    [
-      19,
-      7
-    ],
-    [
-      17,
-      7
-    ],
-    [
-      18,
-      7
-    ],
-    [
-      15,
-      5
-    ],
-    [
-      14,
-      5
-    ],
-    [
-      12,
-      5
-    ],
-    [
-      13,
-      5
-    ],
-    [
-      8,
-      3
-    ],
-    [
-      7,
-      3
-    ]
-  ],
+  "noTombCells": [],
   "design": {
-    "structure": "double-back",
+    "structure": "spring-summit-homecoming",
     "chapter": 7,
     "lesson": "master",
     "spatialProfile": "offset-ledges",
-    "decision": "Reverse direction while keeping height over the lower path.",
+    "decision": "Steer two spring arcs, then reverse the journey through broad landing balconies",
     "signature": {
-      "route": "double-back",
-      "primaryMechanic": "vertical-route",
+      "route": "spring-summit-homecoming",
+      "primaryMechanic": "spring",
       "secondaryMechanics": [
-        "spikes"
+        "fleeing-exit",
+        "keys"
       ],
-      "trick": "The route changes elevation and direction",
-      "decision": "Reverse direction while keeping height over the lower path. Choose takeoff and landing height",
-      "retryChange": "Turn before the last platform ends; Reverse direction while keeping height over the lower path."
+      "trick": "The summit goal flees all the way back to the starting balcony",
+      "decision": "Steer two spring arcs, then reverse the journey through broad landing balconies",
+      "retryChange": "After the goal moves, drop left in stages instead of jumping farther right"
     }
-  }
+  },
+  "bindings": [],
+  "triggers": []
 }

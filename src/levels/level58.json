@@ -31,151 +31,85 @@
     "#..............................#",
     "#..............................#",
     "#..............................#",
+    "#....E..................b......#",
+    "#..##########DDDDDDDDD########.#",
     "#..............................#",
     "#..............................#",
     "#..............................#",
-    "#..P.............K.^.........E.#",
-    "######.........##DDD.......#####",
-    "#.......L.............L.K......#",
-    "#.......#FF##.........#FF##....#",
+    "#...P.....................K..a.#",
+    "########DDDDDDDDDDD#############",
     "#..............................#",
-    "#..............................#"
+    "################################"
   ],
   "zones": [],
   "route": [
     [
-      10,
+      6,
       14
     ],
     [
-      17,
-      12
-    ],
-    [
-      24,
+      13,
       14
-    ],
-    [
-      29,
-      12
-    ]
-  ],
-  "tombs": 2,
-  "schemaVersion": 1,
-  "noTombCells": [
-    [
-      5,
-      12
-    ],
-    [
-      4,
-      12
-    ],
-    [
-      12,
-      14
-    ],
-    [
-      11,
-      14
-    ],
-    [
-      15,
-      12
-    ],
-    [
-      16,
-      12
-    ],
-    [
-      19,
-      12
-    ],
-    [
-      18,
-      12
     ],
     [
       26,
       14
     ],
     [
-      25,
+      29,
       14
     ],
     [
-      27,
-      12
+      24,
+      9
     ],
     [
-      28,
-      12
+      22,
+      9
+    ],
+    [
+      17,
+      9
+    ],
+    [
+      5,
+      9
+    ]
+  ],
+  "tombs": 2,
+  "schemaVersion": 1,
+  "noTombCells": [
+    [
+      4,
+      16
+    ],
+    [
+      26,
+      16
+    ],
+    [
+      29,
+      16
     ]
   ],
   "design": {
-    "structure": "broken-bridge",
+    "structure": "clock-bridge-portal-loop",
     "chapter": 12,
     "lesson": "twist",
     "spatialProfile": "return-spur",
-    "decision": "Change jump height at every gap.",
+    "decision": "Retrieve the lower key, then observe the upper return bridge from its permanent bank",
     "signature": {
-      "route": "broken-bridge",
+      "route": "clock-bridge-portal-loop",
       "primaryMechanic": "blinking-floor",
       "secondaryMechanics": [
-        "laser"
+        "portal",
+        "keys"
       ],
-      "trick": "Two independent timers govern the crossing",
-      "decision": "Change jump height at every gap. Match takeoff to both the beam and the landing",
-      "retryChange": "Wait before entering the timed crossing; Change jump height at every gap."
+      "trick": "The portal leads to a second bridge whose phase differs from the lower outward route",
+      "decision": "Retrieve the lower key, then observe the upper return bridge from its permanent bank",
+      "retryChange": "If the upper crossing is missed, loop through the lower portal instead of chasing a vanished landing"
     }
   },
-  "bindings": [
-    {
-      "id": "key-0",
-      "type": "key",
-      "cell": [
-        17,
-        12
-      ]
-    },
-    {
-      "id": "key-1",
-      "type": "key",
-      "cell": [
-        24,
-        14
-      ]
-    }
-  ],
-  "lasers": [
-    {
-      "id": "beam-0",
-      "cells": [
-        [
-          8,
-          14
-        ]
-      ],
-      "periodTicks": 180,
-      "safeTicks": 110,
-      "warningTicks": 30,
-      "phaseOffsetTicks": 0,
-      "initiallyEnabled": true
-    },
-    {
-      "id": "beam-1",
-      "cells": [
-        [
-          22,
-          14
-        ]
-      ],
-      "periodTicks": 180,
-      "safeTicks": 110,
-      "warningTicks": 30,
-      "phaseOffsetTicks": 90,
-      "initiallyEnabled": true
-    }
-  ],
+  "bindings": [],
   "triggers": []
 }

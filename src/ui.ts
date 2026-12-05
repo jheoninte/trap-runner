@@ -2,6 +2,7 @@ import Phaser from 'phaser';
 import { lang } from './i18n';
 import { fontStack, TYPE, type TextRole } from './typography';
 import { audio } from './audio';
+import {drawTechPanel} from './ui-skin';
 
 export function text(
   scene: Phaser.Scene, x: number, y: number, str: string, size: number,
@@ -28,14 +29,9 @@ export function button(
 ): Btn {
   const c = scene.add.container(x, y) as Btn;
   const g = scene.add.graphics();
-  const draw = (hover: boolean) => {
+  const draw = (hover: boolean,pressed=false) => {
     g.clear();
-    g.fillStyle(0x11172e, 1).fillRect(-w / 2 + 4, -h / 2 + 4, w - 8, h);
-    g.fillStyle(primary ? (hover ? 0x70ffbd : color) : (hover ? 0x34334f : 0x232940), 1);
-    g.fillRect(-w / 2 + 4, -h / 2, w - 8, h);
-    g.fillRect(-w / 2, -h / 2 + 4, w, h - 8);
-    g.fillStyle(color, hover ? 1 : 0.75).fillRect(-w / 2 + 4, -h / 2, w - 8, 2);
-    g.fillStyle(color, 1).fillRect(-w / 2 + 10, -h / 2 + 10, 3, h - 20);
+    drawTechPanel(g,-w/2,-h/2,w,h,color,pressed?'pressed':hover?'hover':'rest',primary);
   };
   draw(false);
   const t = text(scene, 0, 0, label, size, primary ? '#05281e' : '#f3f8ff', undefined, true, 'emphasis');
@@ -46,9 +42,10 @@ export function button(
   c.setSize(w, h);
   c.setInteractive({ useHandCursor: true });
   c.on('pointerover', () => { draw(true); c.setScale(1.04); });
-  c.on('pointerout', () => { draw(false); c.setScale(1); });
+  c.on('pointerout', () => { draw(false); c.setScale(1);t.setY(0); });
+  c.on('pointerup',()=>{draw(false);t.setY(0);});
   c.on('pointerdown', (_pointer: Phaser.Input.Pointer, _x: number, _y: number, event: Phaser.Types.Input.EventData) => {
-    event.stopPropagation(); audio.unlock(); audio.sfx('click'); onClick();
+    event.stopPropagation();draw(true,true);t.setY(2);audio.unlock(); audio.sfx('click'); onClick();
   });
   c.setLabel = (s: string) => { t.setText(s); fitLabel(); };
   return c;
@@ -71,6 +68,7 @@ export function iconButton(
   c.on('pointerdown', (p: Phaser.Input.Pointer, _x: number, _y: number, event: Phaser.Types.Input.EventData) => {
     event.stopPropagation();
     if (pressed === null) pressed = p.id;
+    bg.setTint(0x63ffda);
     audio.unlock();
   });
   c.on('pointerup', (p: Phaser.Input.Pointer, _x: number, _y: number, event: Phaser.Types.Input.EventData) => {

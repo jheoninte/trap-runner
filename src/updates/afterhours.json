@@ -1,6 +1,6 @@
 {
   "id": "afterhours",
-  "contentVersion": 2,
+  "contentVersion": 3,
   "status": "preview",
   "levels": [
     {
@@ -28,228 +28,218 @@
       },
       "rows": [
         "################################",
-        "#..............................#",
-        "#..............................#",
-        "#..............................#",
-        "#..............................#",
-        "#.....E........................#",
-        "#...####.....K.................#",
-        "#..........#####...............#",
-        "#.............#####............#",
-        "#.......................K......#",
-        "#.....................#####....#",
-        "#..............................#",
-        "#..............#####...........#",
-        "#.K............................#",
-        "#FFF#...#####..................#",
-        "#..P...........................#",
-        "######.........................#",
+        "#...................G..........#",
+        "#...................G..........#",
+        "#...................G..........#",
+        "#...................G..........#",
+        "#...................G..........#",
+        "#...................G..........#",
+        "#...................G..........#",
+        "#...................G..........#",
+        "#...................G......K.a.#",
+        "#...................G.###FFF####",
+        "#.............K.....G..........#",
+        "#..........########.G..........#",
+        "#..K................G..........#",
+        "########............G..........#",
+        "#.........E.P..b....G..........#",
+        "################################",
         "#..............................#"
       ],
       "zones": [],
       "route": [
         [
-          9,
+          8,
+          15
+        ],
+        [
+          3,
           13
         ],
         [
-          2,
-          13
-        ],
-        [
-          9,
-          13
-        ],
-        [
-          17,
+          14,
           11
         ],
         [
-          24,
+          27,
           9
         ],
         [
-          16,
-          7
+          29,
+          9
         ],
         [
-          13,
-          6
+          15,
+          15
         ],
         [
-          6,
-          5
+          10,
+          15
         ]
       ],
       "tombs": 2,
       "schemaVersion": 1,
       "noTombCells": [
         [
-          5,
-          15
-        ],
-        [
-          4,
-          15
-        ],
-        [
-          8,
-          13
-        ],
-        [
-          9,
-          13
-        ],
-        [
-          12,
-          13
-        ],
-        [
-          11,
-          13
-        ],
-        [
-          15,
-          11
-        ],
-        [
-          16,
-          11
-        ],
-        [
-          19,
-          11
-        ],
-        [
-          18,
-          11
-        ],
-        [
-          22,
-          9
-        ],
-        [
-          23,
-          9
-        ],
-        [
-          22,
-          9
-        ],
-        [
-          23,
-          9
-        ],
-        [
-          18,
-          7
-        ],
-        [
-          17,
-          7
-        ],
-        [
-          14,
-          7
-        ],
-        [
-          15,
-          7
-        ],
-        [
-          15,
-          6
-        ],
-        [
-          14,
-          6
-        ],
-        [
-          11,
-          6
-        ],
-        [
-          12,
-          6
-        ],
-        [
           7,
-          5
+          13
+        ],
+        [
+          11,
+          11
         ],
         [
           6,
-          5
+          13
+        ],
+        [
+          12,
+          11
+        ],
+        [
+          12,
+          14
+        ],
+        [
+          15,
+          14
+        ],
+        [
+          3,
+          15
         ]
       ],
       "design": {
-        "structure": "switchback",
+        "structure": "side-first-three-key-hub-loop",
         "chapter": 21,
         "lesson": "introduce",
         "spatialProfile": "split-level",
-        "decision": "Visit the side balcony, then return to the main route with the key before the floor changes.",
+        "decision": "Visit the side balcony first, climb through the middle key and take the permanent summit portal bank",
         "signature": {
-          "route": "switchback-side-balcony",
+          "route": "side-first-three-key-hub-loop",
           "primaryMechanic": "keys",
           "secondaryMechanics": [
-            "triggered-crumble"
+            "gate",
+            "portal",
+            "crumble"
           ],
-          "trick": "A side balcony must be visited before returning to the original route",
-          "decision": "Visit the side balcony, then return to the main route with the key before the floor changes. Turn back across the upper route instead of running off the right edge. Plan the return before picking up the key",
-          "retryChange": "Turn back toward the side balcony before following the original route; Depart via the upper return path; Turn back across the upper route instead of running off the right edge."
+          "trick": "A key behind the start opens the far half; the summit portal returns beneath the whole climb",
+          "decision": "Visit the side balcony first, climb through the middle key and take the permanent summit portal bank",
+          "retryChange": "The divider explains a missed side objective before the long climb"
         }
       },
       "bindings": [
         {
-          "id": "key-0",
+          "id": "side",
           "type": "key",
           "cell": [
-            13,
-            6
-          ]
-        },
-        {
-          "id": "key-1",
-          "type": "key",
-          "cell": [
-            24,
-            9
-          ]
-        },
-        {
-          "id": "key-2",
-          "type": "key",
-          "cell": [
-            2,
+            3,
             13
           ]
         },
         {
-          "id": "reaction-floor",
+          "id": "last",
+          "type": "key",
+          "cell": [
+            27,
+            9
+          ]
+        },
+        {
+          "id": "branch-divider",
+          "type": "gate",
+          "cells": [
+            [
+              20,
+              1
+            ],
+            [
+              20,
+              2
+            ],
+            [
+              20,
+              3
+            ],
+            [
+              20,
+              4
+            ],
+            [
+              20,
+              5
+            ],
+            [
+              20,
+              6
+            ],
+            [
+              20,
+              7
+            ],
+            [
+              20,
+              8
+            ],
+            [
+              20,
+              9
+            ],
+            [
+              20,
+              10
+            ],
+            [
+              20,
+              11
+            ],
+            [
+              20,
+              12
+            ],
+            [
+              20,
+              13
+            ],
+            [
+              20,
+              14
+            ],
+            [
+              20,
+              15
+            ]
+          ],
+          "requiredKeys": [
+            "side"
+          ]
+        },
+        {
+          "id": "last-balcony",
           "type": "crumble",
           "cells": [
             [
-              1,
-              14
+              25,
+              10
             ],
             [
-              2,
-              14
+              26,
+              10
             ],
             [
-              3,
-              14
+              27,
+              10
             ]
           ],
           "activation": "trigger"
         }
       ],
-      "lasers": [],
       "triggers": [
         {
-          "id": "key-reaction",
+          "id": "last-warning",
           "condition": {
             "event": "collectKey",
-            "key": "key-2"
+            "key": "last"
           },
           "priority": 0,
           "maxFires": 1,
@@ -257,8 +247,8 @@
           "actions": [
             {
               "cmd": "startCrumble",
-              "target": "reaction-floor",
-              "delayTicks": 24
+              "target": "last-balcony",
+              "delayTicks": 12
             }
           ]
         }
@@ -294,226 +284,207 @@
         "#..............................#",
         "#..............................#",
         "#..............................#",
-        "#.............K................#",
-        "#.....E.....#####..............#",
-        "#...#####.......#####..........#",
-        "#.........................K....#",
-        "#.......................#####..#",
         "#..............................#",
-        "#...............#####..........#",
-        "#.K............................#",
-        "#FFF#...#####..................#",
-        "#..P...........................#",
-        "######.........................#",
-        "#..............................#"
+        "#..............................#",
+        "#..E..............L............#",
+        "########..........L............#",
+        "#.................L.........K..#",
+        "#.........###HHHHH####..########",
+        "#..............................#",
+        "#.....................####.....#",
+        "#...P......K...................#",
+        "##########FFF###################",
+        "#..............................#",
+        "#.......#########..............#"
       ],
       "zones": [],
       "route": [
         [
-          9,
-          13
+          11,
+          14
         ],
         [
-          2,
-          13
+          23,
+          12
         ],
         [
-          9,
-          13
+          28,
+          10
         ],
         [
-          18,
-          11
+          20,
+          10
         ],
         [
-          26,
-          9
+          11,
+          10
         ],
         [
-          18,
-          7
-        ],
-        [
-          14,
-          6
-        ],
-        [
-          6,
-          7
+          3,
+          8
         ]
       ],
       "tombs": 2,
       "schemaVersion": 1,
       "noTombCells": [
         [
-          5,
-          15
+          18,
+          8
         ],
         [
-          4,
-          15
+          18,
+          9
         ],
         [
-          8,
-          13
+          18,
+          10
         ],
         [
-          9,
-          13
+          10,
+          10
         ],
         [
-          12,
-          13
+          7,
+          8
+        ],
+        [
+          11,
+          10
+        ],
+        [
+          6,
+          8
         ],
         [
           11,
           13
         ],
         [
-          16,
-          11
-        ],
-        [
-          17,
-          11
-        ],
-        [
-          20,
-          11
-        ],
-        [
-          19,
-          11
-        ],
-        [
-          24,
-          9
-        ],
-        [
-          25,
-          9
-        ],
-        [
-          24,
-          9
-        ],
-        [
-          25,
-          9
-        ],
-        [
-          20,
-          7
-        ],
-        [
-          19,
-          7
-        ],
-        [
-          16,
-          7
-        ],
-        [
-          17,
-          7
-        ],
-        [
-          16,
-          6
-        ],
-        [
-          15,
-          6
-        ],
-        [
-          12,
-          6
-        ],
-        [
-          13,
-          6
+          11,
+          16
         ]
       ],
       "design": {
-        "structure": "return-balcony",
+        "structure": "revealed-homeway-final-uphill-balcony",
         "chapter": 21,
         "lesson": "develop",
         "spatialProfile": "split-level",
-        "decision": "Visit the side balcony, then return to the main route with the key before the floor changes.",
+        "decision": "Leave the reacting pickup floor, climb the far stairs and time the return before the last uphill jump",
         "signature": {
-          "route": "return-balcony-side-balcony",
+          "route": "revealed-homeway-final-uphill-balcony",
           "primaryMechanic": "keys",
           "secondaryMechanics": [
-            "triggered-crumble"
+            "hidden-block",
+            "crumble",
+            "laser"
           ],
-          "trick": "A side balcony must be visited before returning to the original route",
-          "decision": "Visit the side balcony, then return to the main route with the key before the floor changes. Retrieve the upper branch before returning toward the entrance. Plan the return before picking up the key",
-          "retryChange": "Turn back toward the side balcony before following the original route; Depart via the upper return path; Retrieve the upper branch before returning toward the entrance."
+          "trick": "The first pickup unfolds a high return but the final goal is one more climb above it",
+          "decision": "Leave the reacting pickup floor, climb the far stairs and time the return before the last uphill jump",
+          "retryChange": "Use the permanent bridge banks to observe instead of stopping on the pickup floor"
         }
       },
       "bindings": [
         {
-          "id": "key-0",
+          "id": "near",
           "type": "key",
           "cell": [
-            14,
-            6
+            11,
+            14
           ]
         },
         {
-          "id": "key-1",
-          "type": "key",
-          "cell": [
-            26,
-            9
-          ]
-        },
-        {
-          "id": "key-2",
-          "type": "key",
-          "cell": [
-            2,
-            13
-          ]
-        },
-        {
-          "id": "reaction-floor",
+          "id": "near-floor",
           "type": "crumble",
           "cells": [
             [
-              1,
-              14
+              10,
+              15
             ],
             [
-              2,
-              14
+              11,
+              15
             ],
             [
-              3,
-              14
+              12,
+              15
+            ]
+          ],
+          "activation": "trigger"
+        },
+        {
+          "id": "home-bridge",
+          "type": "hiddenBlock",
+          "cells": [
+            [
+              13,
+              11
+            ],
+            [
+              14,
+              11
+            ],
+            [
+              15,
+              11
+            ],
+            [
+              16,
+              11
+            ],
+            [
+              17,
+              11
             ]
           ],
           "activation": "trigger"
         }
       ],
-      "lasers": [],
       "triggers": [
         {
-          "id": "key-reaction",
+          "id": "unfold-and-warn",
           "condition": {
             "event": "collectKey",
-            "key": "key-2"
+            "key": "near"
           },
           "priority": 0,
           "maxFires": 1,
           "cooldownTicks": 0,
           "actions": [
             {
+              "cmd": "reveal",
+              "target": "home-bridge",
+              "delayTicks": 1
+            },
+            {
               "cmd": "startCrumble",
-              "target": "reaction-floor",
-              "delayTicks": 24
+              "target": "near-floor",
+              "delayTicks": 18
             }
           ]
+        }
+      ],
+      "lasers": [
+        {
+          "id": "home-balcony-window",
+          "cells": [
+            [
+              18,
+              8
+            ],
+            [
+              18,
+              9
+            ],
+            [
+              18,
+              10
+            ]
+          ],
+          "periodTicks": 180,
+          "safeTicks": 120,
+          "warningTicks": 30,
+          "phaseOffsetTicks": 90,
+          "initiallyEnabled": true
         }
       ]
     },
@@ -546,77 +517,57 @@
         "#..............................#",
         "#..............................#",
         "#..............................#",
-        "#..............................#",
         "#..P...........................#",
-        "######.........................#",
-        "#............E.................#",
-        "#.K.........###................#",
-        "#####...#####........K.........#",
-        "#.................######.......#",
-        "#................K.^...........#",
-        "#.....###......#FFF#...........#",
+        "#########......................#",
         "#..............................#",
-        "#......................BB####..#",
+        "#............K.................#",
+        "#..........#######.............#",
+        "#..............................#",
+        "#.........................K.R..#",
+        "#.............r........#########",
+        "#..........########............#",
+        "#...K..........................#",
+        "##########>>>>>>>>>>>>##########",
         "#..............................#",
         "#..............................#"
       ],
       "zones": [],
       "route": [
         [
-          9,
-          9
+          13,
+          8
         ],
         [
-          2,
-          9
+          26,
+          11
         ],
         [
-          9,
-          9
+          28,
+          11
         ],
         [
-          17,
-          12
-        ],
-        [
-          25,
+          23,
           14
         ],
         [
-          21,
-          10
+          4,
+          14
         ],
         [
-          13,
-          8
+          14,
+          12
         ]
       ],
       "tombs": 2,
       "schemaVersion": 1,
       "noTombCells": [
         [
-          5,
-          6
+          14,
+          11
         ],
         [
-          4,
-          6
-        ],
-        [
-          12,
-          9
-        ],
-        [
-          11,
-          9
-        ],
-        [
-          19,
-          12
-        ],
-        [
-          18,
-          12
+          14,
+          14
         ],
         [
           23,
@@ -627,108 +578,128 @@
           14
         ],
         [
-          23,
-          10
+          25,
+          14
         ],
         [
-          22,
-          10
+          26,
+          14
         ],
         [
-          18,
-          10
+          27,
+          14
         ],
         [
-          19,
-          10
+          28,
+          14
         ],
         [
-          14,
-          8
+          29,
+          14
         ],
         [
-          13,
-          8
+          30,
+          14
         ]
       ],
       "design": {
-        "structure": "horseshoe",
+        "structure": "horseshoe-low-key-central-finish",
         "chapter": 21,
         "lesson": "twist",
         "spatialProfile": "split-level",
-        "decision": "Visit the side balcony, then return to the main route with the key before the floor changes.",
+        "decision": "Descend through two pickups, recover the low western key and climb only to the moved middle goal",
         "signature": {
-          "route": "horseshoe-side-balcony",
-          "primaryMechanic": "keys",
+          "route": "horseshoe-low-key-central-finish",
+          "primaryMechanic": "fleeing-exit",
           "secondaryMechanics": [
-            "triggered-crumble"
+            "keys",
+            "belt"
           ],
-          "trick": "A side balcony must be visited before returning to the original route",
-          "decision": "Visit the side balcony, then return to the main route with the key before the floor changes. Climb out on the inside of the horseshoe. Plan the return before picking up the key",
-          "retryChange": "Turn back toward the side balcony before following the original route; Depart via the upper return path; Climb out on the inside of the horseshoe."
+          "trick": "The far door moves into the middle while the last objective waits below the start",
+          "decision": "Descend through two pickups, recover the low western key and climb only to the moved middle goal",
+          "retryChange": "Use the lower corridor; repeating the high horseshoe is unnecessary"
         }
       },
       "bindings": [
         {
-          "id": "key-0",
+          "id": "low",
           "type": "key",
           "cell": [
-            2,
-            9
+            4,
+            14
           ]
         },
         {
-          "id": "key-1",
-          "type": "key",
-          "cell": [
-            21,
-            10
-          ]
-        },
-        {
-          "id": "key-2",
-          "type": "key",
-          "cell": [
-            17,
-            12
-          ]
-        },
-        {
-          "id": "reaction-floor",
-          "type": "crumble",
+          "id": "basin-flow",
+          "type": "belt",
           "cells": [
             [
+              10,
+              15
+            ],
+            [
+              11,
+              15
+            ],
+            [
+              12,
+              15
+            ],
+            [
+              13,
+              15
+            ],
+            [
+              14,
+              15
+            ],
+            [
+              15,
+              15
+            ],
+            [
               16,
-              13
+              15
             ],
             [
               17,
-              13
+              15
             ],
             [
               18,
-              13
+              15
+            ],
+            [
+              19,
+              15
+            ],
+            [
+              20,
+              15
+            ],
+            [
+              21,
+              15
             ]
-          ],
-          "activation": "trigger"
+          ]
         }
       ],
-      "lasers": [],
       "triggers": [
         {
-          "id": "key-reaction",
+          "id": "basin-return",
           "condition": {
             "event": "collectKey",
-            "key": "key-2"
+            "key": "low"
           },
           "priority": 0,
           "maxFires": 1,
           "cooldownTicks": 0,
           "actions": [
             {
-              "cmd": "startCrumble",
-              "target": "reaction-floor",
-              "delayTicks": 24
+              "cmd": "setBeltDirection",
+              "target": "basin-flow",
+              "delayTicks": 1,
+              "direction": -1
             }
           ]
         }
@@ -767,40 +738,36 @@
         "#..............................#",
         "#..............................#",
         "#..............................#",
-        "#..............K.S..........E..#",
-        "#............#####........######",
+        "#................K..E..........#",
+        "#..............########........#",
         "#..............................#",
-        "#.K...................K........#",
-        "#####..###BB........#FFBB......#",
+        "#...K.......................K..#",
+        "#.#######...............########",
+        "#...............P..............#",
+        "###########B####################",
         "#..............................#",
-        "#..P...........................#",
-        "####BB##.......................#",
         "#..............................#"
       ],
       "zones": [],
       "route": [
         [
-          8,
-          12
-        ],
-        [
-          2,
-          12
-        ],
-        [
-          8,
-          12
-        ],
-        [
-          15,
-          9
-        ],
-        [
-          22,
+          4,
           12
         ],
         [
           28,
+          12
+        ],
+        [
+          10,
+          14
+        ],
+        [
+          17,
+          9
+        ],
+        [
+          20,
           9
         ]
       ],
@@ -808,140 +775,34 @@
       "schemaVersion": 1,
       "noTombCells": [
         [
-          5,
-          15
-        ],
-        [
           4,
-          15
+          14
         ],
         [
-          7,
-          12
-        ],
-        [
-          8,
-          12
-        ],
-        [
-          11,
-          12
-        ],
-        [
-          10,
-          12
-        ],
-        [
-          13,
-          9
-        ],
-        [
-          14,
-          9
-        ],
-        [
-          17,
-          9
-        ],
-        [
-          16,
-          9
-        ],
-        [
-          24,
-          12
-        ],
-        [
-          23,
-          12
-        ],
-        [
-          26,
-          9
-        ],
-        [
-          27,
-          9
+          28,
+          14
         ]
       ],
       "design": {
-        "structure": "crown",
+        "structure": "three-objective-open-order-launch-hub",
         "chapter": 21,
         "lesson": "combine",
         "spatialProfile": "split-level",
-        "decision": "Visit the side balcony, then return to the main route with the key before the floor changes.",
+        "decision": "Choose the side-objective order and return to the central launch with both branches complete",
         "signature": {
-          "route": "crown-side-balcony",
+          "route": "three-objective-open-order-launch-hub",
           "primaryMechanic": "keys",
           "secondaryMechanics": [
-            "triggered-crumble"
+            "spring",
+            "route-choice"
           ],
-          "trick": "A side balcony must be visited before returning to the original route",
-          "decision": "Visit the side balcony, then return to the main route with the key before the floor changes. Three summits demand a different landing angle. Plan the return before picking up the key",
-          "retryChange": "Turn back toward the side balcony before following the original route; Depart via the upper return path; Three summits demand a different landing angle."
+          "trick": "The high exit is nearby but the two low side peaks must both be resolved",
+          "decision": "Choose the side-objective order and return to the central launch with both branches complete",
+          "retryChange": "Use the full lower hub to recover an early high launch or missed side objective"
         }
       },
-      "bindings": [
-        {
-          "id": "key-0",
-          "type": "key",
-          "cell": [
-            15,
-            9
-          ]
-        },
-        {
-          "id": "key-1",
-          "type": "key",
-          "cell": [
-            2,
-            12
-          ]
-        },
-        {
-          "id": "key-2",
-          "type": "key",
-          "cell": [
-            22,
-            12
-          ]
-        },
-        {
-          "id": "reaction-floor",
-          "type": "crumble",
-          "cells": [
-            [
-              21,
-              13
-            ],
-            [
-              22,
-              13
-            ]
-          ],
-          "activation": "trigger"
-        }
-      ],
-      "lasers": [],
-      "triggers": [
-        {
-          "id": "key-reaction",
-          "condition": {
-            "event": "collectKey",
-            "key": "key-2"
-          },
-          "priority": 0,
-          "maxFires": 1,
-          "cooldownTicks": 0,
-          "actions": [
-            {
-              "cmd": "startCrumble",
-              "target": "reaction-floor",
-              "delayTicks": 24
-            }
-          ]
-        }
-      ]
+      "bindings": [],
+      "triggers": []
     },
     {
       "id": 105,
@@ -970,237 +831,269 @@
         "################################",
         "#..............................#",
         "#..............................#",
-        "#.....E........................#",
-        "#...#####......................#",
-        "#.............K................#",
-        "#...........#####..............#",
         "#..............................#",
-        "#................#####.........#",
-        "#..........................K...#",
-        "#........................#####.#",
         "#..............................#",
-        "#................#####.........#",
-        "#.K............................#",
-        "#FFF#...######.................#",
-        "#..P...........................#",
-        "######.........................#",
+        "#..............................#",
+        "#..............................#",
+        "#..............................#",
+        "#..................L...........#",
+        "#..................L...........#",
+        "#..................L.......K...#",
+        "#..............#######..########",
+        "#.........K....................#",
+        "#......#######....L............#",
+        "#.EGP.............L............#",
+        "##########>>>>>>>>>>>>>>########",
+        "#..............................#",
         "#..............................#"
       ],
       "zones": [],
       "route": [
         [
-          9,
-          13
+          10,
+          12
         ],
         [
-          2,
-          13
-        ],
-        [
-          9,
-          13
-        ],
-        [
-          19,
-          11
+          17,
+          10
         ],
         [
           27,
-          9
+          10
         ],
         [
-          19,
-          7
+          20,
+          10
         ],
         [
-          14,
-          5
+          10,
+          12
         ],
         [
-          6,
-          3
+          2,
+          14
         ]
       ],
       "tombs": 2,
       "schemaVersion": 1,
       "noTombCells": [
         [
-          5,
-          15
+          19,
+          8
         ],
         [
-          4,
-          15
+          19,
+          9
         ],
         [
-          8,
+          19,
+          10
+        ],
+        [
+          18,
           13
         ],
         [
-          9,
-          13
+          18,
+          14
         ],
         [
           13,
-          13
-        ],
-        [
-          12,
-          13
-        ],
-        [
-          17,
-          11
-        ],
-        [
-          18,
-          11
-        ],
-        [
-          21,
-          11
-        ],
-        [
-          20,
-          11
-        ],
-        [
-          25,
-          9
-        ],
-        [
-          26,
-          9
-        ],
-        [
-          25,
-          9
-        ],
-        [
-          26,
-          9
-        ],
-        [
-          21,
-          7
-        ],
-        [
-          20,
-          7
-        ],
-        [
-          17,
-          7
-        ],
-        [
-          18,
-          7
-        ],
-        [
-          16,
-          5
+          12
         ],
         [
           15,
-          5
+          10
         ],
         [
           12,
-          5
+          12
         ],
         [
-          13,
-          5
+          16,
+          10
         ],
         [
-          8,
-          3
-        ],
-        [
-          7,
-          3
+          10,
+          14
         ]
       ],
       "design": {
-        "structure": "double-back",
+        "structure": "two-clock-high-and-low-return-choice",
         "chapter": 21,
         "lesson": "master",
         "spatialProfile": "split-level",
-        "decision": "Visit the side balcony, then return to the main route with the key before the floor changes.",
+        "decision": "Choose raised jumps or the lower timed corridor on each leg after reading the changed arrows",
         "signature": {
-          "route": "double-back-side-balcony",
-          "primaryMechanic": "keys",
+          "route": "two-clock-high-and-low-return-choice",
+          "primaryMechanic": "belt",
           "secondaryMechanics": [
-            "triggered-crumble"
+            "laser",
+            "keys"
           ],
-          "trick": "A side balcony must be visited before returning to the original route",
-          "decision": "Visit the side balcony, then return to the main route with the key before the floor changes. Reverse direction while keeping height over the lower path. Plan the return before picking up the key",
-          "retryChange": "Turn back toward the side balcony before following the original route; Depart via the upper return path; Reverse direction while keeping height over the lower path."
+          "trick": "The lower current opposes each new journey while high and low crossings use different clocks",
+          "decision": "Choose raised jumps or the lower timed corridor on each leg after reading the changed arrows",
+          "retryChange": "Observe from a permanent high island rather than wrestling the current beside an active beam"
         }
       },
       "bindings": [
         {
-          "id": "key-0",
+          "id": "near",
           "type": "key",
           "cell": [
-            14,
-            5
+            10,
+            12
           ]
         },
         {
-          "id": "key-1",
+          "id": "far",
           "type": "key",
           "cell": [
             27,
-            9
+            10
           ]
         },
         {
-          "id": "key-2",
-          "type": "key",
-          "cell": [
-            2,
-            13
-          ]
-        },
-        {
-          "id": "reaction-floor",
-          "type": "crumble",
+          "id": "lower-current",
+          "type": "belt",
           "cells": [
             [
-              1,
-              14
+              10,
+              15
             ],
             [
-              2,
-              14
+              11,
+              15
             ],
             [
-              3,
-              14
+              12,
+              15
+            ],
+            [
+              13,
+              15
+            ],
+            [
+              14,
+              15
+            ],
+            [
+              15,
+              15
+            ],
+            [
+              16,
+              15
+            ],
+            [
+              17,
+              15
+            ],
+            [
+              18,
+              15
+            ],
+            [
+              19,
+              15
+            ],
+            [
+              20,
+              15
+            ],
+            [
+              21,
+              15
+            ],
+            [
+              22,
+              15
+            ],
+            [
+              23,
+              15
             ]
-          ],
-          "activation": "trigger"
+          ]
         }
       ],
-      "lasers": [],
       "triggers": [
         {
-          "id": "key-reaction",
+          "id": "outward-against",
           "condition": {
             "event": "collectKey",
-            "key": "key-2"
+            "key": "near"
           },
           "priority": 0,
           "maxFires": 1,
           "cooldownTicks": 0,
           "actions": [
             {
-              "cmd": "startCrumble",
-              "target": "reaction-floor",
-              "delayTicks": 24
+              "cmd": "setBeltDirection",
+              "target": "lower-current",
+              "delayTicks": 1,
+              "direction": -1
             }
           ]
+        },
+        {
+          "id": "return-against",
+          "condition": {
+            "event": "collectKey",
+            "key": "far"
+          },
+          "priority": 0,
+          "maxFires": 1,
+          "cooldownTicks": 0,
+          "actions": [
+            {
+              "cmd": "setBeltDirection",
+              "target": "lower-current",
+              "delayTicks": 1,
+              "direction": 1
+            }
+          ]
+        }
+      ],
+      "lasers": [
+        {
+          "id": "high-path",
+          "cells": [
+            [
+              19,
+              8
+            ],
+            [
+              19,
+              9
+            ],
+            [
+              19,
+              10
+            ]
+          ],
+          "periodTicks": 180,
+          "safeTicks": 120,
+          "warningTicks": 30,
+          "phaseOffsetTicks": 0,
+          "initiallyEnabled": true
+        },
+        {
+          "id": "low-path",
+          "cells": [
+            [
+              18,
+              13
+            ],
+            [
+              18,
+              14
+            ]
+          ],
+          "periodTicks": 150,
+          "safeTicks": 100,
+          "warningTicks": 30,
+          "phaseOffsetTicks": 75,
+          "initiallyEnabled": true
         }
       ]
     },
@@ -1235,187 +1128,89 @@
         "#..............................#",
         "#..............................#",
         "#..............................#",
-        "#...........................E..#",
-        "#.........................######",
         "#..............................#",
-        "#...................##F##......#",
-        "#...............K..............#",
-        "#.............##F##............#",
-        "#.K............................#",
-        "#FFF#...##F##..................#",
+        "#..............................#",
+        "#..............................#",
+        "#.............E................#",
+        "#..........##########..........#",
+        "#...K......................K...#",
+        "########................########",
         "#..P...........................#",
-        "######.........................#",
+        "##########FFFFFFFF##############",
+        "#..............................#",
         "#..............................#"
       ],
       "zones": [],
       "route": [
         [
-          9,
-          13
+          8,
+          14
         ],
         [
-          2,
-          13
+          4,
+          12
         ],
         [
-          9,
-          13
+          20,
+          14
         ],
         [
-          16,
-          11
+          27,
+          12
         ],
         [
-          22,
-          9
-        ],
-        [
-          28,
-          7
+          14,
+          10
         ]
       ],
       "tombs": 2,
       "schemaVersion": 1,
       "noTombCells": [
         [
-          5,
-          15
-        ],
-        [
-          4,
-          15
-        ],
-        [
-          8,
-          13
-        ],
-        [
-          9,
-          13
-        ],
-        [
-          12,
-          13
-        ],
-        [
-          11,
-          13
-        ],
-        [
-          14,
-          11
-        ],
-        [
-          15,
-          11
-        ],
-        [
-          18,
-          11
-        ],
-        [
-          17,
-          11
+          24,
+          12
         ],
         [
           20,
-          9
+          10
         ],
         [
-          21,
-          9
+          25,
+          12
         ],
         [
-          24,
-          9
+          19,
+          10
         ],
         [
-          23,
-          9
-        ],
-        [
-          26,
-          7
+          4,
+          14
         ],
         [
           27,
-          7
+          14
         ]
       ],
       "design": {
-        "structure": "staircase",
+        "structure": "side-key-crumbling-middle-crossing",
         "chapter": 22,
         "lesson": "introduce",
         "spatialProfile": "offset-ledges",
-        "decision": "Visit the side balcony, then return to the main route with the key before the floor changes.",
+        "decision": "Step clear of the low ceiling, retrieve the side key and keep moving toward the far permanent bank",
         "signature": {
-          "route": "staircase-side-balcony",
-          "primaryMechanic": "keys",
+          "route": "side-key-crumbling-middle-crossing",
+          "primaryMechanic": "crumble",
           "secondaryMechanics": [
-            "triggered-crumble"
+            "keys",
+            "return-balcony"
           ],
-          "trick": "A side balcony must be visited before returning to the original route",
-          "decision": "Visit the side balcony, then return to the main route with the key before the floor changes. Launch late from each ledge to gain height. Continue toward a permanent corner",
-          "retryChange": "Turn back toward the side balcony before following the original route; Leave the temporary platform earlier; Launch late from each ledge to gain height."
+          "trick": "The start-side key requires a short turn back before crossing the long reacting middle",
+          "decision": "Step clear of the low ceiling, retrieve the side key and keep moving toward the far permanent bank",
+          "retryChange": "Wait on the permanent banks and preserve speed across the temporary middle"
         }
       },
-      "bindings": [
-        {
-          "id": "key-0",
-          "type": "key",
-          "cell": [
-            16,
-            11
-          ]
-        },
-        {
-          "id": "key-1",
-          "type": "key",
-          "cell": [
-            2,
-            13
-          ]
-        },
-        {
-          "id": "reaction-floor",
-          "type": "crumble",
-          "cells": [
-            [
-              1,
-              14
-            ],
-            [
-              2,
-              14
-            ],
-            [
-              3,
-              14
-            ]
-          ],
-          "activation": "trigger"
-        }
-      ],
-      "lasers": [],
-      "triggers": [
-        {
-          "id": "key-reaction",
-          "condition": {
-            "event": "collectKey",
-            "key": "key-1"
-          },
-          "priority": 0,
-          "maxFires": 1,
-          "cooldownTicks": 0,
-          "actions": [
-            {
-              "cmd": "startCrumble",
-              "target": "reaction-floor",
-              "delayTicks": 24
-            }
-          ]
-        }
-      ]
+      "bindings": [],
+      "triggers": []
     },
     {
       "id": 107,
@@ -1450,164 +1245,143 @@
         "#..............................#",
         "#..............................#",
         "#..............................#",
+        "#..........................K.a.#",
+        "#.......................##FFF###",
         "#..............................#",
-        "#..............................#",
-        "#..............K.^.............#",
-        "#............##FFF.........E...#",
-        "#.K.....................######.#",
-        "#FFF#..##F##...................#",
-        "#..P..............#FF##........#",
-        "######.........................#",
+        "#..................##FFF##.....#",
+        "#............K.................#",
+        "#.........##FFF##..............#",
+        "#.EP.b.........................#",
+        "########.......................#",
         "#..............................#"
       ],
       "zones": [],
       "route": [
         [
-          8,
+          13,
           13
         ],
         [
-          2,
-          13
-        ],
-        [
-          8,
-          13
-        ],
-        [
-          15,
+          21,
           11
         ],
         [
-          20,
-          14
+          27,
+          9
         ],
         [
-          27,
-          12
+          29,
+          9
+        ],
+        [
+          5,
+          15
+        ],
+        [
+          2,
+          15
         ]
       ],
       "tombs": 2,
       "schemaVersion": 1,
       "noTombCells": [
         [
-          5,
-          15
-        ],
-        [
-          4,
-          15
-        ],
-        [
-          7,
-          13
-        ],
-        [
-          8,
-          13
-        ],
-        [
-          11,
-          13
-        ],
-        [
-          10,
-          13
-        ],
-        [
-          13,
-          11
-        ],
-        [
-          14,
-          11
-        ],
-        [
-          17,
-          11
-        ],
-        [
           16,
+          13
+        ],
+        [
+          19,
           11
         ],
         [
-          22,
-          14
+          15,
+          13
         ],
         [
-          21,
-          14
-        ],
-        [
-          24,
-          12
-        ],
-        [
-          25,
-          12
+          20,
+          11
         ]
       ],
       "design": {
-        "structure": "twin-peaks",
+        "structure": "crumbling-corners-portal-home",
         "chapter": 22,
         "lesson": "develop",
         "spatialProfile": "offset-ledges",
-        "decision": "Visit the side balcony, then return to the main route with the key before the floor changes.",
+        "decision": "Collect from the middle, move to a permanent corner and take the far portal home",
         "signature": {
-          "route": "twin-peaks-side-balcony",
-          "primaryMechanic": "keys",
+          "route": "crumbling-corners-portal-home",
+          "primaryMechanic": "crumble",
           "secondaryMechanics": [
-            "triggered-crumble"
+            "keys",
+            "portal"
           ],
-          "trick": "A side balcony must be visited before returning to the original route",
-          "decision": "Visit the side balcony, then return to the main route with the key before the floor changes. Land in the basin with enough room for a second ascent. Continue toward a permanent corner",
-          "retryChange": "Turn back toward the side balcony before following the original route; Leave the temporary platform earlier; Land in the basin with enough room for a second ascent."
+          "trick": "Each summit loses its middle while its permanent corners still support the next decision",
+          "decision": "Collect from the middle, move to a permanent corner and take the far portal home",
+          "retryChange": "Landing and departure pairs remain permanent after each summit reaction"
         }
       },
       "bindings": [
         {
-          "id": "key-0",
+          "id": "near",
           "type": "key",
           "cell": [
-            15,
-            11
-          ]
-        },
-        {
-          "id": "key-1",
-          "type": "key",
-          "cell": [
-            2,
+            13,
             13
           ]
         },
         {
-          "id": "reaction-floor",
+          "id": "far",
+          "type": "key",
+          "cell": [
+            27,
+            9
+          ]
+        },
+        {
+          "id": "near-middle",
           "type": "crumble",
           "cells": [
             [
-              1,
+              12,
               14
             ],
             [
-              2,
+              13,
               14
             ],
             [
-              3,
+              14,
               14
+            ]
+          ],
+          "activation": "trigger"
+        },
+        {
+          "id": "far-middle",
+          "type": "crumble",
+          "cells": [
+            [
+              26,
+              10
+            ],
+            [
+              27,
+              10
+            ],
+            [
+              28,
+              10
             ]
           ],
           "activation": "trigger"
         }
       ],
-      "lasers": [],
       "triggers": [
         {
-          "id": "key-reaction",
+          "id": "first-crack",
           "condition": {
             "event": "collectKey",
-            "key": "key-1"
+            "key": "near"
           },
           "priority": 0,
           "maxFires": 1,
@@ -1615,8 +1389,25 @@
           "actions": [
             {
               "cmd": "startCrumble",
-              "target": "reaction-floor",
-              "delayTicks": 24
+              "target": "near-middle",
+              "delayTicks": 1
+            }
+          ]
+        },
+        {
+          "id": "last-crack",
+          "condition": {
+            "event": "collectKey",
+            "key": "far"
+          },
+          "priority": 0,
+          "maxFires": 1,
+          "cooldownTicks": 0,
+          "actions": [
+            {
+              "cmd": "startCrumble",
+              "target": "far-middle",
+              "delayTicks": 12
             }
           ]
         }
@@ -1659,76 +1450,24 @@
         "#..............................#",
         "#..............................#",
         "#..............................#",
-        "#.K............................#",
-        "#####..##FFF.......##FFF.......#",
-        "#..P...........K............E..#",
-        "######.......#FF##........######",
-        "#..............................#"
+        "#..Pr......K.......K........R..#",
+        "#######.##FF##..##DD##..HHH#####",
+        "#..............................#",
+        "#..............................#",
+        "###############B################"
       ],
       "zones": [],
       "route": [
-        [
-          8,
-          13
-        ],
-        [
-          2,
-          13
-        ],
-        [
-          8,
-          13
-        ],
-        [
-          15,
-          15
-        ],
-        [
-          21,
-          13
-        ],
-        [
-          28,
-          15
-        ]
-      ],
-      "tombs": 2,
-      "schemaVersion": 1,
-      "noTombCells": [
-        [
-          5,
-          15
-        ],
-        [
-          4,
-          15
-        ],
-        [
-          7,
-          13
-        ],
-        [
-          8,
-          13
-        ],
         [
           11,
           13
         ],
         [
-          10,
+          19,
           13
         ],
         [
-          17,
-          15
-        ],
-        [
-          16,
-          15
-        ],
-        [
-          19,
+          28,
           13
         ],
         [
@@ -1736,80 +1475,182 @@
           13
         ],
         [
-          23,
+          12,
           13
         ],
         [
-          22,
+          4,
           13
         ]
       ],
+      "tombs": 2,
+      "schemaVersion": 1,
+      "noTombCells": [
+        [
+          1,
+          16
+        ],
+        [
+          2,
+          16
+        ],
+        [
+          3,
+          16
+        ],
+        [
+          4,
+          16
+        ],
+        [
+          5,
+          16
+        ],
+        [
+          6,
+          16
+        ],
+        [
+          8,
+          16
+        ],
+        [
+          9,
+          16
+        ],
+        [
+          10,
+          16
+        ],
+        [
+          11,
+          16
+        ],
+        [
+          12,
+          16
+        ],
+        [
+          13,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          17,
+          16
+        ],
+        [
+          18,
+          16
+        ],
+        [
+          19,
+          16
+        ],
+        [
+          20,
+          16
+        ],
+        [
+          21,
+          16
+        ],
+        [
+          24,
+          16
+        ],
+        [
+          25,
+          16
+        ],
+        [
+          26,
+          16
+        ],
+        [
+          27,
+          16
+        ],
+        [
+          28,
+          16
+        ],
+        [
+          29,
+          16
+        ],
+        [
+          30,
+          16
+        ]
+      ],
       "design": {
-        "structure": "sawtooth",
+        "structure": "vanishing-middle-fleeing-roundtrip",
         "chapter": 22,
         "lesson": "twist",
         "spatialProfile": "offset-ledges",
-        "decision": "Visit the side balcony, then return to the main route with the key before the floor changes.",
+        "decision": "Use the permanent island corners twice, then re-read the blinking middle on the return",
         "signature": {
-          "route": "sawtooth-side-balcony",
-          "primaryMechanic": "keys",
+          "route": "vanishing-middle-fleeing-roundtrip",
+          "primaryMechanic": "blinking-floor",
           "secondaryMechanics": [
-            "triggered-crumble"
+            "crumble",
+            "fleeing-exit",
+            "keys",
+            "spring"
           ],
-          "trick": "A side balcony must be visited before returning to the original route",
-          "decision": "Visit the side balcony, then return to the main route with the key before the floor changes. Alternate long high jumps and short landings. Continue toward a permanent corner",
-          "retryChange": "Turn back toward the side balcony before following the original route; Leave the temporary platform earlier; Alternate long high jumps and short landings."
+          "trick": "The goal returns across islands whose middle tiles do not all survive or share the same timing",
+          "decision": "Use the permanent island corners twice, then re-read the blinking middle on the return",
+          "retryChange": "A lower spring can recover a missed gap toward the near island"
         }
       },
       "bindings": [
         {
-          "id": "key-0",
+          "id": "near",
           "type": "key",
           "cell": [
-            2,
+            11,
             13
           ]
         },
         {
-          "id": "key-1",
-          "type": "key",
-          "cell": [
-            15,
-            15
-          ]
-        },
-        {
-          "id": "reaction-floor",
-          "type": "crumble",
+          "id": "far-landing",
+          "type": "hiddenBlock",
           "cells": [
             [
-              14,
-              16
+              24,
+              14
             ],
             [
-              15,
-              16
+              25,
+              14
+            ],
+            [
+              26,
+              14
             ]
           ],
           "activation": "trigger"
         }
       ],
-      "lasers": [],
       "triggers": [
         {
-          "id": "key-reaction",
+          "id": "show-last-bank",
           "condition": {
             "event": "collectKey",
-            "key": "key-1"
+            "key": "near"
           },
           "priority": 0,
           "maxFires": 1,
           "cooldownTicks": 0,
           "actions": [
             {
-              "cmd": "startCrumble",
-              "target": "reaction-floor",
-              "delayTicks": 24
+              "cmd": "reveal",
+              "target": "far-landing",
+              "delayTicks": 1
             }
           ]
         }
@@ -1848,155 +1689,129 @@
         "#..............................#",
         "#..............................#",
         "#..............................#",
-        "#..........................E...#",
-        "#........................#####.#",
         "#..............................#",
-        "#................##FF##........#",
-        "#.K........K...................#",
-        "#####....##F##.................#",
-        "#...P..........................#",
-        "#######........................#",
+        "#..............................#",
+        "#......................L.......#",
+        "#......................L.......#",
+        "#......................L.......#",
+        "#....K.P.........K.....L....E..#",
+        "#########DDDDDD######DDDDDD#####",
+        "#..............................#",
         "#..............................#"
       ],
       "zones": [],
       "route": [
         [
-          10,
-          13
+          5,
+          14
         ],
         [
-          2,
-          13
-        ],
-        [
-          10,
-          13
+          17,
+          14
         ],
         [
           20,
-          11
+          14
         ],
         [
-          27,
-          9
+          28,
+          14
         ]
       ],
       "tombs": 2,
       "schemaVersion": 1,
       "noTombCells": [
         [
-          6,
-          15
-        ],
-        [
-          5,
-          15
-        ],
-        [
-          9,
-          13
-        ],
-        [
-          10,
-          13
-        ],
-        [
-          13,
-          13
-        ],
-        [
-          12,
-          13
-        ],
-        [
-          17,
+          23,
           11
         ],
         [
-          18,
-          11
+          23,
+          12
         ],
         [
-          22,
-          11
+          23,
+          13
         ],
         [
-          21,
-          11
-        ],
-        [
-          25,
-          9
-        ],
-        [
-          26,
-          9
+          23,
+          14
         ]
       ],
       "design": {
-        "structure": "terraces",
+        "structure": "middle-refuge-wakes-second-clock",
         "chapter": 22,
         "lesson": "combine",
         "spatialProfile": "offset-ledges",
-        "decision": "Visit the side balcony, then return to the main route with the key before the floor changes.",
+        "decision": "Collect the key behind the start, cross to the permanent middle and align the final floor window with the distant beam",
         "signature": {
-          "route": "terraces-side-balcony",
-          "primaryMechanic": "keys",
+          "route": "middle-refuge-wakes-second-clock",
+          "primaryMechanic": "blinking-floor",
           "secondaryMechanics": [
-            "triggered-crumble"
+            "laser",
+            "keys"
           ],
-          "trick": "A side balcony must be visited before returning to the original route",
-          "decision": "Visit the side balcony, then return to the main route with the key before the floor changes. Use the flat terraces to stop and read the next obstacle. Continue toward a permanent corner",
-          "retryChange": "Turn back toward the side balcony before following the original route; Leave the temporary platform earlier; Use the flat terraces to stop and read the next obstacle."
+          "trick": "The first objective wakes a distant clock; the middle refuge separates two disappearing spans",
+          "decision": "Collect the key behind the start, cross to the permanent middle and align the final floor window with the distant beam",
+          "retryChange": "Wait in the middle refuge rather than carrying the first crossing straight into the distant beam"
         }
       },
       "bindings": [
         {
-          "id": "key-0",
+          "id": "entry",
           "type": "key",
           "cell": [
-            2,
-            13
+            5,
+            14
           ]
-        },
-        {
-          "id": "key-1",
-          "type": "key",
-          "cell": [
-            11,
-            13
-          ]
-        },
-        {
-          "id": "reaction-floor",
-          "type": "crumble",
-          "cells": [
-            [
-              11,
-              14
-            ]
-          ],
-          "activation": "trigger"
         }
       ],
-      "lasers": [],
       "triggers": [
         {
-          "id": "key-reaction",
+          "id": "wake-entry",
           "condition": {
             "event": "collectKey",
-            "key": "key-1"
+            "key": "entry"
           },
           "priority": 0,
           "maxFires": 1,
           "cooldownTicks": 0,
           "actions": [
             {
-              "cmd": "startCrumble",
-              "target": "reaction-floor",
-              "delayTicks": 24
+              "cmd": "setLaserEnabled",
+              "target": "wake-up-beam",
+              "delayTicks": 1,
+              "enabled": true
             }
           ]
+        }
+      ],
+      "lasers": [
+        {
+          "id": "wake-up-beam",
+          "cells": [
+            [
+              23,
+              11
+            ],
+            [
+              23,
+              12
+            ],
+            [
+              23,
+              13
+            ],
+            [
+              23,
+              14
+            ]
+          ],
+          "periodTicks": 180,
+          "safeTicks": 120,
+          "warningTicks": 30,
+          "phaseOffsetTicks": 90,
+          "initiallyEnabled": false
         }
       ]
     },
@@ -2031,198 +1846,173 @@
         "#..............................#",
         "#..............................#",
         "#..............................#",
+        "#........L.....................#",
+        "#........L.....................#",
+        "#........L.....................#",
+        "#..E.....L..........b..........#",
+        "########...###HHH>>>##.........#",
+        "#..........................K.a.#",
+        "#......................#########",
+        "#..P.......K...................#",
+        "##########FFF###################",
         "#..............................#",
-        "#..............................#",
-        "#.....E........................#",
-        "#...####...#FFFFF##............#",
-        "#.......................K......#",
-        "#.....................##FFF....#",
-        "#..............................#",
-        "#.K............##F##...........#",
-        "#FFF#P..##F##..................#",
-        "######.........................#",
-        "#..............................#"
+        "#.......###B####...............#"
       ],
-      "zones": [],
+      "zones": [
+        {
+          "type": "c",
+          "c0": 11,
+          "c1": 21,
+          "r0": 6,
+          "r1": 11
+        }
+      ],
       "route": [
         [
-          9,
+          11,
           14
         ],
         [
-          2,
-          14
+          27,
+          12
         ],
         [
-          9,
-          14
+          29,
+          12
         ],
         [
-          17,
-          13
+          20,
+          10
         ],
         [
-          24,
-          11
-        ],
-        [
-          16,
-          9
-        ],
-        [
-          13,
-          9
+          12,
+          10
         ],
         [
           6,
-          9
+          10
+        ],
+        [
+          3,
+          10
         ]
       ],
       "tombs": 2,
       "schemaVersion": 1,
       "noTombCells": [
         [
-          5,
-          15
-        ],
-        [
-          4,
-          15
-        ],
-        [
-          8,
-          14
+          9,
+          7
         ],
         [
           9,
+          8
+        ],
+        [
+          9,
+          9
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          3,
+          13
+        ],
+        [
+          11,
+          13
+        ],
+        [
+          27,
           14
         ],
         [
-          12,
+          29,
           14
         ],
         [
           11,
-          14
-        ],
-        [
-          15,
-          13
-        ],
-        [
-          16,
-          13
-        ],
-        [
-          19,
-          13
-        ],
-        [
-          18,
-          13
-        ],
-        [
-          22,
-          11
-        ],
-        [
-          23,
-          11
-        ],
-        [
-          22,
-          11
-        ],
-        [
-          23,
-          11
-        ],
-        [
-          18,
-          9
-        ],
-        [
-          17,
-          9
-        ],
-        [
-          14,
-          9
-        ],
-        [
-          15,
-          9
-        ],
-        [
-          11,
-          9
-        ],
-        [
-          12,
-          9
+          16
         ]
       ],
       "design": {
-        "structure": "long-zigzag",
+        "structure": "erased-footsteps-inverted-portal-home",
         "chapter": 22,
         "lesson": "master",
         "spatialProfile": "offset-ledges",
-        "decision": "Visit the side balcony, then return to the main route with the key before the floor changes.",
+        "decision": "Leave the reacting pickup, collect the far key and change physical steering before the timed home jump",
         "signature": {
-          "route": "long-zigzag-side-balcony",
-          "primaryMechanic": "keys",
+          "route": "erased-footsteps-inverted-portal-home",
+          "primaryMechanic": "combined-route",
           "secondaryMechanics": [
-            "triggered-crumble"
+            "keys",
+            "crumble",
+            "portal",
+            "input-invert",
+            "laser",
+            "belt"
           ],
-          "trick": "A side balcony must be visited before returning to the original route",
-          "decision": "Visit the side balcony, then return to the main route with the key before the floor changes. A full-width lower run becomes a return journey. Continue toward a permanent corner",
-          "retryChange": "Turn back toward the side balcony before following the original route; Leave the temporary platform earlier; A full-width lower run becomes a return journey."
+          "trick": "The floor behind vanishes while the portal returns to a reversed high route and its last beam",
+          "decision": "Leave the reacting pickup, collect the far key and change physical steering before the timed home jump",
+          "retryChange": "The lower catch spring recovers a missed pickup; the high permanent bank is the last observation point"
         }
       },
       "bindings": [
         {
-          "id": "key-0",
+          "id": "near",
           "type": "key",
           "cell": [
-            24,
-            11
-          ]
-        },
-        {
-          "id": "key-1",
-          "type": "key",
-          "cell": [
-            2,
+            11,
             14
           ]
         },
         {
-          "id": "reaction-floor",
+          "id": "pickup-floor",
           "type": "crumble",
           "cells": [
             [
-              1,
+              10,
               15
             ],
             [
-              2,
+              11,
               15
             ],
             [
-              3,
+              12,
               15
+            ]
+          ],
+          "activation": "trigger"
+        },
+        {
+          "id": "return-bridge",
+          "type": "hiddenBlock",
+          "cells": [
+            [
+              14,
+              11
+            ],
+            [
+              15,
+              11
+            ],
+            [
+              16,
+              11
             ]
           ],
           "activation": "trigger"
         }
       ],
-      "lasers": [],
       "triggers": [
         {
-          "id": "key-reaction",
+          "id": "erase-and-unfold",
           "condition": {
             "event": "collectKey",
-            "key": "key-1"
+            "key": "near"
           },
           "priority": 0,
           "maxFires": 1,
@@ -2230,10 +2020,43 @@
           "actions": [
             {
               "cmd": "startCrumble",
-              "target": "reaction-floor",
-              "delayTicks": 24
+              "target": "pickup-floor",
+              "delayTicks": 18
+            },
+            {
+              "cmd": "reveal",
+              "target": "return-bridge",
+              "delayTicks": 1
             }
           ]
+        }
+      ],
+      "lasers": [
+        {
+          "id": "last-home-jump",
+          "cells": [
+            [
+              9,
+              7
+            ],
+            [
+              9,
+              8
+            ],
+            [
+              9,
+              9
+            ],
+            [
+              9,
+              10
+            ]
+          ],
+          "periodTicks": 180,
+          "safeTicks": 120,
+          "warningTicks": 30,
+          "phaseOffsetTicks": 90,
+          "initiallyEnabled": true
         }
       ]
     }

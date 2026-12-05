@@ -1,4 +1,5 @@
-import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { readFileSync, mkdirSync } from 'node:fs';
+import { writeContent as writeFileSync } from './write-content';
 import { LEVELS, UPCOMING_LEVELS } from '../src/levels';
 import { World, Level, type Input } from '../src/sim';
 import { replaySolution, solveLevel, type Act } from './solver';
@@ -11,6 +12,7 @@ const from=Number(process.argv[2]||21),to=Number(process.argv[3]||100);
 const maxNodes=Number(process.argv[4]||60000);
 mkdirSync('artifacts/campaign',{recursive:true});
 let failed=0;
+let cacheChanged=false;
 for(const meta of [...LEVELS,...UPCOMING_LEVELS].filter(l=>l.id>=from && l.id<=to)) {
   const cached=cache[meta.id];
   const solved=cached && replaySolution(meta.def,cached).won
@@ -21,7 +23,7 @@ for(const meta of [...LEVELS,...UPCOMING_LEVELS].filter(l=>l.id>=from && l.id<=t
     if(!replay.won || replay.dead || replay.keyMask!==replay.lv.allKeys) throw Error(`Invalid witness ${meta.id}`);
     if(JSON.stringify(cache[meta.id])!==JSON.stringify(solved.actions)){
       cache[meta.id]=solved.actions;
-      writeFileSync(cacheFile,JSON.stringify(cache)+'\n');
+      cacheChanged=true;
     }
   } else failed++;
   const policies: Record<string,Input | ((t:number)=>Input)>={
@@ -40,4 +42,6 @@ for(const meta of [...LEVELS,...UPCOMING_LEVELS].filter(l=>l.id>=from && l.id<=t
   writeFileSync(`artifacts/campaign/validation-${from}-${to}.json`,JSON.stringify(report,null,2)+'\n');
   console.log(`${meta.id} ${solved.ok?'PASS':'FAIL'} ${(solved.frames/60).toFixed(1)}s ${solved.expanded} nodes trivial=${trivialWins.join(',')||'none'}`);
 }
+// One save per batch avoids unnecessary watcher reloads and Windows file-lock races.
+if(cacheChanged)writeFileSync(cacheFile,JSON.stringify(cache)+'\n');
 process.exitCode=failed?1:0;

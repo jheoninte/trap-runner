@@ -11,6 +11,8 @@ import { traditionalLevels } from './zhTW';
 import extraLevelNames from './locales/levels.json';
 import { EXPANSION } from './levels/expansion';
 import updatePack from './updates/afterhours.json';
+import encorePack from './updates/encore.json';
+import type {StageSignature} from './stages/contracts';
 import manifest from './content-manifest.json';
 
 import l01 from './levels/level01.json';
@@ -48,6 +50,7 @@ export interface LevelMeta {
 }
 
 interface RawLevel {
+  design?:{signature:StageSignature};
   id: number;
   name: Record<string, string>;
   hint?: Record<string, string>;
@@ -89,7 +92,9 @@ function toMeta(r:RawLevel):LevelMeta { return {
   route: r.route as [number, number][],
   tombs: r.tombs ?? 3,
 }; }
-const packs:Record<string,RawLevel[]>={launch:RAW,afterhours:updatePack.levels as unknown as RawLevel[]};
+const packs:Record<string,RawLevel[]>={launch:RAW,afterhours:updatePack.levels as unknown as RawLevel[],encore:encorePack.levels as unknown as RawLevel[]};
+/** All authored sources, including preview packs, for content tooling. */
+export const CONTENT_SOURCES=Object.values(packs).flat();
 if(manifest.schemaVersion!==1)throw Error('Unsupported content manifest');
 if(new Set(manifest.activePacks).size!==manifest.activePacks.length)throw Error('Duplicate active pack');
 for(const id of manifest.activePacks)if(!packs[id]||manifest.packs.find(p=>p.id===id)?.status!=='ready')throw Error(`Content pack ${id} is not ready`);

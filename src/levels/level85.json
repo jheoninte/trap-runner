@@ -26,99 +26,85 @@
     "#..............................#",
     "#..............................#",
     "#..............................#",
+    "#..............................#",
     "#..P...........................#",
-    "######.........................#",
+    "#########......................#",
     "#..............................#",
     "#..............................#",
-    "#.......###....................#",
+    "#.................K............#",
+    "#.........#############........#",
     "#..............................#",
-    "#................KS............#",
-    "#..............####............#",
-    "#.....###......................#",
     "#..............................#",
-    "#.....................###......#",
-    "#............................E.#",
-    "#..........................#####",
+    "#..............................#",
+    "#..E.....................^..K..#",
+    "################################",
+    "#..............................#",
     "#..............................#"
   ],
   "zones": [
     {
       "type": "c",
-      "c0": 14,
-      "c1": 19,
+      "c0": 10,
+      "c1": 22,
       "r0": 6,
-      "r1": 17
+      "r1": 14
     }
   ],
   "route": [
     [
-      9,
-      7
+      11,
+      9
     ],
     [
-      17,
-      10
+      18,
+      9
     ],
     [
       23,
-      13
+      11
     ],
     [
-      29,
-      15
+      28,
+      14
+    ],
+    [
+      24,
+      14
+    ],
+    [
+      20,
+      14
+    ],
+    [
+      8,
+      14
+    ],
+    [
+      3,
+      14
     ]
   ],
   "tombs": 2,
   "schemaVersion": 1,
-  "noTombCells": [
-    [
-      5,
-      4
-    ],
-    [
-      4,
-      4
-    ],
-    [
-      10,
-      7
-    ],
-    [
-      9,
-      7
-    ],
-    [
-      18,
-      10
-    ],
-    [
-      17,
-      10
-    ],
-    [
-      24,
-      13
-    ],
-    [
-      23,
-      13
-    ]
-  ],
+  "noTombCells": [],
   "design": {
-    "structure": "waterfall",
+    "structure": "crossed-fall-then-mirror-home",
     "chapter": 17,
     "lesson": "master",
     "spatialProfile": "offset-ledges",
-    "decision": "Delay lateral movement while falling past upper ledges.",
+    "decision": "Separate the fall correction, visible spike jump and return-border input change",
     "signature": {
-      "route": "waterfall",
+      "route": "crossed-fall-then-mirror-home",
       "primaryMechanic": "input-invert",
       "secondaryMechanics": [
-        "gaps"
+        "keys",
+        "spikes"
       ],
-      "trick": "The same held key changes world direction",
-      "decision": "Delay lateral movement while falling past upper ledges. Read zone boundaries before steering",
-      "retryChange": "Reverse the physical input at the boundary; Delay lateral movement while falling past upper ledges."
+      "trick": "Descending out of the field changes steering before the far pickup; the lower return enters it again",
+      "decision": "Separate the fall correction, visible spike jump and return-border input change",
+      "retryChange": "Land on the permanent outer bank before preparing the return jump"
     }
-  }
+  },
+  "bindings": [],
+  "triggers": []
 }

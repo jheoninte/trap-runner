@@ -23,181 +23,267 @@
   },
   "rows": [
     "################################",
-    "#..............................#",
-    "#..............................#",
-    "#..............................#",
-    "#..............................#",
-    "#..............................#",
-    "#..............................#",
-    "#..............................#",
-    "#..............................#",
-    "#............L.K............E..#",
-    "#............#<<<<........######",
-    "#..............................#",
-    "#......L............L.K........#",
-    "#......#>>BB........#>>BB......#",
-    "#..............................#",
-    "#..P...........................#",
-    "####BB.........................#",
-    "#....###.......................#"
+    "#..................L...........#",
+    "#..................L...........#",
+    "#..................L...........#",
+    "#................#####>>#......#",
+    "#....................L.........#",
+    "#........######......L.........#",
+    "#....E...............L....K....#",
+    "########..L..........L######B###",
+    "#.........L..........L.........#",
+    "#.........L..........L.........#",
+    "#.........L..K.......L.........#",
+    "#.........L######B#............#",
+    "#.........L....................#",
+    "#.........L....................#",
+    "#..P......L....................#",
+    "######B###.....................#",
+    "#..............................#"
   ],
   "zones": [],
   "route": [
     [
-      9,
-      12
+      5,
+      15
     ],
     [
-      15,
-      9
+      13,
+      11
     ],
     [
-      22,
-      12
+      16,
+      11
     ],
     [
-      28,
-      9
+      26,
+      7
+    ],
+    [
+      29,
+      7
+    ],
+    [
+      23,
+      3
+    ],
+    [
+      21,
+      3
+    ],
+    [
+      18,
+      3
+    ],
+    [
+      13,
+      5
+    ],
+    [
+      5,
+      7
     ]
   ],
   "tombs": 1,
   "schemaVersion": 1,
   "noTombCells": [
     [
-      5,
-      15
+      19,
+      1
     ],
     [
-      4,
-      15
+      19,
+      2
     ],
     [
-      7,
-      12
+      19,
+      3
     ],
     [
-      8,
-      12
+      21,
+      5
     ],
     [
-      11,
-      12
+      21,
+      6
+    ],
+    [
+      21,
+      7
+    ],
+    [
+      10,
+      8
+    ],
+    [
+      21,
+      8
+    ],
+    [
+      10,
+      9
+    ],
+    [
+      21,
+      9
+    ],
+    [
+      10,
+      10
+    ],
+    [
+      21,
+      10
+    ],
+    [
+      10,
+      11
+    ],
+    [
+      21,
+      11
     ],
     [
       10,
       12
     ],
     [
-      13,
-      9
+      10,
+      13
     ],
     [
-      14,
-      9
+      10,
+      14
     ],
     [
-      17,
-      9
-    ],
-    [
-      16,
-      9
-    ],
-    [
-      24,
-      12
-    ],
-    [
-      23,
-      12
-    ],
-    [
-      26,
-      9
-    ],
-    [
-      27,
-      9
+      10,
+      15
     ]
   ],
   "design": {
-    "structure": "crown",
+    "structure": "crown-three-flight-observation-loop",
     "chapter": 19,
     "lesson": "introduce",
     "spatialProfile": "return-spur",
-    "decision": "Three summits demand a different landing angle.",
+    "decision": "Separate launch timing, airborne reversal and the final observation bank before descending home",
     "signature": {
-      "route": "crown",
+      "route": "crown-three-flight-observation-loop",
       "primaryMechanic": "combined-route",
       "secondaryMechanics": [
-        "laser"
+        "spring",
+        "laser",
+        "belt",
+        "keys"
       ],
-      "trick": "Position and timing constrain the same jump",
-      "decision": "Three summits demand a different landing angle. Resolve the landing before committing to the next action",
-      "retryChange": "Separate observation from the crossing; Three summits demand a different landing angle."
+      "trick": "Three launches end in a high return where an opposing current and a fresh beam window guard home",
+      "decision": "Separate launch timing, airborne reversal and the final observation bank before descending home",
+      "retryChange": "Brake on each permanent bank and treat the high return as a new timing decision"
     }
   },
-  "bindings": [
-    {
-      "id": "key-0",
-      "type": "key",
-      "cell": [
-        15,
-        9
-      ]
-    },
-    {
-      "id": "key-1",
-      "type": "key",
-      "cell": [
-        22,
-        12
-      ]
-    }
-  ],
+  "bindings": [],
+  "triggers": [],
   "lasers": [
     {
-      "id": "beam-0",
+      "id": "first-flight",
       "cells": [
         [
-          13,
+          10,
+          8
+        ],
+        [
+          10,
           9
-        ]
-      ],
-      "periodTicks": 180,
-      "safeTicks": 110,
-      "warningTicks": 30,
-      "phaseOffsetTicks": 0,
-      "initiallyEnabled": true
-    },
-    {
-      "id": "beam-1",
-      "cells": [
+        ],
         [
-          7,
+          10,
+          10
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          10,
           12
+        ],
+        [
+          10,
+          13
+        ],
+        [
+          10,
+          14
+        ],
+        [
+          10,
+          15
         ]
       ],
       "periodTicks": 180,
-      "safeTicks": 110,
+      "safeTicks": 120,
       "warningTicks": 30,
       "phaseOffsetTicks": 90,
       "initiallyEnabled": true
     },
     {
-      "id": "beam-2",
+      "id": "second-flight",
       "cells": [
         [
-          20,
-          12
+          21,
+          5
+        ],
+        [
+          21,
+          6
+        ],
+        [
+          21,
+          7
+        ],
+        [
+          21,
+          8
+        ],
+        [
+          21,
+          9
+        ],
+        [
+          21,
+          10
+        ],
+        [
+          21,
+          11
         ]
       ],
       "periodTicks": 180,
-      "safeTicks": 110,
+      "safeTicks": 120,
+      "warningTicks": 30,
+      "phaseOffsetTicks": 45,
+      "initiallyEnabled": true
+    },
+    {
+      "id": "high-return",
+      "cells": [
+        [
+          19,
+          1
+        ],
+        [
+          19,
+          2
+        ],
+        [
+          19,
+          3
+        ]
+      ],
+      "periodTicks": 180,
+      "safeTicks": 120,
       "warningTicks": 30,
       "phaseOffsetTicks": 0,
       "initiallyEnabled": true
     }
-  ],
-  "triggers": []
+  ]
 }

@@ -24,148 +24,150 @@
   "rows": [
     "################################",
     "#..............................#",
+    "#.....L........................#",
+    "#.....L........................#",
+    "#.....L........................#",
+    "#.bP..L.K......................#",
+    "##########......L..............#",
+    "#...............L..............#",
+    "#...............L..............#",
+    "#...............L...K..........#",
+    "#..........###########.........#",
     "#..............................#",
     "#..............................#",
-    "#..P...........................#",
-    "######.........................#",
     "#..............................#",
-    "#..........L...................#",
-    "#.......####...................#",
+    "#..E........................a..#",
+    "#########################B######",
     "#..............................#",
-    "#................KL............#",
-    "#..............####............#",
-    "#..............................#",
-    "#........................L.....#",
-    "#.....................####.....#",
-    "#............................E.#",
-    "#..........................#####",
     "#..............................#"
   ],
   "zones": [],
   "route": [
     [
-      10,
-      7
+      8,
+      5
     ],
     [
-      17,
-      10
+      13,
+      9
     ],
     [
-      24,
-      13
+      20,
+      9
     ],
     [
-      29,
-      15
+      3,
+      14
     ]
   ],
   "tombs": 2,
   "schemaVersion": 1,
   "noTombCells": [
     [
-      5,
+      6,
+      2
+    ],
+    [
+      6,
+      3
+    ],
+    [
+      6,
       4
     ],
     [
-      4,
-      4
+      6,
+      5
     ],
     [
-      11,
+      16,
+      6
+    ],
+    [
+      16,
       7
     ],
     [
-      10,
-      7
+      16,
+      8
     ],
     [
-      18,
-      10
-    ],
-    [
-      17,
-      10
-    ],
-    [
-      25,
-      13
-    ],
-    [
-      24,
-      13
+      16,
+      9
     ]
   ],
   "design": {
-    "structure": "waterfall",
+    "structure": "laser-waterfall-recovery-loop",
     "chapter": 10,
     "lesson": "develop",
     "spatialProfile": "wide-landings",
-    "decision": "Delay lateral movement while falling past upper ledges.",
+    "decision": "Read each landing separately, then descend and turn toward the lower exit",
     "signature": {
-      "route": "waterfall",
+      "route": "laser-waterfall-recovery-loop",
       "primaryMechanic": "laser",
       "secondaryMechanics": [
-        "platforms"
+        "keys",
+        "portal"
       ],
-      "trick": "Separate beams have different phases",
-      "decision": "Delay lateral movement while falling past upper ledges. Read the next landing and the next safe interval",
-      "retryChange": "Wait at the permanent observation ledge; Delay lateral movement while falling past upper ledges."
+      "trick": "Two descending key terraces use different beam phases; a lower portal recovers a missed terrace",
+      "decision": "Read each landing separately, then descend and turn toward the lower exit",
+      "retryChange": "Use the bottom return portal if an upper key was missed"
     }
   },
-  "bindings": [
-    {
-      "id": "key-0",
-      "type": "key",
-      "cell": [
-        17,
-        10
-      ]
-    }
-  ],
+  "bindings": [],
+  "triggers": [],
   "lasers": [
     {
-      "id": "beam-0",
+      "id": "upper",
       "cells": [
         [
-          11,
-          7
+          6,
+          2
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          6,
+          4
+        ],
+        [
+          6,
+          5
         ]
       ],
       "periodTicks": 180,
       "safeTicks": 110,
-      "warningTicks": 30,
+      "warningTicks": 20,
       "phaseOffsetTicks": 0,
       "initiallyEnabled": true
     },
     {
-      "id": "beam-1",
+      "id": "lower",
       "cells": [
         [
-          18,
-          10
+          16,
+          6
+        ],
+        [
+          16,
+          7
+        ],
+        [
+          16,
+          8
+        ],
+        [
+          16,
+          9
         ]
       ],
       "periodTicks": 180,
       "safeTicks": 110,
-      "warningTicks": 30,
+      "warningTicks": 20,
       "phaseOffsetTicks": 90,
       "initiallyEnabled": true
-    },
-    {
-      "id": "beam-2",
-      "cells": [
-        [
-          25,
-          13
-        ]
-      ],
-      "periodTicks": 180,
-      "safeTicks": 110,
-      "warningTicks": 30,
-      "phaseOffsetTicks": 0,
-      "initiallyEnabled": true
     }
-  ],
-  "triggers": []
+  ]
 }

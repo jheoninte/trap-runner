@@ -26,154 +26,183 @@
     "#..............................#",
     "#..............................#",
     "#..............................#",
-    "#..P...........................#",
-    "######.........................#",
     "#..............................#",
-    "#.......L......................#",
-    "#.......#FFFF..................#",
-    "#..............................#",
-    "#..............L.K.S...........#",
-    "#..............#DDDD...........#",
-    "#.....###......................#",
-    "#.....................L.K......#",
-    "#.....................#FFFF....#",
-    "#............................E.#",
-    "#..........................#####",
+    "#..bP..........................#",
+    "#########............L.........#",
+    "#....................L.........#",
+    "#....................L.........#",
+    "#.................K..L.........#",
+    "#.........##DDDDDDD##L#........#",
+    "#....................L.........#",
+    "#....................L.........#",
+    "#..E.................L....K....#",
+    "###########..........L##DDDD#..#",
+    "#....................L.......a.#",
+    "################################",
     "#..............................#"
   ],
   "zones": [],
   "route": [
     [
       10,
-      7
-    ],
-    [
-      17,
-      10
-    ],
-    [
-      24,
-      13
-    ],
-    [
-      29,
-      15
-    ]
-  ],
-  "tombs": 2,
-  "schemaVersion": 1,
-  "noTombCells": [
-    [
-      5,
-      4
-    ],
-    [
-      4,
-      4
-    ],
-    [
-      12,
-      7
-    ],
-    [
-      11,
-      7
-    ],
-    [
-      19,
-      10
+      9
     ],
     [
       18,
-      10
+      9
+    ],
+    [
+      20,
+      9
+    ],
+    [
+      22,
+      9
     ],
     [
       26,
       13
     ],
     [
-      25,
+      29,
+      15
+    ],
+    [
+      3,
+      5
+    ],
+    [
+      9,
+      7
+    ],
+    [
+      3,
       13
     ]
   ],
+  "tombs": 2,
+  "schemaVersion": 1,
+  "noTombCells": [
+    [
+      21,
+      6
+    ],
+    [
+      21,
+      7
+    ],
+    [
+      21,
+      8
+    ],
+    [
+      21,
+      9
+    ],
+    [
+      21,
+      10
+    ],
+    [
+      21,
+      11
+    ],
+    [
+      21,
+      12
+    ],
+    [
+      21,
+      13
+    ],
+    [
+      21,
+      14
+    ],
+    [
+      21,
+      15
+    ],
+    [
+      3,
+      15
+    ],
+    [
+      26,
+      15
+    ]
+  ],
   "design": {
-    "structure": "waterfall",
+    "structure": "timed-waterfall-recovery-loop",
     "chapter": 12,
     "lesson": "master",
     "spatialProfile": "return-spur",
-    "decision": "Delay lateral movement while falling past upper ledges.",
+    "decision": "Collect the middle key, read the beam from stone, then choose the lower pickup and return loop",
     "signature": {
-      "route": "waterfall",
+      "route": "timed-waterfall-recovery-loop",
       "primaryMechanic": "blinking-floor",
       "secondaryMechanics": [
-        "laser"
+        "laser",
+        "portal",
+        "keys"
       ],
-      "trick": "Two independent timers govern the crossing",
-      "decision": "Delay lateral movement while falling past upper ledges. Match takeoff to both the beam and the landing",
-      "retryChange": "Wait before entering the timed crossing; Delay lateral movement while falling past upper ledges."
+      "trick": "A descending route combines two floor phases with one tall beam and a recovery loop",
+      "decision": "Collect the middle key, read the beam from stone, then choose the lower pickup and return loop",
+      "retryChange": "Use the lower portal to recover a missed upper objective; never wait on the blinking strip"
     }
   },
-  "bindings": [
-    {
-      "id": "key-0",
-      "type": "key",
-      "cell": [
-        17,
-        10
-      ]
-    },
-    {
-      "id": "key-1",
-      "type": "key",
-      "cell": [
-        24,
-        13
-      ]
-    }
-  ],
+  "bindings": [],
+  "triggers": [],
   "lasers": [
     {
-      "id": "beam-0",
+      "id": "waterfall",
       "cells": [
         [
-          8,
+          21,
+          6
+        ],
+        [
+          21,
           7
-        ]
-      ],
-      "periodTicks": 180,
-      "safeTicks": 110,
-      "warningTicks": 30,
-      "phaseOffsetTicks": 0,
-      "initiallyEnabled": true
-    },
-    {
-      "id": "beam-1",
-      "cells": [
+        ],
         [
-          15,
+          21,
+          8
+        ],
+        [
+          21,
+          9
+        ],
+        [
+          21,
           10
-        ]
-      ],
-      "periodTicks": 180,
-      "safeTicks": 110,
-      "warningTicks": 30,
-      "phaseOffsetTicks": 90,
-      "initiallyEnabled": true
-    },
-    {
-      "id": "beam-2",
-      "cells": [
+        ],
         [
-          22,
+          21,
+          11
+        ],
+        [
+          21,
+          12
+        ],
+        [
+          21,
           13
+        ],
+        [
+          21,
+          14
+        ],
+        [
+          21,
+          15
         ]
       ],
-      "periodTicks": 180,
-      "safeTicks": 110,
-      "warningTicks": 30,
-      "phaseOffsetTicks": 0,
+      "periodTicks": 192,
+      "safeTicks": 120,
+      "warningTicks": 24,
+      "phaseOffsetTicks": 96,
       "initiallyEnabled": true
     }
-  ],
-  "triggers": []
+  ]
 }

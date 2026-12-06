@@ -19,6 +19,7 @@
     "test:mobile": "tsx --test tools/mobile.test.ts tools/adService.test.ts",
     "test:languages": "tsx --test tools/languages.test.ts",
     "test:sfx": "tsx --test tools/sfx-kit.test.ts",
+    "test:audio-recovery": "tsx --test tools/audio-recovery.test.ts",
     "test:crafted-feel": "tsx --test tools/crafted-feel.test.ts",
     "review:crafted-feel": "node tools/review-crafted-feel.mjs",
     "review:sfx": "node tools/review-sfx.mjs",
@@ -37,13 +38,14 @@
     "review:release": "node tools/review-release.mjs",
     "review:campaign-ui": "node tools/review-campaign-ui.mjs",
     "review:polish": "node tools/review-polish30-40.mjs",
-    "check:release": "npm run typecheck && npm run test:ios-web && npm run test:atmospheres && npm run test:sfx && npm run test:crafted-feel && npm run test:stages && npm run test:pace-margin && npm run test:clips && npm run test:mobile && npm run test:languages && npm run test:game-center && npm run test:traversal && npm run test:legacy && npm run solve && npm run test:content && npm run test:retry && npm run build",
+    "check:release": "npm run typecheck && npm run test:ios-web && npm run test:atmospheres && npm run test:sfx && npm run test:audio-recovery && npm run test:crafted-feel && npm run test:stages && npm run test:pace-margin && npm run test:clips && npm run test:mobile && npm run test:languages && npm run test:game-center && npm run test:traversal && npm run test:legacy && npm run solve && npm run test:content && npm run test:retry && npm run build",
     "test:game-center": "tsx --test tools/gameCenter.test.ts",
     "test:traversal": "tsx --test tools/traversal.test.ts",
     "review:game-center": "node tools/review-game-center.mjs",
     "test:clips": "tsx --test tools/clip.test.ts",
     "review:audio": "node tools/review-audio.mjs",
-    "review:stage-music": "node tools/review-stage-music.mjs"
+    "review:stage-music": "node tools/review-stage-music.mjs",
+    "review:music-startup": "node tools/review-music-startup.mjs"
   },
   "dependencies": {
     "@capacitor-community/admob": "^8.5.1",

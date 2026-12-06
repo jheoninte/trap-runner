@@ -1,5 +1,5 @@
-// Sound effects are synthesised (zero asset bytes). Music: mp3 loops in public/audio/ are lazy-loaded after the first gesture;
-// until a loop is ready (or if loading fails) a tiny synthesised arpeggio plays instead. Starts only after a user gesture.
+// Sound effects are synthesised. Music uses only the supplied MP3 loops in public/audio/.
+// Loading or failed music stays silent; the next gesture can retry a failed request.
 import { save, persist } from './save';
 import {SfxPlayer,SFX_KIT,SFX_TUNING,type SfxName} from './sfx-kit';
 
@@ -12,12 +12,13 @@ const TRACK_FILE: Record<TrackName, string> = { menu: 'bgm_menu.mp3', stage1: 'b
 const TRACK_GAIN_MENU = 0.3;
 const TRACK_LOWPASS_HZ = 1800;
 const FADE = 0.9;
+const MODE_EXIT_FADE = 0.025;
+type PlayingTrack = { name: TrackName; src: AudioBufferSourceNode; gain: GainNode; started: number; duration: number; modeStopped?: boolean };
 
 class AudioEngine {
   private ctx: AudioContext | null = null;
   private master!: GainNode;
   private sfxBus!: GainNode;
-  private musicBus!: GainNode;
   private trackBus!: GainNode;
   private trackFilter!: BiquadFilterNode;
   private musicFocus?: GainNode;
@@ -30,12 +31,9 @@ class AudioEngine {
   private stageIndex: number | null = null;
   private bag: StageTrack[] = [];
   private wanted: TrackName | null = null;
-  private current: { name: TrackName; src: AudioBufferSourceNode; gain: GainNode; started: number; duration: number } | null = null;
-  private synthActive = true;
+  private current: PlayingTrack | null = null;
+  private activeTracks = new Set<PlayingTrack>();
   private noise!: AudioBuffer;
-  private timer: number | null = null;
-  private nextTime = 0;
-  private step = 0;
   private suspended = false;
   private background = false;
   private recovering = false;
@@ -58,37 +56,36 @@ class AudioEngine {
       this.ctx = new AC();
       this.buildGraph();
       this.applyMute();
-      this.startMusic();
-      if (this.wanted) void this.startTrack(this.wanted);
     }
-    this.recover();
+    // Retry failed loads on a real gesture; pending/playing requests are idempotent.
+    if (this.wanted && !this.loading.has(this.wanted)) void this.startTrack(this.wanted);
+    this.recover(true);
   }
 
   /** The same output chain can be exercised with an offline Web Audio context. */
   private buildGraph(): void {
     const ctx=this.ctx;if(!ctx)return;
-    this.master=ctx.createGain();this.sfxBus=ctx.createGain();this.musicBus=ctx.createGain();
-    this.sfxBus.gain.value=.55;this.musicBus.gain.value=.22;
+    this.master=ctx.createGain();this.sfxBus=ctx.createGain();
+    this.sfxBus.gain.value=.55;
     this.trackBus=ctx.createGain();this.trackBus.gain.value=TRACK_GAIN_MENU;
     this.trackFilter=ctx.createBiquadFilter();this.trackFilter.type='lowpass';
     this.trackFilter.frequency.value=TRACK_LOWPASS_HZ;this.trackFilter.Q.value=.5;
     this.musicFocus=ctx.createGain();this.musicFocus.connect(this.master);
     this.trackBus.connect(this.trackFilter);this.trackFilter.connect(this.musicFocus);
-    this.musicBus.connect(this.musicFocus);this.sfxBus.connect(this.master);this.master.connect(ctx.destination);
+    this.sfxBus.connect(this.master);this.master.connect(ctx.destination);
     this.noise=ctx.createBuffer(1,ctx.sampleRate,ctx.sampleRate);
     const data=this.noise.getChannelData(0);for(let i=0;i<data.length;i++)data[i]=Math.random()*2-1;
   }
 
   /** WebKit can report `interrupted` after an audio-session interruption. Retry on gestures too. */
-  private recover(): void {
+  private recover(fromGesture = false): void {
     if (!this.ctx || this.suspended || this.background) return;
-    if (this.recovering) { this.recoveryPending = true; return; }
+    // A resume started outside a gesture may remain pending across a suspend/resume
+    // race. Do not let that promise swallow the next real gesture's resume call.
+    if (this.recovering && !fromGesture) { this.recoveryPending = true; return; }
     if (this.ctx.state === 'running' || this.ctx.state === 'closed') return;
     this.recovering = true;
-    void this.ctx.resume().then(() => {
-      // Never replay notes missed while JS timers were throttled in the background.
-      if (this.ctx && this.nextTime < this.ctx.currentTime) this.nextTime = this.ctx.currentTime + 0.04;
-    }).catch(() => { /* A later foreground gesture retries WebKit's autoplay restriction. */ })
+    void this.ctx.resume().catch(() => { /* A later foreground gesture retries WebKit's autoplay restriction. */ })
       .finally(() => {
         this.recovering = false;
         if (this.recoveryPending) { this.recoveryPending = false; this.recover(); }
@@ -213,7 +210,23 @@ class AudioEngine {
       for (const key of this.buffers.keys()) if (key !== 'menu' && key !== this.current?.name) this.buffers.delete(key);
     }
     this.wanted = name;
+    this.stopOtherModeTracks(name);
     if (this.ctx) void this.startTrack(name);
+  }
+
+  private stopOtherModeTracks(wanted: TrackName): void {
+    if (!this.ctx) return;
+    const now = this.ctx.currentTime;
+    // Include fading sources: fast menu/game changes must not leave an old tail behind.
+    for (const track of this.activeTracks) {
+      if ((track.name === 'menu') === (wanted === 'menu') || track.modeStopped) continue;
+      track.modeStopped = true;
+      const gain = track.gain.gain;
+      gain.cancelScheduledValues(now); gain.setValueAtTime(gain.value, now);
+      gain.linearRampToValueAtTime(0, now + MODE_EXIT_FADE);
+      track.src.stop(now + MODE_EXIT_FADE);
+      if (this.current === track) this.current = null;
+    }
   }
 
   /** Keep retries seamless; draw once when entering a different stage. */
@@ -284,47 +297,19 @@ class AudioEngine {
     gain.gain.setValueAtTime(0, now);
     gain.gain.linearRampToValueAtTime(1, now + FADE);
     src.connect(gain); gain.connect(this.trackBus);
+    const track: PlayingTrack = { name, src, gain, started: now, duration: buf.duration };
     src.onended = () => {
+      this.activeTracks.delete(track);
       src.disconnect(); gain.disconnect();
       if (this.current?.name !== name && this.wanted !== name) this.buffers.delete(name);
     };
     src.start(now);
-    this.current = { name, src, gain, started: now, duration: buf.duration };
+    this.activeTracks.add(track);
+    this.current = track;
     for (const key of this.buffers.keys()) if (key !== 'menu' && key !== name) this.buffers.delete(key);
-    this.synthActive = false;
     this.trackFilter?.frequency.setTargetAtTime(this.gameplay ? 12000 : TRACK_LOWPASS_HZ, now, 0.3);
   }
 
-  // ---- fallback music: Am - F - C - G arpeggio loop
-  private startMusic(): void {
-    if (!this.ctx || this.timer !== null) return;
-    this.nextTime = this.ctx.currentTime + 0.1;
-    this.timer = window.setInterval(() => this.schedule(), 40);
-  }
-
-  private schedule(): void {
-    if (!this.ctx || this.suspended || this.background) return;
-    if (!this.synthActive) return;
-    if (this.nextTime < this.ctx.currentTime - 0.25) this.nextTime = this.ctx.currentTime + 0.04;
-    const spb = 60 / 112 / 2; // eighth note
-    while (this.nextTime < this.ctx.currentTime + 0.25) {
-      const bar = Math.floor(this.step / 8) % 4;
-      const roots = [57, 53, 48, 55];                   // A3 F3 C3 G3
-      const minor = [true, false, false, false];
-      const root = roots[bar];
-      const i = this.step % 8;
-      const midi = (n: number) => 440 * Math.pow(2, (n - 69) / 12);
-      const chord = [0, minor[bar] ? 3 : 4, 7, 12];
-      const arp = [0, 1, 2, 3, 2, 1, 2, 3][i];
-      const when = this.nextTime - this.ctx.currentTime;
-      this.tone(midi(root + 12 + chord[arp]), spb * 0.9, 'triangle', 0.5, when, undefined, this.musicBus);
-      if (i % 4 === 0) this.tone(midi(root - 12), spb * 3.6, 'sine', 0.9, when, undefined, this.musicBus);
-      if (i === 0 || i === 4) this.tone(60, 0.12, 'sine', 0.8, when, 38, this.musicBus);
-      if (i % 2 === 1) this.burst(0.03, 0.05, 7000, when, this.musicBus);
-      this.nextTime += spb;
-      this.step++;
-    }
-  }
 }
 
 export const audio = new AudioEngine();

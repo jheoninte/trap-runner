@@ -23,8 +23,8 @@ try {
  for(let index=29;index<33;index++){
   await page.evaluate(i=>window.music.playGameplay(i),index);
   await page.waitForFunction(()=>window.music.loading.size===0);
-  const result=await page.evaluate(()=>({name:window.music.current?.name,wanted:window.music.wanted,synth:window.music.synthActive,duration:window.music.current?.duration}));
-  assert(result.name===result.wanted&&!result.synth,`native media response failed: ${JSON.stringify(result)}`);
+  const result=await page.evaluate(()=>({name:window.music.current?.name,wanted:window.music.wanted,duration:window.music.current?.duration}));
+  assert(result.name===result.wanted&&result.duration>0,`native media response failed: ${JSON.stringify(result)}`);
   tracks.push(result.name);
  }
  assert.equal(new Set(tracks).size,4);

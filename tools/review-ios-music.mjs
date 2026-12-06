@@ -10,9 +10,17 @@ try {
   page.on('console', message => { if (message.type() === 'error') errors.push(message.text()); });
   page.on('crash', () => errors.push('page crashed'));
   page.on('response', response => { if (/bgm_stage_\d\.mp3/.test(response.url())) requests.push({ file: new URL(response.url()).pathname, status: response.status() }); });
+  let firstMusicRequest = true, startupOscillators;
+  await page.route('**/audio/bgm_stage_*.mp3', async route => {
+    if (firstMusicRequest) { firstMusicRequest = false; await new Promise(resolve => setTimeout(resolve, 500)); }
+    await route.continue();
+  });
   await page.addInitScript(() => {
     localStorage.setItem('neon-trickster.v1', JSON.stringify({ unlocked: 99, muted: false, controlsIntroduced: true }));
     window.__musicProbe = [];
+    window.__oscillators = 0;
+    const oscillator = AudioContext.prototype.createOscillator;
+    AudioContext.prototype.createOscillator = function (...args) { window.__oscillators++; return oscillator.apply(this, args); };
     const original = AudioContext.prototype.createBufferSource;
     AudioContext.prototype.createBufferSource = function (...args) {
       const source = original.apply(this, args), context = this;
@@ -45,6 +53,10 @@ try {
       await page.evaluate(index => { const s = window.__game.scene.getScene('Game'); void s.goNext(index); }, index);
     }
     await page.waitForFunction(({ index, before }) => window.__game.scene.getScene('Game').idx === index && window.__musicProbe.length > before, { index, before });
+    if (i === 0) {
+      startupOscillators = await page.evaluate(() => window.__oscillators);
+      assert.equal(startupOscillators, 0, 'legacy oscillator music played during the delayed first MP3');
+    }
     await page.waitForTimeout(1200);
     const playing = await page.evaluate(() => window.__musicProbe.filter(record => record.stoppedAt > record.context.currentTime).map(({ id, duration, signature, context }) => ({ id, duration, signature, state: context.state })));
     assert.equal(playing.length, 1, 'previous loop remained active after the crossfade');
@@ -68,7 +80,7 @@ try {
     await page.waitForTimeout(1000);
   }
   assert.deepEqual(errors, []);
-  const evidence = { stages, requests, errors, scope: 'Copied iOS production web bundle in desktop Chromium; real decoded loop buffers, Next handler, crossfade stop, retry, idle/input. Native WKWebView and device speakers require iPhone verification.' };
+  const evidence = { startupOscillators, stages, requests, errors, scope: 'Copied iOS production web bundle in desktop Chromium; delayed first MP3 with zero legacy oscillators, real decoded loop buffers, Next handler, crossfade stop, retry, idle/input. Native WKWebView and device speakers require iPhone verification.' };
   await mkdir('artifacts/stage-music', { recursive: true });
   await writeFile('artifacts/stage-music/ios-bundle.json', JSON.stringify(evidence, null, 2));
   console.log('PASS copied production bundle: five stages, four distinct decoded songs, old loops stopped, retries retained source, load/idle/input smoke.');

@@ -82,12 +82,9 @@ try {
   checks.push('deck-to-HUD slide rejected; intentional pause tap works');
   const audioChecks = await page.evaluate(async () => {
     const { audio } = await import(window.__audioURL);
-    // Test the real scheduler with a long timer gap, without waiting minutes.
-    const engine = new audio.constructor(); engine.ctx = { currentTime: 600 };
-    engine.nextTime = 0; const scheduled = [];
-    engine.tone = (...args) => scheduled.push(args[4]); engine.burst = () => {};
-    engine.schedule();
-    if (!scheduled.length || scheduled.length > 5 || scheduled.some(t => t < 0)) throw Error('stale note backlog');
+    // MP3 transport owns music; the removed synth scheduler cannot replay a note backlog.
+    const engine = new audio.constructor();
+    if (typeof engine.schedule === 'function') throw Error('legacy music scheduler still present');
     let resumes = 0;
     engine.ctx = { currentTime: 600, state: 'interrupted', resume: async () => { resumes++; engine.ctx.state = 'running'; } };
     engine.recover(); await new Promise(r => setTimeout(r, 0));
@@ -99,9 +96,9 @@ try {
     if (audio.master.gain.value !== 0) throw Error('ad bypassed background');
     audio.setBackground(false); audio.unlock();
     await new Promise(r => setTimeout(r, 100));
-    const ctx = audio.ctx, step = audio.step;
-    window.__audioContinuity = { ctx, step };
-    return { scheduledNotes: scheduled.length, interruptedResumes: resumes, independentSuspension: true };
+    const ctx = audio.ctx, time = ctx.currentTime;
+    window.__audioContinuity = { ctx, time };
+    return { legacySchedulerAbsent: true, interruptedResumes: resumes, independentSuspension: true };
   });
   await page.touchscreen.tap(points.left.x, points.left.y);
   await page.waitForFunction(async () => { const { audio } = await import(window.__audioURL); return audio.ctx.state === 'running' && audio.master.gain.value === 1; });
@@ -114,16 +111,18 @@ try {
   await page.waitForTimeout(260);
   await page.screenshot({ path: 'artifacts/lifecycle/transition-in.png' });
   await page.waitForFunction(() => !window.__game.scene.getScene('Game').entering);
+  await page.waitForFunction(async () => { const {audio}=await import(window.__audioURL); return audio.current?.name===audio.wanted; });
   const continuity = await page.evaluate(async () => {
     const s = window.__game.scene.getScene('Game'), { audio } = await import(window.__audioURL);
     return { height: s.scale.height, state: s.state, sameContext: audio.ctx === window.__audioContinuity.ctx,
-      step: audio.step, previousStep: window.__audioContinuity.step, audioState: audio.ctx.state, synth: audio.synthActive };
+      time: audio.ctx.currentTime, previousTime: window.__audioContinuity.time, audioState: audio.ctx.state,
+      track: audio.current?.name, wanted: audio.wanted };
   });
-  assert(continuity.height === 852 && continuity.state === 'ready' && continuity.sameContext && continuity.step > continuity.previousStep, JSON.stringify(continuity));
+  assert(continuity.height === 852 && continuity.state === 'ready' && continuity.sameContext && continuity.time > continuity.previousTime && continuity.track === continuity.wanted, JSON.stringify(continuity));
   await page.evaluate(() => window.__game.scene.getScene('Game').toMenu());
   await page.waitForFunction(() => window.__game.scene.isActive('Menu'));
   assert.equal(await page.evaluate(() => window.__game.scale.height), 720);
-  checks.push('stage fade finishes ready, keeps audio context/beat and 852px canvas; menu returns to 720px');
+  checks.push('stage fade finishes ready, keeps audio context/clock and sampled transport with 852px canvas; menu returns to 720px');
   assert.deepEqual(errors, []);
   await writeFile('artifacts/lifecycle/checks.json', JSON.stringify({ errors, checks }, null, 2));
   console.log('PASS', JSON.stringify(checks));

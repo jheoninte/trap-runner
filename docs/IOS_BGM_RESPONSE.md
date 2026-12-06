@@ -1,5 +1,10 @@
 # Bundled MP3 responses in WebKit
 
+Update · 2026-12-06: the startup follow-up removes the synthesized fallback entirely.
+Invalid/failed music now stays silent and retries on a gesture. The status-0 fix below
+is retained. See [MUSIC_STARTUP_FIX.md](MUSIC_STARTUP_FIX.md) for the current behavior;
+the remaining text records the original build-10 repair.
+
 Root cause confirmed on 2026-12-06: Capacitor's WebViewAssetHandler sends bundled media with Foundation URLResponse, rather than HTTPURLResponse. A WKWebView fetch on capacitor://localhost therefore yields status 0 and ok false while still delivering the complete MP3 body. The former !response.ok guard rejected every song before decoding. The unchanged synthesized fallback then sounded identical across stages.
 
 The audio loader now accepts status 0, while still rejecting HTTP errors. Network failures reject fetch; missing/invalid media still fails decodeAudioData and uses the existing fallback. Stage shuffle and same-stage retry continuity are unchanged.

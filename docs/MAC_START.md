@@ -1,5 +1,28 @@
 # Mac에서 이어 시작하기
 
+## 시작할 때 예전 BGM이 먼저 나오는 문제 수정 · 2026-12-06
+
+MP3 로딩 전에 자동으로 켜지던 예전 합성 BGM을 제거했다. 첫 곡이 준비될 때까지 음악만
+대기하며 효과음과 조작은 유지한다. 메뉴→게임에서는 메뉴 곡을 25ms로 종료하고,
+스테이지→스테이지는 기존 곡을 유지하다 새 곡으로 크로스페이드한다. 재도전 연속 재생과
+iOS status-0 음원 처리는 유지했다. 광고/백그라운드 복귀가 겹쳐 재개 요청이 대기 중이어도
+실제 다음 조작에서 오디오를 재개하도록 보완했다.
+
+수정 전/후 재현, 지연·실패·손상 음원·빠른 전환·효과음·광고 복귀, 전체 release,
+복사된 프로덕션 번들의 시작 합성음 0회 및 4곡 재생을 통과했다.
+이 수정은 `ios-casual` 후속 인계에 포함한다. 아래 순서로 Mac에서 새 빌드를 만든다.
+
+```sh
+git switch ios-casual
+git pull --ff-only origin ios-casual
+npm ci
+npm run ios:open
+```
+
+기존 Firebase plist와 서명을 유지하고 현재 App Store Connect 최신 빌드보다 큰 번호를 쓴다.
+이 Windows 작업에서 Archive/TestFlight 업로드는 하지 않았다. 새 빌드를 설치한 iPhone에서
+첫 실행·메뉴→게임·광고/백그라운드 복귀를 확인한다. 상세: [MUSIC_STARTUP_FIX.md](MUSIC_STARTUP_FIX.md).
+
 ## 배경·폴리싱 전체 GitHub 인계 · 2026-12-06
 
 이번 `ios-casual` 인계는 두 차례 배경 작업 전체를 포함한다. 장소 5종/분위기 4단계,

@@ -1,5 +1,42 @@
 # Windows에서 개발 이어가기
 
+## Latest handoff: iOS BGM fix and TestFlight build 10 (2026-12-06)
+
+The `ios-casual` branch includes the bundled-MP3 response fix in `src/audio.ts`.
+Capacitor/WKWebView can deliver valid MP3 bytes with `status: 0` and `ok: false`.
+The former HTTP-only check rejected all four songs and left the same synthesized fallback playing.
+The loader now accepts status 0 and validates the bytes through audio decoding; HTTP errors still fail.
+Keep this behavior when polishing audio on Windows: normal HTTP browser tests alone miss it.
+
+TestFlight 1.0 (10) was uploaded and processed, and is Testing in `Internal` for the existing single tester.
+It contains the BGM fix, all four stage songs and 19 declared iOS languages.
+Physical iPhone speaker/interruptions confirmation remains with the tester.
+The intended behavior is a shuffled different song on entering a different stage, preserving the current song and position on a same-stage retry.
+
+Windows continuation:
+
+```powershell
+git switch ios-casual
+git pull --ff-only origin ios-casual
+npm ci
+npm run check:release
+npm run dev -- --port 5181
+```
+
+With Playwright installed, run the native-response regression against that dev server:
+
+```powershell
+$env:PLAYWRIGHT_CHANNEL = "msedge"
+node tools/review-ios-audio-response.mjs http://127.0.0.1:5181/
+```
+
+`PLAYWRIGHT_MODULE` may point to an existing Playwright package if it is outside this project.
+The regression uses real MP3 decoding with native response metadata. Real WebKit custom-scheme reproduction also passed on Mac.
+See [IOS_BGM_RESPONSE.md](IOS_BGM_RESPONSE.md) and [TESTFLIGHT_BUILD_10.md](TESTFLIGHT_BUILD_10.md).
+After further source changes, use `npm run ios:build` on Mac before archiving; verify source fingerprints and the archived web assets.
+The next build must exceed the actual latest App Store Connect build (10 when verified).
+Preserve Firebase/signing files and the existing single internal tester. Never commit credentials or tester contact details.
+
 ## 모바일 화면 폴리싱 · 2026-12-03
 
 - 설정 제목을 중앙 정렬하고 상단 닫기 버튼을 제거했다. 하단에 이용약관

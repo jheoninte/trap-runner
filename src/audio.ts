@@ -249,7 +249,10 @@ class AudioEngine {
     const request = (async () => {
       try {
         const res = await fetch(`${import.meta.env.BASE_URL}audio/${TRACK_FILE[name]}`);
-        if (!res.ok) throw new Error(String(res.status));
+        // Capacitor serves bundled MP3s with URLResponse, so WKWebView reports
+        // status 0 / ok false even when the media bytes were delivered successfully.
+        // Network failures still reject fetch; empty/invalid bodies fail decoding.
+        if (!res.ok && res.status !== 0) throw new Error(String(res.status));
         const buffer = await context.decodeAudioData(await res.arrayBuffer());
         // A completed request from a departed mode must not retain a large unused buffer.
         if (this.wanted === name) this.buffers.set(name, buffer);

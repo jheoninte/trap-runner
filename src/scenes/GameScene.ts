@@ -5,7 +5,11 @@ import { LEVELS, UPCOMING_LEVELS, CONTENT_VERSION, LevelMeta } from '../levels';
 import {
   World, Level, TILE, W, H, PW, PH, COLS, EV, KIND, DT, moverX, DISAP_PERIOD, DISAP_VISIBLE, Input, Zone, HS_ARM, RUN_FRAMES, Z_WARN, zX, qDelay, laserPhase, laserActive, LASER_SAFE, LASER_WARN,
 } from '../sim';
-import { COL, ensureBackdrop } from '../art';
+import { COL } from '../art';
+import { ensureScenery } from '../scenery';
+import { sceneryRandom } from '../atmospheres';
+import { PlaceDressing } from '../place-dressing';
+import { sceneryMotionEnabled } from '../scenery-motion';
 import { VISUAL } from '../visuals';
 import { Radiance } from '../radiance';
 import {RunEffects} from '../run-effects';
@@ -15,7 +19,6 @@ import {JuiceRenderer} from '../juice-renderer';
 import {drawTechPanel} from '../ui-skin';
 import {writePlayerPose,type PlayerPose} from '../player-pose';
 import {placeGoalLabel,type ScreenRect,type GoalLabelMode} from '../goal-label-layout';
-import { CHAPTERS, chapterOf } from '../chapters';
 import { audio } from '../audio';
 import {SFX_TUNING} from '../sfx-kit';
 import { clip } from '../clip';
@@ -131,6 +134,13 @@ export class GameScene extends Phaser.Scene {
   private runFx=new Set<Phaser.GameObjects.GameObject>();
   private peekGraphics?:Phaser.GameObjects.Graphics;
   private enterTransition = false;
+  private dressing?: PlaceDressing;
+  private sceneryDustTweens: Phaser.Tweens.Tween[] = [];
+  private refreshSceneryMotion = () => {
+    const enabled = sceneryMotionEnabled(this.reducedMotion);
+    for (const tween of this.sceneryDustTweens) { if (enabled) tween.resume(); else tween.pause(); }
+    this.dressing?.refreshMotion();
+  };
 
   constructor() { super('Game'); }
 
@@ -192,8 +202,10 @@ export class GameScene extends Phaser.Scene {
     this.buildInput();
     this.showControlGuide();
     this.configureWorldCamera();
+    this.events.on('scenery-motion-changed', this.refreshSceneryMotion);
     if (this.enterTransition) {
       this.entering = true;
+      this.dressing?.arrive();
       const veil = this.add.rectangle(W / 2, VIEW_HEIGHT / 2, W, VIEW_HEIGHT, 0x0b0e2e).setDepth(100).setName('stage-transition');
       this.tweens.add({ targets: veil, alpha: 0, delay: this.reducedMotion ? 0 : 100, duration: this.reducedMotion ? 100 : 620, ease: 'Sine.easeInOut',
         onComplete: () => { veil.destroy(); this.entering = false; } });
@@ -222,6 +234,8 @@ export class GameScene extends Phaser.Scene {
     window.addEventListener('blur', onBlur);
     window.addEventListener('resize', onResize);
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
+      this.events.off('scenery-motion-changed', this.refreshSceneryMotion);
+      this.dressing?.destroy(); this.dressing=undefined; this.sceneryDustTweens=[];
       this.resetRunEffects();
       this.runEffects=undefined;
       this.neonAccents=undefined;
@@ -273,16 +287,21 @@ export class GameScene extends Phaser.Scene {
 
   // ------------------------------------------------------------------ building
   private buildBackdrop(): void {
-    const ch = chapterOf(this.idx);
-    const seed = crypto.getRandomValues(new Uint32Array(1))[0];
-    ensureBackdrop(this, 'bg-visit', CHAPTERS[ch], seed);
-    this.add.image(W / 2, H / 2, 'bg-visit').setDepth(0).setName('map-backdrop').setData('seed', seed);
-    this.grid = this.add.tileSprite(W / 2, H / 2, W, H, 'grid').setDepth(1).setAlpha(0.55);
-    // Sparse mineral dust rises through the cavern; the action center stays quiet.
-    for (let i = 0; i < VISUAL.budget.ambient; i++) {
-      const s = this.add.image(Phaser.Math.Between(60, W - 60), Phaser.Math.Between(100, H - 80), 'square')
-        .setTint(i % 4 ? COL.cyan : COL.magenta).setAlpha(0.24).setScale(0.2).setDepth(1);
-      this.tweens.add({ targets: s, y: s.y - 35, alpha: 0.06, duration: 4200 + i * 110, yoyo: true, repeat: -1, ease: 'Linear' });
+    this.dressing = new PlaceDressing(this, this.idx, this.reducedMotion);
+    this.sceneryDustTweens = [];
+    const profile = ensureScenery(this, 'bg-visit', this.idx);
+    const random = sceneryRandom(profile.seed);
+    this.add.image(W / 2, H / 2, 'bg-visit').setDepth(0).setName('map-backdrop')
+      .setData('seed', profile.seed).setData('atmosphere', profile);
+    this.grid = this.add.tileSprite(W / 2, H / 2, W, H, 'grid').setDepth(1).setAlpha(profile.gridAlpha);
+    // Sparse peripheral dust adopts the place's muted color, never the hazard palette.
+    const count = this.reducedMotion ? 0 : Math.min(VISUAL.budget.ambient, profile.ambientCount);
+    for (let i = 0; i < count; i++) {
+      const x = i % 2 ? W - 30 - random() * 140 : 30 + random() * 140;
+      const s = this.add.image(x, 110 + random() * (H - 190), 'square')
+        .setTint(profile.theme.dust).setAlpha(profile.quiet ? 0.10 : 0.17).setScale(0.16).setDepth(1).setName('scenery-dust');
+      this.sceneryDustTweens.push(this.tweens.add({ targets: s, y: s.y - 24, alpha: 0.04, duration: 6200 + i * 170,
+        yoyo: true, repeat: -1, ease: 'Sine.easeInOut', paused: !sceneryMotionEnabled(this.reducedMotion) }));
     }
   }
 
@@ -314,33 +333,35 @@ export class GameScene extends Phaser.Scene {
       if (k === KIND.NONE) continue;
       const x = (i % COLS) * TILE + TILE / 2, y = Math.floor(i / COLS) * TILE + TILE / 2;
       if (k === KIND.SPRING || k === KIND.BELT || k === KIND.GATE) {
-        const img = this.add.image(x, y, 'tile').setDepth(5);
+        const img = this.add.image(x, y, this.dressing?.tile('tile') ?? 'tile').setDepth(5);
         this.cellSprites.set(i, img);
         continue;
       }
       if (k === KIND.SOLID) {
         const exposed = i < COLS || lv.kind[i - COLS] === KIND.NONE;
-        this.add.image(x, y, exposed ? 'tile' : 'tile_core').setDepth(5);
+        const base = exposed ? 'tile' : 'tile_core';
+        this.add.image(x, y, this.dressing?.tile(base) ?? base).setDepth(5);
         // Leave jumping headroom in low corridors so fixtures do not merge with the player.
         const row = Math.floor(i / COLS), col = i % COLS;
         const clearBelow = row < 13 && [1,2,3,4].every(offset => lv.kind[i + COLS * offset] === KIND.NONE);
         const ceilingPath=lv.zones.some(z=>z.type==='g'&&col>=z.c0&&col<=z.c1&&row+1>=z.r0&&row+1<=z.r1);
-        if (clearBelow && !ceilingPath && col % 8 === 3) {
+        if (clearBelow && !ceilingPath && col % 8 === 3 && !this.dressing?.ceiling(x, y, col)) {
           const lamp = this.add.image(x, y + 49, 'lantern').setDepth(3);
           const light = this.add.image(x, y + 68, 'light_halo').setTint(0xffb53f)
             .setScale(0.62).setAlpha(0.25).setBlendMode(Phaser.BlendModes.ADD).setDepth(3);
-          this.tweens.add({ targets: light, alpha: 0.18, duration: 1700 + col * 31, yoyo: true, repeat: -1 });
+          this.sceneryDustTweens.push(this.tweens.add({ targets: light, alpha: 0.18, duration: 1700 + col * 31,
+            yoyo: true, repeat: -1, paused: !sceneryMotionEnabled(this.reducedMotion) }));
           lamp.setAlpha(0.95);
         }
         // Small mineral clusters frame the outer walls, away from the jump path.
-        if (exposed && row > 4 && (col === 0 || col === COLS - 1)) {
+        if (exposed && row > 4 && (col === 0 || col === COLS - 1) && !this.dressing?.wall(x, y, col)) {
           this.add.image(x, y - 33, 'crystal').setScale(0.65).setDepth(4);
         }
         continue;
       }
       const key = k === KIND.CRUMBLE ? 'tile_crumble' : k === KIND.HIDDEN ? 'tile_hidden' : k === KIND.DISAP ? 'tile_disap'
         : k === KIND.GHOST ? 'tile_ghost' : (k === KIND.TRAP || k === KIND.QDROP) ? 'tile_trap' : 'tile_faller';
-      const img = this.add.image(x, y, key).setDepth(k === KIND.FALLER ? 8 : 5);
+      const img = this.add.image(x, y, this.dressing?.tile(key) ?? key).setDepth(k === KIND.FALLER ? 8 : 5);
       if (k === KIND.HIDDEN) img.setAlpha(0.05);
       this.cellSprites.set(i, img);
     }
@@ -702,8 +723,10 @@ export class GameScene extends Phaser.Scene {
 
   update(_time: number, delta: number): void {
     this.runEffects?.update(delta);
-    this.grid.tilePositionX += delta * 0.012;
-    this.grid.tilePositionY += delta * 0.006;
+    if (sceneryMotionEnabled(this.reducedMotion)) {
+      this.grid.tilePositionX += delta * 0.003;
+      this.grid.tilePositionY += delta * 0.0015;
+    }
     const { inp, any } = this.entering ? { inp: { left: false, right: false, jumpDown: false, jumpHeld: false }, any: false } : this.readInput();
 
     if (this.state === 'ready' && any) this.beginPlay();
@@ -851,6 +874,7 @@ export class GameScene extends Phaser.Scene {
     this.runTimers.add(timer);return timer;
   }
   private resetRunEffects():void {
+    this.dressing?.reset();
     this.effectEpoch++;this.runTimers.forEach(timer=>timer.remove(false));this.runTimers.clear();
     for(const fx of this.runFx){this.tweens.killTweensOf(fx);fx.destroy();}this.runFx.clear();
     this.runEffects?.reset();this.radiance?.reset();
@@ -1308,6 +1332,7 @@ export class GameScene extends Phaser.Scene {
   private onWin(): void {
     if (this.state !== 'play') return;
     this.state = 'win';
+    this.dressing?.celebrate(this.world.won);
     haptics.win();
     analytics.event('level_end', { content_version: CONTENT_VERSION, level_id: this.idx + 1, success: 1, deaths: this.deaths, time: this.frames / 60 });
     platform.gameplayStop();

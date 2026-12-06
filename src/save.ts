@@ -8,6 +8,7 @@ export interface SaveData {
   bestTime: Record<number, number>;
   muted: boolean;
   hapticsEnabled?: boolean;
+  sceneryMotion?: boolean;
   controlsIntroduced?: boolean;
   lang?: Lang;
   analyticsConsent?: boolean;

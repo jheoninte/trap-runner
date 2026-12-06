@@ -80,3 +80,33 @@ OS 모션 감소·Canvas·초기화 경로를 포함한다. 맵/물리/입력/�
 검증 중 변경된 113번 맵의 파생 해법 캐시를 읽기 전용 솔버 결과로 갱신했다.
 테스트·예산·원복·미구현 제안·실기기 한계는 [CRAFTED_FEEL.md](docs/CRAFTED_FEEL.md)에 기록했다.
 작업 전 소스는 로컬 `artifacts/crafted-feel/baseline/`에 있다. 커밋·푸시·업로드는 하지 않았다.
+
+## 장소 통일·진입/완료·캐시 P-01~06 · 2026-12-06
+
+기존 배경 작업 위에 장소별 타일 몸체, 기존 안전 장식 위치의 테마 소품,
+새 장소의 background-first 진입, 20개 구간의 클리어 조명과 재진입 캐시를 추가했다.
+`src/place-style.ts`, `src/place-dressing.ts`, `src/scenery.ts`, 두 Scene,
+`src/scenery-motion.ts`, `src/settings.ts`, `src/save.ts`, `src/locales/scenery.json`이 구현 경계다.
+
+- `PLACE_POLISH.materials/props/arrivals/clearLandmarks/cache`: 각각 true. false로 개별 원복.
+- 타일: padding 8, contact rows 8, body mix 0.82, 대상 최대 채널 126. 원본 자산은 보존한다.
+- 소품: 최대 24, glow alpha 0.16→0.10, 기본 주기 2600ms (변주별 +210ms).
+- 진입: 60ms 뒤 500ms 페이드. 기존 100+620ms 입력 게이트와 플레이 시간은 그대로다.
+- 완료: 650ms, alpha 0.24, 20개 구간의 실제 win만 단발 작동. 재도전 시 제거.
+- 설정: 19개 언어의 Background animation, 기존 저장에 optional sceneryMotion으로 유지.
+  끄면 grid/dust/prop glow를 즉시 정지한다. 시스템 모션 감소가 우선하며
+  진입 레이어는 생략하고 완료 조명은 정적 상태로 제공한다. 흔들림·hit-stop·전체 화면 flash는 추가하지 않았다.
+
+검증: 전체 release 통과, 150개 실제 씬 매 틱 Node 일치, 28개 배경/Canvas/모바일 재검증,
+실제 타일 contact/alpha/bounds 보존, 캐시 texture identity/무재합성, 진입 입력 차단,
+완료 중복·초기화·반대 사례, 설정 실제 클릭/저장/정지, 모든 새 옵션 off를 확인했다.
+복사된 프로덕션 번들의 5개 스테이지/재도전/4개 실제 디코딩 음원과 런타임 smoke도 통과했다.
+실제 iPhone GPU·발열·네이티브 입력은 미검증이다.
+
+juice_scan 휴리스틱 before: 새 place-dressing moment 없음. after: 새 파일의 Tween/tween motion 채널 검출
+(함수명은 destroy로 넓게 분류됨). 스캐너는 부정확한 분류가 있어 실제 브라우저 검사를 근거로 삼았다.
+juice-apply의 정기 갱신일은 2026-11-25로 지났다. 설치된 Phaser 3.90 API로 실행 검증했으며,
+이 호스트에 Evergreen refresh 플러그인/registry가 없어 전역 스킬 갱신은 수행하지 않았다.
+
+체험: 20→21 진행 시 입장 페이드, 40 클리어 시 먼 구조물의 빛, 설정의 배경 움직임 off를 확인한다.
+먼저 조절할 값은 propGlowAlpha와 landmarkAlpha다. 상세 증거·원복은 docs/ATMOSPHERE_PLACES.md.

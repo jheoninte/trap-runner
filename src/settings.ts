@@ -8,6 +8,8 @@ import { haptics } from './haptics';
 import { purchases } from './mobile/purchases';
 import { platform } from './platform';
 import { gameCenter } from './mobile/gameCenter';
+import { save, persist } from './save';
+import sceneryLabels from './locales/scenery.json';
 
 const paths = {
   check: '<path d="m5 12 4 4L19 6"/>',
@@ -116,6 +118,20 @@ export function showSettings(scene: Phaser.Scene, changed: () => void = () => {}
       b.dataset.setting = setting; paint(); group.append(label, b); options.append(group);
     }
     body.append(options);
+    const scenery = document.createElement('button');
+    scenery.type = 'button'; scenery.className = 'settings-language'; scenery.dataset.setting = 'scenery-motion';
+    // Native system fallback covers this DOM-only label without expanding the game font atlas.
+    scenery.style.fontFamily = 'system-ui, sans-serif';
+    const paintScenery = () => {
+      const enabled = save.sceneryMotion !== false;
+      scenery.textContent = `${sceneryLabels[lang]} · ${t(enabled ? 'on' : 'off')}`;
+      scenery.setAttribute('aria-pressed', String(enabled));
+    };
+    scenery.onclick = () => {
+      save.sceneryMotion = save.sceneryMotion === false; persist(); paintScenery();
+      scene.events.emit('scenery-motion-changed'); changed();
+    };
+    paintScenery(); body.append(scenery);
     const languageButton = document.createElement('button'); languageButton.type = 'button';
     languageButton.className = 'settings-language'; languageButton.dataset.action = 'change-language';
     const languageLabel = document.createElement('span'); languageLabel.textContent = t('gameLanguage');

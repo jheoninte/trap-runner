@@ -11,6 +11,8 @@ import { platform } from '../platform';
 import { text, button, iconButton, drawSettingsIcon, removeAdsButton, drawLockIcon } from '../ui';
 import { showLanguages, showSettings, showRemoveAds } from '../settings';
 import { COL } from '../art';
+import { ensureScenery } from '../scenery';
+import { sceneryMotionEnabled } from '../scenery-motion';
 import { fullBleed } from '../fullBleed';
 import { purchases } from '../mobile/purchases';
 import { CAMPAIGN_PAGE_SIZE, expansionChapterName } from '../campaign';
@@ -26,10 +28,13 @@ export class MenuScene extends Phaser.Scene {
   private pageLabel!: Phaser.GameObjects.Text;
   private previousPage!: Phaser.GameObjects.Container;
   private nextPage!: Phaser.GameObjects.Container;
+  private scenery!: Phaser.GameObjects.Image;
+  private sceneryTweens: Phaser.Tweens.Tween[] = [];
 
   constructor() { super('Menu'); }
 
   create(): void {
+    this.sceneryTweens = [];
     this.scale.setGameSize(W, H);
     this.starting = false;
     this.cards = [];
@@ -42,10 +47,19 @@ export class MenuScene extends Phaser.Scene {
     platform.gameplayStop();
 
     const cover = fullBleed(this);
-    cover(this.add.image(W / 2, H / 2, 'bg'));
+    this.scenery = this.add.image(W / 2, H / 2, 'bg').setName('home-scenery');
+    cover(this.scenery);
     const grid = this.add.tileSprite(W / 2, H / 2, W, H, 'grid').setAlpha(0.8);
-    this.tweens.add({ targets: grid, tilePositionX: 160, tilePositionY: 80, duration: 8000, repeat: -1 });
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    this.sceneryTweens.push(this.tweens.add({ targets: grid, tilePositionX: 160, tilePositionY: 80,
+      duration: 8000, repeat: -1, paused: !sceneryMotionEnabled(reduced) }));
     this.floaters();
+    const refreshMotion = () => {
+      const enabled = sceneryMotionEnabled(reduced);
+      for (const tween of this.sceneryTweens) { if (enabled) tween.resume(); else tween.pause(); }
+    };
+    this.events.on('scenery-motion-changed', refreshMotion);
+    this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => { this.events.off('scenery-motion-changed', refreshMotion); this.sceneryTweens=[]; });
 
     const uiUnit = Math.max(1, this.scale.gameSize.width / this.game.canvas.getBoundingClientRect().width);
     const titleY = 100;
@@ -133,15 +147,18 @@ export class MenuScene extends Phaser.Scene {
       const x = Phaser.Math.Between(0, W), y = Phaser.Math.Between(0, H);
       const col = [COL.cyan, COL.magenta, COL.yellow, COL.purple][i % 4];
       const s = this.add.image(x, y, 'square').setTint(col).setAlpha(0.2).setScale(0.5);
-      this.tweens.add({
+      this.sceneryTweens.push(this.tweens.add({
         targets: s, x: x + 80,
         alpha: 0.05, duration: Phaser.Math.Between(4000, 8000), yoyo: true, repeat: -1, ease: 'Sine.easeInOut',
-      });
+        paused: !sceneryMotionEnabled(window.matchMedia('(prefers-reduced-motion: reduce)').matches),
+      }));
     }
   }
 
   /** Keep menu object/texture cost bounded as the campaign grows beyond 500 stages. */
   private renderPage():void {
+    const atmosphere = ensureScenery(this, 'bg-home', this.page * CAMPAIGN_PAGE_SIZE);
+    this.scenery.setTexture('bg-home').setData('atmosphere', atmosphere);
     this.cards.forEach(c=>c.destroy());this.chapterLabels.forEach(t=>t.destroy());
     this.cards=[];this.chapterLabels=[];this.renderedPage=this.page;
     const gap=20,cw=196,ch=88,rowX0=W/2-2*(cw+gap),start=this.page*CAMPAIGN_PAGE_SIZE;

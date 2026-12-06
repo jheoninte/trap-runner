@@ -1,5 +1,72 @@
 # Visual Design: Neon Trickster — Crystal Cavern
 
+## Place materials, fixtures and progression beats · 2026-12-06
+
+Apply each place's color to dark tile-body pixels while preserving original texture
+bounds, alpha, the top eight contact rows and warm/purple mechanic tells. Keep source
+textures intact; eight replaceable derived tile textures are shared across places.
+Ghost/trap variants receive the same body treatment as solid tiles so scenery does
+not disclose hidden rules. Falling-block warning tint remains authoritative.
+
+Replace non-crystal ceiling/wall crystals and lanterns at the existing safe decoration
+anchors with brass service fixtures, cistern pipe ends, suspended lab weights, greenhouse
+vines or observatory instruments. Seeded lengths/details vary per room, with at most 24
+fixtures and soft local glows. No prop is a collision object or a new warning signal.
+
+At a place boundary, reveal the baked background above the foreground within the
+existing entry fade. The extra layer finishes in 560ms; the existing 720ms input gate
+is unchanged. Reduced motion or background-animation off skips this extra layer.
+Only an actual win at each twentieth stage lights a distant landmark. The 650ms fade
+finishes before the existing results panel; replay clears it and duplicate wins cannot
+stack it. Reduced motion/background-animation off uses the static final illumination.
+
+`PLACE_POLISH` controls each addition. The localized Background animation preference
+is persisted in the existing save and pauses menu/game background drift and soft prop
+glows immediately; system reduced motion takes precedence. This DOM-only label uses
+system font fallback and does not expand the game font atlas.
+
+Same-room scenery caches reuse the actual CanvasTexture object. Cache stamps follow
+the texture lifetime in a WeakMap and invalidate for a different room/crystal asset.
+See [ATMOSPHERE_PLACES.md](docs/ATMOSPHERE_PLACES.md) for validation and device limits.
+
+## Campaign places and atmosphere rhythm · 2026-12-06
+
+Approved direction: five recognizably different places across the 100 active stages,
+twenty stages per place and four five-stage depths (entrance / interior / depths / core).
+Concept-derived tags: subterranean expedition, monumental machinery, quiet negative space.
+The visual phrase is “a small luminous robot travelling deeper through forgotten worlds”.
+
+Places: crystal cavern (midnight/icy blue, faceted verticals), brass foundry (umber/amber,
+massive circles and pipes), flooded reservoir (petrol/slate teal, pillars and horizontal
+reflections), gravity laboratory (aubergine/lavender grey, suspended rings), sealed garden
+(grey olive/dull gold, glass ribs and roots). Preview 101–120 uses a silver observatory;
+later stages revisit places with stable per-room crops and alternate landmark placement.
+This scenery schedule does not rename or reorder the existing gameplay chapters.
+
+Each tenth room is quieter: fewer peripheral motes, reduced circuit texture and more
+negative space. Deeper rooms change the static framing, broad light direction and distant
+landmark. Backgrounds never flash or change while a player makes a precision jump.
+The same stage always reproduces its scenery on retry, scene recreation and app relaunch.
+
+The role colors in `src/visuals.ts` remain authoritative: pale player, cyan contact edges,
+magenta danger, green goal. Background colors are desaturated; background structures have
+no glowing walkable edge. Keep center detail and contrast low, with a separate dark veil
+behind the HUD. No background-only shadow may cover a hazard or alter the simulation.
+Reduced motion removes ambient motes and background drift. One replaceable 1280×720 bake,
+at most 13 motes, no per-frame canvas repaint, and no full-screen GPU filters.
+
+Art contract: original wide landscape environments, no text/UI/characters/doors/
+spikes/floating platforms, low-contrast central 65%, atmospheric depth with large perimeter
+landmarks. Existing collision textures, robot and local glow assets are retained.
+Art source: `code` (original Canvas scenery) + `existing` (the supplied cavern crystal).
+The local image route timed out; an elevated retry reported AUTH_REQUIRED and the API
+route reported no-route (no configured provider keys). No new image-model output was used.
+Extend the established cut-stone/metal renderer rather than ship missing external plates.
+Keep the environment-plate brief above available for a future image-generation handoff.
+Only static palette/crop/framing/fog is procedural. Validate representative phases on
+desktop and phone, Canvas fallback, retry pixel identity, texture bounds, and unchanged
+simulation traces. Real iPhone GPU/thermal behavior remains a device check.
+
 ## Elastic motion and contact light · 2026-12-05
 
 Add restrained overshoot to the grounded body and spring glyphs. Keep the antenna as

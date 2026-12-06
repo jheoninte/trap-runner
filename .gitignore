@@ -2,6 +2,8 @@ node_modules/
 dist/
 # Local generated builds, review captures, audit scratch files and logs.
 /artifacts/
+# Local image-tool receipts and CLI diagnostics.
+/.forge/
 *.zip
 .DS_Store
 *.log

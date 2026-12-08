@@ -1,0 +1,57 @@
+{
+  "providerId": "2005241938",
+  "name": "ネオン・トリックスター",
+  "region": "JP",
+  "status": "unverified",
+  "developing": {
+    "channelId": "2013068097",
+    "liffId": "2013068097-EediNvAV"
+  },
+  "review": {
+    "channelId": "2013068098",
+    "liffId": "2013068098-G3ngmSM6"
+  },
+  "published": {
+    "channelId": "2013068099",
+    "liffId": "2013068099-c8HZItvJ"
+  },
+  "endpointConfigured": true,
+  "developingEndpoint": "https://neon-trickster-line-dev.pages.dev/",
+  "hosting": {
+    "provider": "Cloudflare Pages",
+    "project": "neon-trickster-line-dev",
+    "uploadedFiles": 54
+  },
+  "externalBrowserSmokePassed": true,
+  "lineDeviceTested": false,
+  "englishLocalizationSaved": true,
+  "privacyPolicyUrl": "https://www.comino.co.jp/privacy",
+  "customerSupportEmail": "info@comino.co.jp",
+  "serviceCompanyName": "COMINO株式会社",
+  "serviceCompanyWebsite": "https://www.comino.co.jp/",
+  "serviceCompanyEmail": "info@comino.co.jp",
+  "serviceCompanyType": "Corporate",
+  "serviceCompanyCorporateNumber": "4010401155520",
+  "companyCertificateUploaded": true,
+  "developmentCompanySameAsServiceCompany": true,
+  "contactNameCompanyAddressRegistrationSaved": true,
+  "contactEmailAndPhoneComplete": true,
+  "adsNetworkRequired": "LY Ads Network Display Ads (Web)",
+  "adsSiteReviewCompleted": false,
+  "reviewSubmitted": true,
+  "contactPhoneSource": "https://www.comino.co.jp/tokushoho",
+  "reviewEndpoint": "https://neon-trickster-line-review.pages.dev/",
+  "publishedEndpoint": "https://neon-trickster-line-published.pages.dev/",
+  "reviewAndPublishedEndpointsConfigured": true,
+  "reviewAndPublishedDeployed": true,
+  "reviewAndPublishedBrowserEntryVerified": true,
+  "adsPartnerApplicationPrepared": true,
+  "adsPartnerApplicationSubmitted": true,
+  "reviewStatus": "Review requested",
+  "reviewRequestedAtConsole": "2026/12/09 00:14:12 (console timezone unspecified)",
+  "adsPartnerApplicationEvidence": "Observed LY form step 3 of 3 with application-thanks and representative-contact notice; exact submission time and submitted fields not captured",
+  "reviewDisclosures": [
+    "Current submission has no active ads or in-app purchases",
+    "LY network partner application submitted; advertising implementation will follow approval/site review"
+  ]
+}

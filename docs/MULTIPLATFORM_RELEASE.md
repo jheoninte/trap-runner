@@ -381,4 +381,3 @@ APK 안의 웹 파일 전체를 원본 웹 후보와 SHA-256으로 대조했고 
 ## 최신 추가 작업: 원스토어·LINE·토스 제출 준비
 
 2026-12-08 후속 대조 결과는 [CHANNEL_SUBMISSION_READINESS.md](CHANNEL_SUBMISSION_READINESS.md)를 우선한다. LINE Review/Published 사이트 배포 및 Endpoint 설정과 연락처 저장 완료. 원스토어 개인정보 신고 불일치와 미확정 국가/보유기간을 기록했다. 토스 자료 묶음은 artifacts/channels/toss/submission-packet에 준비했으며 국내 등급·게임물제작업·서명·실기기 화면이 미비하다. 세 플랫폼 모두 이번 작업에서 심사 제출·스토어 공개하지 않았다.
-

@@ -32,11 +32,11 @@
     "#..........G.........G.........#",
     "#..........G.........G.........#",
     "#..........G.........G.........#",
-    "#..Eb......G....K....G.........#",
+    "#..E.......G....K....G.........#",
     "#######....G########.G.........#",
-    "#.......K..G.........G.....K.a.#",
+    "#.....L.K..G.........G.....K.a.#",
     "#....####..G.........G..##FF####",
-    "#..P.......G.........G.........#",
+    "#.bP.......G.........G.........#",
     "################################",
     "#..............................#",
     "#..............................#"
@@ -60,8 +60,12 @@
       12
     ],
     [
-      4,
-      10
+      2,
+      14
+    ],
+    [
+      8,
+      12
     ],
     [
       3,
@@ -71,6 +75,10 @@
   "tombs": 2,
   "schemaVersion": 1,
   "noTombCells": [
+    [
+      6,
+      12
+    ],
     [
       8,
       12
@@ -88,8 +96,16 @@
       10
     ],
     [
+      2,
+      13
+    ],
+    [
       3,
       13
+    ],
+    [
+      6,
+      14
     ],
     [
       8,
@@ -105,21 +121,22 @@
     ]
   ],
   "design": {
-    "structure": "three-summit-key-relay",
+    "structure": "three-key-relay-low-portal-return-climb",
     "chapter": 13,
     "lesson": "combine",
     "spatialProfile": "split-level",
-    "decision": "Resolve three key dependencies, then use the portal beyond the reacting third summit",
+    "decision": "Resolve three dependencies, then climb the familiar near stair with a fresh timing decision",
     "signature": {
-      "route": "three-summit-key-relay",
+      "route": "three-key-relay-low-portal-return-climb",
       "primaryMechanic": "keys",
       "secondaryMechanics": [
         "gates",
         "portal",
-        "triggered-crumble"
+        "triggered-crumble",
+        "laser"
       ],
-      "trick": "Each summit opens the next, and the third pickup warns before the home shortcut",
-      "decision": "Resolve three key dependencies, then use the portal beyond the reacting third summit",
+      "trick": "The final shortcut returns below the exit and the first stair now has a visible clock",
+      "decision": "Resolve three dependencies, then climb the familiar near stair with a fresh timing decision",
       "retryChange": "Collect the third key before committing to the portal; the permanent edge remains available"
     }
   },
@@ -309,8 +326,30 @@
           "cmd": "startCrumble",
           "target": "third-floor",
           "delayTicks": 6
+        },
+        {
+          "cmd": "setLaserEnabled",
+          "target": "home-stair-clock",
+          "enabled": true,
+          "delayTicks": 1
         }
       ]
+    }
+  ],
+  "lasers": [
+    {
+      "id": "home-stair-clock",
+      "cells": [
+        [
+          6,
+          12
+        ]
+      ],
+      "periodTicks": 150,
+      "safeTicks": 82,
+      "warningTicks": 30,
+      "phaseOffsetTicks": 0,
+      "initiallyEnabled": false
     }
   ]
 }

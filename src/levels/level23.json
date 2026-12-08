@@ -26,95 +26,111 @@
     "#..............................#",
     "#..............................#",
     "#..............................#",
-    "#...................^..........#",
-    "#...............#####..........#",
+    "#..............................#",
+    "#.........................K....#",
+    "#....................######FF###",
     "#..............................#",
     "#..............................#",
     "#..............................#",
-    "#........K.................E...#",
-    "#.......##BB............######.#",
     "#..............................#",
+    "#........#####BB#..............#",
     "#..............................#",
-    "#..............................#",
+    "#......................E.......#",
+    "#..................#############",
     "#..P...........................#",
-    "####BB.........................#",
-    "#..............................#",
+    "######BB#......................#",
     "#..............................#"
   ],
   "zones": [],
   "route": [
     [
-      9,
-      9
+      5,
+      15
     ],
     [
-      18,
-      4
+      12,
+      10
     ],
     [
-      27,
-      9
+      13,
+      10
+    ],
+    [
+      23,
+      5
+    ],
+    [
+      26,
+      5
+    ],
+    [
+      23,
+      13
     ]
   ],
   "tombs": 2,
   "schemaVersion": 1,
-  "noTombCells": [
-    [
-      5,
-      14
-    ],
-    [
-      4,
-      14
-    ],
-    [
-      8,
-      9
-    ],
-    [
-      9,
-      9
-    ],
-    [
-      11,
-      9
-    ],
-    [
-      10,
-      9
-    ],
-    [
-      16,
-      4
-    ],
-    [
-      17,
-      4
-    ],
-    [
-      20,
-      4
-    ],
-    [
-      19,
-      4
-    ]
-  ],
+  "noTombCells": [],
   "design": {
-    "structure": "spring-dive",
+    "structure": "two-launch-high-key-low-catch",
     "chapter": 5,
     "lesson": "twist",
     "spatialProfile": "wide-landings",
-    "decision": "Transition from assisted ascent to an unassisted dive.",
+    "decision": "Brake after the summit pickup and steer the descent inward rather than chase the upper rim",
     "signature": {
-      "route": "spring-dive",
+      "route": "two-launch-high-key-low-catch",
       "primaryMechanic": "spring",
       "secondaryMechanics": [
-        "spikes"
+        "keys",
+        "triggered-crumble"
       ],
-      "trick": "Automatic full-height launch",
-      "decision": "Transition from assisted ascent to an unassisted dive. Steer the arc onto the landing",
-      "retryChange": "Release horizontal input before landing; Transition from assisted ascent to an unassisted dive."
+      "trick": "The high pickup marks the end of climbing; the exit is on the low catch balcony",
+      "decision": "Brake after the summit pickup and steer the descent inward rather than chase the upper rim",
+      "retryChange": "The summit retains wide stone banks; a deliberate drop reaches the lower finish"
     }
-  }
+  },
+  "bindings": [
+    {
+      "id": "summit",
+      "type": "key",
+      "cell": [
+        26,
+        5
+      ]
+    },
+    {
+      "id": "summit-edge",
+      "type": "crumble",
+      "cells": [
+        [
+          27,
+          6
+        ],
+        [
+          28,
+          6
+        ]
+      ],
+      "activation": "trigger"
+    }
+  ],
+  "triggers": [
+    {
+      "id": "choose-the-low-finish",
+      "condition": {
+        "event": "collectKey",
+        "key": "summit"
+      },
+      "priority": 0,
+      "maxFires": 1,
+      "cooldownTicks": 0,
+      "actions": [
+        {
+          "cmd": "startCrumble",
+          "target": "summit-edge",
+          "delayTicks": 18
+        }
+      ]
+    }
+  ]
 }

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "contentVersion": "launch-100.13-encore.3",
+  "contentVersion": "launch-100.14-encore.3",
   "expectedActiveLevels": 100,
   "activePacks": [
     "launch"
@@ -8,7 +8,7 @@
   "packs": [
     {
       "id": "launch",
-      "version": 13,
+      "version": 14,
       "status": "ready"
     },
     {

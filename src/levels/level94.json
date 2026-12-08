@@ -35,7 +35,7 @@
     "#...............#........L######",
     "#...............#........L.....#",
     "#.........K.Ga..#........L.....#",
-    "#........######.#........L.....#",
+    "#........#FF###.#........L.....#",
     "#..P............#...b....L.....#",
     "###############.#.#####B########",
     "#...............#..............#",
@@ -129,7 +129,7 @@
     "chapter": 19,
     "lesson": "combine",
     "spatialProfile": "return-spur",
-    "decision": "Collect the stair objective before entering the portal, then time the far flight separately",
+    "decision": "Leave the cracked key stair onto the permanent portal bank, then stop and reread the far flight clock",
     "signature": {
       "route": "sealed-wall-key-and-launch-loop",
       "primaryMechanic": "portal",
@@ -137,10 +137,11 @@
         "keys",
         "gate",
         "spring",
-        "laser"
+        "laser",
+        "crumble"
       ],
-      "trick": "The first stair unlocks a portal; the other room returns to a high starting-room exit",
-      "decision": "Collect the stair objective before entering the portal, then time the far flight separately",
+      "trick": "The first key opens the portal while cracking its own stair; the far room requires a separate launch rhythm",
+      "decision": "Leave the cracked key stair onto the permanent portal bank, then stop and reread the far flight clock",
       "retryChange": "Stop on the far arrival bank before contacting its spring"
     }
   },
@@ -165,9 +166,42 @@
       "requiredKeys": [
         "stair-key"
       ]
+    },
+    {
+      "id": "portal-stair",
+      "type": "crumble",
+      "cells": [
+        [
+          10,
+          13
+        ],
+        [
+          11,
+          13
+        ]
+      ],
+      "activation": "trigger"
     }
   ],
-  "triggers": [],
+  "triggers": [
+    {
+      "id": "stair-key-no-loiter",
+      "condition": {
+        "event": "collectKey",
+        "key": "stair-key"
+      },
+      "priority": 0,
+      "maxFires": 1,
+      "cooldownTicks": 0,
+      "actions": [
+        {
+          "cmd": "startCrumble",
+          "target": "portal-stair",
+          "delayTicks": 20
+        }
+      ]
+    }
+  ],
   "lasers": [
     {
       "id": "far-flight",
@@ -206,7 +240,7 @@
         ]
       ],
       "periodTicks": 150,
-      "safeTicks": 100,
+      "safeTicks": 86,
       "warningTicks": 30,
       "phaseOffsetTicks": 60,
       "initiallyEnabled": true

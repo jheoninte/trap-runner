@@ -31,8 +31,8 @@
     "#..............................#",
     "#..............................#",
     "#..............................#",
-    "#..............................#",
-    "#...................K..........#",
+    "#.......................L......#",
+    "#...................K...L......#",
     "#...............##HHHHH##......#",
     "#.........K....................#",
     "#.......#####..................#",
@@ -64,6 +64,14 @@
   "schemaVersion": 1,
   "noTombCells": [
     [
+      24,
+      9
+    ],
+    [
+      24,
+      10
+    ],
+    [
       12,
       12
     ],
@@ -89,17 +97,18 @@
     "chapter": 18,
     "lesson": "develop",
     "spatialProfile": "return-spur",
-    "decision": "Jump onto the permanent near step, reveal the high ridge, and avoid trusting the lower silhouette",
+    "decision": "Use the genuine ridge, then choose an observed departure or a high jump before the low finish",
     "signature": {
       "route": "true-high-ridge-false-low-line",
       "primaryMechanic": "ghost-floor",
       "secondaryMechanics": [
         "hidden-block",
         "spring",
-        "keys"
+        "keys",
+        "laser"
       ],
-      "trick": "The apparent low bridge is false; the first key confirms the real high ridge",
-      "decision": "Jump onto the permanent near step, reveal the high ridge, and avoid trusting the lower silhouette",
+      "trick": "The first key reveals the true ridge and also wakes the far departure clock",
+      "decision": "Use the genuine ridge, then choose an observed departure or a high jump before the low finish",
       "retryChange": "If the low line drops away, steer the catch spring back toward the near step"
     }
   },
@@ -157,6 +166,44 @@
           "delayTicks": 1
         }
       ]
+    },
+    {
+      "id": "confirm-ridge-clock",
+      "condition": {
+        "event": "collectKey",
+        "key": "near"
+      },
+      "priority": 0,
+      "maxFires": 1,
+      "cooldownTicks": 0,
+      "actions": [
+        {
+          "cmd": "setLaserEnabled",
+          "target": "ridge-descent",
+          "enabled": true,
+          "delayTicks": 1
+        }
+      ]
+    }
+  ],
+  "lasers": [
+    {
+      "id": "ridge-descent",
+      "cells": [
+        [
+          24,
+          9
+        ],
+        [
+          24,
+          10
+        ]
+      ],
+      "periodTicks": 160,
+      "safeTicks": 100,
+      "warningTicks": 30,
+      "phaseOffsetTicks": 0,
+      "initiallyEnabled": false
     }
   ]
 }

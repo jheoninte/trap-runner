@@ -481,6 +481,16 @@
         2,
         8,
         "E"
+      ],
+      [
+        10,
+        13,
+        "F"
+      ],
+      [
+        11,
+        13,
+        "F"
       ]
     ],
     "route": [
@@ -569,7 +579,7 @@
           ]
         ],
         "periodTicks": 150,
-        "safeTicks": 100,
+        "safeTicks": 86,
         "warningTicks": 30,
         "phaseOffsetTicks": 60,
         "initiallyEnabled": true
@@ -596,6 +606,21 @@
         "requiredKeys": [
           "stair-key"
         ]
+      },
+      {
+        "id": "portal-stair",
+        "type": "crumble",
+        "cells": [
+          [
+            10,
+            13
+          ],
+          [
+            11,
+            13
+          ]
+        ],
+        "activation": "trigger"
       }
     ],
     "signature": {
@@ -605,12 +630,32 @@
         "keys",
         "gate",
         "spring",
-        "laser"
+        "laser",
+        "crumble"
       ],
-      "trick": "The first stair unlocks a portal; the other room returns to a high starting-room exit",
-      "decision": "Collect the stair objective before entering the portal, then time the far flight separately",
+      "trick": "The first key opens the portal while cracking its own stair; the far room requires a separate launch rhythm",
+      "decision": "Leave the cracked key stair onto the permanent portal bank, then stop and reread the far flight clock",
       "retryChange": "Stop on the far arrival bank before contacting its spring"
-    }
+    },
+    "triggers": [
+      {
+        "id": "stair-key-no-loiter",
+        "condition": {
+          "event": "collectKey",
+          "key": "stair-key"
+        },
+        "priority": 0,
+        "maxFires": 1,
+        "cooldownTicks": 0,
+        "actions": [
+          {
+            "cmd": "startCrumble",
+            "target": "portal-stair",
+            "delayTicks": 20
+          }
+        ]
+      }
+    ]
   },
   {
     "id": 95,
@@ -733,6 +778,20 @@
     ],
     "lasers": [
       {
+        "id": "outward-low",
+        "cells": [
+          [
+            24,
+            12
+          ]
+        ],
+        "periodTicks": 180,
+        "safeTicks": 108,
+        "warningTicks": 30,
+        "phaseOffsetTicks": 90,
+        "initiallyEnabled": true
+      },
+      {
         "id": "normal-world-return",
         "cells": [
           [
@@ -750,17 +809,13 @@
           [
             24,
             11
-          ],
-          [
-            24,
-            12
           ]
         ],
-        "periodTicks": 180,
-        "safeTicks": 120,
+        "periodTicks": 160,
+        "safeTicks": 90,
         "warningTicks": 30,
-        "phaseOffsetTicks": 90,
-        "initiallyEnabled": true
+        "phaseOffsetTicks": 0,
+        "initiallyEnabled": false
       }
     ],
     "signature": {
@@ -771,10 +826,46 @@
         "keys",
         "laser"
       ],
-      "trick": "The portal ends the ceiling rule; the new room asks for a normal uphill return",
-      "decision": "Retrieve the inverted key, reset the idea of floor at arrival, then read the high divider",
+      "trick": "The portal ends inverted gravity; the far key switches the beam from the low outward line to the high return",
+      "decision": "Reset the idea of floor at the portal, then read the changed beam height from the far stone bank",
       "retryChange": "Wait on the far permanent stair before jumping back toward the upper exit"
-    }
+    },
+    "bindings": [
+      {
+        "id": "normal-key",
+        "type": "key",
+        "cell": [
+          28,
+          12
+        ]
+      }
+    ],
+    "triggers": [
+      {
+        "id": "normal-room-changes-height",
+        "condition": {
+          "event": "collectKey",
+          "key": "normal-key"
+        },
+        "priority": 0,
+        "maxFires": 1,
+        "cooldownTicks": 0,
+        "actions": [
+          {
+            "cmd": "setLaserEnabled",
+            "target": "outward-low",
+            "enabled": false,
+            "delayTicks": 1
+          },
+          {
+            "cmd": "setLaserEnabled",
+            "target": "normal-world-return",
+            "enabled": true,
+            "delayTicks": 1
+          }
+        ]
+      }
+    ]
   },
   {
     "id": 96,
@@ -1615,11 +1706,6 @@
         "K"
       ],
       [
-        3,
-        14,
-        "E"
-      ],
-      [
         6,
         7,
         "F"
@@ -1638,6 +1724,16 @@
         9,
         7,
         "F"
+      ],
+      [
+        3,
+        14,
+        "."
+      ],
+      [
+        3,
+        6,
+        "E"
       ]
     ],
     "route": [
@@ -1666,12 +1762,12 @@
         6
       ],
       [
-        14,
-        9
+        10,
+        6
       ],
       [
         3,
-        14
+        6
       ]
     ],
     "walls": [
@@ -1777,16 +1873,16 @@
       }
     ],
     "signature": {
-      "route": "three-key-folded-roof-return",
+      "route": "three-key-roof-gap-return-or-portal-recovery",
       "primaryMechanic": "portal",
       "secondaryMechanics": [
         "keys",
         "gates",
         "crumble"
       ],
-      "trick": "Two locked room transfers reach the starting roof; its last key opens a drop back home",
-      "decision": "Resolve each room key before transferring, then descend after the roof objective",
-      "retryChange": "The lower starting floor remains a complete return route after the roof changes"
+      "trick": "The third key cracks the roof between the player and the now-visible high home exit",
+      "decision": "Turn on the eastern stone bank and jump the warned roof seam; a missed jump can recover through the lower portal circuit",
+      "retryChange": "A lower fall is recoverable through the two-room portal circuit even after the entire roof seam is gone"
     }
   },
   {
@@ -1899,6 +1995,31 @@
         5,
         6,
         "F"
+      ],
+      [
+        8,
+        1,
+        "L"
+      ],
+      [
+        8,
+        2,
+        "L"
+      ],
+      [
+        8,
+        3,
+        "L"
+      ],
+      [
+        8,
+        4,
+        "L"
+      ],
+      [
+        8,
+        5,
+        "L"
       ]
     ],
     "route": [
@@ -1940,6 +2061,10 @@
       ],
       [
         12,
+        5
+      ],
+      [
+        10,
         5
       ],
       [
@@ -2009,7 +2134,7 @@
           ]
         ],
         "periodTicks": 180,
-        "safeTicks": 120,
+        "safeTicks": 108,
         "warningTicks": 30,
         "phaseOffsetTicks": 90,
         "initiallyEnabled": true
@@ -2051,10 +2176,40 @@
           ]
         ],
         "periodTicks": 150,
-        "safeTicks": 100,
+        "safeTicks": 88,
         "warningTicks": 30,
         "phaseOffsetTicks": 60,
         "initiallyEnabled": true
+      },
+      {
+        "id": "home-finale-clock",
+        "cells": [
+          [
+            8,
+            1
+          ],
+          [
+            8,
+            2
+          ],
+          [
+            8,
+            3
+          ],
+          [
+            8,
+            4
+          ],
+          [
+            8,
+            5
+          ]
+        ],
+        "periodTicks": 160,
+        "safeTicks": 82,
+        "warningTicks": 30,
+        "phaseOffsetTicks": 0,
+        "initiallyEnabled": false
       }
     ],
     "bindings": [
@@ -2072,6 +2227,14 @@
           ]
         ],
         "activation": "trigger"
+      },
+      {
+        "id": "last-summit-key",
+        "type": "key",
+        "cell": [
+          27,
+          9
+        ]
       }
     ],
     "triggers": [
@@ -2096,6 +2259,24 @@
             "delayTicks": 18
           }
         ]
+      },
+      {
+        "id": "last-key-home-clock",
+        "condition": {
+          "event": "collectKey",
+          "key": "last-summit-key"
+        },
+        "priority": 0,
+        "maxFires": 1,
+        "cooldownTicks": 0,
+        "actions": [
+          {
+            "cmd": "setLaserEnabled",
+            "target": "home-finale-clock",
+            "enabled": true,
+            "delayTicks": 1
+          }
+        ]
       }
     ],
     "signature": {
@@ -2107,10 +2288,11 @@
         "laser",
         "fleeing-exit",
         "crumble",
-        "keys"
+        "keys",
+        "switched-clock"
       ],
-      "trick": "The apparent final door flees home; the last portal reaches a reacting high finish bridge",
-      "decision": "Read two launch clocks, follow the moved goal and choose a permanent final landing",
+      "trick": "The final far key wakes a tall home clock before the return portal reaches the already-cracked finish bridge",
+      "decision": "Read both launch clocks, stop on the permanent final arrival bank and combine the last beam crossing with the reacted home seam",
       "retryChange": "Pause on room banks and aim beyond the final cracked middle rather than rushing the last portal"
     }
   },

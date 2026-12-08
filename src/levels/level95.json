@@ -137,7 +137,7 @@
     "chapter": 19,
     "lesson": "master",
     "spatialProfile": "return-spur",
-    "decision": "Retrieve the inverted key, reset the idea of floor at arrival, then read the high divider",
+    "decision": "Reset the idea of floor at the portal, then read the changed beam height from the far stone bank",
     "signature": {
       "route": "ceiling-portal-normal-return-stair",
       "primaryMechanic": "gravity",
@@ -146,14 +146,62 @@
         "keys",
         "laser"
       ],
-      "trick": "The portal ends the ceiling rule; the new room asks for a normal uphill return",
-      "decision": "Retrieve the inverted key, reset the idea of floor at arrival, then read the high divider",
+      "trick": "The portal ends inverted gravity; the far key switches the beam from the low outward line to the high return",
+      "decision": "Reset the idea of floor at the portal, then read the changed beam height from the far stone bank",
       "retryChange": "Wait on the far permanent stair before jumping back toward the upper exit"
     }
   },
-  "bindings": [],
-  "triggers": [],
+  "bindings": [
+    {
+      "id": "normal-key",
+      "type": "key",
+      "cell": [
+        28,
+        12
+      ]
+    }
+  ],
+  "triggers": [
+    {
+      "id": "normal-room-changes-height",
+      "condition": {
+        "event": "collectKey",
+        "key": "normal-key"
+      },
+      "priority": 0,
+      "maxFires": 1,
+      "cooldownTicks": 0,
+      "actions": [
+        {
+          "cmd": "setLaserEnabled",
+          "target": "outward-low",
+          "enabled": false,
+          "delayTicks": 1
+        },
+        {
+          "cmd": "setLaserEnabled",
+          "target": "normal-world-return",
+          "enabled": true,
+          "delayTicks": 1
+        }
+      ]
+    }
+  ],
   "lasers": [
+    {
+      "id": "outward-low",
+      "cells": [
+        [
+          24,
+          12
+        ]
+      ],
+      "periodTicks": 180,
+      "safeTicks": 108,
+      "warningTicks": 30,
+      "phaseOffsetTicks": 90,
+      "initiallyEnabled": true
+    },
     {
       "id": "normal-world-return",
       "cells": [
@@ -172,17 +220,13 @@
         [
           24,
           11
-        ],
-        [
-          24,
-          12
         ]
       ],
-      "periodTicks": 180,
-      "safeTicks": 120,
+      "periodTicks": 160,
+      "safeTicks": 90,
       "warningTicks": 30,
-      "phaseOffsetTicks": 90,
-      "initiallyEnabled": true
+      "phaseOffsetTicks": 0,
+      "initiallyEnabled": false
     }
   ]
 }

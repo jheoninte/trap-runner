@@ -36,8 +36,8 @@
     "#...............#......G.......#",
     "#...............#......G.......#",
     "#...............#......G.......#",
-    "#..P.........a..#..b.E.G....K..#",
-    "######.....####.#.##############",
+    "#..P.........a..#..b.E.GL...K..#",
+    "######.....####.#.#######FF#####",
     "#.......K.......#..............#",
     "#....####B#.....#..............#"
   ],
@@ -66,23 +66,30 @@
   ],
   "tombs": 2,
   "schemaVersion": 1,
-  "noTombCells": [],
+  "noTombCells": [
+    [
+      24,
+      14
+    ]
+  ],
   "design": {
     "structure": "basin-key-two-room-dependency",
     "chapter": 8,
     "lesson": "combine",
     "spatialProfile": "offset-ledges",
-    "decision": "Drop for the near key before taking the portal, then retrieve the far key and return to the lower exit",
+    "decision": "Resolve the low detour before the portal, then jump from the far stone bank across the warned return seam",
     "signature": {
       "route": "basin-key-two-room-dependency",
       "primaryMechanic": "keys",
       "secondaryMechanics": [
         "portal",
         "spring",
-        "gates"
+        "gates",
+        "crumble",
+        "laser"
       ],
-      "trick": "The low first-room detour opens the full-height divider in the second room",
-      "decision": "Drop for the near key before taking the portal, then retrieve the far key and return to the lower exit",
+      "trick": "The low key opens the divider; the far pickup cracks the return seam and wakes its visible beam",
+      "decision": "Resolve the low detour before the portal, then jump from the far stone bank across the warned return seam",
       "retryChange": "If the divider is closed, use the ground-level arrival portal to retrieve the basin key"
     }
   },
@@ -167,7 +174,62 @@
       "requiredKeys": [
         "basin-key"
       ]
+    },
+    {
+      "id": "key-return-seam",
+      "type": "crumble",
+      "cells": [
+        [
+          25,
+          15
+        ],
+        [
+          26,
+          15
+        ]
+      ],
+      "activation": "trigger"
     }
   ],
-  "triggers": []
+  "triggers": [
+    {
+      "id": "far-pickup-commits-return",
+      "condition": {
+        "event": "collectKey",
+        "key": "far-key"
+      },
+      "priority": 0,
+      "maxFires": 1,
+      "cooldownTicks": 0,
+      "actions": [
+        {
+          "cmd": "startCrumble",
+          "target": "key-return-seam",
+          "delayTicks": 12
+        },
+        {
+          "cmd": "setLaserEnabled",
+          "target": "return-step",
+          "enabled": true,
+          "delayTicks": 1
+        }
+      ]
+    }
+  ],
+  "lasers": [
+    {
+      "id": "return-step",
+      "cells": [
+        [
+          24,
+          14
+        ]
+      ],
+      "periodTicks": 150,
+      "safeTicks": 90,
+      "warningTicks": 30,
+      "phaseOffsetTicks": 0,
+      "initiallyEnabled": false
+    }
+  ]
 }

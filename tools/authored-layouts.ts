@@ -1,5 +1,6 @@
 /** Data-only authored encounters. No stage-specific rule runs in the game. */
 import batch30 from '../src/levels/authored30-40.json';
+import batch21 from '../src/levels/authored21-29.json';
 import batch41 from '../src/levels/authored41-50.json';
 import batch51 from '../src/levels/authored51-60.json';
 import batch61 from '../src/levels/authored61-70.json';
@@ -9,7 +10,7 @@ import batch92 from '../src/levels/authored92-110.json';
 import batch111 from '../src/levels/authored111-150.json';
 import type {Zone} from '../src/sim';
 import type { Cell, EntityBinding, TriggerDef, LaserGroupDef } from '../src/stages/contracts';
-const encounters=[...batch30,...batch41,...batch51,...batch61,...batch71,...batch80,...batch92,...batch111];
+const encounters=[...batch21,...batch30,...batch41,...batch51,...batch61,...batch71,...batch80,...batch92,...batch111];
 import { reservedPadSet } from './traversal-safety';
 
 interface Encounter {

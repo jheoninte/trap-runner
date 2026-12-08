@@ -29,8 +29,8 @@
     "#...................L..........#",
     "#...................L..........#",
     "#...................L..........#",
-    "#...................L...E......#",
-    "#...................L#########.#",
+    "#...................L.E.....K..#",
+    "#...................L####FF###.#",
     "#...................L..........#",
     "#...................L..........#",
     "#............K......L..........#",
@@ -57,6 +57,18 @@
     ],
     [
       24,
+      7
+    ],
+    [
+      28,
+      7
+    ],
+    [
+      27,
+      7
+    ],
+    [
+      22,
       7
     ]
   ],
@@ -97,25 +109,68 @@
     ]
   ],
   "design": {
-    "structure": "laser-tower-observation-stop",
+    "structure": "tower-flight-then-cracked-summit-return",
     "chapter": 14,
     "lesson": "develop",
     "spatialProfile": "split-level",
-    "decision": "Brake after the first spring, read the high beam, then choose the second launch",
+    "decision": "Read the launch clock, collect the far summit objective and make a deliberate return jump",
     "signature": {
-      "route": "laser-tower-observation-stop",
+      "route": "tower-flight-then-cracked-summit-return",
       "primaryMechanic": "spring",
       "secondaryMechanics": [
         "laser",
-        "keys"
+        "keys",
+        "triggered-crumble"
       ],
-      "trick": "The first launch reaches a permanent observation balcony, not an automatic second commitment",
-      "decision": "Brake after the first spring, read the high beam, then choose the second launch",
+      "trick": "The laser flight is followed by a summit objective beyond the finish and a cracking return seam",
+      "decision": "Read the launch clock, collect the far summit objective and make a deliberate return jump",
       "retryChange": "Stop before the second spring while the upper column is active"
     }
   },
-  "bindings": [],
-  "triggers": [],
+  "bindings": [
+    {
+      "id": "tower-end",
+      "type": "key",
+      "cell": [
+        28,
+        7
+      ]
+    },
+    {
+      "id": "tower-return",
+      "type": "crumble",
+      "cells": [
+        [
+          25,
+          8
+        ],
+        [
+          26,
+          8
+        ]
+      ],
+      "activation": "trigger"
+    }
+  ],
+  "triggers": [
+    {
+      "id": "tower-turn",
+      "condition": {
+        "event": "collectKey",
+        "key": "tower-end"
+      },
+      "priority": 0,
+      "maxFires": 1,
+      "cooldownTicks": 0,
+      "actions": [
+        {
+          "cmd": "startCrumble",
+          "target": "tower-return",
+          "delayTicks": 12
+        }
+      ]
+    }
+  ],
   "lasers": [
     {
       "id": "upper-flight",

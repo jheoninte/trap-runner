@@ -28,7 +28,7 @@
     "#.................G............#",
     "#.................G............#",
     "#..P..............G........K.a.#",
-    "########NNNNNNNNNNG#############",
+    "########NNNNNNNNNNG#####>>>>####",
     "#.................G............#",
     "#.................G............#",
     "#.................G............#",
@@ -37,9 +37,9 @@
     "#........#####....G............#",
     "#.................G............#",
     "#.E..b###.........G............#",
-    "################################",
+    "###FF###########################",
     "#..............................#",
-    "#..............................#"
+    "#########......................#"
   ],
   "zones": [],
   "route": [
@@ -110,6 +110,26 @@
     [
       13,
       14
+    ],
+    [
+      2,
+      16
+    ],
+    [
+      5,
+      16
+    ],
+    [
+      6,
+      16
+    ],
+    [
+      7,
+      16
+    ],
+    [
+      8,
+      16
     ]
   ],
   "design": {
@@ -117,7 +137,7 @@
     "chapter": 18,
     "lesson": "master",
     "spatialProfile": "return-spur",
-    "decision": "Accept the fall, unlock the spring ascent, then use the summit portal to finish inside the starting room",
+    "decision": "Accept the useful fall, counter-steer after the summit pickup and brake into the last home crossing",
     "signature": {
       "route": "inside-the-lie-basin-launch-loop",
       "primaryMechanic": "ghost-floor",
@@ -125,10 +145,12 @@
         "spring",
         "keys",
         "portal",
-        "gates"
+        "gates",
+        "belt",
+        "crumble"
       ],
-      "trick": "The apparent upper crossing drops into the key chamber that opens the real ascent",
-      "decision": "Accept the fall, unlock the spring ascent, then use the summit portal to finish inside the starting room",
+      "trick": "The false upper line hides the key chamber; the far pickup resists the final portal and the home seam warns after arrival",
+      "decision": "Accept the useful fall, counter-steer after the summit pickup and brake into the last home crossing",
       "retryChange": "Recover through the low permanent stair if the key chamber was missed"
     }
   },
@@ -205,7 +227,93 @@
       "requiredKeys": [
         "chamber"
       ]
+    },
+    {
+      "id": "upper-key",
+      "type": "key",
+      "cell": [
+        27,
+        5
+      ]
+    },
+    {
+      "id": "upper-resistance",
+      "type": "belt",
+      "cells": [
+        [
+          24,
+          6
+        ],
+        [
+          25,
+          6
+        ],
+        [
+          26,
+          6
+        ],
+        [
+          27,
+          6
+        ]
+      ]
+    },
+    {
+      "id": "home-mouth",
+      "type": "crumble",
+      "cells": [
+        [
+          3,
+          15
+        ],
+        [
+          4,
+          15
+        ]
+      ],
+      "activation": "trigger"
     }
   ],
-  "triggers": []
+  "triggers": [
+    {
+      "id": "the-last-push-is-backwards",
+      "condition": {
+        "event": "collectKey",
+        "key": "upper-key"
+      },
+      "priority": 0,
+      "maxFires": 1,
+      "cooldownTicks": 0,
+      "actions": [
+        {
+          "cmd": "setBeltDirection",
+          "target": "upper-resistance",
+          "direction": -1,
+          "delayTicks": 1
+        }
+      ]
+    },
+    {
+      "id": "home-arrival-seam",
+      "condition": {
+        "event": "enterZone",
+        "region": {
+          "c0": 5,
+          "c1": 7,
+          "r0": 13,
+          "r1": 14
+        }
+      },
+      "priority": 0,
+      "maxFires": 1,
+      "cooldownTicks": 0,
+      "actions": [
+        {
+          "cmd": "startCrumble",
+          "target": "home-mouth",
+          "delayTicks": 24
+        }
+      ]
+    }
+  ]
 }

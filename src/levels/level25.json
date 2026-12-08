@@ -27,106 +27,89 @@
     "#..............................#",
     "#..............................#",
     "#..............................#",
-    "#..................K.^.........#",
-    "#................#####.........#",
+    "#..........................K...#",
+    "#.....................##########",
     "#..............................#",
     "#..............................#",
     "#..............................#",
     "#..............................#",
-    "#.......###BB............#####.#",
+    "#.........#####BB#.............#",
     "#..............................#",
     "#..............................#",
-    "#....................E.........#",
-    "#..P...............#####.......#",
-    "####BB.........................#",
-    "#..............................#"
+    "#............K.................#",
+    "#.E.P....#######FF##############",
+    "######BB#......................#",
+    "#........##########............#"
   ],
   "zones": [],
   "route": [
     [
-      10,
+      5,
+      15
+    ],
+    [
+      13,
       10
     ],
     [
-      19,
+      14,
+      10
+    ],
+    [
+      25,
       5
     ],
     [
       27,
-      10
+      5
     ],
     [
-      21,
+      24,
       14
+    ],
+    [
+      13,
+      14
+    ],
+    [
+      7,
+      15
+    ],
+    [
+      2,
+      15
     ]
   ],
   "tombs": 2,
   "schemaVersion": 1,
   "noTombCells": [
     [
-      5,
-      15
+      13,
+      13
     ],
     [
-      4,
-      15
-    ],
-    [
-      8,
-      10
-    ],
-    [
-      9,
-      10
-    ],
-    [
-      12,
-      10
-    ],
-    [
-      11,
-      10
-    ],
-    [
-      17,
-      5
-    ],
-    [
-      18,
-      5
-    ],
-    [
-      21,
-      5
-    ],
-    [
-      20,
-      5
-    ],
-    [
-      25,
-      10
-    ],
-    [
-      26,
-      10
+      13,
+      16
     ]
   ],
   "design": {
-    "structure": "spring-loop",
+    "structure": "upper-launch-outward-lower-walking-return",
     "chapter": 5,
     "lesson": "master",
     "spatialProfile": "wide-landings",
-    "decision": "Collect the high objective before dropping to the lower exit.",
+    "decision": "Finish the two launches, descend to the separate lower lane and return over the cracked crossing",
     "signature": {
-      "route": "spring-loop",
+      "route": "upper-launch-outward-lower-walking-return",
       "primaryMechanic": "spring",
       "secondaryMechanics": [
-        "spikes"
+        "crumble",
+        "keys"
       ],
-      "trick": "Automatic full-height launch",
-      "decision": "Collect the high objective before dropping to the lower exit. Steer the arc onto the landing",
-      "retryChange": "Release horizontal input before landing; Collect the high objective before dropping to the lower exit."
+      "trick": "The upper key is only half the task; the second pickup sits below the outward launches",
+      "decision": "Finish the two launches, descend to the separate lower lane and return over the cracked crossing",
+      "retryChange": "A lower catch floor lets a missed cracked crossing recover instead of demanding a death"
     }
-  }
+  },
+  "bindings": [],
+  "triggers": []
 }

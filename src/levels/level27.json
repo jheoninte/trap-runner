@@ -33,39 +33,19 @@
     "#..............................#",
     "#..............................#",
     "#..............................#",
-    "#..............................#",
-    "#..............................#",
-    "#..............................#",
-    "#......<<<<........<<<<........#",
-    "#..P...........K............E..#",
-    "######.......>>>>.........######",
+    "#.......................E...K..#",
+    "#.....................##########",
+    "#.............P................#",
+    "#.........<<<<<<<<<##..........#",
+    "#...K..........................#",
+    "#########......................#",
     "#..............................#"
   ],
   "zones": [],
   "route": [
     [
-      9,
+      11,
       13
-    ],
-    [
-      15,
-      15
-    ],
-    [
-      21,
-      13
-    ],
-    [
-      28,
-      15
-    ]
-  ],
-  "tombs": 2,
-  "schemaVersion": 1,
-  "noTombCells": [
-    [
-      5,
-      15
     ],
     [
       4,
@@ -73,30 +53,46 @@
     ],
     [
       7,
+      15
+    ],
+    [
+      12,
       13
     ],
     [
-      8,
+      19,
       13
+    ],
+    [
+      25,
+      11
+    ],
+    [
+      28,
+      11
+    ],
+    [
+      24,
+      11
+    ]
+  ],
+  "tombs": 2,
+  "schemaVersion": 1,
+  "noTombCells": [
+    [
+      8,
+      15
     ],
     [
       10,
       13
     ],
     [
-      9,
-      13
-    ],
-    [
-      16,
+      7,
       15
     ],
     [
-      15,
-      15
-    ],
-    [
-      19,
+      11,
       13
     ],
     [
@@ -105,28 +101,35 @@
     ],
     [
       22,
+      11
+    ],
+    [
+      19,
       13
     ],
     [
-      21,
-      13
+      23,
+      11
     ]
   ],
   "design": {
-    "structure": "sawtooth",
+    "structure": "counterflow-start-backtrack-then-ascent",
     "chapter": 6,
     "lesson": "develop",
     "spatialProfile": "wide-landings",
-    "decision": "Alternate long high jumps and short landings.",
+    "decision": "Take the low west branch first, run against the current, then launch from the permanent eastern corner",
     "signature": {
-      "route": "sawtooth",
+      "route": "counterflow-start-backtrack-then-ascent",
       "primaryMechanic": "belt",
       "secondaryMechanics": [
-        "gaps"
+        "keys",
+        "vertical-route"
       ],
-      "trick": "The floor changes horizontal speed",
-      "decision": "Alternate long high jumps and short landings. Brake against the surface before a gap",
-      "retryChange": "Change input before the edge; Alternate long high jumps and short landings."
+      "trick": "The first objective is down and behind the conveyor spawn rather than toward the visible high exit",
+      "decision": "Take the low west branch first, run against the current, then launch from the permanent eastern corner",
+      "retryChange": "The two-cell stone takeoff prevents the belt from deciding the final uphill jump"
     }
-  }
+  },
+  "bindings": [],
+  "triggers": []
 }

@@ -1,0 +1,226 @@
+{
+  "id": 87,
+  "profile": "Previous winning inputs for the unchanged ridge geometry; laser-only counterfactual",
+  "actions": [
+    {
+      "l": false,
+      "r": true,
+      "mode": "f"
+    },
+    {
+      "l": false,
+      "r": true,
+      "mode": "h"
+    },
+    {
+      "l": false,
+      "r": true,
+      "mode": "n"
+    },
+    {
+      "l": false,
+      "r": true,
+      "mode": "n"
+    },
+    {
+      "l": false,
+      "r": true,
+      "mode": "n"
+    },
+    {
+      "l": false,
+      "r": true,
+      "mode": "n"
+    },
+    {
+      "l": false,
+      "r": false,
+      "mode": "n"
+    },
+    {
+      "l": false,
+      "r": false,
+      "mode": "f"
+    },
+    {
+      "l": false,
+      "r": false,
+      "mode": "h"
+    },
+    {
+      "l": false,
+      "r": true,
+      "mode": "t"
+    },
+    {
+      "l": false,
+      "r": true,
+      "mode": "n"
+    },
+    {
+      "l": false,
+      "r": true,
+      "mode": "n"
+    },
+    {
+      "l": false,
+      "r": true,
+      "mode": "n"
+    },
+    {
+      "l": false,
+      "r": true,
+      "mode": "f"
+    },
+    {
+      "l": false,
+      "r": true,
+      "mode": "t"
+    },
+    {
+      "l": false,
+      "r": true,
+      "mode": "n"
+    },
+    {
+      "l": false,
+      "r": true,
+      "mode": "n"
+    },
+    {
+      "l": false,
+      "r": true,
+      "mode": "n"
+    },
+    {
+      "l": false,
+      "r": false,
+      "mode": "n"
+    },
+    {
+      "l": true,
+      "r": false,
+      "mode": "f"
+    },
+    {
+      "l": false,
+      "r": true,
+      "mode": "h"
+    },
+    {
+      "l": false,
+      "r": true,
+      "mode": "t"
+    },
+    {
+      "l": false,
+      "r": true,
+      "mode": "n"
+    },
+    {
+      "l": false,
+      "r": true,
+      "mode": "n"
+    },
+    {
+      "l": false,
+      "r": true,
+      "mode": "n"
+    },
+    {
+      "l": false,
+      "r": true,
+      "mode": "n"
+    },
+    {
+      "l": false,
+      "r": true,
+      "mode": "n"
+    },
+    {
+      "l": false,
+      "r": true,
+      "mode": "n"
+    },
+    {
+      "l": false,
+      "r": true,
+      "mode": "n"
+    },
+    {
+      "l": false,
+      "r": true,
+      "mode": "n"
+    },
+    {
+      "l": false,
+      "r": true,
+      "mode": "n"
+    },
+    {
+      "l": false,
+      "r": true,
+      "mode": "n"
+    },
+    {
+      "l": false,
+      "r": true,
+      "mode": "n"
+    },
+    {
+      "l": false,
+      "r": true,
+      "mode": "n"
+    },
+    {
+      "l": false,
+      "r": true,
+      "mode": "n"
+    },
+    {
+      "l": false,
+      "r": true,
+      "mode": "n"
+    },
+    {
+      "l": false,
+      "r": true,
+      "mode": "n"
+    },
+    {
+      "l": false,
+      "r": true,
+      "mode": "n"
+    },
+    {
+      "l": false,
+      "r": true,
+      "mode": "n"
+    },
+    {
+      "l": false,
+      "r": true,
+      "mode": "n"
+    },
+    {
+      "l": false,
+      "r": true,
+      "mode": "n"
+    },
+    {
+      "l": false,
+      "r": true,
+      "mode": "n"
+    },
+    {
+      "l": false,
+      "r": true,
+      "mode": "n"
+    },
+    {
+      "l": false,
+      "r": true,
+      "mode": "n"
+    }
+  ]
+}

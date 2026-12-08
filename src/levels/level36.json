@@ -30,7 +30,7 @@
     "#...............#..............#",
     "#...............#..............#",
     "#...............#........b.....#",
-    "#...............#.......#####..#",
+    "#...............#.......##FF#..#",
     "#...............#..............#",
     "#...............#..............#",
     "#...............#..............#",
@@ -68,19 +68,59 @@
     "chapter": 8,
     "lesson": "introduce",
     "spatialProfile": "offset-ledges",
-    "decision": "Brake on the arrival balcony and drop inward toward the exit",
+    "decision": "Brake on the permanent inner corner and commit to the inward drop before the outer rim disappears",
     "signature": {
       "route": "portal-brake-and-drop",
       "primaryMechanic": "portal",
       "secondaryMechanics": [
         "spikes",
-        "keys"
+        "keys",
+        "triggered-crumble"
       ],
-      "trick": "The high arrival keeps outward speed while the real exit waits down and left",
-      "decision": "Brake on the arrival balcony and drop inward toward the exit",
-      "retryChange": "Release right before the portal, then steer left after arriving"
+      "trick": "The high arrival keeps momentum and its marked outer rim starts cracking after arrival",
+      "decision": "Brake on the permanent inner corner and commit to the inward drop before the outer rim disappears",
+      "retryChange": "The original inward drop remains usable after the cracked outer tiles are gone"
     }
   },
-  "bindings": [],
-  "triggers": []
+  "bindings": [
+    {
+      "id": "arrival-rim",
+      "type": "crumble",
+      "cells": [
+        [
+          26,
+          8
+        ],
+        [
+          27,
+          8
+        ]
+      ],
+      "activation": "trigger"
+    }
+  ],
+  "triggers": [
+    {
+      "id": "arrival-commitment",
+      "condition": {
+        "event": "enterZone",
+        "region": {
+          "c0": 24,
+          "c1": 28,
+          "r0": 6,
+          "r1": 7
+        }
+      },
+      "priority": 0,
+      "maxFires": 1,
+      "cooldownTicks": 0,
+      "actions": [
+        {
+          "cmd": "startCrumble",
+          "target": "arrival-rim",
+          "delayTicks": 24
+        }
+      ]
+    }
+  ]
 }

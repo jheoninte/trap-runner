@@ -28,7 +28,7 @@
     "#...............#..............#",
     "#...............#..............#",
     "#...............#..............#",
-    "#....2.....K....#..............#",
+    "#..E.2.....K....#..............#",
     "######FFFF#####.#..............#",
     "#...............#..............#",
     "#...............#..............#",
@@ -36,7 +36,7 @@
     "#...............#..............#",
     "#.........K.Ga..#........K.G.1.#",
     "#.......#######.#.......########",
-    "#..E.P..........#..b...........#",
+    "#....P..........#..b...........#",
     "###############.#.##############",
     "#...............#..............#",
     "#...............#..............#"
@@ -68,12 +68,12 @@
       6
     ],
     [
-      14,
-      9
+      10,
+      6
     ],
     [
       3,
-      14
+      6
     ]
   ],
   "tombs": 1,
@@ -105,22 +105,22 @@
     ]
   ],
   "design": {
-    "structure": "three-key-folded-roof-return",
+    "structure": "three-key-roof-gap-return-or-portal-recovery",
     "chapter": 20,
     "lesson": "combine",
     "spatialProfile": "return-spur",
-    "decision": "Resolve each room key before transferring, then descend after the roof objective",
+    "decision": "Turn on the eastern stone bank and jump the warned roof seam; a missed jump can recover through the lower portal circuit",
     "signature": {
-      "route": "three-key-folded-roof-return",
+      "route": "three-key-roof-gap-return-or-portal-recovery",
       "primaryMechanic": "portal",
       "secondaryMechanics": [
         "keys",
         "gates",
         "crumble"
       ],
-      "trick": "Two locked room transfers reach the starting roof; its last key opens a drop back home",
-      "decision": "Resolve each room key before transferring, then descend after the roof objective",
-      "retryChange": "The lower starting floor remains a complete return route after the roof changes"
+      "trick": "The third key cracks the roof between the player and the now-visible high home exit",
+      "decision": "Turn on the eastern stone bank and jump the warned roof seam; a missed jump can recover through the lower portal circuit",
+      "retryChange": "A lower fall is recoverable through the two-room portal circuit even after the entire roof seam is gone"
     }
   },
   "bindings": [

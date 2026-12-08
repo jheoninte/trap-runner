@@ -1,0 +1,643 @@
+{
+  "date": "2026-12-06",
+  "contentVersion": "launch-100.14-encore.3",
+  "scope": [
+    23,
+    25,
+    27,
+    29,
+    36,
+    39,
+    64,
+    67,
+    87,
+    90,
+    94,
+    95,
+    99,
+    100
+  ],
+  "profile": "Winning inputs and bounded local probes; not human-calibrated difficulty. Hashes are parsed stored level JSON and action arrays.",
+  "sceneReplays": 150,
+  "mobileInputs": [
+    {
+      "mode": "keyboard",
+      "x": 444.5555555555559,
+      "y": 526,
+      "dead": false,
+      "onGround": true,
+      "held": 12,
+      "released": true
+    },
+    {
+      "mode": "touch",
+      "x": 436.36111111111137,
+      "y": 526,
+      "dead": false,
+      "onGround": true,
+      "held": 14,
+      "released": true
+    }
+  ],
+  "results": [
+    {
+      "id": 23,
+      "sourceHash": "1b65a6a8590859ad310a1649aa0535e8f0446815b28ad0de4a44504edcc56fb1",
+      "witnessHash": "b9f27ccb9492bf2b57e4b5ce57b1c6584996b08f127427c15eb66ebcfc59f07a",
+      "before": {
+        "ticks": 206,
+        "jumps": 5,
+        "turns": 0
+      },
+      "after": {
+        "ticks": 285,
+        "jumps": 1,
+        "turns": 1,
+        "simpleWins": []
+      },
+      "local": [
+        {
+          "press": 75,
+          "status": "unmeasured",
+          "reason": "transfer-or-assisted-flight"
+        },
+        {
+          "press": 95,
+          "status": "noActualJump"
+        },
+        {
+          "press": 150,
+          "status": "noActualJump"
+        }
+      ],
+      "tombs": []
+    },
+    {
+      "id": 25,
+      "sourceHash": "cbfe45896014fd6a537de801ae2d83e581b0f0bf3a5f8f27d1f0366ee26a293a",
+      "witnessHash": "bdc146ee0f2bfc88a2098e6bcf536ed068804f05086e7e33cc5c43691532af97",
+      "before": {
+        "ticks": 247,
+        "jumps": 4,
+        "turns": 1
+      },
+      "after": {
+        "ticks": 463,
+        "jumps": 2,
+        "turns": 7,
+        "simpleWins": []
+      },
+      "local": [
+        {
+          "press": 75,
+          "status": "unmeasured",
+          "reason": "transfer-or-assisted-flight"
+        },
+        {
+          "press": 110,
+          "status": "noActualJump"
+        },
+        {
+          "press": 420,
+          "status": "measured",
+          "startCount": 7,
+          "bestHoldTicks": 9
+        }
+      ],
+      "tombs": []
+    },
+    {
+      "id": 27,
+      "sourceHash": "b651364bd70ab3e137b39b058501273d7d3f120a8fa4c7e5c0957602b62b6cc1",
+      "witnessHash": "afe5320f4e6a6c25a1b2f1b60165c599390904f8f1ecd1e098f302a1e8de2cfd",
+      "before": {
+        "ticks": 202,
+        "jumps": 7,
+        "turns": 0
+      },
+      "after": {
+        "ticks": 305,
+        "jumps": 3,
+        "turns": 2,
+        "simpleWins": []
+      },
+      "local": [
+        {
+          "press": 90,
+          "status": "measured",
+          "startCount": 28,
+          "bestHoldTicks": 12
+        },
+        {
+          "press": 130,
+          "status": "measured",
+          "startCount": 31,
+          "bestHoldTicks": 18
+        },
+        {
+          "press": 205,
+          "status": "measured",
+          "startCount": 33,
+          "bestHoldTicks": 12
+        }
+      ],
+      "tombs": []
+    },
+    {
+      "id": 29,
+      "sourceHash": "33fa67c167bdf7cab5d1ef8e32b8e63703e84d666a3bffa046f55b508f1dee00",
+      "witnessHash": "645adbaf0a75c544e82945e76e02464500c5ce0a2fafbcf264bc3dc7defcf725",
+      "before": {
+        "ticks": 212,
+        "jumps": 4,
+        "turns": 2
+      },
+      "after": {
+        "ticks": 353,
+        "jumps": 2,
+        "turns": 5,
+        "simpleWins": []
+      },
+      "local": [
+        {
+          "press": 85,
+          "status": "unmeasured",
+          "reason": "transfer-or-assisted-flight"
+        },
+        {
+          "press": 110,
+          "status": "noActualJump"
+        },
+        {
+          "press": 270,
+          "status": "measured",
+          "startCount": 5,
+          "bestHoldTicks": 9
+        }
+      ],
+      "tombs": []
+    },
+    {
+      "id": 36,
+      "sourceHash": "07fe4c9be9bd8a148da17453ac70038eea1b4417da814575c3f2b48c66ef031a",
+      "witnessHash": "bff7f269340ec62acf974f633af25cfcb9969d0d6b46619ce3ee494c68417357",
+      "before": {
+        "ticks": 129,
+        "jumps": 1,
+        "turns": 1
+      },
+      "after": {
+        "ticks": 129,
+        "jumps": 1,
+        "turns": 1,
+        "simpleWins": []
+      },
+      "local": [
+        {
+          "press": 65,
+          "status": "unmeasured",
+          "reason": "transfer-or-assisted-flight"
+        }
+      ],
+      "tombs": [
+        {
+          "cell": 542,
+          "col": 30,
+          "row": 16,
+          "prefixTicks": 41,
+          "branchTicks": 104,
+          "branchInput": {
+            "left": false,
+            "right": true,
+            "jumpDown": false,
+            "jumpHeld": false
+          },
+          "status": "solved",
+          "searched": false,
+          "clearTicks": 129
+        },
+        {
+          "cell": 537,
+          "col": 25,
+          "row": 16,
+          "prefixTicks": 101,
+          "branchTicks": 34,
+          "branchInput": {
+            "left": false,
+            "right": true,
+            "jumpDown": false,
+            "jumpHeld": false
+          },
+          "status": "solved",
+          "searched": false,
+          "clearTicks": 129
+        },
+        {
+          "cell": 541,
+          "col": 29,
+          "row": 16,
+          "prefixTicks": 101,
+          "branchTicks": 65,
+          "branchInput": {
+            "left": false,
+            "right": true,
+            "jumpDown": true,
+            "jumpHeld": true
+          },
+          "status": "solved",
+          "searched": false,
+          "clearTicks": 129
+        }
+      ]
+    },
+    {
+      "id": 39,
+      "sourceHash": "d229b6f78cbef88f38e8b4ff88b723f6e3c746e35b7a84ae0c7ef20adac7b947",
+      "witnessHash": "9807eff0e04562ed4e85b7453eaea4ae7d75d8fc18df0c06cd45f7772f1d6df6",
+      "before": {
+        "ticks": 200,
+        "jumps": 1,
+        "turns": 1
+      },
+      "after": {
+        "ticks": 200,
+        "jumps": 1,
+        "turns": 1,
+        "simpleWins": []
+      },
+      "local": [
+        {
+          "press": 40,
+          "status": "measured",
+          "startCount": 7,
+          "bestHoldTicks": 12
+        }
+      ],
+      "tombs": []
+    },
+    {
+      "id": 64,
+      "sourceHash": "8275340c96468e0d920294e69f7e4b6f44e777e0b27c850aeed551e9a77a6a3d",
+      "witnessHash": "6a27b864c3619665cec7079572a450dc39295bccc2bb93f0464274ac7b06ad3e",
+      "before": {
+        "ticks": 227,
+        "jumps": 6,
+        "turns": 1
+      },
+      "after": {
+        "ticks": 303,
+        "jumps": 10,
+        "turns": 1,
+        "simpleWins": []
+      },
+      "local": [
+        {
+          "press": 0,
+          "status": "measured",
+          "startCount": 11,
+          "bestHoldTicks": 9
+        },
+        {
+          "press": 15,
+          "status": "measured",
+          "startCount": 12,
+          "bestHoldTicks": 9
+        },
+        {
+          "press": 30,
+          "status": "measured",
+          "startCount": 21,
+          "bestHoldTicks": 9
+        },
+        {
+          "press": 45,
+          "status": "measured",
+          "startCount": 14,
+          "bestHoldTicks": 9
+        },
+        {
+          "press": 160,
+          "status": "measured",
+          "startCount": 8,
+          "bestHoldTicks": 12
+        },
+        {
+          "press": 220,
+          "status": "measured",
+          "startCount": 17,
+          "bestHoldTicks": 6
+        },
+        {
+          "press": 235,
+          "status": "measured",
+          "startCount": 11,
+          "bestHoldTicks": 9
+        },
+        {
+          "press": 250,
+          "status": "measured",
+          "startCount": 21,
+          "bestHoldTicks": 6
+        },
+        {
+          "press": 265,
+          "status": "measured",
+          "startCount": 14,
+          "bestHoldTicks": 9
+        },
+        {
+          "press": 300,
+          "status": "unmeasured",
+          "reason": "exit-before-landing"
+        }
+      ],
+      "tombs": []
+    },
+    {
+      "id": 67,
+      "sourceHash": "95f233e911e2c5311b2ea19770cb29bff5f405e4d0a8691900c609c4a7e569b8",
+      "witnessHash": "c6e49211b2803e423bfb158f41e41e497c62a8b5f385f3f6970492776645e33f",
+      "before": {
+        "ticks": 266,
+        "jumps": 0,
+        "turns": 0
+      },
+      "after": {
+        "ticks": 287,
+        "jumps": 1,
+        "turns": 5,
+        "simpleWins": []
+      },
+      "local": [
+        {
+          "press": 95,
+          "status": "measured",
+          "startCount": 4,
+          "bestHoldTicks": 9
+        },
+        {
+          "press": 115,
+          "status": "noActualJump"
+        },
+        {
+          "press": 160,
+          "status": "noActualJump"
+        }
+      ],
+      "tombs": []
+    },
+    {
+      "id": 87,
+      "sourceHash": "b59c67403f248c614bbebbb5b6b8ff7556dbad2a35a0013701afa98bc5ca8c3a",
+      "witnessHash": "09e5711a6a1ee502ce2ffccbe70e7ef22e665600aeb28fad37dddc15e1216846",
+      "before": {
+        "ticks": 220,
+        "jumps": 4,
+        "turns": 2
+      },
+      "after": {
+        "ticks": 212,
+        "jumps": 4,
+        "turns": 0,
+        "simpleWins": []
+      },
+      "local": [
+        {
+          "press": 0,
+          "status": "measured",
+          "startCount": 17,
+          "bestHoldTicks": 9
+        },
+        {
+          "press": 35,
+          "status": "measured",
+          "startCount": 14,
+          "bestHoldTicks": 12
+        },
+        {
+          "press": 80,
+          "status": "measured",
+          "startCount": 17,
+          "bestHoldTicks": 12
+        },
+        {
+          "press": 155,
+          "status": "measured",
+          "startCount": 20,
+          "bestHoldTicks": 12
+        }
+      ],
+      "tombs": []
+    },
+    {
+      "id": 90,
+      "sourceHash": "c6a33d3e89cfdbca9410f904b773eb073012cb8e7529b02938daceb93867bd87",
+      "witnessHash": "f9a71265dc860469e36ec797764754649dc76a3ae0191488acdec8d189363909",
+      "before": {
+        "ticks": 233,
+        "jumps": 1,
+        "turns": 1
+      },
+      "after": {
+        "ticks": 227,
+        "jumps": 1,
+        "turns": 1,
+        "simpleWins": []
+      },
+      "local": [
+        {
+          "press": 70,
+          "status": "unmeasured",
+          "reason": "transfer-or-assisted-flight"
+        }
+      ],
+      "tombs": []
+    },
+    {
+      "id": 94,
+      "sourceHash": "3742dedffb5095ad1032205ad3480c88b7eef566e460c47ba83c5df3d22cc143",
+      "witnessHash": "3247effdd6a78698d83766224be38c88a64fc60951dae3ce15c73424d2cbb399",
+      "before": {
+        "ticks": 203,
+        "jumps": 5,
+        "turns": 1
+      },
+      "after": {
+        "ticks": 203,
+        "jumps": 5,
+        "turns": 1,
+        "simpleWins": []
+      },
+      "local": [
+        {
+          "press": 0,
+          "status": "measured",
+          "startCount": 17,
+          "bestHoldTicks": 9
+        },
+        {
+          "press": 35,
+          "status": "measured",
+          "startCount": 10,
+          "bestHoldTicks": 12
+        },
+        {
+          "press": 95,
+          "status": "unmeasured",
+          "reason": "transfer-or-assisted-flight"
+        },
+        {
+          "press": 155,
+          "status": "unmeasured",
+          "reason": "transfer-or-assisted-flight"
+        },
+        {
+          "press": 200,
+          "status": "unmeasured",
+          "reason": "exit-before-landing"
+        }
+      ],
+      "tombs": []
+    },
+    {
+      "id": 95,
+      "sourceHash": "44c49d90887b728792792e02784668ec0bc2ab9ca37ffe59b87aa2ab6cca2f0d",
+      "witnessHash": "120effa72f3706d0cb73f8fe6e8760f30adb1a27dfc17a906f841148a7799fc0",
+      "before": {
+        "ticks": 222,
+        "jumps": 5,
+        "turns": 1
+      },
+      "after": {
+        "ticks": 222,
+        "jumps": 5,
+        "turns": 1,
+        "simpleWins": []
+      },
+      "local": [
+        {
+          "press": 20,
+          "status": "unmeasured",
+          "reason": "transfer-or-assisted-flight"
+        },
+        {
+          "press": 65,
+          "status": "unmeasured",
+          "reason": "transfer-or-assisted-flight"
+        },
+        {
+          "press": 80,
+          "status": "measured",
+          "startCount": 18,
+          "bestHoldTicks": 9
+        },
+        {
+          "press": 110,
+          "status": "measured",
+          "startCount": 6,
+          "bestHoldTicks": 12
+        },
+        {
+          "press": 165,
+          "status": "measured",
+          "startCount": 27,
+          "bestHoldTicks": 12
+        }
+      ],
+      "tombs": []
+    },
+    {
+      "id": 99,
+      "sourceHash": "292db857b062f22cd879c0ab4e807df5554b37b6407f41c4b11f87732eccaf30",
+      "witnessHash": "efdac31803878a225559698bbca33cd105472300f6ccacb5c7275cf1119e438c",
+      "before": {
+        "ticks": 329,
+        "jumps": 5,
+        "turns": 1
+      },
+      "after": {
+        "ticks": 246,
+        "jumps": 3,
+        "turns": 1,
+        "simpleWins": []
+      },
+      "local": [
+        {
+          "press": 0,
+          "status": "measured",
+          "startCount": 17,
+          "bestHoldTicks": 9
+        },
+        {
+          "press": 65,
+          "status": "measured",
+          "startCount": 19,
+          "bestHoldTicks": 12
+        },
+        {
+          "press": 210,
+          "status": "unmeasured",
+          "reason": "exit-before-landing"
+        },
+        {
+          "press": 225,
+          "status": "noActualJump"
+        }
+      ],
+      "tombs": []
+    },
+    {
+      "id": 100,
+      "sourceHash": "14a8fd1a5863de077f59cf908afd1ad4341c79b65c003a5b4429acd5de19bb32",
+      "witnessHash": "8e77349e2681444a3c892bae1fa06258c0b000c30492e29424099a16bad9a92d",
+      "before": {
+        "ticks": 282,
+        "jumps": 5,
+        "turns": 5
+      },
+      "after": {
+        "ticks": 282,
+        "jumps": 5,
+        "turns": 5,
+        "simpleWins": []
+      },
+      "local": [
+        {
+          "press": 20,
+          "status": "unmeasured",
+          "reason": "transfer-or-assisted-flight"
+        },
+        {
+          "press": 45,
+          "status": "noActualJump"
+        },
+        {
+          "press": 80,
+          "status": "noActualJump"
+        },
+        {
+          "press": 130,
+          "status": "unmeasured",
+          "reason": "transfer-or-assisted-flight"
+        },
+        {
+          "press": 190,
+          "status": "unmeasured",
+          "reason": "transfer-or-assisted-flight"
+        },
+        {
+          "press": 240,
+          "status": "measured",
+          "startCount": 19,
+          "bestHoldTicks": 9
+        },
+        {
+          "press": 265,
+          "status": "unmeasured",
+          "reason": "exit-before-landing"
+        }
+      ],
+      "tombs": []
+    }
+  ]
+}

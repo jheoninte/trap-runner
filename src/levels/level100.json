@@ -23,11 +23,11 @@
   },
   "rows": [
     "################################",
-    "#...............#..............#",
-    "#...............#..............#",
-    "#...............#..............#",
-    "#...............#..............#",
-    "#..r........2...#..............#",
+    "#.......L.......#..............#",
+    "#.......L.......#..............#",
+    "#.......L.......#..............#",
+    "#.......L.......#..............#",
+    "#..r....L...2...#..............#",
     "####FF##..#####.#..............#",
     "#........L......#........L.....#",
     "#........L......#........L.....#",
@@ -84,6 +84,10 @@
       5
     ],
     [
+      10,
+      5
+    ],
+    [
       7,
       5
     ],
@@ -95,6 +99,26 @@
   "tombs": 1,
   "schemaVersion": 1,
   "noTombCells": [
+    [
+      8,
+      1
+    ],
+    [
+      8,
+      2
+    ],
+    [
+      8,
+      3
+    ],
+    [
+      8,
+      4
+    ],
+    [
+      8,
+      5
+    ],
     [
       9,
       7
@@ -173,7 +197,7 @@
     "chapter": 20,
     "lesson": "master",
     "spatialProfile": "return-spur",
-    "decision": "Read two launch clocks, follow the moved goal and choose a permanent final landing",
+    "decision": "Read both launch clocks, stop on the permanent final arrival bank and combine the last beam crossing with the reacted home seam",
     "signature": {
       "route": "hundredth-trick-three-key-fleeing-loop",
       "primaryMechanic": "combined-route",
@@ -183,10 +207,11 @@
         "laser",
         "fleeing-exit",
         "crumble",
-        "keys"
+        "keys",
+        "switched-clock"
       ],
-      "trick": "The apparent final door flees home; the last portal reaches a reacting high finish bridge",
-      "decision": "Read two launch clocks, follow the moved goal and choose a permanent final landing",
+      "trick": "The final far key wakes a tall home clock before the return portal reaches the already-cracked finish bridge",
+      "decision": "Read both launch clocks, stop on the permanent final arrival bank and combine the last beam crossing with the reacted home seam",
       "retryChange": "Pause on room banks and aim beyond the final cracked middle rather than rushing the last portal"
     }
   },
@@ -205,6 +230,14 @@
         ]
       ],
       "activation": "trigger"
+    },
+    {
+      "id": "last-summit-key",
+      "type": "key",
+      "cell": [
+        27,
+        9
+      ]
     }
   ],
   "triggers": [
@@ -227,6 +260,24 @@
           "cmd": "startCrumble",
           "target": "last-home-gap",
           "delayTicks": 18
+        }
+      ]
+    },
+    {
+      "id": "last-key-home-clock",
+      "condition": {
+        "event": "collectKey",
+        "key": "last-summit-key"
+      },
+      "priority": 0,
+      "maxFires": 1,
+      "cooldownTicks": 0,
+      "actions": [
+        {
+          "cmd": "setLaserEnabled",
+          "target": "home-finale-clock",
+          "enabled": true,
+          "delayTicks": 1
         }
       ]
     }
@@ -269,7 +320,7 @@
         ]
       ],
       "periodTicks": 180,
-      "safeTicks": 120,
+      "safeTicks": 108,
       "warningTicks": 30,
       "phaseOffsetTicks": 90,
       "initiallyEnabled": true
@@ -311,10 +362,40 @@
         ]
       ],
       "periodTicks": 150,
-      "safeTicks": 100,
+      "safeTicks": 88,
       "warningTicks": 30,
       "phaseOffsetTicks": 60,
       "initiallyEnabled": true
+    },
+    {
+      "id": "home-finale-clock",
+      "cells": [
+        [
+          8,
+          1
+        ],
+        [
+          8,
+          2
+        ],
+        [
+          8,
+          3
+        ],
+        [
+          8,
+          4
+        ],
+        [
+          8,
+          5
+        ]
+      ],
+      "periodTicks": 160,
+      "safeTicks": 82,
+      "warningTicks": 30,
+      "phaseOffsetTicks": 0,
+      "initiallyEnabled": false
     }
   ]
 }

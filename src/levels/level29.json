@@ -28,105 +28,92 @@
     "#..............................#",
     "#..............................#",
     "#..............................#",
+    "#..........................K...#",
+    "#......................#########",
     "#..............................#",
     "#..............................#",
+    "#..........EK..................#",
+    "#........##>>>>>BB.............#",
+    "#.................#####........#",
     "#..............................#",
-    "#..............K^...........E..#",
-    "#............>>>>...<<<<..######",
-    "#..............................#",
-    "#..............................#",
-    "#......<<BB....................#",
     "#..............................#",
     "#..P...........................#",
-    "####BB.........................#",
+    "#####BB#.......................#",
     "#..............................#"
   ],
   "zones": [],
   "route": [
     [
-      8,
-      12
+      4,
+      15
+    ],
+    [
+      12,
+      10
     ],
     [
       15,
-      9
+      10
     ],
     [
-      22,
-      9
+      25,
+      6
     ],
     [
-      28,
-      9
+      27,
+      6
+    ],
+    [
+      20,
+      11
+    ],
+    [
+      13,
+      10
+    ],
+    [
+      11,
+      10
     ]
   ],
   "tombs": 2,
   "schemaVersion": 1,
   "noTombCells": [
     [
-      5,
-      15
+      18,
+      11
     ],
     [
-      4,
-      15
+      17,
+      10
     ],
     [
-      7,
-      12
-    ],
-    [
-      8,
-      12
-    ],
-    [
-      10,
-      12
-    ],
-    [
-      9,
-      12
-    ],
-    [
-      13,
-      9
-    ],
-    [
-      14,
-      9
+      19,
+      11
     ],
     [
       16,
-      9
-    ],
-    [
-      15,
-      9
-    ],
-    [
-      23,
-      9
-    ],
-    [
-      22,
-      9
+      10
     ]
   ],
   "design": {
-    "structure": "high-road",
+    "structure": "moving-ridge-return-via-lower-catch",
     "chapter": 6,
     "lesson": "combine",
     "spatialProfile": "wide-landings",
-    "decision": "Precision ascent opens into a fast elevated crossing.",
+    "decision": "Drop onto the lower far catch and jump left of the automatic launcher onto the moving ridge",
     "signature": {
-      "route": "high-road",
+      "route": "moving-ridge-return-via-lower-catch",
       "primaryMechanic": "belt",
       "secondaryMechanics": [
-        "gaps"
+        "spring",
+        "keys"
       ],
-      "trick": "The floor changes horizontal speed",
-      "decision": "Precision ascent opens into a fast elevated crossing. Brake against the surface before a gap",
-      "retryChange": "Change input before the edge; Precision ascent opens into a fast elevated crossing."
+      "trick": "The second launch is helpful outward but is the wrong landing on the return",
+      "decision": "Drop onto the lower far catch and jump left of the automatic launcher onto the moving ridge",
+      "retryChange": "An accidental spring relaunch returns to the summit and permits another controlled descent"
     }
-  }
+  },
+  "bindings": [],
+  "triggers": []
 }

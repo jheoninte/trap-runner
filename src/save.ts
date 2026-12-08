@@ -1,6 +1,8 @@
 import type { Lang } from './langs';
 import { Capacitor } from '@capacitor/core';
 import { Preferences } from '@capacitor/preferences';
+import { distribution } from './distribution/profile';
+import { distributionStorage } from './distribution/storage';
 
 export interface SaveData {
   unlocked: number;                 // highest unlocked level index (0-based)
@@ -16,15 +18,15 @@ export interface SaveData {
   gameCenter?: { earned?: string[] }; // local achievement facts; no Apple account identifiers
 }
 
-const KEY = 'neon-trickster.v1';
+const KEY = distribution.saveKey;
 const mem: SaveData = { unlocked: 0, bestDeaths: {}, bestTime: {}, muted: false };
 
 function load(): SaveData {
   try {
-    const raw = localStorage.getItem(KEY);
+    const raw = (distributionStorage() ?? localStorage).getItem(KEY);
     if (raw) return { ...mem, ...JSON.parse(raw) };
   } catch { /* storage may be blocked in iframes */ }
-  return { ...mem };
+  return { ...mem, ...(distribution.defaultLanguage ? { lang: distribution.defaultLanguage as Lang } : {}) };
 }
 
 export const save: SaveData = load();
@@ -41,7 +43,7 @@ export async function hydrateSave(): Promise<void> {
 
 export function persist(): void {
   const value = JSON.stringify(save);
-  try { localStorage.setItem(KEY, value); } catch { /* ignore */ }
+  try { (distributionStorage() ?? localStorage).setItem(KEY, value); } catch { /* ignore */ }
   if (Capacitor.isNativePlatform()) {
     pending = pending.catch(() => {}).then(() => Preferences.set({ key: KEY, value }));
     void pending.catch(() => {});

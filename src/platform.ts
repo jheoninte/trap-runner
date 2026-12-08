@@ -1,22 +1,28 @@
 import { App } from '@capacitor/app';
-import { isIOS } from './mobile/config';
+import { Capacitor } from '@capacitor/core';
+import { isIOS, isNativeAdMob } from './mobile/config';
 import { nativeAds } from './mobile/ads';
 import { purchases } from './mobile/purchases';
 import { analytics } from './mobile/analytics';
 import { hydrateSave } from './save';
 import { gameCenter } from './mobile/gameCenter';
 import type { RewardPlacement } from './mobile/config';
+import { distributionAds } from './distribution/ads';
 
 export const platform = {
-  native: isIOS,
+  native: Capacitor.isNativePlatform(),
+  privacyAvailable: isNativeAdMob,
   appActive: true,
-  get adActive(): boolean { return nativeAds.active || purchases.busy; },
+  get adActive(): boolean { return nativeAds.active || purchases.busy || !!distributionAds?.active; },
+  get adsAvailable(): boolean { return isNativeAdMob || !!distributionAds?.available; },
   async init(): Promise<void> {
     await hydrateSave();
     if (isIOS) {
       // Store access may stall offline; it never blocks starting the game.
       void purchases.init();
       void analytics.init();
+    }
+    if (Capacitor.isNativePlatform()) {
       try {
         await App.addListener('appStateChange', ({ isActive }) => {
           platform.appActive = isActive;
@@ -34,11 +40,12 @@ export const platform = {
     if (isIOS) await nativeAds.appOpen(onStart, onEnd, isLoading);
   },
   async commercialBreak(onStart: () => void, onEnd: () => void, placement = 'other', completedLevel = 0): Promise<void> {
-    if (isIOS) {
+    if (distributionAds && placement === 'level_clear') await distributionAds.interstitial(completedLevel, onStart, onEnd);
+    if (isNativeAdMob) {
       if (placement === 'level_clear') await nativeAds.interstitial(completedLevel, onStart, onEnd);
     }
   },
   async rewardedBreak(onStart: () => void, onEnd: () => void, placement: RewardPlacement): Promise<boolean> {
-    return isIOS ? nativeAds.rewarded(placement, onStart, onEnd) : false;
+    return isNativeAdMob ? nativeAds.rewarded(placement, onStart, onEnd) : distributionAds?.rewarded(placement, onStart, onEnd) ?? false;
   },
 };

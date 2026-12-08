@@ -1,7 +1,26 @@
 node_modules/
 dist/
+/channels/xiaomi/android/.gradle/
+/channels/xiaomi/android/local.properties
+/channels/xiaomi/android/app/build/
+/channels/xiaomi/android/build/
+/channels/xiaomi/android/capacitor-cordova-android-plugins/
+/channels/xiaomi/android/app/src/main/assets/public/
+/channels/xiaomi/android/app/src/main/assets/capacitor.config.json
+/channels/xiaomi/android/app/src/main/assets/capacitor.plugins.json
+*.ait
+*.keystore
+*.jks
+*.apk
+*.aab
+*.dpapi.xml
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
 # Local generated builds, review captures, audit scratch files and logs.
 /artifacts/
+# Private company and identity documents supplied for store verification.
+/doc/
 # Local image-tool receipts and CLI diagnostics.
 /.forge/
 *.zip
@@ -9,6 +28,7 @@ dist/
 *.log
 .npm-cache/
 .env.local
+.env.*.local
 ios/App/Pods/
 ios/App/App/public/
 ios/App/App/capacitor.config.json

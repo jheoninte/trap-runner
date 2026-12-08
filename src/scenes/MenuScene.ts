@@ -17,6 +17,7 @@ import { fullBleed } from '../fullBleed';
 import { purchases } from '../mobile/purchases';
 import { CAMPAIGN_PAGE_SIZE, expansionChapterName } from '../campaign';
 import { gameCenter } from '../mobile/gameCenter';
+import { distribution } from '../distribution/profile';
 
 export class MenuScene extends Phaser.Scene {
   private sel = 0;
@@ -95,6 +96,7 @@ export class MenuScene extends Phaser.Scene {
     const shop = removeAdsButton(this, 46 * uiUnit, 46 * uiUnit, 72 * uiUnit,
       () => showRemoveAds(this, refreshShop));
     shop.setName('home-remove-ads').setDepth(5);
+    shop.setVisible(distribution.storeKit);
     const refreshShop = () => { if (shop.active) shop.setAlpha(purchases.owned ? 0.55 : 1); };
     void purchases.init().then(() => { if (this.scene.isActive()) refreshShop(); });
 

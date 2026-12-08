@@ -1,0 +1,20 @@
+{
+  "status": "draft-not-submitted",
+  "youtubeUrl": "https://youtu.be/mclhdNKymp0",
+  "note": "Integration-candidate copy. Add advertising and purchase disclosures only after those services are implemented and verified.",
+  "ja-JP": {
+    "title": "ネオン・トリックスター",
+    "shortDescription": "失敗が足場になる、ネオン色のトラップアクション。",
+    "description": "崩れる床、隠れたトゲ、逃げる出口。小さなロボットを操作して、100のステージの出口を目指しましょう。失敗した場所に残る墓石が、次の挑戦の足場になることもあります。短い挑戦とすばやいリトライで仕掛けを見破り、デス数とクリアタイムの自己ベストに挑戦。画面の左右ボタンで移動し、ジャンプボタンで飛び越えましょう。音と背景の動きは設定から変更できます。"
+  },
+  "ko-KR": {
+    "title": "네온 트릭스터",
+    "shortDescription": "실패가 발판이 되는 네온 함정 플랫포머",
+    "description": "무너지는 바닥, 숨은 가시, 도망가는 출구. 작은 로봇을 움직여 100개 스테이지의 출구를 찾아보세요. 실패한 자리에 남은 묘비가 다음 도전의 발판이 되기도 합니다. 짧게 도전하고 빠르게 재시도하며 함정을 익히고, 죽은 횟수와 클리어 시간 기록을 줄여보세요. 화면 아래 좌우 버튼으로 이동하고 점프 버튼으로 뛰어넘을 수 있습니다. 소리와 배경 움직임은 설정에서 바꿀 수 있습니다."
+  },
+  "en-US": {
+    "title": "Neon Trickster",
+    "shortDescription": "Turn failed attempts into footholds in a neon trap platformer.",
+    "description": "Crumbling floors, hidden spikes, and exits that run away. Guide a little robot through 100 stages of traps. A tombstone left by a failed attempt can become a foothold on your next try. Learn each route through short attempts and quick retries, then improve your death count and clear time. Use the on-screen left, right, and jump buttons. Sound and background motion can be changed in Settings."
+  }
+}

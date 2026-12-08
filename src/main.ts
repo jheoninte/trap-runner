@@ -10,6 +10,7 @@ import { platform } from './platform';
 
 window.addEventListener('neon:app-state', (event: Event) => {
   const { isActive } = (event as CustomEvent<{ isActive: boolean }>).detail;
+  platform.appActive = isActive;
   audio.setBackground(!isActive || document.hidden);
 });
 

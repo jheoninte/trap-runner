@@ -25,6 +25,7 @@ import { clip } from '../clip';
 import { haptics } from '../haptics';
 import { platform } from '../platform';
 import { nativeAds } from '../mobile/ads';
+import { isIOS } from '../mobile/config';
 import { analytics } from '../mobile/analytics';
 import { Browser } from '@capacitor/browser';
 import { save, persist } from '../save';
@@ -33,6 +34,7 @@ import type { Lang } from '../langs';
 import { fontStack, type TextRole } from '../typography';
 import { text, button, iconButton, drawPauseIcon, drawSoundIcon, drawMenuIcon, drawSettingsIcon, addVideoIcon, addRewardedAdIcon, removeAdsButton, type Btn } from '../ui';
 import { showSettings, showRemoveAds } from '../settings';
+import { distribution } from '../distribution/profile';
 
 type State = 'ready' | 'play' | 'dead' | 'paused' | 'win' | 'break' | 'panel';
 
@@ -692,7 +694,7 @@ export class GameScene extends Phaser.Scene {
 
   /** True while at least one ad-offer button is on screen. */
   private offersShown(): boolean {
-    return this.state === 'ready' && !this.offersDismissed && (!this.peeked || this.deaths >= SKIP_AFTER_DEATHS);
+    return platform.adsAvailable && this.state === 'ready' && !this.offersDismissed && (!this.peeked || this.deaths >= SKIP_AFTER_DEATHS);
   }
 
   /** R: instantly restart the attempt (no ad, no death counted) and start running right away. */
@@ -731,7 +733,7 @@ export class GameScene extends Phaser.Scene {
 
     if (this.state === 'ready' && any) this.beginPlay();
     this.controlGuide?.setVisible(this.state === 'ready');
-    const offers = this.state === 'ready' && !this.offersDismissed;
+    const offers = platform.adsAvailable && this.state === 'ready' && !this.offersDismissed;
     this.peekBtn.setVisible(offers && !this.peeked);
     this.skipBtn.setVisible(offers && this.deaths >= SKIP_AFTER_DEATHS);
     this.offerClose.setVisible(this.offersShown());
@@ -1417,8 +1419,8 @@ export class GameScene extends Phaser.Scene {
     this.state = 'panel';
     this.showPanel(t('tough'), [`${t('deaths')}: ${this.deaths}`], [
       { label: t('retry'), color: COL.green, primary:true, fn: () => void this.restart(true) },
-      ...(this.peeked ? [] : [{ label: t('peekAd'), color: COL.yellow, ad: true, fn: () => void this.peekWithAd(true) }]),
-      { label: t('skipAd'), color: COL.magenta, ad: true, fn: () => void this.skipWithAd() },
+      ...(platform.adsAvailable && !this.peeked ? [{ label: t('peekAd'), color: COL.yellow, ad: true, fn: () => void this.peekWithAd(true) }] : []),
+      ...(platform.adsAvailable ? [{ label: t('skipAd'), color: COL.magenta, ad: true, fn: () => void this.skipWithAd() }] : []),
       ...this.clipButton(),
       { label: t('menu'), color: COL.cyan, fn: () => this.toMenu() },
     ]);
@@ -1455,8 +1457,8 @@ export class GameScene extends Phaser.Scene {
 
   private showAdFailure(retry: () => void, back: () => void): void {
     this.state = 'panel';
-    this.showPanel(t('adIncomplete'), [t(platform.native ? 'adRetryHint' : 'adAppOnly')], [
-      ...(platform.native ? [{ label: t('retry'), color: COL.green, video: true, fn: retry }] : []),
+    this.showPanel(t('adIncomplete'), [t(platform.adsAvailable ? 'adRetryHint' : 'adAppOnly')], [
+      ...(platform.adsAvailable ? [{ label: t('retry'), color: COL.green, video: true, fn: retry }] : []),
       { label: t('back'), color: COL.cyan, fn: back },
     ]);
   }
@@ -1589,7 +1591,7 @@ export class GameScene extends Phaser.Scene {
       { label: t('resume'), color: COL.green, primary:true, fn: () => void this.resume() },
       { label: t('restart'), color: COL.yellow, fn: () => { this.resumeMode = false; void this.replay(); } },
       { label: t('menu'), color: COL.cyan, fn: () => this.toMenu() },
-      ...(platform.native ? [{ label: t('privacySettings'), color: COL.mint, fn: () => this.showPrivacy() }] : []),
+      ...(platform.privacyAvailable ? [{ label: t('privacySettings'), color: COL.mint, fn: () => this.showPrivacy() }] : []),
     ]);
   }
 
@@ -1635,9 +1637,9 @@ export class GameScene extends Phaser.Scene {
 
   private showPrivacy(message = ''): void {
     this.state = 'panel';
-    this.showPanel(t('privacySettings'), [t('analyticsDescription'), message], [
-      { label: `${t('analyticsOption')}: ${t(save.analyticsConsent ? 'on' : 'off')}`, color: COL.mint,
-        fn: () => void this.privacyAction('analytics') },
+    this.showPanel(t('privacySettings'), [...(isIOS ? [t('analyticsDescription')] : []), message], [
+      ...(isIOS ? [{ label: `${t('analyticsOption')}: ${t(save.analyticsConsent ? 'on' : 'off')}`, color: COL.mint,
+        fn: () => void this.privacyAction('analytics') }] : []),
       { label: t('adsPrivacy'), color: COL.yellow, fn: () => void this.privacyAction('ads') },
       { label: t('privacyPolicy'), color: COL.cyan, fn: () => void Browser.open({ url: 'https://www.comino.app/girl-privacy' }).catch(() => this.showPrivacy(t('storeUnavailable'))) },
       { label: t('support'), color: COL.cyan, fn: () => void Browser.open({ url: 'https://www.comino.app/contactus' }).catch(() => this.showPrivacy(t('storeUnavailable'))) },
@@ -1710,6 +1712,7 @@ export class GameScene extends Phaser.Scene {
       c.add(settings);
       const shop = removeAdsButton(this, W / 2 - width / 2 + 42 * unit, heading.y, 64 * unit, () => this.showShop());
       shop.setName('pause-remove-ads'); c.add(shop);
+      shop.setVisible(distribution.storeKit);
     }
     y += heading.displayHeight + headingGap;
     for (const line of lineItems) { line.y = y + line.height / 2; c.add(line); y += line.height + (compact ? 4 : 10) * unit; }

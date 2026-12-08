@@ -1,0 +1,15 @@
+{
+  "name": "neon-trickster-toss",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "package": "node ../../tools/build-channel.mjs toss && ait build"
+  },
+  "dependencies": {
+    "@apps-in-toss/web-framework": "3.12.1"
+  }
+}

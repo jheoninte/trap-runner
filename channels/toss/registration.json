@@ -1,0 +1,59 @@
+{
+  "workspaceId": "110985",
+  "appName": "neon-trickster",
+  "displayName": "네온 트릭스터",
+  "category": "게임 > 액션·아케이드 > 플랫포머",
+  "bundleUploaded": true,
+  "listingDraftSaved": true,
+  "storeAssetsUploaded": true,
+  "testVersion": "20261209-5",
+  "deploymentId": "01a2565b-f012-78f7-9a8e-e51b673f739a",
+  "orientation": "landscape",
+  "orientationHostCallImplemented": true,
+  "orientationDeviceVerified": true,
+  "orientationDeviceEvidence": "User confirmed landscape gameplay works on test version 20261208-2; OS/device unspecified. Exit restoration not yet confirmed.",
+  "testQrPrepared": true,
+  "adGroupsCreated": {
+    "interstitial": {
+      "consoleGroupId": "ait.v2.live.2acd52e811094979",
+      "status": "console-group-confirmed-sdk-id-same-as-console-id"
+    },
+    "trap_preview": {
+      "consoleGroupId": "ait.v2.live.cec1198070954fc5",
+      "status": "console-group-confirmed-sdk-id-same-as-console-id",
+      "reward": "함정 미리보기",
+      "amount": 1
+    },
+    "skip_level": {
+      "consoleGroupId": "ait.v2.live.52091dde9cd34a39",
+      "status": "console-group-confirmed-sdk-id-same-as-console-id",
+      "reward": "스테이지 건너뛰기",
+      "amount": 1
+    }
+  },
+  "adTermsConsentReceived": "2026-12-08",
+  "adPolicyOrganicVisitorsRequiredFrom": "2026-12-26",
+  "adPolicyOrganicVisitorsRequired": 500,
+  "adsDeviceVerified": false,
+  "adsAdapterImplemented": true,
+  "adsSdkIdsIssued": true,
+  "adsMockRuntimeVerified": true,
+  "adsCandidateUploaded": true,
+  "classificationSubmitted": false,
+  "deviceTested": false,
+  "reviewSubmitted": false,
+  "submissionChecklist": "docs/CHANNEL_SUBMISSION_READINESS.md",
+  "providedDocumentsChecked": true,
+  "gameProductionRegistrationAvailable": false,
+  "domesticClassificationCertificateAvailable": false,
+  "representativeSignatureAssetAvailable": false,
+  "latestAdStatusCheck": "2026-12-09: All three console groups inspected. Official SDK consumes the console adGroupId directly; no separate SDK identifier is required. Actual delivery remains unverified.",
+  "advertisingModeInUploadedCandidate": "official-test-ids",
+  "latestVersionStatus": "review-needed-test-available",
+  "uploadedAitSha256": "5385759D64370CBECFBFA90FE9522DB47967FCB14DF301CF02844ADB8498B332",
+  "testDeepLink": "intoss-private://neon-trickster?_deploymentId=01a2565b-f012-78f7-9a8e-e51b673f739a&host=appsInTossHost",
+  "adLoadQueueFixIncluded": true,
+  "distributionRegressionTestsPassed": 27,
+  "adForegroundLoadBudgetMs": 12000,
+  "previousDeviceReport": "User reported one ad played but skip-level remained on loading in 20261209-4. Actual host delay cause unconfirmed. Retest 20261209-5 required."
+}

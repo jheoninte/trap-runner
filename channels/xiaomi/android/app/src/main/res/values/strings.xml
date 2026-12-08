@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Neon Trickster</string>
+    <string name="title_activity_main">Neon Trickster</string>
+    <string name="package_name">com.interest.neontrickster</string>
+    <string name="custom_url_scheme">com.interest.neontrickster</string>
+</resources>

@@ -1,0 +1,6 @@
+{
+  "appId": "com.interest.neontrickster",
+  "appName": "Neon Trickster",
+  "webDir": "../../artifacts/channels/xiaomi/web",
+  "android": { "backgroundColor": "#0b0e2e" }
+}

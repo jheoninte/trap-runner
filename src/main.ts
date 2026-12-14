@@ -7,6 +7,7 @@ import { GameScene } from './scenes/GameScene';
 import { W, H } from './sim';
 import { audio } from './audio';
 import { platform } from './platform';
+import { distribution } from './distribution/profile';
 
 window.addEventListener('neon:app-state', (event: Event) => {
   const { isActive } = (event as CustomEvent<{ isActive: boolean }>).detail;
@@ -39,4 +40,4 @@ const game = new Phaser.Game({
   scene: [BootScene, TitleScene, MenuScene, GameScene],
 });
 
-if (THUMB || import.meta.env.DEV) (window as unknown as { __game: Phaser.Game }).__game = game;
+if (THUMB || import.meta.env.DEV || (distribution.packageVersion && new URLSearchParams(location.search).has('packageReview'))) (window as unknown as { __game: Phaser.Game }).__game = game;

@@ -5,6 +5,7 @@
 //   ^ / v floor / ceiling spike  S / s hidden floor / ceiling spike  M patrol saw  P start  E exit
 //   R fleeing exit (must be paired with r = where it ends up)  f fake exit (lethal)
 //   a b / 1 2 portal pairs  . empty.   zones: { type: 'g' gravity flip | 'c' reversed controls, c0 r0 c1 r1 }
+import { distribution } from './distribution/profile';
 import type { LevelDef } from './sim';
 import { LANGS, type Lang } from './langs';
 import { traditionalLevels } from './zhTW';
@@ -102,5 +103,6 @@ export const LEVELS: LevelMeta[] = manifest.activePacks.flatMap(id=>packs[id]).m
 if(LEVELS.length!==manifest.expectedActiveLevels||LEVELS.some((level,i)=>level.id!==i+1))throw Error('Active campaign IDs/count do not match manifest');
 /** Prepared content stays outside launch unlocks and is accessible only to explicit dev review. */
 export const UPCOMING_LEVELS: LevelMeta[] = manifest.packs.filter(p=>!manifest.activePacks.includes(p.id)).flatMap(p=>{if(!packs[p.id])throw Error(`Unknown pack ${p.id}`);return packs[p.id];}).map(toMeta);
+if (distribution.packageVersion) { LEVELS.push(...UPCOMING_LEVELS); UPCOMING_LEVELS.length = 0; }
 export const CONTENT_VERSION=manifest.contentVersion;
 export const UPDATE_PACK={id:updatePack.id,version:updatePack.contentVersion,status:manifest.packs.find(p=>p.id===updatePack.id)?.status??'preview',levels:packs.afterhours.map(toMeta)};

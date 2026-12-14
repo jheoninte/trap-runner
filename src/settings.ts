@@ -104,7 +104,7 @@ export function showLanguages(scene: Phaser.Scene, applied: () => void): void {
 export function showSettings(scene: Phaser.Scene, changed: () => void = () => {}, languageApplied: () => void = () => { scene.scene.restart(); }): void {
   modal(scene, t('settings'), (body, close) => {
     const options = document.createElement('div'); options.className = 'setting-options';
-    for (const setting of ['sound', 'vibration'] as const) {
+    for (const setting of (distribution.packageVersion ? ['sound'] as const : ['sound', 'vibration'] as const)) {
       const group = document.createElement('div'); group.className = 'setting-option';
       const label = document.createElement('p'); label.textContent = t(setting);
       const enabled = () => setting === 'sound' ? !audio.muted : haptics.enabled;
@@ -155,6 +155,7 @@ export function showSettings(scene: Phaser.Scene, changed: () => void = () => {}
       body.append(achievements, status);
     }
     body.closest('dialog')?.classList.add('settings-dialog');
+    if (!distribution.packageVersion) {
     const links = document.createElement('nav'); links.className = 'settings-links';
     for (const [key, url] of [
       ['terms', distribution.channel === 'line' ? 'https://www.comino.co.jp/terms' : 'https://www.comino.app/girl-service'],
@@ -182,6 +183,7 @@ export function showSettings(scene: Phaser.Scene, changed: () => void = () => {}
       }
       disclosure.append(description, adLinks); body.append(disclosure);
     }
+    }
     const footer = document.createElement('footer'); footer.className = 'language-footer';
     const confirm = icon('check', t('apply'), close); confirm.classList.add('confirm');
     confirm.dataset.action = 'confirm-settings'; footer.append(confirm); body.append(footer);
@@ -190,6 +192,7 @@ export function showSettings(scene: Phaser.Scene, changed: () => void = () => {}
 
 /** Product details first; only the explicit priced action opens the StoreKit sheet. */
 export function showRemoveAds(scene: Phaser.Scene, changed: () => void = () => {}): void {
+  if (distribution.packageVersion) return;
   modal(scene, t('removeAds'), body => {
     body.classList.add('product-details');
     body.closest('dialog')?.classList.add('remove-ads-dialog');

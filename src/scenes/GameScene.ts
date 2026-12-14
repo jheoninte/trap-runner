@@ -527,19 +527,19 @@ export class GameScene extends Phaser.Scene {
     this.deathText = text(this, hud.deaths.x, hud.deaths.y, `${t('deaths')}: 0`, 30, '#ffb0bb', undefined, false).setOrigin(0, 0.5).setDepth(30);
     this.revText = text(this, W / 2, 56, '', 28, '#ffa347', '#ffa347').setDepth(30).setAlpha(0);
 
-    text(this, W - 24, H - 22, t('title'), 18, '#e4d9f6', '#171b35', false).setOrigin(1, 0.5).setDepth(31); // watermark for shared clips
+    if (!distribution.packageVersion) text(this, W - 24, H - 22, t('title'), 18, '#e4d9f6', '#171b35', false).setOrigin(1, 0.5).setDepth(31); // watermark for shared clips
 
     this.peekBtn = button(this, W / 2, 204, 480, 104, t('peekAd'), () => {
       if (this.state !== 'ready') return;
       void this.peekWithAd(false);
     }, COL.yellow, 32).setDepth(30);
-    addRewardedAdIcon(this, this.peekBtn, 480);
+    if (!distribution.packageVersion) addRewardedAdIcon(this, this.peekBtn, 480);
 
     this.skipBtn = button(this, W / 2, 324, 480, 104, t('skipAd'), () => {
       if (this.state !== 'ready') return;
       void this.skipWithAd();
     }, COL.magenta, 32).setDepth(30);
-    addRewardedAdIcon(this, this.skipBtn, 480);
+    if (!distribution.packageVersion) addRewardedAdIcon(this, this.skipBtn, 480);
 
     // close button: hides both ad offers for the rest of this level
     this.offerClose = button(this, W / 2 + 310, 204, 104, 104, 'X', () => {
@@ -1419,8 +1419,8 @@ export class GameScene extends Phaser.Scene {
     this.state = 'panel';
     this.showPanel(t('tough'), [`${t('deaths')}: ${this.deaths}`], [
       { label: t('retry'), color: COL.green, primary:true, fn: () => void this.restart(true) },
-      ...(platform.adsAvailable && !this.peeked ? [{ label: t('peekAd'), color: COL.yellow, ad: true, fn: () => void this.peekWithAd(true) }] : []),
-      ...(platform.adsAvailable ? [{ label: t('skipAd'), color: COL.magenta, ad: true, fn: () => void this.skipWithAd() }] : []),
+      ...((platform.adsAvailable || distribution.packageVersion) && !this.peeked ? [{ label: t('peekAd'), color: COL.yellow, ad: !distribution.packageVersion, fn: () => void this.peekWithAd(true) }] : []),
+      ...((platform.adsAvailable || distribution.packageVersion) ? [{ label: t('skipAd'), color: COL.magenta, ad: !distribution.packageVersion, fn: () => void this.skipWithAd() }] : []),
       ...this.clipButton(),
       { label: t('menu'), color: COL.cyan, fn: () => this.toMenu() },
     ]);
@@ -1450,6 +1450,7 @@ export class GameScene extends Phaser.Scene {
     this.state = 'break';
     this.resetTouch(); this.jumpQueued = false; this.jumpPrev = false;
     this.input.keyboard?.resetKeys();
+    if (distribution.packageVersion) return true;
     this.showPanel(t('adLoading'), [], []);
     try { return await platform.rewardedBreak(() => this.adStart(), () => this.adEnd(), placement); }
     catch { return false; }
@@ -1592,6 +1593,8 @@ export class GameScene extends Phaser.Scene {
     this.showPanel(t('paused'), [], [
       { label: t('resume'), color: COL.green, primary:true, fn: () => void this.resume() },
       { label: t('restart'), color: COL.yellow, fn: () => { this.resumeMode = false; void this.replay(); } },
+      ...(distribution.packageVersion && !this.peeked ? [{ label: t('peekAd'), color: COL.yellow, fn: () => void this.peekWithAd(true) }] : []),
+      ...(distribution.packageVersion ? [{ label: t('skipAd'), color: COL.magenta, fn: () => void this.skipWithAd(true) }] : []),
       { label: t('menu'), color: COL.cyan, fn: () => this.toMenu() },
       ...(platform.privacyAvailable ? [{ label: t('privacySettings'), color: COL.mint, fn: () => this.showPrivacy() }] : []),
     ]);
@@ -1631,13 +1634,14 @@ export class GameScene extends Phaser.Scene {
     visit(this.children.list);
     (this.children.getByName('hud-level-title') as Phaser.GameObjects.Text).setText(`${this.idx + 1}  ${this.meta.name[lang]}`);
     this.deathText.setText(`${t('deaths')}: ${this.deaths}`);
-    this.peekBtn.setLabel(t('peekAd')); addRewardedAdIcon(this, this.peekBtn, 480);
-    this.skipBtn.setLabel(t('skipAd')); addRewardedAdIcon(this, this.skipBtn, 480);
+    this.peekBtn.setLabel(t('peekAd')); if (!distribution.packageVersion) addRewardedAdIcon(this, this.peekBtn, 480);
+    this.skipBtn.setLabel(t('skipAd')); if (!distribution.packageVersion) addRewardedAdIcon(this, this.skipBtn, 480);
     this.events.emit('language-changed');
     this.state = 'play'; this.pause();
   }
 
   private showPrivacy(message = ''): void {
+    if (distribution.packageVersion) return;
     this.state = 'panel';
     this.showPanel(t('privacySettings'), [...(isIOS ? [t('analyticsDescription')] : []), message], [
       ...(isIOS ? [{ label: `${t('analyticsOption')}: ${t(save.analyticsConsent ? 'on' : 'off')}`, color: COL.mint,

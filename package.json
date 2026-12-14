@@ -52,7 +52,9 @@
     "test:clips": "tsx --test tools/clip.test.ts",
     "review:audio": "node tools/review-audio.mjs",
     "review:stage-music": "node tools/review-stage-music.mjs",
-    "review:music-startup": "node tools/review-music-startup.mjs"
+    "review:music-startup": "node tools/review-music-startup.mjs",
+    "build:package": "node tools/build-package.mjs",
+    "package:apk": "powershell -ExecutionPolicy Bypass -File tools/build-package-apk.ps1"
   },
   "dependencies": {
     "@capacitor-community/admob": "^8.5.1",

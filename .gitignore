@@ -69,3 +69,13 @@ artifacts/ios-release/
 /artifacts/audio-polish/
 /artifacts/studio-polish/
 /artifacts/crafted-feel/
+
+/deliveries/
+/artifacts/package-tools*/
+
+# Generated offline package Android files and machine-local SDK paths.
+/channels/package/android/.gradle/
+/channels/package/android/local.properties
+/channels/package/android/app/build/
+/channels/package/android/build/
+/channels/package/android/app/src/main/assets/public/

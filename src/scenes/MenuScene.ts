@@ -178,7 +178,7 @@ export class MenuScene extends Phaser.Scene {
   }
 
   private card(x: number, y: number, w: number, h: number, i: number, name: string): void {
-    const locked = i > save.unlocked;
+    const locked = !distribution.packageVersion && i > save.unlocked;
     const c = this.add.container(x, y).setName(`level-card-${i + 1}`).setData('locked', locked).setData('index',i);
     const g = this.add.graphics();
     const col = locked ? 0x9d7fa5 : CHAPTERS[chapterOf(i)].accent;
@@ -220,7 +220,7 @@ export class MenuScene extends Phaser.Scene {
   }
 
   private move(d: number): void {
-    const n = Phaser.Math.Clamp(this.sel + d, 0, Math.min(save.unlocked, LEVELS.length - 1));
+    const n = Phaser.Math.Clamp(this.sel + d, 0, (distribution.packageVersion ? LEVELS.length - 1 : Math.min(save.unlocked, LEVELS.length - 1)));
     if (n !== this.sel) { this.sel = n; this.page = Math.floor(n / CAMPAIGN_PAGE_SIZE); audio.unlock(); audio.sfx('click'); this.highlight(); }
   }
 
@@ -244,7 +244,7 @@ export class MenuScene extends Phaser.Scene {
   }
 
   private async start(i: number): Promise<void> {
-    if (this.starting || i > save.unlocked) return;
+    if (this.starting || (!distribution.packageVersion && i > save.unlocked)) return;
     this.starting = true;
     audio.unlock();
     audio.sfx('click');

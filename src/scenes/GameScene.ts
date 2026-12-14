@@ -1433,6 +1433,7 @@ export class GameScene extends Phaser.Scene {
     const ok = await this.requestReward('trap_preview');
     if (!this.alive||epoch!==this.effectEpoch) return;
     if (ok) {
+      this.hidePanel();
       this.peeked = true;
       this.buildPeek();
       if (fromPanel) { void this.restart(false, true); return; }
@@ -1457,7 +1458,8 @@ export class GameScene extends Phaser.Scene {
 
   private showAdFailure(retry: () => void, back: () => void): void {
     this.state = 'panel';
-    this.showPanel(t('adIncomplete'), [t(platform.adsAvailable ? 'adRetryHint' : 'adAppOnly')], [
+    this.showPanel(t('adIncomplete'), [t(platform.adsAvailable ? 'adRetryHint' : 'adAppOnly'),
+      ...(distribution.channel === 'line' && platform.adFailureReason ? [`LINE ADS: ${platform.adFailureReason}`] : [])], [
       ...(platform.adsAvailable ? [{ label: t('retry'), color: COL.green, video: true, fn: retry }] : []),
       { label: t('back'), color: COL.cyan, fn: back },
     ]);

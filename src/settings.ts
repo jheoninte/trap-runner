@@ -9,6 +9,7 @@ import { purchases } from './mobile/purchases';
 import { platform } from './platform';
 import { gameCenter } from './mobile/gameCenter';
 import { save, persist } from './save';
+import { distribution } from './distribution/profile';
 import sceneryLabels from './locales/scenery.json';
 
 const paths = {
@@ -156,9 +157,9 @@ export function showSettings(scene: Phaser.Scene, changed: () => void = () => {}
     body.closest('dialog')?.classList.add('settings-dialog');
     const links = document.createElement('nav'); links.className = 'settings-links';
     for (const [key, url] of [
-      ['terms', 'https://www.comino.app/girl-service'],
-      ['privacyPolicy', 'https://www.comino.app/girl-privacy'],
-      ['support', 'https://www.comino.app/contactus'],
+      ['terms', distribution.channel === 'line' ? 'https://www.comino.co.jp/terms' : 'https://www.comino.app/girl-service'],
+      ['privacyPolicy', distribution.channel === 'line' ? 'https://www.comino.co.jp/privacy' : 'https://www.comino.app/girl-privacy'],
+      ['support', distribution.channel === 'line' ? 'https://comino.co.jp/neon-trickster/' : 'https://www.comino.app/contactus'],
     ] as const) {
       const link = document.createElement('button'); link.type = 'button'; link.textContent = t(key);
       link.dataset.action = key;
@@ -166,6 +167,21 @@ export function showSettings(scene: Phaser.Scene, changed: () => void = () => {}
       links.append(link);
     }
     body.append(links);
+    if (distribution.channel === 'line') {
+      const disclosure = document.createElement('section'); disclosure.className = 'line-ad-disclosure'; disclosure.lang = 'ja';
+      const description = document.createElement('p');
+      description.textContent = 'LINEヤフー広告の表示時には、LINEヤフーが利用者情報を取得し、同社のプライバシーポリシーに従って利用します。情報利用の停止はオプトアウトページで設定できます。';
+      const adLinks = document.createElement('nav'); adLinks.className = 'settings-links'; adLinks.ariaLabel = t('adsPrivacy');
+      for (const [action, label, url] of [
+        ['ly-privacy', 'LINEヤフーのプライバシーポリシー', 'https://www.lycorp.co.jp/ja/company/privacypolicy/'],
+        ['ly-optout', '広告の情報利用を停止する', 'https://btoptout.yahoo.co.jp/optout/index.html'],
+      ] as const) {
+        const link = document.createElement('button'); link.type = 'button'; link.textContent = label; link.dataset.action = action;
+        link.onclick = () => { audio.unlock(); audio.sfx('click'); void Browser.open({ url }).catch(() => { link.textContent = t('storeUnavailable'); }); };
+        adLinks.append(link);
+      }
+      disclosure.append(description, adLinks); body.append(disclosure);
+    }
     const footer = document.createElement('footer'); footer.className = 'language-footer';
     const confirm = icon('check', t('apply'), close); confirm.classList.add('confirm');
     confirm.dataset.action = 'confirm-settings'; footer.append(confirm); body.append(footer);

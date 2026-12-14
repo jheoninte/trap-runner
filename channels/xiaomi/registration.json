@@ -2,7 +2,7 @@
   "packageName": "com.interest.neontrickster",
   "displayName": "Neon Trickster",
   "defaultLanguage": "en-US",
-  "category": "game/Action",
+  "category": "game/Casual",
   "draftSaved": true,
   "youtubeUrl": "https://www.youtube.com/watch?v=mclhdNKymp0",
   "youtubeUrlSaved": true,
@@ -44,5 +44,16 @@
   "reviewSubmitted": true,
   "reviewStatus": "Review in progress",
   "reviewExpectedBusinessDays": "1-3",
-  "published": false
+  "published": false,
+  "latestResubmission": {
+    "dateKst": "2026-12-10",
+    "rejectionReason": "Action category does not match actual content; reviewer requested casual games",
+    "correction": "Changed game/Action to game/Casual",
+    "categoryDraftSavedAtConsole": "2026-12-10 15:39:54 (console timezone unspecified)",
+    "sameSignedApkReattached": true,
+    "versionCode": 1,
+    "versionName": "1.0",
+    "reviewStatusVerified": "Review in progress",
+    "newLegalDeclarationsChecked": false
+  }
 }

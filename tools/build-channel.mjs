@@ -4,7 +4,7 @@ import { createHash } from 'node:crypto';
 import { resolve, relative } from 'node:path';
 
 const channel = process.argv[2];
-if (!['line', 'toss', 'onestore', 'xiaomi'].includes(channel)) throw new Error('Usage: node tools/build-channel.mjs line|toss|onestore|xiaomi');
+if (!['line', 'toss', 'onestore', 'xiaomi', 'web'].includes(channel)) throw new Error('Usage: node tools/build-channel.mjs line|toss|onestore|xiaomi|web');
 const root = resolve(import.meta.dirname, '..');
 const run = (args) => {
   const result = spawnSync(process.execPath, args, { cwd: root, env: { ...process.env, NEON_CHANNEL: channel }, stdio: 'inherit' });

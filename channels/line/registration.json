@@ -2,7 +2,20 @@
   "providerId": "2005241938",
   "name": "ネオン・トリックスター",
   "region": "JP",
-  "status": "unverified",
+  "status": "verified",
+  "released": true,
+  "searchable": true,
+  "publicMiniAppUrl": "https://miniapp.line.me/2013068099-c8HZItvJ",
+  "releaseVerification": {
+    "checkedDateKst": "2026-12-11",
+    "approvedAndAppliedAtConsole": "2026/12/11 18:01:47 (console timezone unspecified)",
+    "searchableAtConsole": "2026/12/11 21:06:46 (console timezone unspecified)",
+    "workflowStatusObserved": "検索可能",
+    "publicDataObserved": true,
+    "publicQrLandingVerified": true,
+    "alreadyReleasedBeforeThisCheck": true,
+    "newPublicationActionRequired": false
+  },
   "developing": {
     "channelId": "2013068097",
     "liffId": "2013068097-EediNvAV"
@@ -26,6 +39,17 @@
   "lineDeviceTested": false,
   "englishLocalizationSaved": true,
   "privacyPolicyUrl": "https://www.comino.co.jp/privacy",
+  "termsUrl": "https://www.comino.co.jp/terms",
+  "copyright": "© COMINO Inc. All rights reserved.",
+  "latestUiDeployment": {
+    "dateKst": "2026-12-11",
+    "scope": "LINE-only title/home copyright and settings legal URLs",
+    "developing": "https://ab616acb.neon-trickster-line-dev.pages.dev",
+    "review": "https://47dd0ca6.neon-trickster-line-review.pages.dev",
+    "published": "https://a1d1ff7c.neon-trickster-line-published.pages.dev",
+    "deployedAssetHashesVerified": true,
+    "browserLegalLinksVerified": true
+  },
   "customerSupportEmail": "info@comino.co.jp",
   "serviceCompanyName": "COMINO株式会社",
   "serviceCompanyWebsite": "https://www.comino.co.jp/",
@@ -38,6 +62,37 @@
   "contactEmailAndPhoneComplete": true,
   "adsNetworkRequired": "LY Ads Network Display Ads (Web)",
   "adsSiteReviewCompleted": false,
+  "adsPartnerAccountAccessible": true,
+  "adsServingEnabled": true,
+  "adsSiteReview": {
+    "checkedDateKst": "2026-12-11",
+    "consoleUrl": "https://ads-network-partner.yahoo.co.jp/16570/list/sites",
+    "production": {
+      "siteId": "430298",
+      "url": "https://neon-trickster-line-published.pages.dev/",
+      "status": "Production tags issued and 配信中 in user-provided console screenshots (2026-12-14); site review result page not rechecked",
+      "requestedAtConsole": "2026/12/11 22:42:56 (console timezone unspecified)"
+    },
+    "verification": {
+      "siteId": "430318",
+      "url": "https://neon-trickster-line-dev.pages.dev/",
+      "status": "審査中",
+      "testSite": true,
+      "requestedAtConsole": "2026/12/11 22:44:05 (console timezone unspecified)"
+    },
+    "tagsIssued": true,
+    "adapterInstalled": true,
+    "nextStep": "User LINE-device validation: interstitial after stage 6/cooldown, rewarded completion and dismissal, cancel/no-fill, landscape close controls. Separate verification tags not provided."
+  },
+  "adsPreparationDeployment": {
+    "dateKst": "2026-12-11",
+    "scope": "Operator/support link, LY information-use disclosure, privacy and opt-out links; no ad requests enabled",
+    "developing": "https://b8cf6f81.neon-trickster-line-dev.pages.dev",
+    "review": "https://84daa9d7.neon-trickster-line-review.pages.dev",
+    "published": "https://31a5830d.neon-trickster-line-published.pages.dev",
+    "assetHashesVerified": true,
+    "browserLinksAndIdleInputVerified": true
+  },
   "reviewSubmitted": true,
   "contactPhoneSource": "https://www.comino.co.jp/tokushoho",
   "reviewEndpoint": "https://neon-trickster-line-review.pages.dev/",
@@ -47,11 +102,57 @@
   "reviewAndPublishedBrowserEntryVerified": true,
   "adsPartnerApplicationPrepared": true,
   "adsPartnerApplicationSubmitted": true,
-  "reviewStatus": "Review requested",
+  "reviewStatus": "Verified, released and searchable",
+  "workOnHold": {
+    "dateKst": "2026-12-10",
+    "reason": "User requested LINE MINI App work be put on hold",
+    "submittedReviewWithdrawn": false,
+    "note": "Historical hold superseded by subsequent user authorizations. Production LINE ads adapter deployed 2026-12-14; physical device ad playback validation remains.",
+    "authorizedException": "2026-12-11: User requested copyright/legal-link improvements and deployment; completed for developing, review and published web hosts."
+  },
+  "latestResubmission": {
+    "dateKst": "2026-12-10",
+    "requestedAtConsole": "2026/12/10 16:00:26 (console timezone unspecified)",
+    "rejectionIssues": [
+      "Service details not evidenced",
+      "Relationship with COMINO service owner not evidenced"
+    ],
+    "officialServiceUrl": "https://comino.co.jp/neon-trickster/",
+    "attachment": "neon-trickster-service-overview-ja.pdf (2 pages)",
+    "inAppPurchasePublicationRequested": false,
+    "inAppPurchasePublicationDisabledWithUserConsent": true,
+    "companyWebsiteCommit": "8c8d745",
+    "statusVerified": "審査申請済み"
+  },
   "reviewRequestedAtConsole": "2026/12/09 00:14:12 (console timezone unspecified)",
   "adsPartnerApplicationEvidence": "Observed LY form step 3 of 3 with application-thanks and representative-contact notice; exact submission time and submitted fields not captured",
   "reviewDisclosures": [
     "Current submission has no active ads or in-app purchases",
     "LY network partner application submitted; advertising implementation will follow approval/site review"
-  ]
+  ],
+  "adsServingScope": "Production endpoint + production LIFF + liff.isInClient(); actual device serving unverified",
+  "adsDeployment": {
+    "dateKst": "2026-12-14",
+    "endpoint": "https://neon-trickster-line-published.pages.dev/",
+    "deployment": "https://2d480b61.neon-trickster-line-published.pages.dev",
+    "verifiedFiles": 10,
+    "liveDeviceAdsVerified": false,
+    "ids": {
+      "interstitial": "35267_1284704",
+      "trap_preview": "57121_1284705",
+      "skip_level": "60165_1284724"
+    },
+    "browserSdkMockLifecycleVerified": true,
+    "productionDesktopAdsDisabled": true,
+    "revision": "dismiss-loading-panel-after-trap-preview",
+    "nativeConfirmDisabledBrowserTestPassed": true,
+    "deviceFailureReported": true,
+    "rootCauseConfirmed": false,
+    "userConfirmedAdDisplayed": true,
+    "previewLoadingPanelRootCauseReproduced": true,
+    "previewLoadingPanelRegressionPassed": true,
+    "physicalDeviceFixRetestPending": false,
+    "userConfirmedWorkingOnKst": "2026-12-14",
+    "userFeedback": "User confirmed ads and post-ad game behavior work after loading-panel fix"
+  }
 }

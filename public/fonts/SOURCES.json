@@ -107,7 +107,7 @@
       "source": "https://raw.githubusercontent.com/google/fonts/659809eda7ec80537c26fcc286990c183a71dab0/ofl/mplusrounded1c/MPLUSRounded1c-Medium.ttf",
       "sourceSha256": "8c4bf1b2b3ec7eb1956b0603197a95dafa5981e4b17053f7948d149ecc37972d",
       "license": "mplus-rounded-OFL.txt",
-      "sha256": "432bc77f98fc60b46b9f4d440b05061774c1c99bbd474b60b7a7cf478022ba98"
+      "sha256": "3ff830fef3219081d4cf43ce3a32b89ce7e0b932bf2e5b22bf7a7c511f79d195"
     },
     {
       "file": "round-jp-bold.woff2",
@@ -117,7 +117,7 @@
       "source": "https://raw.githubusercontent.com/google/fonts/659809eda7ec80537c26fcc286990c183a71dab0/ofl/mplusrounded1c/MPLUSRounded1c-Bold.ttf",
       "sourceSha256": "c698330e24aadd0da80cab1f321eee9c052d41b66ef84e7e5379e81fb084a890",
       "license": "mplus-rounded-OFL.txt",
-      "sha256": "f8795b0e121451c7f9b43befe6935f4f9fc5ffc9bcc7e6a049d28865a02950f5"
+      "sha256": "60a93acea2e868fa9e7e127c12ea4a9922e3ead55b55211d88d16d71e5408a0f"
     },
     {
       "file": "round-sc.woff2",

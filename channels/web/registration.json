@@ -1,0 +1,27 @@
+{
+  "name": "Neon Trickster browser preview",
+  "channel": "web",
+  "executionUrl": "https://neon-trickster.storygames.dev/",
+  "fallbackUrl": "https://neon-trickster-web.pages.dev/",
+  "hosting": {
+    "provider": "Cloudflare Pages",
+    "project": "neon-trickster-web",
+    "uploadedFiles": 53
+  },
+  "customDomain": {
+    "type": "CNAME",
+    "name": "neon-trickster",
+    "target": "neon-trickster-web.pages.dev",
+    "configuredOnKst": "2026-12-09",
+    "status": "https-serving-verified"
+  },
+  "platformSdkRequired": false,
+  "saveKey": "neon-trickster.web.v1",
+  "adsEnabled": false,
+  "purchasesEnabled": false,
+  "productionLocalSmokePassed": true,
+  "fallbackBrowserMenuVerified": true,
+  "customDomainGameplayVerified": true,
+  "customDomainVerification": "HTTPS custom URL loaded menu and stage 1 in ordinary browser on 2026-12-09 KST",
+  "storeSubmissionUrlsChanged": false
+}

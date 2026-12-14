@@ -88,6 +88,10 @@ export class MenuScene extends Phaser.Scene {
       icon.lineBetween(-dir*15,0,dir*15,0).lineBetween(dir*15,0,dir*3,-12).lineBetween(dir*15,0,dir*3,12);b.add(icon);
     }
     this.pageLabel = text(this, W/2, 666, '', 24, '#e1ecff').setName('home-page-label');
+    if (distribution.channel === 'line') {
+      text(this, W / 2, H - 16, '© COMINO Inc. All rights reserved.', 18, '#d3ddec', undefined, false)
+        .setName('home-copyright');
+    }
 
     const settings = iconButton(this, W - 50, 50, drawSettingsIcon, () => showSettings(this));
     settings.setName('home-settings').setDepth(5);

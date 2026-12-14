@@ -4,9 +4,9 @@ import { distributionProfile } from '../src/distribution/profile';
 import { createHostStorage } from '../src/distribution/storage';
 
 test('channel save namespaces isolate host data and preserve the existing iOS save', () => {
-  const profiles = ['ios', 'line', 'toss', 'onestore', 'xiaomi'].map(distributionProfile);
+  const profiles = ['ios', 'line', 'toss', 'onestore', 'xiaomi', 'web'].map(distributionProfile);
   assert.equal(profiles[0].saveKey, 'neon-trickster.v1');
-  assert.equal(new Set(profiles.map(p => p.saveKey)).size, 5);
+  assert.equal(new Set(profiles.map(p => p.saveKey)).size, 6);
   assert.equal(profiles[1].defaultLanguage, 'ja');
   assert.equal(profiles[2].defaultLanguage, 'ko');
   assert.ok(profiles.slice(1).every(p => !p.storeKit && !p.gameCenter));

@@ -109,3 +109,9 @@ labels in all 19 languages. Rebuilt WOFF2 payload: **1,437,020 bytes**. Earlier
 remain checked. Use `python tools/prepare-fonts-portable.py --check` for coverage;
 the portable packager uses Node Brotli when the local Python Brotli wheel cannot
 load. Native rendering and translation editorial review remain separate.
+
+2026-12-11 LINE advertising disclosure: regenerated only the two Neon Round JP
+subsets with the existing packaging procedure and cached licensed upstream faces.
+The new LY information-use/opt-out copy passes both-weight glyph coverage; updated
+output hashes are recorded in SOURCES.json. Browser settings layout and links
+were inspected at 844x390. This does not validate real LINE ad rendering.

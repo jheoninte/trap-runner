@@ -7,6 +7,7 @@ import { text } from '../ui';
 import { startup } from './BootScene';
 import { titleLogo } from '../titleArt';
 import { fullBleed } from '../fullBleed';
+import { distribution } from '../distribution/profile';
 
 /** Illustrated loading cover; finishes automatically at the home screen. */
 export class TitleScene extends Phaser.Scene {
@@ -85,7 +86,9 @@ export class TitleScene extends Phaser.Scene {
     const percent = text(this, 770, 566, '0%', 18, '#62efff');
     this.add.rectangle(770, 534, 384, 14, 0x142b46).setStrokeStyle(1, 0x496780);
     const fill = this.add.rectangle(580, 534, 0, 8, 0x62efff).setOrigin(0, 0.5).setName('title-progress');
-    text(this, W / 2, H - 28, 'Interest LLC. & Comino Inc. All Rights Reserved.', 18, '#d3ddec', undefined, false)
+    text(this, W / 2, H - 28, distribution.channel === 'line'
+      ? '© COMINO Inc. All rights reserved.'
+      : 'Interest LLC. & Comino Inc. All Rights Reserved.', 18, '#d3ddec', undefined, false)
       .setName('title-copyright');
     const progress = { value: 0 };
     this.tweens.add({ targets: progress, value: 0.9, duration: reducedMotion ? 350 : 1300, ease: 'Sine.easeOut',

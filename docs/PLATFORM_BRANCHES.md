@@ -26,6 +26,7 @@ in a server secret store. Toss's example deliberately uses official test IDs.
 - Shared: `npm run typecheck`, `npm run test:distribution`, `npm run test:mobile`.
 - Campaign changes: `npm run solve` and the map diversity tests.
 - LINE: `npm run build:line`; use separate development/review/published LIFF IDs.
+- Browser preview: `npm run build:web`; deploy to `neon-trickster-web` Pages.
 - Toss: `npm run build:toss`, then run `npx ait build` in `channels/toss`.
 - ONE: `npm run build:onestore`, `npm run test:onestore-server`,
   `node tools/prepare-onestore-release.mjs`.
@@ -39,6 +40,14 @@ ad-unit IDs in registration metadata are configuration, not secret credentials.
 
 ## Release state
 
+Web play custom domain: `https://neon-trickster.storygames.dev/`, configured
+on 2026-12-09 as a CNAME to `neon-trickster-web.pages.dev`. This separate browser
+preview uses `build:web`, requires no store SDK, and has its own web save key.
+Advertising and payments are disabled in this preview. Do not use a ONE/LINE/
+Toss host build as the ordinary browser preview: their SDK boot requires the
+matching host. Store submission URLs/builds are unchanged. Check
+`channels/web/registration.json` for current domain verification state.
+
 Source pushed to GitHub does not publish a store build. Latest observed state
 on 2026-12-09: ONE and GetApps under review; LINE verification requested; Toss
 test build `20261209-5` uploaded with official test ad IDs. Its skip-ad loading
@@ -49,3 +58,9 @@ not ready for public operation. See [submission readiness](CHANNEL_SUBMISSION_RE
 
 GitHub upload does not replace device advertising/payment acceptance, store
 approvals, missing Toss licensing/rating documents or TestFlight distribution.
+
+## 2026-12-14 source handoff
+
+`codex/multiplatform-release` includes LINE production LY ads, legal/support UI, Japanese font additions, reward-completion loading-panel fix, web custom-domain metadata and Xiaomi category resubmission records. LINE ads and post-ad recovery were confirmed working by the user on a physical device. Historical blockers above describe their original dates.
+
+`codex/package-version` builds on that integration state and separately adds the offline/no-ad package edition, native Android wrapper and delivery tools. It does not enable package rules on LINE or store builds. Private documents, credentials, signed binaries and delivery archives remain outside Git.

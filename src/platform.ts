@@ -15,6 +15,7 @@ export const platform = {
   appActive: true,
   get adActive(): boolean { return nativeAds.active || purchases.busy || !!distributionAds?.active; },
   get adsAvailable(): boolean { return isNativeAdMob || !!distributionAds?.available; },
+  get adFailureReason(): string | undefined { return distributionAds?.failureReason; },
   async init(): Promise<void> {
     await hydrateSave();
     if (isIOS) {

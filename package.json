@@ -5,11 +5,12 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "build:web": "node tools/build-channel.mjs web",
     "build:line": "node tools/build-channel.mjs line",
     "build:toss": "node tools/build-channel.mjs toss",
     "build:onestore": "node tools/build-channel.mjs onestore",
     "build:xiaomi": "node tools/build-channel.mjs xiaomi",
-    "test:distribution": "tsx --test tools/distribution.test.ts tools/toss-orientation.test.ts tools/toss-ads.test.ts tools/onestore-ads.test.ts",
+    "test:distribution": "tsx --test tools/distribution.test.ts tools/toss-orientation.test.ts tools/toss-ads.test.ts tools/onestore-ads.test.ts tools/line-ads.test.ts",
     "test:onestore-server": "node --test --test-concurrency=1 tools/onestore-receipt.test.mjs tools/onestore-ledger.test.mjs tools/onestore-pns.test.mjs",
     "typecheck": "tsc --noEmit",
     "solve": "tsx tools/solve.ts",
